@@ -7,12 +7,12 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OHAYO CENTER">
   <meta property="og:title" content="オノマトペ - Onomatopoeia | OHAYO CENTER">
-  <meta property="og:description" content="Learn 42 Japanese onomatopoeia words across 4 categories with bright watercolor illustrations, examples, interactive quizzes, and 3D flashcards.">
+  <meta property="og:description" content="Learn 42 Japanese onomatopoeia words (EN / 中文 / 廣東話 / PT / IT / ES) across 4 categories with bright watercolor illustrations, examples, interactive quizzes, and 3D flashcards.">
   <meta property="og:url" content="https://ohayocenter.com/onomato.html">
   <meta property="og:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="オノマトペ - Onomatopoeia | OHAYO CENTER">
-  <meta name="twitter:description" content="Learn 42 Japanese onomatopoeia words across 4 categories with bright watercolor illustrations, examples, interactive quizzes, and 3D flashcards.">
+  <meta name="twitter:description" content="Learn 42 Japanese onomatopoeia words (EN / 中文 / 廣東話 / PT / IT / ES) across 4 categories with bright watercolor illustrations, examples, interactive quizzes, and 3D flashcards.">
   <meta name="twitter:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
   <link rel="icon" href="icon.png" type="image/png">
   <link rel="apple-touch-icon" href="icon.png">
@@ -202,6 +202,41 @@
     }
     .toggle-pill.on { background: var(--primary-light); border-color: var(--primary); color: #c8640b; }
     body.dark-mode .toggle-pill.on { color: #ffbe76; }
+    /* --- Translation Language Switcher (EN / 中文 / 廣東話) --- */
+    .helper-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .lang-switch {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 3px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 3px;
+    }
+    .lang-pill {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+    .lang-pill:hover { color: var(--dark); }
+    .lang-pill.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(255, 159, 67, 0.35);
+    }
+    @media (max-width: 600px) {
+      .lang-pill { padding: 4px 8px; font-size: 0.72rem; }
+    }
+
     .prog-track { height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; }
     .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), #22c55e); transition: width 0.35s; }
 
@@ -542,7 +577,7 @@
 
   <main class="wrap">
     <header class="top-bar">
-      <h1>✨ オノマトペ Onomatopoeia (42)</h1>
+      <h1 id="pageTitle">✨ オノマトペ Onomatopoeia (42)</h1>
       <div class="mode-tabs">
         <button class="mode-tab active" data-mode="gallery">📚 Gallery</button>
         <button class="mode-tab" data-mode="quiz">🎯 10-Q Quiz</button>
@@ -553,11 +588,21 @@
     <!-- Compact Progress & Romaji Bar -->
     <div class="helper-card">
       <div class="helper-top">
+        <div class="helper-controls">
+          <div class="lang-switch" role="group" aria-label="Translation language">
+            <button type="button" class="lang-pill active" data-lang="en">🇺🇸 EN</button>
+            <button type="button" class="lang-pill" data-lang="zh">🇨🇳 中文</button>
+            <button type="button" class="lang-pill" data-lang="hk">🇭🇰 廣東話</button>
+            <button type="button" class="lang-pill" data-lang="pt">🇧🇷 PT</button>
+            <button type="button" class="lang-pill" data-lang="it">🇮🇹 IT</button>
+            <button type="button" class="lang-pill" data-lang="es">🇪🇸 ES</button>
+          </div>
+          <button class="toggle-pill on" id="romajiToggle">Aa Romaji ON</button>
+        </div>
         <div class="stats-row">
           <span class="stat-badge" id="progText">✅ 0 / 42 Mastered</span>
           <span class="stat-badge weak" id="weakBadge">🔴 Weak: 0</span>
         </div>
-        <button class="toggle-pill on" id="romajiToggle">Aa Romaji ON</button>
       </div>
       <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
     </div>
@@ -618,7 +663,7 @@
             <div class="fc-face front">
               <div class="fc-img"><img id="fcImg" src="" alt=""></div>
               <div style="font-size:1rem; font-weight:800; color:var(--primary-dark);" id="fcMeanFront"></div>
-              <div style="font-size:0.76rem; color:var(--muted); margin-top:6px;">👆 Which Japanese onomatopoeia is this? Tap to flip!</div>
+              <div id="fcTapHint" style="font-size:0.76rem; color:var(--muted); margin-top:6px;">👆 Which Japanese onomatopoeia is this? Tap to flip!</div>
             </div>
             <div class="fc-face back">
               <div style="font-family:'Sawarabi Mincho',serif; font-size:1.85rem; font-weight:800; color:var(--dark);" id="fcJp"></div>
@@ -1261,7 +1306,7 @@
       },
       {
         "ja": "今日はどんよりした天気だ。",
-        "en": "It's a gloomy weather today."
+        "en": "It's gloomy weather today."
       }
     ]
   },
@@ -1324,16 +1369,184 @@
   }
 ];
 
-    const CAT_LABELS = {
-      sounds: '🔊 Sounds',
-      feelings: '💛 Feelings',
-      movement: '🏃 Action & Feel',
-      weather: '🌦️ Weather'
+    // Handcrafted Simplified Chinese (zh) & Hong Kong Cantonese (hk) translations
+    const TR_DATA = {"pinpon":{"zh":{"mean":"叮咚（门铃声）","ex":["门铃叮咚响了。","玄关那边传来门铃叮咚的声音。"]},"hk":{"mean":"叮咚（門鐘聲）","ex":["門鐘叮咚咁響咗。","聽到門口門鐘叮咚響。"]},"pt":{"mean":"Dim-dom (som de campainha)","ex":["A campainha tocou dim-dom.","Ouvi a campainha tocar na entrada."]},"it":{"mean":"Din-don (suono del campanello)","ex":["Il campanello ha suonato din-don.","Ho sentito suonare il campanello all'ingresso."]},"es":{"mean":"Din-don (sonido del timbre)","ex":["El timbre sonó din-don.","Escuché el timbre en la entrada."]}},"potapota":{"zh":{"mean":"滴答滴答（水滴声）","ex":["水龙头里的水正滴答滴答地往下滴。"]},"hk":{"mean":"滴答滴答（滴水聲）","ex":["水龍頭啲水滴答滴答咁係咁滴緊落嚟。"]},"pt":{"mean":"Ping-ping / Gotejando","ex":["A água está pingando da torneira."]},"it":{"mean":"Plin-plin / Gocciolando","ex":["L'acqua gocciola lentamente dal rubinetto."]},"es":{"mean":"Gota a gota / Goteando","ex":["El agua está goteando del grifo."]}},"batabata":{"zh":{"mean":"噼里啪啦／忙乱奔跑","ex":["孩子们噼里啪啦地跑来跑去。"]},"hk":{"mean":"乒鈴嘭唥／忙到亂晒籠","ex":["啲細路哥乒鈴嘭唥咁周圍跑來跑去。"]},"pt":{"mean":"Correria / Fazendo barulho agitado","ex":["As crianças estão correndo de um lado para o outro fazendo barulho."]},"it":{"mean":"Freneticamente / Con gran trambusto","ex":["I bambini corrono dappertutto facendo chiasso."]},"es":{"mean":"Agitadamente / Haciendo alboroto","ex":["Los niños corren de un lado a otro haciendo ruido."]}},"gokugoku":{"zh":{"mean":"咕咚咕咚（大口喝水）","ex":["我咕咚咕咚大口喝下了冰水。"]},"hk":{"mean":"咕嚕咕嚕（大啖飲水）","ex":["我咕嚕咕嚕咁大啖飲晒杯凍水。"]},"pt":{"mean":"Glub-glub (beber em grandes goles)","ex":["Bebi água gelada em grandes goles."]},"it":{"mean":"Gluglù (bere a grandi sorsi)","ex":["Ho bevuto l'acqua fredda a grandi sorsi."]},"es":{"mean":"Gluglú (beber a grandes tragos)","ex":["Me bebí el agua fría a grandes tragos."]}},"perapera":{"zh":{"mean":"流利／口若悬河","ex":["她的英语说得非常流利。"]},"hk":{"mean":"超流利／講到識飛","ex":["佢講英文講到好流利。"]},"pt":{"mean":"Fluente / Falando sem parar","ex":["Ela fala inglês fluentemente."]},"it":{"mean":"Fluente / Parlare spedito","ex":["Lei parla inglese fluentemente."]},"es":{"mean":"Con fluidez / Hablar de corrido","ex":["Ella habla inglés con total fluidez."]}},"wanwan":{"zh":{"mean":"汪汪（小狗大声叫）","ex":["小狗正在汪汪大叫。"]},"hk":{"mean":"汪汪（狗吠聲）","ex":["隻狗汪汪咁係咁吠緊。"]},"pt":{"mean":"Au-au (latido forte de cachorro)","ex":["O cachorro está latindo alto."]},"it":{"mean":"Bau-bau (abbaiare forte)","ex":["Il cane sta abbaiando forte."]},"es":{"mean":"Guau-guau (ladrar fuerte)","ex":["El perro está ladrando fuerte."]}},"nyaanyaa":{"zh":{"mean":"喵喵（猫咪叫声）","ex":["小猫正在喵喵叫。"]},"hk":{"mean":"喵喵（貓叫聲）","ex":["隻貓仔喵喵咁叫緊。"]},"pt":{"mean":"Miau (miado de gato)","ex":["O gato está miando."]},"it":{"mean":"Miao (miagolio del gatto)","ex":["Il gatto sta miagolando."]},"es":{"mean":"Miau (maullido de gato)","ex":["El gato está maullando."]}},"dondon":{"zh":{"mean":"咚咚敲击／突飞猛进","ex":["我的日语正在突飞猛进地进步。"]},"hk":{"mean":"咚咚聲／越嚟越快、不斷進步","ex":["我啲日文進步得越嚟越快。"]},"pt":{"mean":"Toc-toc / Progredindo rápido","ex":["Meu japonês está melhorando rapidamente."]},"it":{"mean":"Tum-tum / Progredire rapidamente","ex":["Il mio giapponese sta migliorando a vista d'occhio."]},"es":{"mean":"Toc-toc / Avanzar sin parar","ex":["Mi japonés está mejorando muy rápido."]}},"gachan":{"zh":{"mean":"哐当／啪嚓（摔碎碰撞声）","ex":["盘子哐当一声摔碎了。"]},"hk":{"mean":"啪一聲／哐噹（打爛嘢聲）","ex":["隻碟啪一聲跌爛咗。"]},"pt":{"mean":"Pá / Estrondo (quebrando algo)","ex":["O prato se quebrou com um estrondo."]},"it":{"mean":"Crash / Fragore (rottura)","ex":["Il piatto si è rotto con un gran fracasso."]},"es":{"mean":"Crash / Estruendo (al romperse)","ex":["El plato se rompió con un estruendo."]}},"churuchuru":{"zh":{"mean":"哧溜哧溜（吸溜吃面）","ex":["哧溜哧溜地吃拉面。"]},"hk":{"mean":"雪雪聲（嗦拉麵）","ex":["雪雪聲咁嗦拉麵食。"]},"pt":{"mean":"Slurp (sugando macarrão/lámen)","ex":["Como o lámen sugando o macarrão."]},"it":{"mean":"Slurp (risucchiare i noodles)","ex":["Mangio il ramen risucchiando i noodles."]},"es":{"mean":"Sorbiendo fideos (ramen)","ex":["Me como el ramen sorbiendo los fideos."]}},"dokidoki":{"zh":{"mean":"扑通扑通（心跳加速／紧张兴奋）","ex":["考试前心里扑通扑通直跳。"]},"hk":{"mean":"卜卜跳（心卜卜跳／緊張又興奮）","ex":["考試之前緊張到個心卜卜跳。"]},"pt":{"mean":"Coração disparado (nervosismo/emoção)","ex":["Meu coração disparou antes da prova."]},"it":{"mean":"Cuore che batte forte (emozione/ansia)","ex":["Prima dell'esame mi batteva forte il cuore."]},"es":{"mean":"Corazón a mil (nervios/emoción)","ex":["Me latía el corazón a mil antes del examen."]}},"wakuwaku":{"zh":{"mean":"兴奋期待／雀跃","ex":["好期待这次旅行，心里兴奋极了。"]},"hk":{"mean":"好期待／興奮到彈起","ex":["好期待去旅行，開心到好興奮！"]},"pt":{"mean":"Empolgado / Animadíssimo","ex":["Estou super empolgado para a viagem."]},"it":{"mean":"Entusiasta / Emozionato","ex":["Sono davvero entusiasta per il viaggio."]},"es":{"mean":"Ilusionado / Emocionado","ex":["Estoy muy emocionado por el viaje."]}},"iraira":{"zh":{"mean":"烦躁／焦虑窝火","ex":["堵车堵得我都开始烦躁了。"]},"hk":{"mean":"好忟憎／煩躁","ex":["塞車塞到個人開始好忟憎。"]},"pt":{"mean":"Irritado / Frustrado","ex":["Estou ficando irritado com o trânsito."]},"it":{"mean":"Irritato / Innervosito","ex":["Il traffico mi sta facendo innervosire."]},"es":{"mean":"Irritado / Impaciente","ex":["Me estoy poniendo de los nervios con el atasco."]}},"hotto":{"zh":{"mean":"松了一口气／安心","ex":["考试结束了，总算松了一口气。"]},"hk":{"mean":"鬆咗一口氣／安心晒","ex":["考完試終於鬆咗一口氣。"]},"pt":{"mean":"Aliviado / Tranquilo","ex":["Senti um grande alívio quando a prova acabou."]},"it":{"mean":"Sollevato / Rilassato","ex":["Finito l'esame, ho tirato un sospiro di sollievo."]},"es":{"mean":"Aliviado / Tranquilo","ex":["Sentí un gran alivio al terminar el examen."]}},"bikkuri":{"zh":{"mean":"吓了一跳／吃惊","ex":["被一声巨响吓了一跳。"]},"hk":{"mean":"嚇一跳／嚇親","ex":["突然咁大聲，嚇咗我一跳！"]},"pt":{"mean":"Surpreso / Assustado","ex":["Levei um susto com o barulho alto."]},"it":{"mean":"Sorpreso / Spaventato","ex":["Mi sono spaventato per il rumore forte."]},"es":{"mean":"Sorprendido / Asustado","ex":["Me asusté con el ruido fuerte."]}},"ukiuki":{"zh":{"mean":"兴高采烈／心花怒放","ex":["约会前心里美滋滋、兴高采烈的。"]},"hk":{"mean":"心情靚爆／輕飄飄好開心","ex":["拍拖之前心情靚爆、開心到飛起。"]},"pt":{"mean":"Radiante / Pulando de alegria","ex":["Estou todo animado antes do encontro."]},"it":{"mean":"Su di giri / Allegro","ex":["Sono tutto allegro prima dell'appuntamento."]},"es":{"mean":"Radiante / Feliz como unas pascuas","ex":["Estoy súper contento antes de la cita."]}},"gakkari":{"zh":{"mean":"失望／沮丧","ex":["比赛输了，心里好失望。"]},"hk":{"mean":"好失望／灰晒","ex":["場比賽輸咗，真係好失望。"]},"pt":{"mean":"Decepcionado / Desanimado","ex":["Fiquei decepcionado por perder o jogo."]},"it":{"mean":"Deluso / Scoraggiato","ex":["Sono rimasto deluso per aver perso la partita."]},"es":{"mean":"Decepcionado / Desanimado","ex":["Me decepcionó perder el partido."]}},"bonyari":{"zh":{"mean":"发呆／心不在焉","ex":["上课时一直在发呆走神。"]},"hk":{"mean":"發呆／魂遊太虛","ex":["上堂嗰陣一路發緊呆。"]},"pt":{"mean":"Distraído / Viajando na maionese","ex":["Fiquei distraído durante a aula."]},"it":{"mean":"Distratto / Sovrappensiero","ex":["Durante la lezione avevo la testa fra le nuvole."]},"es":{"mean":"Distraído / En las nubes","ex":["Estuve distraído durante la clase."]}},"sukkiri":{"zh":{"mean":"神清气爽／痛快舒畅","ex":["冲完澡觉得整个人神清气爽。"]},"hk":{"mean":"好清爽／成個人醒神晒","ex":["沖完涼覺得成個人爽晒、好醒神。"]},"pt":{"mean":"Revigorado / De cabeça leve","ex":["Me senti revigorado depois do banho."]},"it":{"mean":"Rinfrescato / A mente lucida","ex":["Dopo la doccia mi sento proprio rinfrescato."]},"es":{"mean":"Despejado / Refrescado","ex":["Me sentí como nuevo después de ducharme."]}},"sowasowa":{"zh":{"mean":"坐立不安／心神不宁","ex":["面试前紧张得坐立不安。"]},"hk":{"mean":"心大心細／坐立不安","ex":["見工之前緊張到坐立不安。"]},"pt":{"mean":"Inquieto / Agitado","ex":["Estou inquieto antes da entrevista."]},"it":{"mean":"Irrequieto / Agitato","ex":["Sono agitato prima del colloquio."]},"es":{"mean":"Inquieto / Nervioso","ex":["Estoy inquieto antes de la entrevista."]}},"isoiso":{"zh":{"mean":"兴冲冲／欢快麻利地","ex":["她兴冲冲地出门了。"]},"hk":{"mean":"興沖沖／笑口噬噬咁快手","ex":["佢興沖沖咁出咗門口。"]},"pt":{"mean":"Apressado de alegria","ex":["Ela saiu apressada e toda contente."]},"it":{"mean":"Tutto premuroso e allegro","ex":["È uscita di casa tutta allegra e svelta."]},"es":{"mean":"Alegremente apresurado","ex":["Salió de casa toda contenta y deprisa."]}},"satto":{"zh":{"mean":"嗖地一下／迅速利落地","ex":["她迅速走出了房间。"]},"hk":{"mean":"嗖一聲／快手俐落","ex":["佢嗖一聲好快咁行出咗間房。"]},"pt":{"mean":"Rapidamente / Num instante","ex":["Ela saiu rapidamente do quarto."]},"it":{"mean":"Velocemente / In un lampo","ex":["È uscita dalla stanza in un attimo."]},"es":{"mean":"Rápidamente / En un instante","ex":["Salió rápidamente de la habitación."]}},"guruguru":{"zh":{"mean":"滴溜溜转／天旋地转","ex":["我的头晕得直打转。"]},"hk":{"mean":"團團轉／暈陀陀打轉","ex":["個頭暈到天旋地轉咁。"]},"pt":{"mean":"Girando sem parar","ex":["Minha cabeça está girando."]},"it":{"mean":"Girare in tondo","ex":["Mi gira forte la testa."]},"es":{"mean":"Dando vueltas sin parar","ex":["Me da vueltas la cabeza."]}},"pikapika":{"zh":{"mean":"闪闪发亮／锃亮","ex":["我把地板擦得锃亮发光。"]},"hk":{"mean":"立立令／閃令令","ex":["我將塊地板抹到立立令。"]},"pt":{"mean":"Brilhando / Reluzente","ex":["Lustrei o chão até ficar brilhando."]},"it":{"mean":"Splendente / Lucido","ex":["Ho lucidato il pavimento finché non brillava."]},"es":{"mean":"Reluciente / Brillante","ex":["Abrillanté el suelo hasta dejarlo reluciente."]}},"gussuri":{"zh":{"mean":"呼呼大睡／睡得很香","ex":["昨晚睡得特别香甜沉稳。"]},"hk":{"mean":"瞓得好冧／一覺瞓到大天光","ex":["尋晚瞓得好冧、超好瞓。"]},"pt":{"mean":"Dormir profundamente","ex":["Ontem dormi profundamente."]},"it":{"mean":"Dormire profondamente","ex":["Ieri ho dormito profondamente."]},"es":{"mean":"Dormir profundamente / a pierna suelta","ex":["Ayer dormí profundamente."]}},"urouro":{"zh":{"mean":"转来转去／徘徊迷路","ex":["迷路了，在附近转来转去。"]},"hk":{"mean":"周圍兜來兜去／蕩失路行來行去","ex":["蕩失咗路，喺度兜來兜去。"]},"pt":{"mean":"Perambulando / Dando voltas sem rumo","ex":["Me perdi e fiquei perambulando por aí."]},"it":{"mean":"Vagare / Girare a vuoto","ex":["Mi sono perso e ho girato a vuoto."]},"es":{"mean":"Vagar / Dar vueltas desorientado","ex":["Me perdí y estuve dando vueltas."]}},"kossori":{"zh":{"mean":"偷偷摸摸／悄悄地","ex":["半夜偷偷吃了蛋糕。"]},"hk":{"mean":"靜雞雞／偷偷哋","ex":["半夜三更靜雞雞偷食蛋糕。"]},"pt":{"mean":"Escondido / De fininho","ex":["Comi bolo escondido no meio da noite."]},"it":{"mean":"Di nascosto / Di soppiatto","ex":["Ho mangiato la torta di nascosto a mezzanotte."]},"es":{"mean":"A escondidas / En secreto","ex":["Comí tarta a escondidas por la noche."]}},"burabura":{"zh":{"mean":"悠闲溜达／漫无目的地逛","ex":["周末在街上悠闲地四处逛了逛。"]},"hk":{"mean":"周圍行下街／hea行","ex":["週末喺條街度周圍hea行逛下。"]},"pt":{"mean":"Passeando sem pressa / à toa","ex":["No fim de semana passeei sem pressa pela cidade."]},"it":{"mean":"Passeggiare senza meta","ex":["Nel weekend ho passeggiato tranquillamente in città."]},"es":{"mean":"Pasear sin rumbo / sin prisa","ex":["El fin de semana estuve paseando sin rumbo por la ciudad."]}},"fuwafuwa":{"zh":{"mean":"松软蓬松／轻飘飘","ex":["吃到了松松软软的面包。"]},"hk":{"mean":"軟綿綿／鬆軟輕飄飄","ex":["食咗好軟綿綿嘅麵包。"]},"pt":{"mean":"Fofinho / Flutuando leve","ex":["Comi um pão super fofinho."]},"it":{"mean":"Soffice / Morbido e leggero","ex":["Ho mangiato del pane morbidissimo."]},"es":{"mean":"Esponjoso / Mullido","ex":["Comí un pan súper esponjoso."]}},"jitto":{"zh":{"mean":"一动不动／目不转睛地盯着","ex":["我目不转睛地盯着她的脸看。"]},"hk":{"mean":"定定咁望住／唔郁","ex":["我定定咁望實佢塊面。"]},"pt":{"mean":"Olhar fixamente / Ficar imóvel","ex":["Olhei fixamente para o rosto dela."]},"it":{"mean":"Fissare intensamente / Stare fermo","ex":["Ho fissato a lungo il suo viso."]},"es":{"mean":"Mirar fijamente / Quedarse quieto","ex":["Miré fijamente su rostro."]}},"yurayura":{"zh":{"mean":"轻轻摇曳／晃悠悠","ex":["火苗正在轻轻摇曳。"]},"hk":{"mean":"搖下搖下／輕輕擺動","ex":["啲火苗搖下搖下咁輕輕搖緊。"]},"pt":{"mean":"Balançando suavemente","ex":["A chama está balançando suavemente."]},"it":{"mean":"Ondeggiare dolcemente","ex":["La fiamma ondeggia dolcemente."]},"es":{"mean":"Meciéndose suavemente","ex":["La llama se mece suavemente."]}},"noronoro":{"zh":{"mean":"慢吞吞／像蜗牛一样爬行","ex":["因为堵车，汽车正慢吞吞地往前挪。"]},"hk":{"mean":"慢吞吞／龜速行駛","ex":["塞車塞到啲車慢吞吞咁郁緊。"]},"pt":{"mean":"Lentamente / A passo de tartaruga","ex":["Os carros estão avançando bem devagar no trânsito."]},"it":{"mean":"Lentamente / A passo di lumaca","ex":["Nel traffico le auto avanzano a passo di lumaca."]},"es":{"mean":"Lentamente / A paso de tortuga","ex":["Los coches avanzan lentísimo en el atasco."]}},"kankan":{"zh":{"mean":"烈日炎炎／火辣辣地晒","ex":["毒辣的太阳火辣辣地照着。"]},"hk":{"mean":"曬到燶／太陽猛到爆","ex":["個太陽猛到火辣辣咁曬落嚟。"]},"pt":{"mean":"Sol escaldante / Quente de rachar","ex":["O sol está brilhando escaldante."]},"it":{"mean":"Sole cocente / Bollente","ex":["Il sole picchia fortissimo."]},"es":{"mean":"Sol abrasador / De justicia","ex":["El sol pega con muchísima fuerza."]}},"shitoshito":{"zh":{"mean":"淅淅沥沥（细雨绵绵）","ex":["天空正淅淅沥沥地下着小雨。"]},"hk":{"mean":"微雨綿綿（落毛毛雨）","ex":["出面靜靜哋落緊微雨。"]},"pt":{"mean":"Garoando / Chuva fininha e calma","ex":["Está caindo uma chuva fininha e calma."]},"it":{"mean":"Pioggerellina lenta e leggera","ex":["Cade una pioggerellina leggera."]},"es":{"mean":"Lloviznando suavemente","ex":["Está cayendo una lluvia fina y suave."]}},"zaazaa":{"zh":{"mean":"哗啦哗啦（倾盆大雨）","ex":["外面正哗啦哗啦下着倾盆大雨。"]},"hk":{"mean":"滂沱大雨（嘩啦嘩啦落大雨）","ex":["出面嘩啦嘩啦咁落緊超大雨。"]},"pt":{"mean":"Chuva forte / Toró caindo","ex":["A chuva está caindo forte lá fora."]},"it":{"mean":"Pioggia scrosciante / A dirotto","ex":["Piove a dirotto."]},"es":{"mean":"Lloviendo a cántaros","ex":["Está lloviendo a cántaros."]}},"jimejime":{"zh":{"mean":"潮湿闷热／湿漉漉","ex":["梅雨季又潮湿又难受。"]},"hk":{"mean":"潮濕笠黐黐","ex":["梅雨季又潮濕又笠黐黐，好唔舒服。"]},"pt":{"mean":"Úmido / Abafado e molhado","ex":["A estação das chuvas é úmida e desconfortável."]},"it":{"mean":"Umido / Appiccicoso","ex":["La stagione delle piogge è umida e fastidiosa."]},"es":{"mean":"Húmedo / Bochorno húmedo","ex":["La época de lluvias es húmeda e incómoda."]}},"pyuupyuu":{"zh":{"mean":"呼呼作响（寒风凛冽）","ex":["刺骨的冷风正呼呼地刮着。"]},"hk":{"mean":"呼呼聲（凍風狂吹）","ex":["啲凍風呼呼聲咁狂吹緊。"]},"pt":{"mean":"Vento uivando / Soprando forte","ex":["O vento frio está uivando lá fora."]},"it":{"mean":"Vento che fischia forte","ex":["Il vento gelido fischia forte."]},"es":{"mean":"Viento silbando fuerte","ex":["El viento frío sopla silbando fuerte."]}},"soyosoyo":{"zh":{"mean":"微风习习／轻柔吹拂","ex":["春风轻轻地吹拂着。","柔和的微风从窗户吹了进来。"]},"hk":{"mean":"微風輕吹／涼風習習","ex":["春天嘅微風輕輕咁吹過。","一陣柔和嘅涼風由窗口吹咗入嚟。"]},"pt":{"mean":"Brisa suave","ex":["Uma brisa suave de primavera está soprando.","Uma brisa gostosa entra pela janela."]},"it":{"mean":"Brezza leggera","ex":["Soffia una leggera brezza primaverile.","Dalla finestra entra una brezza leggera."]},"es":{"mean":"Brisa suave","ex":["Sopla una suave brisa primaveral.","Entra una brisa suave por la ventana."]}},"donyori":{"zh":{"mean":"阴沉沉／乌云密布","ex":["天空阴沉沉地布满乌云。","今天是阴沉沉的天气。"]},"hk":{"mean":"陰陰沉沉／烏雲密布","ex":["個天陰陰沉沉、成片密雲。","今日啲天氣陰陰沉沉咁。"]},"pt":{"mean":"Nublado / Tempo fechado e cinzento","ex":["O céu está completamente nublado.","Hoje o tempo está bem cinzento."]},"it":{"mean":"Coperto / Grigio e uggioso","ex":["Il cielo è pesantemente coperto.","Oggi è una giornata proprio uggiosa."]},"es":{"mean":"Nublado / Gris y sombrío","ex":["El cielo está muy encapotado.","Hoy hace un día gris y nublado."]}},"pokapoka":{"zh":{"mean":"暖洋洋／暖呼呼","ex":["春天来了，天气暖洋洋的。","泡完温泉浑身暖呼呼的。"]},"hk":{"mean":"暖笠笠","ex":["春天到咗，天氣暖笠笠好舒服。","浸完溫泉成身都暖笠笠。"]},"pt":{"mean":"Quentinho e agradável","ex":["Com a primavera, o tempo está quentinho e gostoso.","Meu corpo ficou quentinho depois das águas termais."]},"it":{"mean":"Tiepido e piacevolmente caldo","ex":["Con la primavera fa piacevolmente caldo.","Dopo le terme mi sento piacevolmente riscaldato."]},"es":{"mean":"Calentito y agradable","ex":["Al llegar la primavera hace un calorcito agradable.","Me quedé muy calentito tras el baño termal."]}},"gorogoro":{"zh":{"mean":"轰隆隆（打雷）／在家滚来滚去躺平","ex":["雷声轰隆隆地响着。","放假就在家里悠闲地躺平打滚。"]},"hk":{"mean":"行雷轟隆隆／喺屋企碌來碌去hea","ex":["出面轟隆隆咁行緊雷。","放假最鍾意喺屋企碌來碌去hea。"]},"pt":{"mean":"Trovão roncando / Ficar de bobeira em casa","ex":["Os trovões estão roncando.","Nos dias de folga fico relaxando à toa em casa."]},"it":{"mean":"Tuono che brontola / Oziare a casa","ex":["I tuoni brontolano in lontananza.","Nei giorni liberi ozio tranquillamente a casa."]},"es":{"mean":"Truenos retumbando / Holgazanear en casa","ex":["Los truenos están retumbando.","En mis días libres me quedo vagueando en casa."]}},"bishobisho":{"zh":{"mean":"湿透了／落汤鸡一样","ex":["淋了雨，衣服全都湿透了。","忘了带伞，头发全湿透了。"]},"hk":{"mean":"濕晒／淋到落湯雞咁","ex":["淋雨淋到啲衫濕晒。","唔記得帶遮，啲頭髮濕晒滴晒水。"]},"pt":{"mean":"Encharcado / Ensopado","ex":["Minhas roupas ficaram encharcadas na chuva.","Esqueci o guarda-chuva e meu cabelo ficou ensopado."]},"it":{"mean":"Fradicio / Zuppo d'acqua","ex":["I vestiti si sono inzuppati sotto la pioggia.","Ho dimenticato l'ombrello e ho i capelli fradici."]},"es":{"mean":"Empapado / Calado hasta los huesos","ex":["La ropa se me quedó empapada por la lluvia.","Olvidé el paraguas y tengo el pelo empapado."]}}};
+
+    const I18N = {
+      en: {
+        pageTitle: '✨ オノマトペ Onomatopoeia (42)',
+        tabGallery: '📚 Gallery', tabQuiz: '🎯 10-Q Quiz', tabCards: '🃏 Flashcards',
+        romajiOn: 'Aa Romaji ON', romajiOff: 'Aa Romaji OFF',
+        masteredProg: (c, t) => `✅ ${c} / ${t} Mastered`,
+        weakBadge: n => `🔴 Weak: ${n}`,
+        searchPh: '🔍 Search English, Romaji, or Japanese...',
+        cats: { all: 'All (42)', sounds: '🔊 Sounds (10)', feelings: '💛 Feelings (11)', movement: '🏃 Action & Feel (11)', weather: '🌦️ Weather (10)' },
+        catShort: { sounds: '🔊 Sounds', feelings: '💛 Feelings', movement: '🏃 Action & Feel', weather: '🌦️ Weather' },
+        favBtn: n => `⭐ Favorites (${n})`, weakBtn: '🔴 Weak',
+        noMatch: 'No matching words found.',
+        markDone: 'Mastered ✓', markTodo: 'Mark as Mastered',
+        favAdded: '⭐ Saved to Favorites!', favRemoved: 'Removed from Favorites',
+        qModeCtx: '📝 Context Quiz (Art Reveal!)', qModeMeaning: '💡 Meaning Quiz', qModeWeak: '🔴 Review Weak',
+        qProg: (i, t) => `Question ${i} / ${t}`,
+        qSubMeaning: 'What does this onomatopoeia mean?',
+        qMystery: 'Answer to reveal the illustration!',
+        qCorrect: (jp, mean) => `✅ Correct! ${jp} = ${mean}`,
+        qWrong: (jp, rom, mean) => `❌ Answer: ${jp} (${rom}) — ${mean}`,
+        qNext: 'Next Question →',
+        qDoneTitle: rank => `Rank ${rank} — Quiz Complete!`,
+        qDoneScore: (s, t, m) => `Score: ${s} / ${t} (Max Combo 🔥 ${m})`,
+        qRetry: '🔄 Play Another 10 Questions',
+        fcCounter: (i, t) => `Card ${i} / ${t} · Tap card to flip!`,
+        fcTapHint: '👆 Which Japanese onomatopoeia is this? Tap to flip!',
+        fcPrev: '← Prev', fcGot: '✅ Mastered!', fcNext: 'Next →',
+        fcToast: '✅ Marked as Mastered!'
+      },
+      zh: {
+        pageTitle: '✨ 日语拟声拟态词 オノマトペ (42)',
+        tabGallery: '📚 图鉴列表', tabQuiz: '🎯 10题测验', tabCards: '🃏 闪卡复习',
+        romajiOn: 'Aa 罗马音 开', romajiOff: 'Aa 罗马音 关',
+        masteredProg: (c, t) => `✅ 已掌握 ${c} / ${t}`,
+        weakBadge: n => `🔴 薄弱：${n}`,
+        searchPh: '🔍 搜索中文、英文、罗马音或日语...',
+        cats: { all: '全部 (42)', sounds: '🔊 声音 (10)', feelings: '💛 心情感受 (11)', movement: '🏃 动作与状态 (11)', weather: '🌦️ 天气自然 (10)' },
+        catShort: { sounds: '🔊 声音', feelings: '💛 心情', movement: '🏃 动作状态', weather: '🌦️ 天气' },
+        favBtn: n => `⭐ 收藏 (${n})`, weakBtn: '🔴 薄弱词',
+        noMatch: '没有找到匹配的拟声拟态词。',
+        markDone: '已掌握 ✓', markTodo: '标记为已掌握',
+        favAdded: '⭐ 已加入收藏！', favRemoved: '已取消收藏',
+        qModeCtx: '📝 语境填空（答完看插画！）', qModeMeaning: '💡 意思测验', qModeWeak: '🔴 复习薄弱词',
+        qProg: (i, t) => `第 ${i} / ${t} 题`,
+        qSubMeaning: '这个日语拟声拟态词是什么意思？',
+        qMystery: '作答后即可揭晓插画！',
+        qCorrect: (jp, mean) => `✅ 答对了！${jp} = ${mean}`,
+        qWrong: (jp, rom, mean) => `❌ 正确答案：${jp}（${rom}）— ${mean}`,
+        qNext: '下一题 →',
+        qDoneTitle: rank => `评级 ${rank} — 测验完成！`,
+        qDoneScore: (s, t, m) => `得分：${s} / ${t}（最高连击 🔥 ${m}）`,
+        qRetry: '🔄 再来 10 题',
+        fcCounter: (i, t) => `第 ${i} / ${t} 张 · 点击翻面！`,
+        fcTapHint: '👆 这是哪个日语拟声拟态词？点击翻面查看！',
+        fcPrev: '← 上一张', fcGot: '✅ 已掌握！', fcNext: '下一张 →',
+        fcToast: '✅ 已标记为掌握！'
+      },
+      hk: {
+        pageTitle: '✨ 日文擬聲擬態詞 オノマトペ (42)',
+        tabGallery: '📚 圖鑑列表', tabQuiz: '🎯 10題測驗', tabCards: '🃏 閃卡溫習',
+        romajiOn: 'Aa 羅馬音 開', romajiOff: 'Aa 羅馬音 關',
+        masteredProg: (c, t) => `✅ 已學識 ${c} / ${t}`,
+        weakBadge: n => `🔴 弱項：${n}`,
+        searchPh: '🔍 搜尋廣東話、英文、羅馬音或日文...',
+        cats: { all: '全部 (42)', sounds: '🔊 聲音 (10)', feelings: '💛 心情感覺 (11)', movement: '🏃 動作同狀態 (11)', weather: '🌦️ 天氣自然 (10)' },
+        catShort: { sounds: '🔊 聲音', feelings: '💛 心情', movement: '🏃 動作狀態', weather: '🌦️ 天氣' },
+        favBtn: n => `⭐ 收藏 (${n})`, weakBtn: '🔴 弱項重溫',
+        noMatch: '搵唔到相關嘅擬聲擬態詞。',
+        markDone: '已學識 ✓', markTodo: '標記為已學識',
+        favAdded: '⭐ 已加入收藏！', favRemoved: '已取消收藏',
+        qModeCtx: '📝 情景填充（答完睇插畫！）', qModeMeaning: '💡 意思測驗', qModeWeak: '🔴 重溫弱項',
+        qProg: (i, t) => `第 ${i} / ${t} 題`,
+        qSubMeaning: '呢個日文擬聲擬態詞係咩意思？',
+        qMystery: '答完就會揭曉插畫！',
+        qCorrect: (jp, mean) => `✅ 答啱咗！${jp} = ${mean}`,
+        qWrong: (jp, rom, mean) => `❌ 正確答案：${jp}（${rom}）— ${mean}`,
+        qNext: '下一題 →',
+        qDoneTitle: rank => `評級 ${rank} — 測驗完成！`,
+        qDoneScore: (s, t, m) => `分數：${s} / ${t}（最高連擊 🔥 ${m}）`,
+        qRetry: '🔄 再玩 10 題',
+        fcCounter: (i, t) => `第 ${i} / ${t} 張 · 撳卡片翻面！`,
+        fcTapHint: '👆 呢個係邊個日文擬聲擬態詞？撳卡片睇答案！',
+        fcPrev: '← 上一張', fcGot: '✅ 學識咗！', fcNext: '下一張 →',
+        fcToast: '✅ 已標記為學識！'
+      },
+      pt: {
+        pageTitle: '✨ Onomatopeias Japonesas オノマトペ (42)',
+        tabGallery: '📚 Galeria', tabQuiz: '🎯 Quiz 10Q', tabCards: '🃏 Flashcards',
+        romajiOn: 'Aa Romaji ON', romajiOff: 'Aa Romaji OFF',
+        masteredProg: (c, t) => `✅ ${c} / ${t} Dominados`,
+        weakBadge: n => `🔴 Revisar: ${n}`,
+        searchPh: '🔍 Buscar em português, inglês, romaji ou japonês...',
+        cats: { all: 'Todos (42)', sounds: '🔊 Sons (10)', feelings: '💛 Sentimentos (11)', movement: '🏃 Ação & Sensação (11)', weather: '🌦️ Clima (10)' },
+        catShort: { sounds: '🔊 Sons', feelings: '💛 Sentimentos', movement: '🏃 Ação & Sensação', weather: '🌦️ Clima' },
+        favBtn: n => `⭐ Favoritos (${n})`, weakBtn: '🔴 Revisar',
+        noMatch: 'Nenhuma onomatopeia encontrada.',
+        markDone: 'Dominado ✓', markTodo: 'Marcar como Dominado',
+        favAdded: '⭐ Salvo nos Favoritos!', favRemoved: 'Removido dos Favoritos',
+        qModeCtx: '📝 Quiz de Contexto (Ver Arte!)', qModeMeaning: '💡 Quiz de Significado', qModeWeak: '🔴 Revisar Erros',
+        qProg: (i, t) => `Pergunta ${i} / ${t}`,
+        qSubMeaning: 'O que significa esta onomatopeia?',
+        qMystery: 'Responda para revelar a ilustração!',
+        qCorrect: (jp, mean) => `✅ Correto! ${jp} = ${mean}`,
+        qWrong: (jp, rom, mean) => `❌ Resposta: ${jp} (${rom}) — ${mean}`,
+        qNext: 'Próxima Pergunta →',
+        qDoneTitle: rank => `Rank ${rank} — Quiz Completo!`,
+        qDoneScore: (s, t, m) => `Placar: ${s} / ${t} (Combo Máx 🔥 ${m})`,
+        qRetry: '🔄 Jogar Mais 10 Perguntas',
+        fcCounter: (i, t) => `Cartão ${i} / ${t} · Toque para virar!`,
+        fcTapHint: '👆 Qual onomatopeia japonesa é essa? Toque para virar!',
+        fcPrev: '← Anterior', fcGot: '✅ Dominado!', fcNext: 'Próximo →',
+        fcToast: '✅ Marcado como Dominado!'
+      },
+      it: {
+        pageTitle: '✨ Onomatopee Giapponesi オノマトペ (42)',
+        tabGallery: '📚 Galleria', tabQuiz: '🎯 Quiz 10D', tabCards: '🃏 Flashcard',
+        romajiOn: 'Aa Romaji ON', romajiOff: 'Aa Romaji OFF',
+        masteredProg: (c, t) => `✅ ${c} / ${t} Padroneggiati`,
+        weakBadge: n => `🔴 Ripassa: ${n}`,
+        searchPh: '🔍 Cerca in italiano, inglese, romaji o giapponese...',
+        cats: { all: 'Tutti (42)', sounds: '🔊 Suoni (10)', feelings: '💛 Emozioni (11)', movement: '🏃 Azione & Sensi (11)', weather: '🌦️ Meteo (10)' },
+        catShort: { sounds: '🔊 Suoni', feelings: '💛 Emozioni', movement: '🏃 Azione & Sensi', weather: '🌦️ Meteo' },
+        favBtn: n => `⭐ Preferiti (${n})`, weakBtn: '🔴 Ripassa',
+        noMatch: 'Nessuna onomatopea trovata.',
+        markDone: 'Padroneggiato ✓', markTodo: 'Segna come Padroneggiato',
+        favAdded: '⭐ Salvato nei Preferiti!', favRemoved: 'Rimosso dai Preferiti',
+        qModeCtx: '📝 Quiz Contesto (Svela Arte!)', qModeMeaning: '💡 Quiz Significato', qModeWeak: '🔴 Ripassa Errori',
+        qProg: (i, t) => `Domanda ${i} / ${t}`,
+        qSubMeaning: 'Cosa significa questa onomatopea?',
+        qMystery: 'Rispondi per svelare l’illustrazione!',
+        qCorrect: (jp, mean) => `✅ Esatto! ${jp} = ${mean}`,
+        qWrong: (jp, rom, mean) => `❌ Risposta: ${jp} (${rom}) — ${mean}`,
+        qNext: 'Prossima Domanda →',
+        qDoneTitle: rank => `Grado ${rank} — Quiz Completato!`,
+        qDoneScore: (s, t, m) => `Punteggio: ${s} / ${t} (Combo Max 🔥 ${m})`,
+        qRetry: '🔄 Gioca Altre 10 Domande',
+        fcCounter: (i, t) => `Carta ${i} / ${t} · Tocca per girare!`,
+        fcTapHint: '👆 Quale onomatopea giapponese è questa? Tocca per girare!',
+        fcPrev: '← Prec.', fcGot: '✅ Padroneggiato!', fcNext: 'Succ. →',
+        fcToast: '✅ Segnato come Padroneggiato!'
+      },
+      es: {
+        pageTitle: '✨ Onomatopeyas Japonesas オノマトペ (42)',
+        tabGallery: '📚 Galería', tabQuiz: '🎯 Quiz 10P', tabCards: '🃏 Tarjetas',
+        romajiOn: 'Aa Romaji ON', romajiOff: 'Aa Romaji OFF',
+        masteredProg: (c, t) => `✅ ${c} / ${t} Dominadas`,
+        weakBadge: n => `🔴 Repasar: ${n}`,
+        searchPh: '🔍 Buscar en español, inglés, romaji o japonés...',
+        cats: { all: 'Todas (42)', sounds: '🔊 Sonidos (10)', feelings: '💛 Emociones (11)', movement: '🏃 Acción y Tacto (11)', weather: '🌦️ Clima (10)' },
+        catShort: { sounds: '🔊 Sonidos', feelings: '💛 Emociones', movement: '🏃 Acción y Tacto', weather: '🌦️ Clima' },
+        favBtn: n => `⭐ Favoritos (${n})`, weakBtn: '🔴 Repasar',
+        noMatch: 'No se encontraron onomatopeyas.',
+        markDone: 'Dominado ✓', markTodo: 'Marcar como Dominado',
+        favAdded: '⭐ ¡Guardado en Favoritos!', favRemoved: 'Eliminado de Favoritos',
+        qModeCtx: '📝 Quiz de Contexto (¡Ver Arte!)', qModeMeaning: '💡 Quiz de Significado', qModeWeak: '🔴 Repasar Fallos',
+        qProg: (i, t) => `Pregunta ${i} / ${t}`,
+        qSubMeaning: '¿Qué significa esta onomatopeya?',
+        qMystery: '¡Responde para revelar la ilustración!',
+        qCorrect: (jp, mean) => `✅ ¡Correcto! ${jp} = ${mean}`,
+        qWrong: (jp, rom, mean) => `❌ Respuesta: ${jp} (${rom}) — ${mean}`,
+        qNext: 'Siguiente Pregunta →',
+        qDoneTitle: rank => `Rango ${rank} — ¡Quiz Completado!`,
+        qDoneScore: (s, t, m) => `Puntuación: ${s} / ${t} (Combo Máx 🔥 ${m})`,
+        qRetry: '🔄 Jugar Otras 10 Preguntas',
+        fcCounter: (i, t) => `Tarjeta ${i} / ${t} · ¡Toca para girar!`,
+        fcTapHint: '👆 ¿Qué onomatopeya japonesa es esta? ¡Toca para girar!',
+        fcPrev: '← Anterior', fcGot: '✅ ¡Dominado!', fcNext: 'Siguiente →',
+        fcToast: '✅ ¡Marcado como Dominado!'
+      }
     };
 
     // Preserve existing localStorage key `ohayo_onomato_quiz_v1`
     const ONO_STORAGE_KEY = 'ohayo_onomato_quiz_v1';
     const FAV_KEY = 'ohayo_onomato_favs_v1';
+    const LANG_KEY = 'ohayo_study_lang_v1';
 
     function loadState() {
       try {
@@ -1364,9 +1577,26 @@
     const state = loadState();
     const favs = loadFavs();
 
+    let curLang = 'en';
+    try {
+      const savedL = localStorage.getItem(LANG_KEY) || localStorage.getItem('ohayo_onomato_lang_v1') || localStorage.getItem('ohayo_idioms_lang_v1');
+      if (savedL && I18N[savedL]) curLang = savedL;
+    } catch (e) {}
+
     let mode = 'gallery', cat = 'all', favOnly = false, weakOnly = false, qType = 'context';
     let qList = [], qIdx = 0, qScore = 0, qCombo = 0, qMaxCombo = 0;
     let fcIdx = 0;
+
+    function getMean(item) {
+      if (curLang === 'en') return item.meaning;
+      const tr = TR_DATA[item.slug] && TR_DATA[item.slug][curLang];
+      return tr ? tr.mean : item.meaning;
+    }
+    function getExTrans(item, idx) {
+      if (curLang === 'en') return (item.examples[idx] && item.examples[idx].en) || '';
+      const tr = TR_DATA[item.slug] && TR_DATA[item.slug][curLang];
+      return (tr && tr.ex && tr.ex[idx]) || (item.examples[idx] && item.examples[idx].en) || '';
+    }
 
     let toastTimer = null;
     function showToast(msg) {
@@ -1410,32 +1640,89 @@
       updateStats();
     }
 
+    function applyStaticUI() {
+      const ui = I18N[curLang];
+      document.getElementById('pageTitle').textContent = ui.pageTitle;
+      document.querySelector('[data-mode="gallery"]').textContent = ui.tabGallery;
+      document.querySelector('[data-mode="quiz"]').textContent = ui.tabQuiz;
+      document.querySelector('[data-mode="cards"]').textContent = ui.tabCards;
+
+      const rOff = document.body.classList.contains('hide-romaji');
+      document.getElementById('romajiToggle').textContent = rOff ? ui.romajiOff : ui.romajiOn;
+
+      document.getElementById('searchInput').placeholder = ui.searchPh;
+      Object.entries(ui.cats).forEach(([k, label]) => {
+        const btn = document.querySelector(`[data-cat="${k}"]`);
+        if (btn) btn.textContent = label;
+      });
+      document.getElementById('weakFilterBtn').textContent = ui.weakBtn;
+
+      document.querySelector('[data-qtype="context"]').textContent = ui.qModeCtx;
+      document.querySelector('[data-qtype="meaning"]').textContent = ui.qModeMeaning;
+      document.querySelector('[data-qtype="weak"]').textContent = ui.qModeWeak;
+      document.getElementById('quizNextBtn').textContent = ui.qNext;
+      document.getElementById('quizRetryBtn').textContent = ui.qRetry;
+
+      document.getElementById('fcTapHint').textContent = ui.fcTapHint;
+      document.getElementById('fcPrev').textContent = ui.fcPrev;
+      document.getElementById('fcGot').textContent = ui.fcGot;
+      document.getElementById('fcNext').textContent = ui.fcNext;
+
+      document.querySelectorAll('.lang-pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.lang === curLang);
+      });
+      updateStats();
+    }
+
+    function setLang(l) {
+      if (!I18N[l]) return;
+      curLang = l;
+      try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
+      applyStaticUI();
+      if (mode === 'gallery') renderGallery();
+      if (mode === 'quiz') renderQuiz(true);
+      if (mode === 'cards') {
+        const wasFlipped = document.getElementById('fcStage').classList.contains('flipped');
+        renderFC();
+        if (wasFlipped) document.getElementById('fcStage').classList.add('flipped');
+      }
+    }
+
     function updateStats() {
+      const ui = I18N[curLang];
       const mCount = ITEMS.filter(isMastered).length;
       const wCount = ITEMS.filter(isWeak).length;
-      document.getElementById('progText').textContent = `✅ ${mCount} / ${ITEMS.length} Mastered`;
-      document.getElementById('weakBadge').textContent = `🔴 Weak: ${wCount}`;
+      document.getElementById('progText').textContent = ui.masteredProg(mCount, ITEMS.length);
+      document.getElementById('weakBadge').textContent = ui.weakBadge(wCount);
       document.getElementById('progFill').style.width = `${(mCount / ITEMS.length) * 100}%`;
-      document.getElementById('favFilterBtn').textContent = `⭐ Favorites (${favs.size})`;
+      document.getElementById('favFilterBtn').textContent = ui.favBtn(favs.size);
     }
 
     function filteredItems() {
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      return ITEMS.filter(x =>
-        (cat === 'all' || x.cat === cat) &&
-        (!favOnly || favs.has(x.slug)) &&
-        (!weakOnly || isWeak(x)) &&
-        (!q || x.jp.includes(q) || x.romaji.toLowerCase().includes(q) || x.meaning.toLowerCase().includes(q))
-      );
+      return ITEMS.filter(x => {
+        if (cat !== 'all' && x.cat !== cat) return false;
+        if (favOnly && !favs.has(x.slug)) return false;
+        if (weakOnly && !isWeak(x)) return false;
+        if (!q) return true;
+        if (x.jp.includes(q) || x.romaji.toLowerCase().includes(q) || x.meaning.toLowerCase().includes(q)) return true;
+        const trAll = TR_DATA[x.slug];
+        if (!trAll) return false;
+        return Object.values(trAll).some(t =>
+          (t.mean && t.mean.toLowerCase().includes(q)) ||
+          (Array.isArray(t.ex) && t.ex.some(e => e.toLowerCase().includes(q)))
+        );
+      });
     }
 
     // 1. Gallery
     function renderGallery() {
+      const ui = I18N[curLang];
       const grid = document.getElementById('galleryGrid');
       grid.innerHTML = '';
       const list = filteredItems();
       if (!list.length) {
-        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:var(--muted); padding:28px;">No matching words found.</p>';
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--muted); padding:28px;">${ui.noMatch}</p>`;
         return;
       }
       list.forEach((item, i) => {
@@ -1443,19 +1730,19 @@
         const isF = favs.has(item.slug);
         const el = document.createElement('div');
         el.className = 'card' + (isL ? ' learned' : '') + (i === 0 ? ' open' : '');
-        const exHtml = item.examples.map(ex => `<div class="ex-box">${ex.ja}<span class="ex-en">${ex.en}</span></div>`).join('');
+        const exHtml = item.examples.map((ex, idx) => `<div class="ex-box">${ex.ja}<span class="ex-en">${getExTrans(item, idx)}</span></div>`).join('');
         el.innerHTML = `
           <div class="img-wrap">
             <img src="${item.img}" alt="${item.jp}" loading="lazy">
-            <span class="cat-pill">${CAT_LABELS[item.cat] || item.cat}</span>
+            <span class="cat-pill">${ui.catShort[item.cat] || item.cat}</span>
             <button class="fav-btn ${isF ? 'on' : ''}" type="button" aria-label="Favorite">★</button>
           </div>
           <div class="card-body">
             <div class="word-head"><h3 class="jp-title">${item.jp}</h3></div>
             <div class="romaji-line">${item.romaji}</div>
-            <div class="en-mean">${item.meaning}</div>
+            <div class="en-mean">${getMean(item)}</div>
             <div class="ex-list">${exHtml}</div>
-            <button class="mark-btn" type="button">${isL ? 'Mastered ✓' : 'Mark as Mastered'}</button>
+            <button class="mark-btn" type="button">${isL ? ui.markDone : ui.markTodo}</button>
           </div>
         `;
         el.onclick = e => {
@@ -1467,7 +1754,7 @@
           saveFavs();
           updateStats();
           renderGallery();
-          showToast(favs.has(item.slug) ? '⭐ Saved to Favorites!' : 'Removed from Favorites');
+          showToast(favs.has(item.slug) ? I18N[curLang].favAdded : I18N[curLang].favRemoved);
         };
         el.querySelector('.mark-btn').onclick = () => {
           markMastered(item, !isL);
@@ -1481,7 +1768,7 @@
     function makeBlank(item) {
       const ex = item.examples[0] || { ja: item.jp, en: item.meaning };
       const blanked = ex.ja.includes(item.jp) ? ex.ja.replace(item.jp, '＿＿＿＿') : `＿＿＿＿ (${ex.ja})`;
-      return { ja: blanked, en: ex.en };
+      return { ja: blanked, tr: getExTrans(item, 0) };
     }
 
     function startQuiz() {
@@ -1499,24 +1786,34 @@
       renderQuiz();
     }
 
-    function renderQuiz() {
+    let qCurOpts = [], qAnswered = false, qPickedSlug = null, qWasOk = false;
+    function renderQuiz(preserve = false) {
+      const ui = I18N[curLang];
+      if (!qList.length) { startQuiz(); return; }
       if (qIdx >= qList.length) {
         document.getElementById('quizCard').classList.add('hidden');
         document.getElementById('quizDoneCard').classList.remove('hidden');
         const pct = Math.round((qScore / qList.length) * 100);
         const rank = pct === 100 ? 'S' : pct >= 80 ? 'A' : pct >= 60 ? 'B' : 'C';
-        document.getElementById('quizDoneTitle').textContent = `Rank ${rank} — Quiz Complete!`;
-        document.getElementById('quizDoneScore').textContent = `Score: ${qScore} / ${qList.length} (Max Combo 🔥 ${qMaxCombo})`;
+        document.getElementById('quizDoneTitle').textContent = ui.qDoneTitle(rank);
+        document.getElementById('quizDoneScore').textContent = ui.qDoneScore(qScore, qList.length, qMaxCombo);
         return;
       }
       const item = qList[qIdx];
-      document.getElementById('qProg').textContent = `Question ${qIdx + 1} / ${qList.length}`;
+      const mean = getMean(item);
+      if (!preserve || !qCurOpts.length) {
+        qCurOpts = shuffle([item, ...shuffle(ITEMS.filter(x => x.slug !== item.slug)).slice(0, 3)]);
+        qAnswered = false; qPickedSlug = null; qWasOk = false;
+      }
+      const opts = qCurOpts;
+      document.getElementById('qProg').textContent = ui.qProg(qIdx + 1, qList.length);
       document.getElementById('qScore').textContent = `⭐ ${qScore} · 🔥 ${qCombo}`;
-      document.getElementById('quizFeedback').textContent = '';
-      document.getElementById('quizNextBtn').classList.add('hidden');
+      document.getElementById('quizFeedback').textContent = qAnswered
+        ? (qWasOk ? ui.qCorrect(item.jp, mean) : ui.qWrong(item.jp, item.romaji, mean))
+        : '';
+      document.getElementById('quizNextBtn').classList.toggle('hidden', !qAnswered);
 
       const imgBox = document.getElementById('quizImgBox');
-      const opts = shuffle([item, ...shuffle(ITEMS.filter(x => x.slug !== item.slug)).slice(0, 3)]);
       const optsBox = document.getElementById('quizOpts');
       optsBox.innerHTML = '';
 
@@ -1525,46 +1822,67 @@
         imgBox.innerHTML = `<img src="${item.img}" alt="${item.jp}">`;
         document.getElementById('quizPrompt').textContent = item.jp;
         document.getElementById('quizRomaji').textContent = item.romaji;
-        document.getElementById('quizSub').textContent = 'What does this onomatopoeia mean?';
+        document.getElementById('quizSub').textContent = ui.qSubMeaning;
         opts.forEach(o => {
           const b = document.createElement('button');
           b.className = 'quiz-opt full';
-          b.textContent = o.meaning;
-          b.onclick = () => handleQuizAnswer(o.slug === item.slug, b, opts, item, optsBox);
+          b.textContent = getMean(o);
+          if (qAnswered) {
+            b.disabled = true;
+            if (o.slug === item.slug) b.classList.add('ok');
+            else if (o.slug === qPickedSlug) b.classList.add('ng');
+          } else {
+            b.onclick = () => handleQuizAnswer(o.slug === item.slug, o.slug, b, opts, item, optsBox);
+          }
           optsBox.appendChild(b);
         });
       } else {
         const bl = makeBlank(item);
-        imgBox.className = 'quiz-img mystery';
-        imgBox.innerHTML = `<div style="font-size:1.8rem; margin-bottom:4px;">🎁</div><div>Answer to reveal the illustration!</div>`;
+        if (qAnswered) {
+          imgBox.className = 'quiz-img';
+          imgBox.innerHTML = `<img src="${item.img}" alt="${item.jp}">`;
+        } else {
+          imgBox.className = 'quiz-img mystery';
+          imgBox.innerHTML = `<div style="font-size:1.8rem; margin-bottom:4px;">🎁</div><div>${ui.qMystery}</div>`;
+        }
         document.getElementById('quizPrompt').textContent = bl.ja;
         document.getElementById('quizRomaji').textContent = '';
-        document.getElementById('quizSub').textContent = `💡 "${bl.en}"`;
+        document.getElementById('quizSub').textContent = `💡 "${bl.tr}"`;
         opts.forEach(o => {
           const b = document.createElement('button');
           b.className = 'quiz-opt';
           b.innerHTML = `${o.jp}<span class="romaji-line" style="display:block; font-size:0.74rem; margin-top:2px;">${o.romaji}</span>`;
-          b.onclick = () => handleQuizAnswer(o.slug === item.slug, b, opts, item, optsBox);
+          if (qAnswered) {
+            b.disabled = true;
+            if (o.slug === item.slug) b.classList.add('ok');
+            else if (o.slug === qPickedSlug) b.classList.add('ng');
+          } else {
+            b.onclick = () => handleQuizAnswer(o.slug === item.slug, o.slug, b, opts, item, optsBox);
+          }
           optsBox.appendChild(b);
         });
       }
     }
 
-    function handleQuizAnswer(ok, btn, opts, item, box) {
+    function handleQuizAnswer(ok, pickedSlug, btn, opts, item, box) {
+      if (qAnswered) return;
+      qAnswered = true; qPickedSlug = pickedSlug; qWasOk = ok;
+      const ui = I18N[curLang];
+      const mean = getMean(item);
       [...box.children].forEach(c => c.disabled = true);
       if (ok) {
         btn.classList.add('ok');
         qScore++; qCombo++;
         if (qCombo > qMaxCombo) qMaxCombo = qCombo;
         markMastered(item, true);
-        document.getElementById('quizFeedback').textContent = `✅ Correct! ${item.jp} = ${item.meaning}`;
+        document.getElementById('quizFeedback').textContent = ui.qCorrect(item.jp, mean);
         document.getElementById('quizFeedback').style.color = 'var(--good)';
       } else {
         btn.classList.add('ng');
         qCombo = 0;
         markWeak(item);
         [...box.children].forEach((c, i) => { if (opts[i].slug === item.slug) c.classList.add('ok'); });
-        document.getElementById('quizFeedback').textContent = `❌ Answer: ${item.jp} (${item.romaji}) — ${item.meaning}`;
+        document.getElementById('quizFeedback').textContent = ui.qWrong(item.jp, item.romaji, mean);
         document.getElementById('quizFeedback').style.color = 'var(--bad)';
       }
       if (qType !== 'meaning') {
@@ -1582,21 +1900,25 @@
       return f.length ? f : ITEMS;
     }
     function renderFC() {
+      const ui = I18N[curLang];
       const pool = fcPool();
       if (fcIdx >= pool.length) fcIdx = 0;
       const item = pool[fcIdx];
+      const mean = getMean(item);
       document.getElementById('fcStage').classList.remove('flipped');
-      document.getElementById('fcCounter').textContent = `Card ${fcIdx + 1} / ${pool.length} · Tap card to flip!`;
+      document.getElementById('fcCounter').textContent = ui.fcCounter(fcIdx + 1, pool.length);
       document.getElementById('fcImg').src = item.img;
       document.getElementById('fcImg').alt = item.jp;
-      document.getElementById('fcMeanFront').textContent = item.meaning;
+      document.getElementById('fcMeanFront').textContent = mean;
       document.getElementById('fcJp').textContent = item.jp;
       document.getElementById('fcRomaji').textContent = item.romaji;
-      document.getElementById('fcMeanBack').textContent = item.meaning;
-      document.getElementById('fcExList').innerHTML = item.examples.map(ex => `<div class="ex-box">${ex.ja}<span class="ex-en">${ex.en}</span></div>`).join('');
+      document.getElementById('fcMeanBack').textContent = mean;
+      document.getElementById('fcExList').innerHTML = item.examples.map((ex, idx) => `<div class="ex-box">${ex.ja}<span class="ex-en">${getExTrans(item, idx)}</span></div>`).join('');
     }
 
     // Wire events
+    document.querySelectorAll('.lang-pill').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+
     document.querySelectorAll('.mode-tab').forEach(b => b.onclick = () => {
       document.querySelectorAll('.mode-tab').forEach(x => x.classList.remove('active'));
       b.classList.add('active');
@@ -1612,7 +1934,7 @@
     document.getElementById('romajiToggle').onclick = e => {
       const off = document.body.classList.toggle('hide-romaji');
       e.target.classList.toggle('on', !off);
-      e.target.textContent = off ? 'Aa Romaji OFF' : 'Aa Romaji ON';
+      e.target.textContent = off ? I18N[curLang].romajiOff : I18N[curLang].romajiOn;
     };
 
     document.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => {
@@ -1643,9 +1965,8 @@
     document.getElementById('quizRetryBtn').onclick = startQuiz;
 
     const fcStage = document.getElementById('fcStage');
-    fcStage.onclick = e => { if (!e.target.closest('button')) fcStage.classList.toggle('flipped'); };
+    fcStage.onclick = () => fcStage.classList.toggle('flipped');
     fcStage.onkeydown = e => {
-      if (e.target.closest('button')) return;
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fcStage.classList.toggle('flipped'); }
     };
     document.getElementById('fcPrev').onclick = () => { const p = fcPool(); fcIdx = (fcIdx - 1 + p.length) % p.length; renderFC(); };
@@ -1655,7 +1976,7 @@
       markMastered(p[fcIdx], true);
       fcIdx = (fcIdx + 1) % p.length;
       renderFC();
-      showToast('✅ Marked as Mastered!');
+      showToast(I18N[curLang].fcToast);
     };
 
     // Dark mode sync with ohayo_theme
@@ -1670,7 +1991,7 @@
       localStorage.setItem('ohayo_theme', isDark ? 'dark' : 'light');
     };
 
-    updateStats();
+    applyStaticUI();
     renderGallery();
   </script>
 </body>
