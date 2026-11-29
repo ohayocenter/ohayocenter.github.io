@@ -712,6 +712,96 @@
         body.dark-mode .profile-box p, body.dark-mode #resources > p { color: #cbd5e1 !important; }
         body.dark-mode .profile-box [style*="border-top"], body.dark-mode .profile-box [style*="border-bottom"] { border-color: #334155 !important; }
         body.dark-mode h2[style*="border-top"] { border-top-color: #334155 !important; }
+
+        /* --- N3-N1 All-Japanese Dojo Entry (Hero Link + Study Material Banner) --- */
+        .hero-jp-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 14px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #2c3e50;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1.5px solid #e2d9ce;
+            box-shadow: 0 3px 10px rgba(44, 62, 80, 0.08);
+            transition: transform 0.15s, border-color 0.15s, color 0.15s;
+        }
+        .hero-jp-link:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            color: #c2570a;
+        }
+        body.dark-mode .hero-jp-link {
+            background: rgba(30, 41, 59, 0.92);
+            color: #f8fafc;
+            border-color: #475569;
+        }
+        body.dark-mode .hero-jp-link:hover { border-color: var(--primary); color: #ffbe76; }
+
+        .adv-dojo-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            background: linear-gradient(135deg, #2c3e50 0%, #1e293b 58%, #3730a3 100%);
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 16px 20px;
+            margin: 0 auto 18px;
+            text-decoration: none;
+            border: 2px solid rgba(255, 159, 67, 0.45);
+            box-shadow: 0 10px 24px rgba(30, 41, 59, 0.16);
+            transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+        }
+        .adv-dojo-banner:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            box-shadow: 0 14px 28px rgba(30, 41, 59, 0.24);
+        }
+        .adv-dojo-pill {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 800;
+            background: rgba(255, 159, 67, 0.24);
+            color: #ffddad;
+            border: 1px solid rgba(255, 159, 67, 0.6);
+            padding: 2px 10px;
+            border-radius: 999px;
+            margin-bottom: 5px;
+        }
+        .adv-dojo-banner h3 {
+            margin: 0 0 3px;
+            font-family: 'Sawarabi Mincho', serif;
+            font-size: 1.12rem;
+            color: #ffffff;
+            text-align: left;
+        }
+        .adv-dojo-banner p {
+            margin: 0;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.88);
+            line-height: 1.5;
+            text-align: left;
+        }
+        .adv-dojo-cta {
+            background: var(--primary);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.82rem;
+            padding: 10px 18px;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(255, 159, 67, 0.35);
+        }
+        @media (max-width: 640px) {
+            .adv-dojo-banner { flex-direction: column; align-items: flex-start; padding: 15px 16px; }
+            .adv-dojo-cta { width: 100%; text-align: center; }
+        }
     </style>
 <style id="ohayo-logo-icon-style">
 .logo a, .site-logo a { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
@@ -756,6 +846,9 @@
     <div class="hero-btn-container">
         <a href="#lessons" class="hero-btn primary-btn"><i class="fa-solid fa-seedling"></i><span>New Students | Lessons</span><i class="fa-solid fa-arrow-down hero-btn-arrow"></i></a>
         <a href="#resources" class="hero-btn secondary-btn"><i class="fa-solid fa-book-open"></i><span>FREE Learning Materials</span><i class="fa-solid fa-arrow-down hero-btn-arrow"></i></a>
+    </div>
+    <div>
+        <a href="advanced.html" class="hero-jp-link">🇯🇵 日本語中上級者の方はこちら（N3〜N1・全日本語版） →</a>
     </div>
 </header>
 
@@ -1007,6 +1100,16 @@
     <section id="resources">
         <h2 id="materials">Study Material</h2>
 
+        <!-- 🇯🇵 中上級者専用（JLPT N3〜N1・全日本語版）への別枠入口 -->
+        <a href="advanced.html" class="adv-dojo-banner" aria-label="日本語中上級者専用ページへ">
+            <div>
+                <span class="adv-dojo-pill">🇯🇵 全日本語版 · JLPT N3〜N1 専用</span>
+                <h3>⛩️ 中上級・日本語道場（N3以上）</h3>
+                <p>初級・ひらがな・旅行基礎を省き、N3〜N1の文法RPG・難関漢字400問・慣用句・聴解だけをすべて日本語で学べる専用ページです。</p>
+            </div>
+            <span class="adv-dojo-cta">道場に入る →</span>
+        </a>
+
         <!-- 学習進捗 & 連続ストリーク & 続きから再開バー -->
         <div class="my-progress-bar">
             <div class="mp-left">
@@ -1146,6 +1249,7 @@
         <div class="update-board">
             <h3><i class="fa-solid fa-bell" style="color: var(--primary);"></i> What's New </h3>
             <ul class="update-list">
+                <li><span class="update-date">2026.NOV.29</span><span class="update-badge" style="color: #3730a3; background: #eef2ff;">N3–N1 日本語版</span><span class="update-text">All-Japanese <a href="advanced.html">中上級・日本語道場 (JLPT N3–N1)</a> hub with 17 curated materials &amp; 24 N3–N1/Keigo daily challenges is now open!</span></li>
                 <li><span class="update-date">2026.NOV.29</span><span class="update-badge" style="color: #6d28d9; background: #f3e8ff;">QUEST N3 &amp; N2</span><span class="update-text"><a href="grammar-quest-n3.html">OHAYO Grammar Quest N3</a> &amp; <a href="grammar-quest-n2.html">Quest N2</a> (90 New Patterns · 810 Native Audio · Shared RPG Hero) are now available!</span></li>
                 <li><span class="update-date">2026.NOV.26</span><span class="update-badge" style="color: #d35400; background: #fff5eb;">GRAMMAR RPG</span><span class="update-text"><a href="grammar-quest.html">OHAYO Grammar Quest</a> (45 N4→N3 Patterns · 5 Languages · 405 Native Audio · Live Lesson Mode) is now available!</span></li>
                 <li><span class="update-date">2026.NOV.26</span><span class="update-badge" style="color: #2980b9; background: #eaf2f8;">JLPT N2</span><span class="update-text">Complete <a href="n2-grammar.html">JLPT N2 Grammar Trainer</a> (15 Lessons · 120 Grammar Points · 240 Audio · 180 JLPT Questions &amp; Mock Test) is now available!</span></li>
