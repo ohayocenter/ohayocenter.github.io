@@ -1,1056 +1,1390 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JLPT N3 100 Kanji Verbs Trainer | OHAYO CENTER</title>
-    <meta name="description" content="Master 100 JLPT N3 kanji verbs with natural audio, weak-kanji review, study flashcards, and timed JLPT mock tests.">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="OHAYO CENTER">
-    <meta property="og:title" content="JLPT N3 Kanji Verbs Trainer (100 Words) | OHAYO CENTER">
-    <meta property="og:description" content="Master 100 JLPT N3 kanji verbs with natural audio, weak-kanji review, study flashcards, and timed JLPT mock tests.">
-    <meta property="og:url" content="https://ohayocenter.com/N3verb1-1.html">
-    <meta property="og:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="JLPT N3 Kanji Verbs Trainer (100 Words) | OHAYO CENTER">
-    <meta name="twitter:description" content="Master 100 JLPT N3 kanji verbs with natural audio, weak-kanji review, study flashcards, and timed JLPT mock tests.">
-    <meta name="twitter:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
-    <link rel="icon" href="icon.png" type="image/png">
-    <link rel="apple-touch-icon" href="icon.png">
-    <link rel="icon" sizes="192x192" href="icon.png">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&family=Sawarabi+Mincho&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #ff9f43;
-            --primary-light: #fff5eb;
-            --dark: #2c3e50;
-            --text: #444;
-            --bg: #f4f6f9;
-            --card: #ffffff;
-            --green: #2ecc71;
-            --green-soft: #eafaf1;
-            --red: #e74c3c;
-            --red-soft: #fdecea;
-            --blue: #3498db;
-            --purple: #9b59b6;
-            --shadow: 0 10px 30px rgba(0,0,0,0.06);
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Noto Sans JP', 'Helvetica Neue', Arial, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            padding: 94px 16px 60px;
-            line-height: 1.6;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JLPT N3 漢字動詞道場（全100問・例文音声付き）| OHAYO CENTER</title>
+  <meta name="description" content="JLPT N3で必須の漢字動詞100語を、短い例文まるごと音声＋「読み→やさしい日本語の言い換え」で楽しく習得。英語補助ON/日本語のみの切替対応。">
 
-        /* --- 共通ナビゲーションバー --- */
-        nav {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(5px);
-            padding: 0 5%;
-            height: 70px;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            left: 0;
-            z-index: 1000;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
-        }
-        .logo { font-family: 'Sawarabi Mincho', serif; font-weight: bold; font-size: 1.2rem; white-space: nowrap; }
-        .logo a { text-decoration: none; color: var(--dark); }
-        .nav-links { list-style: none; display: flex; gap: 1.2rem; margin: 0; padding: 0; }
-        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; font-size: 0.8rem; letter-spacing: 1px; white-space: nowrap; }
+  <!-- Favicon & Meta (OHAYO CENTER standard) -->
+  <link rel="icon" type="image/png" href="icon.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icon.png" sizes="192x192">
+  <link rel="canonical" href="https://ohayocenter.com/N3verb1-1.html">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#ff9f43">
 
-        /* 上部固定マスターバー */
-        .progress-fixed { position: fixed; top: 70px; left: 0; width: 100%; height: 6px; background: #e2e8f0; z-index: 999; display: flex; }
-        #topMasterBar { height: 100%; width: 0%; background: var(--green); transition: width 0.35s ease; }
-        #topWeakBar { height: 100%; width: 0%; background: var(--red); transition: width 0.35s ease; }
+  <!-- OGP / Twitter Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OHAYO CENTER">
+  <meta property="og:title" content="JLPT N3 漢字動詞道場（全100問・例文音声付き）| OHAYO CENTER">
+  <meta property="og:description" content="JLPT N3で必須の漢字動詞100語を、短い例文まるごと音声＋「読み→やさしい日本語の言い換え」で楽しく習得。英語補助ON/日本語のみの切替対応。">
+  <meta property="og:url" content="https://ohayocenter.com/N3verb1-1.html">
+  <meta property="og:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JLPT N3 漢字動詞道場（全100問・例文音声付き）| OHAYO CENTER">
+  <meta name="twitter:description" content="JLPT N3で必須の漢字動詞100語を、短い例文まるごと音声＋「読み→やさしい日本語の言い換え」で楽しく習得。英語補助ON/日本語のみの切替対応。">
+  <meta name="twitter:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
 
-        .app-wrap { max-width: 780px; margin: 0 auto; }
+  <!-- Google Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Sawarabi+Mincho&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-        /* ダッシュボードカード */
-        .dash-card {
-            background: var(--card);
-            border-radius: 22px;
-            padding: 22px 24px;
-            box-shadow: var(--shadow);
-            border: 1px solid #eceff3;
-            margin-bottom: 18px;
-        }
-        .dash-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
-        .level-pill { display: inline-block; background: var(--green-soft); color: #27ae60; font-size: 0.72rem; font-weight: 700; padding: 3px 11px; border-radius: 50px; letter-spacing: 0.5px; }
-        .dash-title { font-family: 'Sawarabi Mincho', serif; font-size: 1.45rem; color: var(--dark); margin-top: 4px; }
-        .dash-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .streak-pill { background: var(--primary-light); border: 1px solid #ffd8b3; color: #e67e22; font-size: 0.8rem; font-weight: 700; padding: 6px 12px; border-radius: 12px; }
-        .auto-audio-btn {
-            background: #f8fafc; border: 1px solid #dce3eb; color: var(--dark);
-            font-size: 0.76rem; font-weight: 700; padding: 6px 12px; border-radius: 12px; cursor: pointer; font-family: inherit; transition: 0.2s;
-        }
-        .auto-audio-btn.on { background: #ebf5fb; border-color: var(--blue); color: #2471a3; }
+  <style>
+    :root {
+      --primary: #ff9f43;
+      --primary-dark: #e67e22;
+      --primary-deep: #c2570a;
+      --primary-light: #fff5eb;
+      --accent: #6d28d9;
+      --accent-soft: #f5f3ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --dark: #1f2937;
+      --text: #374151;
+      --muted: #64748b;
+      --bg: #faf6f0;
+      --card: #ffffff;
+      --border: #e7dfd4;
+      --good: #15803d;
+      --good-soft: #dcfce7;
+      --bad: #dc2626;
+      --bad-soft: #fee2e2;
+      --shadow: 0 10px 28px rgba(31, 41, 55, 0.06);
+    }
 
-        /* 習熟度バー */
-        .mastery-stats { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.8rem; font-weight: 700; margin-bottom: 7px; }
-        .st-master { color: #27ae60; }
-        .st-weak { color: var(--red); }
-        .st-unseen { color: #888; }
-        .mastery-bar { width: 100%; height: 11px; background: #e9edf2; border-radius: 999px; overflow: hidden; display: flex; margin-bottom: 16px; }
-        #barMaster { height: 100%; background: var(--green); transition: width 0.35s ease; }
-        #barWeak { height: 100%; background: var(--red); transition: width 0.35s ease; }
+    body.dark-mode {
+      --dark: #f8fafc;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --primary-light: rgba(255, 159, 67, 0.16);
+      --accent-soft: rgba(139, 92, 246, 0.22);
+      --teal-soft: rgba(20, 184, 166, 0.2);
+      --good-soft: rgba(22, 163, 74, 0.22);
+      --bad-soft: rgba(220, 38, 38, 0.22);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+    }
 
-        /* パート選択 */
-        .part-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-        .part-btn {
-            flex: 1; min-width: 82px; padding: 7px 10px; border-radius: 10px; border: 1.5px solid #e5e7eb;
-            background: #fafafa; color: var(--dark); font-size: 0.76rem; font-weight: 700; cursor: pointer; font-family: inherit; transition: 0.2s; text-align: center;
-        }
-        .part-btn:hover { border-color: var(--primary); }
-        .part-btn.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+    ruby { ruby-align: center; letter-spacing: 0 !important; }
+    ruby rt { font-size: 0.48em; color: var(--muted); font-weight: 500; line-height: 1; }
+    .hero-box ruby rt { color: rgba(255, 255, 255, 0.8); font-size: 0.42em; }
+    body.hide-furi ruby rt { display: none; }
 
-        /* モード切替タブ */
-        .mode-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-        .mode-btn {
-            padding: 10px 6px; border-radius: 13px; border: 2px solid #eee; background: #fff;
-            color: var(--dark); font-size: 0.76rem; font-weight: 700; cursor: pointer; font-family: inherit; transition: 0.2s; text-align: center;
-        }
-        .mode-btn:hover { transform: translateY(-1px); }
-        .mode-btn.active-quiz { border-color: var(--primary); background: var(--primary-light); color: #d35400; }
-        .mode-btn.active-weak { border-color: var(--red); background: var(--red-soft); color: #c0392b; }
-        .mode-btn.active-study { border-color: var(--blue); background: #ebf5fb; color: #2471a3; }
-        .mode-btn.active-test { border-color: var(--purple); background: #f4e9f7; color: #7d3c98; }
-        .mode-btn.active-list { border-color: var(--dark); background: #eef2f6; color: var(--dark); }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding-top: 70px;
+      min-height: 100vh;
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.25s, color 0.25s;
+      overflow-x: hidden;
+    }
 
-        /* メインパネル */
-        .panel {
-            background: var(--card);
-            border-radius: 22px;
-            padding: 26px 24px;
-            box-shadow: var(--shadow);
-            border: 1px solid #eceff3;
-            display: none;
-            animation: fadeIn 0.25s ease;
-        }
-        .panel.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-        .shake { animation: shake 0.32s ease; }
+    /* --- Fixed 70px Top Navigation --- */
+    nav.top-nav {
+      background: rgba(255, 255, 255, 0.96);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      padding: 0 5%;
+      height: 70px;
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+      border-bottom: 1px solid var(--border);
+    }
+    body.dark-mode nav.top-nav { background: rgba(15, 23, 42, 0.94); }
+    .logo { font-family: 'Sawarabi Mincho', serif; font-weight: 700; font-size: 1.15rem; white-space: nowrap; }
+    .logo a {
+      text-decoration: none;
+      color: var(--dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .ohayo-nav-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      flex-shrink: 0;
+      display: block;
+    }
+    .nav-right { display: flex; align-items: center; gap: 0.95rem; }
+    .nav-links { list-style: none; display: flex; gap: 1.05rem; margin: 0; padding: 0; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 700;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--primary-dark); }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--dark);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    @media (max-width: 600px) {
+      nav.top-nav { padding: 0 10px; }
+      .logo { font-size: 0.92rem; }
+      .logo a { gap: 6px; }
+      .ohayo-nav-icon { width: 24px; height: 24px; }
+      .nav-right { gap: 0.5rem; }
+      .nav-links { gap: 0.55rem; }
+      .nav-links a { font-size: 0.68rem; }
+      .theme-btn { width: 30px; height: 30px; font-size: 0.82rem; }
+    }
+    @media (max-width: 420px) {
+      .logo { font-size: 0.84rem; }
+      .ohayo-nav-icon { width: 22px; height: 22px; }
+      .nav-links { gap: 0.45rem; }
+      .nav-links a { font-size: 0.64rem; }
+    }
 
-        .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; font-size: 0.82rem; font-weight: 700; color: #777; }
-        .panel-counter { font-family: monospace; font-size: 0.88rem; color: var(--dark); }
+    .wrap { max-width: 840px; margin: 0 auto; padding: 18px 16px 56px; }
 
-        /* クイズ表示カード */
-        .kanji-stage {
-            text-align: center; background: #f9fafb; border: 1.5px solid #edf0f5; border-radius: 18px;
-            padding: 26px 16px; margin-bottom: 18px;
-        }
-        .stage-prompt { font-size: 0.78rem; color: #888; margin-bottom: 6px; }
-        .big-kanji { font-size: clamp(2.8rem, 9vw, 4rem); font-weight: 700; color: var(--dark); line-height: 1.25; letter-spacing: 0.04em; }
-        .stage-tools { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-        .tool-pill {
-            background: #fff; border: 1.5px solid #dce1e6; color: var(--dark); font-size: 0.8rem; font-weight: 700;
-            padding: 7px 15px; border-radius: 50px; cursor: pointer; font-family: inherit; transition: 0.2s;
-        }
-        .tool-pill:hover { border-color: var(--primary); color: #d35400; }
-        .hint-box { display: none; margin-top: 10px; font-size: 0.98rem; font-weight: 700; color: var(--blue); }
-        .hint-box.show { display: block; }
+    /* --- N3 Purple Hero Header --- */
+    .hero-box {
+      background: linear-gradient(135deg, #1f2937 0%, #312e81 55%, #5b21b6 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 20px 22px 18px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 159, 67, 0.36);
+      box-shadow: 0 12px 30px rgba(49, 46, 129, 0.2);
+    }
+    .hero-box::after {
+      content: 'N3';
+      position: absolute;
+      right: 20px;
+      top: -10px;
+      font-family: 'Sawarabi Mincho', serif;
+      font-size: 6.4rem;
+      color: rgba(255, 255, 255, 0.055);
+      pointer-events: none;
+      line-height: 1;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+    .part-switch {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .part-pill {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      transition: 0.14s;
+    }
+    .part-pill.active { background: var(--primary); color: #fff; }
+    .part-pill:not(.active):hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
 
-        /* 4択ボタン */
-        .opt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; margin-bottom: 16px; }
-        .opt-choice {
-            display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px;
-            border-radius: 14px; border: 2px solid #e5e7eb; background: #fafafa;
-            color: var(--dark); font-size: 1.05rem; font-weight: 700; cursor: pointer;
-            font-family: 'Noto Sans JP', sans-serif; text-align: left; transition: 0.18s;
-        }
-        .opt-choice:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); transform: translateY(-1px); }
-        .opt-choice:disabled { cursor: default; }
-        .opt-num {
-            width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 1.5px solid #d5dbe2;
-            display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; color: #777; flex-shrink: 0;
-        }
-        .opt-choice.is-correct { border-color: var(--green) !important; background: var(--green-soft) !important; color: #1e8449 !important; }
-        .opt-choice.is-correct .opt-num { background: var(--green); border-color: var(--green); color: #fff; }
-        .opt-choice.is-wrong { border-color: var(--red) !important; background: var(--red-soft) !important; color: #c0392b !important; }
-        .opt-choice.is-wrong .opt-num { background: var(--red); border-color: var(--red); color: #fff; }
+    .hero-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .ctrl-pill {
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: 0.14s;
+    }
+    .ctrl-pill.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .ctrl-pill:hover { background: rgba(255, 255, 255, 0.22); }
+    .ctrl-pill.on:hover { filter: brightness(1.06); }
 
-        .feedback-banner { display: none; padding: 13px 16px; border-radius: 14px; font-size: 0.9rem; font-weight: 700; text-align: center; margin-bottom: 14px; }
-        .feedback-banner.ok { display: block; background: var(--green-soft); color: #1e8449; border: 1px solid #a9dfbf; }
-        .feedback-banner.ng { display: block; background: var(--red-soft); color: #c0392b; border: 1px solid #f5c6cb; }
+    .hero-box h1 {
+      font-family: 'Sawarabi Mincho', serif;
+      margin: 0 0 6px;
+      font-size: clamp(1.36rem, 3.4vw, 1.82rem);
+      line-height: 1.35;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-lead {
+      margin: 0 0 14px;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.92);
+      position: relative;
+      z-index: 1;
+    }
+    .en-sub { display: none; font-size: 0.76rem; opacity: 0.86; margin-top: 3px; }
+    body.show-en .en-sub { display: block; }
 
-        .center-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
-        .btn-main {
-            background: var(--primary); color: #fff; border: none; padding: 12px 28px; border-radius: 50px;
-            font-size: 0.92rem; font-weight: 700; cursor: pointer; font-family: inherit;
-            box-shadow: 0 5px 14px rgba(255,159,67,0.32); transition: 0.2s;
-        }
-        .btn-main:hover { background: #ee8a2e; transform: translateY(-1px); }
-        .btn-purple { background: var(--purple); box-shadow: 0 5px 14px rgba(155,89,182,0.3); }
-        .btn-purple:hover { background: #8e44ad; }
-        .btn-green { background: var(--green); box-shadow: 0 5px 14px rgba(46,204,113,0.3); }
-        .btn-green:hover { background: #27ae60; }
-        .btn-red { background: var(--red); box-shadow: 0 5px 14px rgba(231,76,60,0.28); }
-        .btn-red:hover { background: #c0392b; }
-        .btn-outline {
-            background: #fff; color: var(--dark); border: 2px solid #dce1e6; padding: 10px 20px; border-radius: 50px;
-            font-size: 0.85rem; font-weight: 700; cursor: pointer; font-family: inherit; transition: 0.2s;
-        }
-        .btn-outline:hover { border-color: var(--primary); color: #d35400; }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 10px 14px;
+      position: relative;
+      z-index: 1;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .hs-stat strong { color: #fde68a; margin-left: 3px; }
+    .hs-track { flex: 1; min-width: 110px; height: 7px; background: rgba(255, 255, 255, 0.18); border-radius: 999px; overflow: hidden; }
+    .hs-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), #4ade80); transition: width 0.35s ease; }
 
-        .kbd-tip { text-align: center; font-size: 0.74rem; color: #999; margin-top: 14px; }
+    /* --- 3 Study Mode Switcher --- */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .mode-tab {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      border-radius: 14px;
+      padding: 10px 10px;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .mode-tab strong { font-size: 0.82rem; color: var(--dark); }
+    .mode-tab span { font-size: 0.69rem; font-weight: 600; }
+    .mode-tab.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(255, 159, 67, 0.18);
+    }
+    .mode-tab.active strong { color: var(--primary-deep); }
+    body.dark-mode .mode-tab.active strong { color: #ffbe76; }
+    @media (max-width: 580px) { .mode-tabs { grid-template-columns: 1fr; } }
 
-        /* 暗記カード (Study) */
-        .flashcard {
-            cursor: pointer; user-select: none; min-height: 230px; border-radius: 20px;
-            border: 2px solid #e2e8f0; background: #fafafa; padding: 28px 20px;
-            display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-            margin-bottom: 18px; transition: 0.2s;
-        }
-        .flashcard:hover { border-color: var(--primary); }
-        .fc-tap-hint { font-size: 0.8rem; color: #999; margin-top: 10px; }
-        .fc-back { display: none; margin-top: 14px; padding-top: 14px; border-top: 1.5px dashed #ddd; width: 100%; max-width: 340px; }
-        .fc-back.show { display: block; }
-        .fc-reading { font-size: 1.7rem; font-weight: 700; color: #e67e22; }
-        .fc-english { font-size: 1rem; font-weight: 700; color: var(--blue); margin-top: 4px; }
+    /* --- Part Selector (Parts 1-4 + Random / Review) --- */
+    .theme-panel {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(31, 41, 55, 0.04);
+    }
+    .tp-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .tp-title { font-size: 0.78rem; font-weight: 800; color: var(--dark); }
+    .tp-quick { display: flex; gap: 6px; flex-wrap: wrap; }
+    .theme-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .t-chip {
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.14s;
+    }
+    .t-chip:hover { border-color: var(--primary); }
+    .t-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .t-chip.special.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .t-cnt { font-size: 0.67rem; opacity: 0.8; font-weight: 800; }
 
-        /* 模擬テスト */
-        .test-intro { text-align: center; padding: 14px 8px; }
-        .test-intro h2 { font-family: 'Sawarabi Mincho', serif; font-size: 1.45rem; color: var(--dark); margin: 10px 0 8px; }
-        .test-intro p { font-size: 0.88rem; color: #666; max-width: 500px; margin: 0 auto 20px; }
-        .timer-pill { background: var(--dark); color: #fff; font-family: monospace; font-size: 0.92rem; padding: 5px 14px; border-radius: 50px; }
-        .result-box { text-align: center; }
-        .result-emoji { font-size: 3rem; margin-bottom: 6px; }
-        .result-verdict { font-family: 'Sawarabi Mincho', serif; font-size: 1.5rem; color: var(--dark); margin-bottom: 4px; }
-        .result-score { font-size: 1.15rem; font-weight: 700; color: var(--primary); margin-bottom: 16px; }
-        .wrong-review-list {
-            text-align: left; background: var(--red-soft); border: 1px solid #f5c6cb; border-radius: 16px;
-            padding: 16px 18px; margin-bottom: 18px;
-        }
-        .wrong-row {
-            display: flex; justify-content: space-between; align-items: center; gap: 10px;
-            padding: 8px 0; border-bottom: 1px solid rgba(231,76,60,0.15); font-size: 0.88rem;
-        }
-        .wrong-row:last-child { border-bottom: none; }
+    /* --- Progress Strip --- */
+    .prog-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .prog-track { flex: 1; height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--primary)); transition: width 0.3s ease; }
 
-        /* 一覧チェック表 (All List) */
-        .list-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-        .list-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; }
-        .list-card {
-            border: 1.5px solid #e9edf2; border-radius: 14px; padding: 12px 10px; background: #fff; text-align: center;
-            display: flex; flex-direction: column; justify-content: space-between; gap: 6px; position: relative;
-        }
-        .list-card.st-m { border-color: #a9dfbf; background: #f6fdf8; }
-        .list-card.st-w { border-color: #f5b7b1; background: #fff8f8; }
-        .list-status { position: absolute; top: 8px; right: 8px; font-size: 0.78rem; }
-        .list-kanji { font-size: 1.55rem; font-weight: 700; color: var(--dark); margin-top: 2px; }
-        .list-read { font-size: 0.88rem; font-weight: 700; color: #e67e22; min-height: 1.3em; }
-        .list-eng { font-size: 0.75rem; color: #666; }
-        .list-card.hide-ans .list-read { visibility: hidden; }
-        .list-card.hide-ans.revealed .list-read { visibility: visible; }
-        .mini-audio {
-            margin-top: 4px; background: #f8fafc; border: 1px solid #dce1e6; border-radius: 50px;
-            padding: 4px 10px; font-size: 0.72rem; font-weight: 700; color: var(--dark); cursor: pointer; font-family: inherit;
-        }
-        .mini-audio:hover { border-color: var(--primary); color: #d35400; }
+    /* --- MAIN QUIZ CARD --- */
+    .quiz-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-top: 5px solid var(--accent);
+      border-radius: 22px;
+      padding: 22px 22px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    @media (max-width: 560px) { .quiz-card { padding: 18px 15px 16px; } }
+    .qc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .qc-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .theme-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    body.dark-mode .theme-pill { color: #c4b5fd; }
+    .step-indicator {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .step-indicator.step-b { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
+    body.dark-mode .step-indicator.step-b { color: #5eead4; }
 
-        .empty-state { text-align: center; padding: 36px 16px; }
-        .empty-state h3 { font-family: 'Sawarabi Mincho', serif; font-size: 1.35rem; color: var(--dark); margin: 10px 0 8px; }
-        .empty-state p { font-size: 0.88rem; color: #666; margin-bottom: 18px; }
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.14s;
+    }
+    .audio-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .audio-btn.playing { background: var(--primary-light); border-color: var(--primary); color: var(--primary-deep); }
+    .audio-btn.mini { padding: 4px 10px; font-size: 0.71rem; }
 
-        /* Support / Reset */
-        .support-section { text-align: center; margin-top: 40px; padding-top: 26px; border-top: 2px solid #e2e8f0; width: 100%; }
-        .support-section p { font-size: 0.88rem; color: #666; margin-bottom: 14px; }
-        .bmc-custom-btn { display: inline-flex; align-items: center; justify-content: center; background-color: #FFDD00; color: #000; padding: 11px 22px; border-radius: 8px; font-weight: bold; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.08); }
-        .reset-link { color: #999; font-size: 0.8rem; cursor: pointer; margin-top: 18px; display: inline-block; text-decoration: underline; background: none; border: none; font-family: inherit; }
+    /* Big Sentence Showcase */
+    .sentence-box {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .sentence-text {
+      font-family: 'Sawarabi Mincho', serif;
+      font-size: clamp(1.25rem, 3.4vw, 1.62rem);
+      color: var(--dark);
+      line-height: 1.75;
+      margin: 0;
+    }
+    .target-word {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-bottom: 3px solid var(--accent);
+      padding: 0 8px;
+      border-radius: 8px 8px 2px 2px;
+      font-weight: 700;
+      margin: 0 2px;
+    }
+    body.dark-mode .target-word { color: #c4b5fd; }
+    .revealed-read {
+      display: inline-block;
+      margin-top: 8px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 2px 12px;
+      border-radius: 999px;
+    }
+    body.dark-mode .revealed-read { color: #5eead4; }
 
-        @media (max-width: 640px) {
-            nav { padding: 0 15px; }
-            .logo { font-size: 1rem; }
-            .nav-links { gap: 0.7rem; }
-            .nav-links a { font-size: 0.7rem; letter-spacing: 0.4px; }
-            .dash-card, .panel { padding: 18px 14px; border-radius: 18px; }
-            .mode-tabs { grid-template-columns: repeat(2, 1fr); }
-            .mode-tabs .mode-btn:last-child { grid-column: span 2; }
-            .opt-grid { grid-template-columns: 1fr; }
-            .kbd-tip { display: none; }
-            .list-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-    </style>
-<style id="ohayo-cta-style">
-.ohayo-cta-wrap { max-width: 780px; width: 100%; margin: 36px auto 24px; padding: 0 12px; box-sizing: border-box; font-family: 'Noto Sans JP', 'Helvetica Neue', Arial, sans-serif; text-align: left; }
-.ohayo-cta-next { background: #ffffff; border: 1px solid #ececec; border-radius: 18px; padding: 18px 20px; margin-bottom: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.04); }
-.ohayo-cta-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; color: #888; margin: 0 0 12px; text-transform: uppercase; }
-.ohayo-cta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-.ohayo-cta-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 15px; border: 2px solid #f0f0f0; border-radius: 14px; text-decoration: none; color: #2c3e50; background: #fafafa; transition: 0.2s; }
-.ohayo-cta-link:hover { border-color: #ff9f43; background: #fff5eb; transform: translateY(-2px); }
-.ohayo-cta-tag { display: block; font-size: 0.68rem; font-weight: 700; color: #ff9f43; letter-spacing: 0.05em; margin-bottom: 2px; }
-.ohayo-cta-name { display: block; font-size: 0.92rem; font-weight: 700; color: #2c3e50; line-height: 1.35; }
-.ohayo-cta-arrow { font-size: 1.1rem; font-weight: 700; color: #ff9f43; flex-shrink: 0; }
-.ohayo-cta-lesson { background: #fff5eb; border: 2px solid #ffd8b3; border-radius: 18px; padding: 20px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; box-shadow: 0 6px 20px rgba(255,159,67,0.1); }
-.ohayo-cta-lesson-eyebrow { font-size: 0.72rem; font-weight: 700; color: #e67e22; letter-spacing: 0.05em; margin: 0 0 4px; }
-.ohayo-cta-lesson h3 { margin: 0 0 6px; font-size: 1.05rem; color: #2c3e50; line-height: 1.4; font-family: 'Sawarabi Mincho', serif; }
-.ohayo-cta-lesson p { margin: 0; font-size: 0.84rem; color: #555; line-height: 1.5; }
-.ohayo-cta-btn { display: inline-block; background: #ff9f43; color: #ffffff !important; text-decoration: none; font-weight: 700; font-size: 0.86rem; padding: 12px 22px; border-radius: 50px; white-space: nowrap; box-shadow: 0 4px 12px rgba(255,159,67,0.35); transition: 0.2s; }
-.ohayo-cta-btn:hover { background: #ee8a2e; transform: translateY(-2px); }
-@media (max-width: 600px) {
-  .ohayo-cta-grid { grid-template-columns: 1fr; }
-  .ohayo-cta-lesson { flex-direction: column; text-align: center; padding: 18px 16px; }
-  .ohayo-cta-btn { width: 100%; text-align: center; box-sizing: border-box; }
-}
-</style>
-    <link rel="canonical" href="https://ohayocenter.com/N3verb1-1.html">
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#ff9f43">
-<style id="ohayo-dark-style">
-.ohayo-nav-right { display: flex; align-items: center; gap: 0.9rem; }
-.ohayo-theme-btn {
-    border: 1.5px solid #e2e8f0; background: #fff; color: #2c3e50;
-    width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center;
-    font-size: 0.92rem; transition: 0.2s; flex-shrink: 0; padding: 0; line-height: 1;
-}
-.ohayo-theme-btn:hover { border-color: #ff9f43; transform: scale(1.06); }
-body.dark-mode .ohayo-theme-btn { background: #1e293b; border-color: #475569; color: #f8fafc; }
-body.dark-mode .ohayo-cta-next { background: #1e293b; border-color: #334155; }
-body.dark-mode .ohayo-cta-kicker { color: #94a3b8; }
-body.dark-mode .ohayo-cta-link { background: #0f172a; border-color: #334155; color: #f8fafc; }
-body.dark-mode .ohayo-cta-link:hover { border-color: #ff9f43; background: rgba(255,159,67,0.16); }
-body.dark-mode .ohayo-cta-name { color: #f8fafc; }
-body.dark-mode .ohayo-cta-lesson { background: rgba(255,159,67,0.14); border-color: #ff9f43; }
-body.dark-mode .ohayo-cta-lesson h3 { color: #f8fafc; }
-body.dark-mode .ohayo-cta-lesson p { color: #cbd5e1; }
-@media (max-width: 600px) {
-    .ohayo-nav-right { gap: 0.5rem; }
-    .ohayo-theme-btn { width: 30px; height: 30px; font-size: 0.82rem; }
-}
+    .q-prompt {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hint-btn {
+      border: none;
+      background: transparent;
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .hint-box {
+      display: none;
+      background: var(--primary-light);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      color: var(--primary-deep);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    body.dark-mode .hint-box { color: #ffbe76; }
+    .hint-box.show { display: block; }
 
-body.dark-mode {
-    --bg: #0f172a; --card: #1e293b; --dark: #f8fafc; --text: #e2e8f0;
-    --primary-light: rgba(255,159,67,0.18); --green-soft: rgba(46,204,113,0.22);
-    --red-soft: rgba(231,76,60,0.24); --n1-accent: #f87171;
-    background-color: var(--bg); color: var(--text);
-}
-body.dark-mode nav { background: rgba(15, 23, 42, 0.95); border-bottom: 1px solid #334155; box-shadow: 0 2px 15px rgba(0,0,0,0.35); }
-body.dark-mode .progress-fixed, body.dark-mode .mastery-bar { background: #334155; }
-body.dark-mode .dash-card, body.dark-mode .panel { border-color: #334155; box-shadow: 0 10px 28px rgba(0,0,0,0.35); }
-body.dark-mode .level-pill { background: rgba(46,204,113,0.2); color: #6ee7b7; }
-body.dark-mode .streak-pill { border-color: rgba(255,159,67,0.45); color: #ffbe76; }
-body.dark-mode .auto-audio-btn, body.dark-mode .part-btn, body.dark-mode .mode-btn, body.dark-mode .tool-pill,
-body.dark-mode .opt-choice, body.dark-mode .btn-outline, body.dark-mode .flashcard, body.dark-mode .kanji-stage,
-body.dark-mode .list-card, body.dark-mode .mini-audio {
-    background: #0f172a; border-color: #334155; color: #f8fafc;
-}
-body.dark-mode .auto-audio-btn.on { background: rgba(52,152,219,0.24); border-color: #38bdf8; color: #bae6fd; }
-body.dark-mode .part-btn.active { background: #ff9f43; border-color: #ff9f43; color: #fff; }
-body.dark-mode .mode-btn.active-quiz { border-color: #ff9f43; background: rgba(255,159,67,0.22); color: #ffbe76; }
-body.dark-mode .mode-btn.active-weak { border-color: #ef4444; background: rgba(239,68,68,0.24); color: #fecaca; }
-body.dark-mode .mode-btn.active-study { border-color: #38bdf8; background: rgba(56,189,248,0.22); color: #bae6fd; }
-body.dark-mode .mode-btn.active-test { border-color: #c084fc; background: rgba(192,132,252,0.22); color: #e9d5ff; }
-body.dark-mode .mode-btn.active-list { border-color: #94a3b8; background: #334155; color: #f8fafc; }
-body.dark-mode .opt-num { background: #1e293b; border-color: #475569; color: #cbd5e1; }
-body.dark-mode .opt-choice:hover:not(:disabled) { border-color: #ff9f43; background: rgba(255,159,67,0.16); }
-body.dark-mode .opt-choice.is-correct { background: rgba(22,163,74,0.3) !important; color: #bbf7d0 !important; }
-body.dark-mode .opt-choice.is-wrong { background: rgba(220,38,38,0.3) !important; color: #fecaca !important; }
-body.dark-mode .feedback-banner.ok { color: #bbf7d0; border-color: #22c55e; }
-body.dark-mode .feedback-banner.ng { color: #fecaca; border-color: #ef4444; }
-body.dark-mode .wrong-review-list { border-color: rgba(239,68,68,0.45); }
-body.dark-mode .timer-pill { background: #334155; color: #f8fafc; }
-body.dark-mode .fc-back { border-top-color: #334155; }
-body.dark-mode .fc-reading, body.dark-mode .list-read { color: #ffbe76; }
-body.dark-mode .list-card.st-m { border-color: #22c55e; background: rgba(22,163,74,0.18); }
-body.dark-mode .list-card.st-w { border-color: #ef4444; background: rgba(220,38,38,0.18); }
-body.dark-mode .panel-head, body.dark-mode .stage-prompt, body.dark-mode .st-unseen, body.dark-mode .kbd-tip,
-body.dark-mode .test-intro p, body.dark-mode .empty-state p, body.dark-mode .list-eng, body.dark-mode .list-sent,
-body.dark-mode .theme-caption, body.dark-mode .support-section p { color: #cbd5e1; }
-body.dark-mode .support-section { border-top-color: #334155; }
-</style>
-<style id="ohayo-logo-icon-style">
-.logo a, .site-logo a { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-.ohayo-nav-icon { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 2px solid #ff9f43; flex-shrink: 0; display: block; }
-@media (max-width: 600px) {
-  .logo a, .site-logo a { gap: 6px; }
-  .ohayo-nav-icon { width: 24px; height: 24px; }
-}
-@media (max-width: 420px) {
-  .logo, .site-logo { font-size: 0.92rem !important; }
-  .logo a, .site-logo a { gap: 5px; }
-  .ohayo-nav-icon { width: 22px; height: 22px; }
-}
-</style>
-<style id="ohayo-dojo-back-style">
-.ohayo-dojo-crumb { display: flex; align-items: center; justify-content: flex-start; margin: 0 0 12px; }
-.ohayo-dojo-crumb a {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 5px 12px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92); color: #2c3e50;
-  border: 1px solid #e5ddd3; text-decoration: none;
-  font-family: 'Noto Sans JP', sans-serif; font-size: 0.75rem; font-weight: 800;
-  box-shadow: 0 2px 6px rgba(44, 62, 80, 0.05);
-  transition: border-color 0.15s, color 0.15s, background 0.15s;
-}
-.ohayo-dojo-crumb a:hover { border-color: #ff9f43; color: #d35400; background: #fff9f2; }
-body.dark-mode .ohayo-dojo-crumb a, [data-theme="dark"] .ohayo-dojo-crumb a {
-  background: rgba(30, 41, 59, 0.92); color: #e2e8f0; border-color: #334155;
-}
-body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb a:hover {
-  border-color: #ff9f43; color: #ffbe76; background: #273449;
-}
-</style>
+    .opts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .opts-grid.vertical { grid-template-columns: 1fr; }
+    @media (max-width: 560px) { .opts-grid { grid-template-columns: 1fr; } }
+
+    .opt-btn {
+      border: 2px solid var(--border);
+      background: var(--bg);
+      color: var(--dark);
+      padding: 13px 14px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.14s;
+    }
+    .opts-grid.vertical .opt-btn { justify-content: flex-start; text-align: left; font-size: 0.9rem; }
+    .opt-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
+    .opt-btn.ok { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+    .opt-btn.ok .opt-num { background: var(--good); border-color: var(--good); color: #fff; }
+    .opt-btn.ng { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+    .opt-btn.ng .opt-num { background: var(--bad); border-color: var(--bad); color: #fff; }
+
+    /* --- Explanation Panel --- */
+    .exp-panel {
+      display: none;
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-left: 5px solid var(--teal);
+      animation: fadeUp 0.2s ease;
+    }
+    .exp-panel.show { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .exp-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .exp-status { font-weight: 800; font-size: 0.92rem; }
+    .mark-btn {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .mark-btn.is-master { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+    .mark-btn.is-review { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+
+    .exp-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 580px) { .exp-cards { grid-template-columns: 1fr; } }
+    .mini-info {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .mi-lbl { font-size: 0.69rem; font-weight: 800; color: var(--muted); margin-bottom: 3px; }
+    .mi-val { font-size: 0.91rem; font-weight: 800; color: var(--dark); }
+    .en-gloss {
+      display: none;
+      margin-top: 5px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 2px 8px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+    body.show-en .en-gloss { display: inline-block; }
+
+    .gauge-row { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+    .dots { display: inline-flex; gap: 4px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+    .dot.on { background: var(--accent); }
+
+    .confuse-box {
+      background: var(--primary-light);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.81rem;
+      color: var(--dark);
+      line-height: 1.62;
+      margin-bottom: 12px;
+    }
+    .confuse-box strong { color: var(--primary-deep); }
+    body.dark-mode .confuse-box strong { color: #ffbe76; }
+
+    .next-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .next-left { display: flex; gap: 6px; flex-wrap: wrap; }
+    .next-btn {
+      border: none;
+      background: linear-gradient(135deg, #ff9f43 0%, #e67e22 100%);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(230, 126, 34, 0.3);
+    }
+    .next-btn:hover { filter: brightness(1.06); }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* --- Mode 3: Searchable Word List --- */
+    .list-wrap { display: none; margin-bottom: 24px; }
+    .list-wrap.show { display: block; }
+    .list-toolbar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .list-search {
+      flex: 1;
+      min-width: 200px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--dark);
+      font-family: inherit;
+      font-size: 0.83rem;
+    }
+    .list-rows { display: flex; flex-direction: column; gap: 10px; }
+    .word-row {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 118px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(31, 41, 55, 0.04);
+    }
+    .word-row.is-master { border-left: 5px solid var(--good); }
+    .word-row.is-review { border-left: 5px solid var(--bad); }
+    @media (max-width: 620px) { .word-row { grid-template-columns: 1fr; } }
+    .wr-kanji { font-family: 'Sawarabi Mincho', serif; font-size: 1.38rem; font-weight: 700; color: var(--accent); line-height: 1.25; }
+    body.dark-mode .wr-kanji { color: #c4b5fd; }
+    .wr-read { font-size: 0.75rem; font-weight: 800; color: var(--muted); }
+    .wr-main { display: flex; flex-direction: column; gap: 3px; }
+    .wr-easy { font-size: 0.89rem; font-weight: 800; color: var(--dark); }
+    .wr-sent { font-size: 0.8rem; color: var(--muted); }
+    .wr-tip { font-size: 0.75rem; color: var(--primary-deep); font-weight: 700; }
+    body.dark-mode .wr-tip { color: #ffbe76; }
+    .wr-btns { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+    @media (max-width: 620px) { .wr-btns { flex-direction: row; justify-content: flex-start; } }
+
+    /* --- Bottom Trial Lesson CTA (GEMINI.md Rule 1) --- */
+    .lesson-cta {
+      background: linear-gradient(135deg, #fff5eb 0%, #ffedd5 100%);
+      border: 2px solid #fdba74;
+      border-radius: 20px;
+      padding: 22px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 8px 22px rgba(255, 159, 67, 0.14);
+      margin-bottom: 18px;
+    }
+    body.dark-mode .lesson-cta {
+      background: linear-gradient(135deg, #2d241b 0%, #3b2a19 100%);
+      border-color: var(--primary);
+    }
+    .lesson-cta h2 {
+      font-family: 'Sawarabi Mincho', serif;
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      color: var(--dark);
+    }
+    .lesson-cta p { margin: 0; font-size: 0.83rem; color: var(--text); line-height: 1.6; }
+    .lesson-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 12px 22px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 5px 14px rgba(230, 126, 34, 0.35);
+      transition: 0.15s;
+    }
+    .lesson-cta-btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    @media (max-width: 660px) {
+      .lesson-cta { flex-direction: column; text-align: center; }
+      .lesson-cta-btn { width: 100%; }
+    }
+
+    footer { text-align: center; padding: 10px 12px 20px; font-size: 0.8rem; color: var(--muted); }
+    .bmc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.76rem;
+      margin-bottom: 10px;
+    }
+    .bmc-link:hover { border-color: var(--primary); color: var(--primary-dark); }
+  </style>
 </head>
-<body>
+<body class="show-en">
+  <nav class="top-nav">
+    <div class="logo">
+      <a href="https://ohayocenter.com/">
+        <img class="ohayo-nav-icon" src="icon.png" alt="OHAYO CENTER">
+        <span>OHAYO CENTER</span>
+      </a>
+    </div>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="advanced.html">中上級道場</a></li>
+        <li><a href="https://ohayocenter.com/#lessons">レッスン</a></li>
+        <li><a href="index.html">TOP</a></li>
+      </ul>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="ダークモード切替">🌙</button>
+    </div>
+  </nav>
 
-<nav>
-    <div class="logo"><a href="https://ohayocenter.com/"><img class="ohayo-nav-icon" src="icon.png" alt=""><span>OHAYO CENTER</span></a></div>
-    <div class="ohayo-nav-right"><ul class="nav-links">
-        <li><a href="https://ohayocenter.com/#lessons">LESSONS</a></li>
-        <li><a href="https://ohayocenter.com/#profile">PROFILE</a></li>
-        <li><a href="https://ohayocenter.com/#resources">MATERIAL</a></li>
-    </ul><button type="button" class="ohayo-theme-btn" id="ohayoThemeBtn" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button></div>
-</nav>
-
-<div class="progress-fixed"><div id="topMasterBar"></div><div id="topWeakBar"></div></div>
-
-<div class="app-wrap">
-<div class="ohayo-dojo-crumb"><a href="advanced.html">← ⛩️ 中上級・日本語道場へ戻る</a></div>
-    <!-- Dashboard -->
-    <div class="dash-card">
-        <div class="dash-top">
-            <div>
-                <span class="level-pill" style="background:#f4e9f7; color:#8e44ad;">JLPT N3 · VERBS 100</span>
-                <h1 class="dash-title">JLPT N3 Kanji Verbs Trainer (動詞 100)</h1>
-            </div>
-            <div class="dash-badges">
-                <span class="streak-pill">🔥 Streak: <span id="streakVal">0</span></span>
-                <button type="button" id="autoAudioBtn" class="auto-audio-btn on" onclick="toggleAutoAudio()">🔊 Auto-Play: ON</button>
-            </div>
+  <main class="wrap">
+    <!-- Hero -->
+    <section class="hero-box">
+      <div class="hero-top">
+        <div class="part-switch" aria-label="動詞・名詞切替">
+          <a href="N3verb1-1.html" class="part-pill active">N3 動詞（100語）</a>
+          <a href="N3noun1-1.html" class="part-pill ">N3 名詞（100語）</a>
         </div>
+        <div class="hero-controls">
+          <button type="button" class="ctrl-pill on" id="langBtn">🇺🇸 英語補助 ON</button>
+          <button type="button" class="ctrl-pill on" id="furiBtn">あ ふりがな ON</button>
+          <a href="advanced.html" class="ctrl-pill">⛩️ 道場へ戻る</a>
+        </div>
+      </div>
 
-        <div class="mastery-stats">
-            <span class="st-master">✅ Mastered: <span id="cntMaster">0</span></span>
-            <span class="st-weak">🔴 Weak (Review): <span id="cntWeak">0</span></span>
-            <span class="st-unseen">⚪ Unseen: <span id="cntUnseen">100</span> / <span id="cntTotal">100</span></span>
-        </div>
-        <div class="mastery-bar">
-            <div id="barMaster" style="width:0%"></div>
-            <div id="barWeak" style="width:0%"></div>
-        </div>
+      <h1>📘 JLPT N3 漢字動詞<ruby>道場<rt>どうじょう</rt></ruby>（100語）</h1>
+      <p class="hero-lead">
+        短い<ruby>例文<rt>れいぶん</rt></ruby>と音声で、「<ruby>読<rt>よ</rt></ruby>み → やさしい日本語の<ruby>言<rt>い</rt></ruby>いかえ」を楽しく<ruby>練習<rt>れんしゅう</rt></ruby>しましょう。なれてきたら「日本語のみ」にもチャレンジできます！
+        <span class="en-sub">JLPT N3 Kanji Verbs Trainer (100 words · Full-sentence audio · Switch to Japanese-only anytime!)</span>
+      </p>
 
-        <!-- Part Selector -->
-        <div class="part-row" id="partRow">
-            <button type="button" class="part-btn active" data-part="0" onclick="selectPart(0)">All 100</button>
-            <button type="button" class="part-btn" data-part="1" onclick="selectPart(1)">Part 1 (1–25)</button>
-            <button type="button" class="part-btn" data-part="2" onclick="selectPart(2)">Part 2 (26–50)</button>
-            <button type="button" class="part-btn" data-part="3" onclick="selectPart(3)">Part 3 (51–75)</button>
-            <button type="button" class="part-btn" data-part="4" onclick="selectPart(4)">Part 4 (76–100)</button>
-        </div>
+      <div class="hero-stats">
+        <span class="hs-stat">🏆 マスター<strong id="statMaster">0 / 100</strong></span>
+        <span class="hs-stat">🔁 もういちど<strong id="statReview">0</strong></span>
+        <div class="hs-track"><div class="hs-fill" id="statFill"></div></div>
+        <button type="button" class="ctrl-pill on" id="autoAudioBtn" style="font-size:0.7rem;">🔊 自動再生 ON</button>
+      </div>
+    </section>
 
-        <!-- Mode Tabs -->
-        <div class="mode-tabs">
-            <button type="button" class="mode-btn active-quiz" id="tab-quiz" onclick="switchMode('quiz')">🎯 Focus Quiz</button>
-            <button type="button" class="mode-btn" id="tab-weak" onclick="switchMode('weak')">🔴 Review Weak (<span id="weakTabCnt">0</span>)</button>
-            <button type="button" class="mode-btn" id="tab-study" onclick="switchMode('study')">🃏 Study Cards</button>
-            <button type="button" class="mode-btn" id="tab-test" onclick="switchMode('test')">📝 JLPT Test</button>
-            <button type="button" class="mode-btn" id="tab-list" onclick="switchMode('list')">📋 All List</button>
-        </div>
+    <!-- 3 Study Modes -->
+    <div class="mode-tabs" role="tablist">
+      <button type="button" class="mode-tab active" data-mode="twostep">
+        <strong>① 2ステップ（おすすめ）</strong>
+        <span>よみ → やさしい言いかえ</span>
+      </button>
+      <button type="button" class="mode-tab" data-mode="paraphrase">
+        <strong>② 意味マッチ集中</strong>
+        <span>やさしい日本語で意味チェック</span>
+      </button>
+      <button type="button" class="mode-tab" data-mode="list">
+        <strong>③ 単語リスト（一覧）</strong>
+        <span>全100語・検索＆例文音声</span>
+      </button>
     </div>
 
-    <!-- MODE 1 & 2: FOCUS QUIZ / WEAK REVIEW -->
-    <div class="panel active" id="panel-quiz">
-        <div class="panel-head">
-            <span id="qModeLabel">🎯 Focus Quiz · Shuffled 4 Choices</span>
-            <span class="panel-counter" id="qCounter">1 / 100</span>
+    <!-- Parts 1-4 + Random / Review Filter -->
+    <section class="theme-panel">
+      <div class="tp-head">
+        <span class="tp-title">📚 パートをえらぶ（各25語・全100語）</span>
+        <div class="tp-quick">
+          <button type="button" class="t-chip special" id="btnAllRand">🎲 全100問ランダム</button>
+          <button type="button" class="t-chip special" id="btnReviewOnly">🔁 もういちど <span class="t-cnt" id="reviewChipCnt">(0)</span></button>
         </div>
-        <div class="kanji-stage">
-            <div class="stage-prompt">Choose the correct reading (よみかた)</div>
-            <div class="big-kanji" id="qKanji">行く</div>
-            <div class="stage-tools">
-                <button type="button" class="tool-pill" onclick="playCurrentQuizAudio()">🔊 Listen</button>
-                <button type="button" class="tool-pill" onclick="toggleHint()">💡 English Hint</button>
+      </div>
+      <div class="theme-chips" id="themeChips"></div>
+    </section>
+
+    <!-- Quiz View -->
+    <div id="quizWrap">
+      <div class="prog-strip">
+        <span id="progLabel">第 1 問 / 25</span>
+        <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+        <span id="setScoreLabel">マスター 0 / 25</span>
+      </div>
+
+      <article class="quiz-card" id="quizCard">
+        <div class="empty-state" id="emptyReviewBox" style="display:none;">
+          🎉 いま「もういちど」に入っている言葉はありません！
+          <div style="margin-top:12px;"><button type="button" class="next-btn" id="emptyBackBtn">Part 1 から学ぶ →</button></div>
+        </div>
+        <div id="quizCardInner">
+          <div class="qc-top">
+            <div class="qc-badges">
+              <span class="theme-pill" id="curThemePill">Part 1</span>
+              <span class="step-indicator" id="stepBadge">STEP A · よみをえらぶ</span>
             </div>
-            <div class="hint-box" id="qHint"></div>
+            <button type="button" class="audio-btn" id="playSentBtn">
+              <i class="fa-solid fa-volume-high"></i> 例文をきく
+            </button>
+          </div>
+
+          <div class="sentence-box">
+            <p class="sentence-text" id="sentenceText"></p>
+            <div id="revealedReadWrap"></div>
+          </div>
+
+          <div class="q-prompt">
+            <span id="promptText">【　】の正しい読み方はどれですか？</span>
+            <button type="button" class="hint-btn" id="hintBtn">💡 ヒントを見る</button>
+          </div>
+          <div class="hint-box" id="hintBox"></div>
+
+          <div class="opts-grid" id="optsGrid"></div>
+
+          <div class="exp-panel" id="expPanel">
+            <div class="exp-status-row">
+              <div class="exp-status" id="expStatus"></div>
+              <button type="button" class="mark-btn" id="toggleMarkBtn">✓ マスター済</button>
+            </div>
+            <div class="exp-cards">
+              <div class="mini-info">
+                <div class="mi-lbl">やさしい日本語で言うと</div>
+                <div class="mi-val" id="expEasy"></div>
+                <div class="en-gloss" id="expEnGloss"></div>
+              </div>
+              <div class="mini-info">
+                <div class="mi-lbl">よく使うばめん</div>
+                <div class="mi-val" id="expScene" style="font-size:0.84rem;"></div>
+                <div class="gauge-row">
+                  <span>日常</span>
+                  <span class="dots" id="expGauge"></span>
+                  <span>硬め</span>
+                </div>
+              </div>
+            </div>
+            <div class="confuse-box" id="expTip"></div>
+            <div class="next-row">
+              <div class="next-left">
+                <button type="button" class="audio-btn mini" id="replaySentBtn"><i class="fa-solid fa-rotate-right"></i> 例文もう1回</button>
+                <button type="button" class="audio-btn mini" id="playWordOnlyBtn"><i class="fa-solid fa-headphones"></i> 単語のみ</button>
+              </div>
+              <button type="button" class="next-btn" id="nextBtn">つぎの問題へ →</button>
+            </div>
+          </div>
         </div>
-        <div class="opt-grid" id="qOptions"></div>
-        <div class="feedback-banner" id="qFeedback"></div>
-        <div class="center-actions">
-            <button type="button" class="btn-main" id="qNextBtn" style="display:none;" onclick="nextQuiz()">Next Question →</button>
-        </div>
-        <p class="kbd-tip">Keyboard shortcuts: Press <strong>1–4</strong> to answer, <strong>Enter</strong> for next, <strong>R</strong> to replay audio</p>
+      </article>
     </div>
 
-    <!-- EMPTY WEAK STATE -->
-    <div class="panel" id="panel-weak-empty">
-        <div class="empty-state">
-            <div style="font-size:3rem;">🎉</div>
-            <h3>No Weak Kanji right now!</h3>
-            <p>Any kanji you miss in Focus Quiz, Study Cards, or JLPT Test will automatically collect here so you can review them efficiently until 100% mastered.</p>
-            <button type="button" class="btn-main" onclick="switchMode('quiz')">🎯 Go to Focus Quiz</button>
-        </div>
-    </div>
+    <!-- Mode 3: Searchable Word List -->
+    <section class="list-wrap" id="listWrap">
+      <div class="list-toolbar">
+        <input type="search" id="listSearch" class="list-search" placeholder="🔍 漢字・ひらがな・英語でさがす...">
+      </div>
+      <div class="list-rows" id="listRows"></div>
+    </section>
 
-    <!-- MODE 3: STUDY FLASHCARDS -->
-    <div class="panel" id="panel-study">
-        <div class="panel-head">
-            <span style="color:var(--blue);">🃏 Study Cards · Tap card to flip</span>
-            <span class="panel-counter" id="sCounter">1 / 100</span>
-        </div>
-        <div class="flashcard" onclick="flipStudy()">
-            <div class="big-kanji" id="sKanji">行く</div>
-            <div class="fc-tap-hint" id="sTapHint">Tap card to reveal reading &amp; meaning 👆</div>
-            <div class="fc-back" id="sBack">
-                <div class="fc-reading" id="sReading">いく</div>
-                <div class="fc-english" id="sEnglish">To go</div>
-            </div>
-        </div>
-        <div class="center-actions">
-            <button type="button" class="btn-outline" onclick="playStudyAudio()">🔊 Listen</button>
-            <button type="button" class="btn-outline" style="border-color:var(--red); color:var(--red);" onclick="markStudy('weak')">🔁 Study Again (Weak)</button>
-            <button type="button" class="btn-main btn-green" onclick="markStudy('master')">✅ Got it! (Mastered)</button>
-        </div>
-    </div>
+    <!-- Bottom Trial Lesson CTA (GEMINI.md Rule 1) -->
+    <section class="lesson-cta">
+      <div>
+        <h2>覚えたN3の言葉を、先生との会話で使ってみましょう！</h2>
+        <p>
+          知っている言葉を口に出して使うと、会話力がぐっと伸びます。動詞100語が終わったら、生活・仕事でよく使う「N3 漢字名詞（100語）」にも挑戦しましょう。
+        </p>
+      </div>
+      <a class="lesson-cta-btn" href="https://ohayocenter.com/#lessons">🌸 体験レッスンを見る →</a>
+    </section>
 
-    <!-- MODE 4: JLPT MOCK TEST -->
-    <div class="panel" id="panel-test">
-        <div id="testIntro" class="test-intro">
-            <span class="level-pill" style="background:#f4e9f7; color:var(--purple);">📝 JLPT MONDAI 1 SIMULATION</span>
-            <h2>Timed JLPT Kanji Mock Test</h2>
-            <p>4 choices, countdown timer, and no hints — just like the real JLPT! Score <strong>80% or higher</strong> to pass. Missed words are automatically saved to your Weak list.</p>
-            <div class="center-actions">
-                <button type="button" class="btn-main btn-purple" onclick="startMockTest(10, 120)">⏱ 10 Questions (2 min)</button>
-                <button type="button" class="btn-main" onclick="startMockTest(25, 300)">⏱ 25 Questions (5 min)</button>
-            </div>
-        </div>
+    <footer>
+      <div>
+        <a class="bmc-link" href="https://www.buymeacoffee.com/ohayocenter" target="_blank" rel="noopener noreferrer">
+          ☕ Buy Me a Coffee で OHAYO CENTER を応援する
+        </a>
+      </div>
+      <p style="margin:0;">
+        &copy; OHAYO CENTER ·
+        <a href="advanced.html" style="color:var(--muted);">中上級道場へ戻る</a> ·
+        <a href="N3noun1-1.html" style="color:var(--muted);">N3 漢字名詞（100語）へ</a>
+      </p>
+    </footer>
+  </main>
 
-        <div id="testActive" style="display:none;">
-            <div class="panel-head">
-                <span style="color:var(--purple);">📝 JLPT Mock Test · Q <span id="tNum">1</span> / <span id="tTotal">10</span></span>
-                <span class="timer-pill" id="tTimer">02:00</span>
-            </div>
-            <div class="kanji-stage">
-                <div class="stage-prompt">漢字の読み方を選んでください (Choose the reading)</div>
-                <div class="big-kanji" id="tKanji">行く</div>
-            </div>
-            <div class="opt-grid" id="tOptions"></div>
-        </div>
+  <script>
+    const STORAGE_KEY = 'ohayo_n3_verb_v2';
+    const STREAK_KEY = 'ohayo_streak_v1';
+    const LANG_KEY = 'ohayo_n3_ui_lang_v1';
+    const AUTO_AUDIO_KEY = 'ohayo_n3_autoaudio_v1';
+    const FURI_KEY = 'ohayo_adv_furi_v1';
 
-        <div id="testResult" class="result-box" style="display:none;">
-            <div class="result-emoji" id="tEmoji">🎉</div>
-            <h2 class="result-verdict" id="tVerdict">PASS!</h2>
-            <p class="result-score" id="tScoreText"></p>
-            <div id="tWrongList"></div>
-            <div class="center-actions">
-                <button type="button" class="btn-main btn-red" id="tReviewBtn" onclick="switchMode('weak')">🔴 Review Weak Kanji Now</button>
-                <button type="button" class="btn-main btn-purple" onclick="startMockTest(10, 120)">🔁 Try 10 More</button>
-                <button type="button" class="btn-outline" onclick="switchMode('test')">Back</button>
-            </div>
-        </div>
-    </div>
+    const PART_LABELS = ['Part 1（1〜25）', 'Part 2（26〜50）', 'Part 3（51〜75）', 'Part 4（76〜100）'];
+    const WORDS = [{"id": 1, "part": 1, "s": "赤信号で車が【止まる】。", "k": "止まる", "r": "とまる", "e": "to stop", "d": ["どまる", "やまる"], "audio": "n3-verb-audio/v001.mp3", "saudio": "n3-verb-sent-audio/s001.mp3", "easy": "動いていたものが その場でとまること", "easyDist": ["とても速く 走りだすこと", "高いところへ 上がること"], "scene": "🚉 外出・旅行", "level": 1, "hint": "信号が赤になったとき、車やバスがどうなりますか。", "tip": "にごらずに「とまる」と読みます。車や時計が動きをやめるイメージです。"}, {"id": 2, "part": 1, "s": "楽しい時間はあっという間に【過ぎる】。", "k": "過ぎる", "r": "すぎる", "e": "to pass", "d": ["すきる", "つぎる"], "audio": "n3-verb-audio/v002.mp3", "saudio": "n3-verb-sent-audio/s002.mp3", "easy": "時間や場所が うしろへいくこと", "easyDist": ["これから新しく はじまること", "同じところで ずっと待つこと"], "scene": "💬 まいにちの会話", "level": 2, "hint": "時間がどんどん進んで、あとになっていく様子です。", "tip": "「ぎ」に点々がつく「すぎる」です。時間や季節が進むときによく使います。"}, {"id": 3, "part": 1, "s": "出かける前に鍵を【確かめる】。", "k": "確かめる", "r": "たしかめる", "e": "to confirm", "d": ["たじかめる", "たちかめる"], "audio": "n3-verb-audio/v003.mp3", "saudio": "n3-verb-sent-audio/s003.mp3", "easy": "まちがいがないか もういちど 見ること", "easyDist": ["たいせつなことを わすれること", "見ないまま きめてしまうこと"], "scene": "🏠 くらし・家事", "level": 2, "hint": "だいじょうぶかな、本当かなとチェックする動きです。", "tip": "「し」はにごらず「たしかめる」と読みます。約束や持ち物をチェックするときに使います。"}, {"id": 4, "part": 1, "s": "自分の失敗を素直に【認める】。", "k": "認める", "r": "みとめる", "e": "to admit / recognize", "d": ["みどめる", "めとめる"], "audio": "n3-verb-audio/v004.mp3", "saudio": "n3-verb-sent-audio/s004.mp3", "easy": "「そうだ」と 受け入れること", "easyDist": ["ぜんぜんちがうと ことわること", "ほかの人のせいに すること"], "scene": "💼 仕事・学校", "level": 3, "hint": "相手の力や自分のミスを「本当だ」と受け入れることです。", "tip": "「と」はにごらず「みとめる」です。失敗を素直に受け入れるときにも使います。"}, {"id": 5, "part": 1, "s": "友達の言葉を心から【信じる】。", "k": "信じる", "r": "しんじる", "e": "to believe", "d": ["しんちる", "じんじる"], "audio": "n3-verb-audio/v005.mp3", "saudio": "n3-verb-sent-audio/s005.mp3", "easy": "「本当だ」と こころから思うこと", "easyDist": ["うそかもしれないと うたがうこと", "だれにも話さないで かくすこと"], "scene": "💛 気持ち・こころ", "level": 2, "hint": "「うそじゃない、だいじょうぶ」と思う気持ちです。", "tip": "最初はにごらず、後ろが「じ」になる「しんじる」です。人や約束を大切に思う言葉です。"}, {"id": 6, "part": 1, "s": "青い空を鳥が高く【飛ぶ】。", "k": "飛ぶ", "r": "とぶ", "e": "to fly", "d": ["どぶ", "のぶ"], "audio": "n3-verb-audio/v006.mp3", "saudio": "n3-verb-sent-audio/s006.mp3", "easy": "空の中を うかんで進むこと", "easyDist": ["水の下を 泳いで進むこと", "地面にすわって 休むこと"], "scene": "🌤️ 天気・自然", "level": 1, "hint": "鳥やちょうちょが空の中をすいすい進む動きです。", "tip": "最初はにごらず「とぶ」と読みます。鳥だけでなく、風で帽子がうくときにも使います。"}, {"id": 7, "part": 1, "s": "いらない紙をごみ箱に【捨てる】。", "k": "捨てる", "r": "すてる", "e": "to throw away", "d": ["すでる", "さてる"], "audio": "n3-verb-audio/v007.mp3", "saudio": "n3-verb-sent-audio/s007.mp3", "easy": "いらなくなったものを ごみ箱に入れること", "easyDist": ["こわれたものを きれいに直すこと", "大切なものを しまっておくこと"], "scene": "🏠 くらし・家事", "level": 1, "hint": "もう使わないものを、ごみ箱へぽいと入れることです。", "tip": "「て」はにごらず「すてる」です。物だけでなく、古い考えを手放すときにも使います。"}, {"id": 8, "part": 1, "s": "地震に【備える】ために水を買う。", "k": "備える", "r": "そなえる", "e": "to prepare / equip", "d": ["ぞなえる", "そなれる"], "audio": "n3-verb-audio/v008.mp3", "saudio": "n3-verb-sent-audio/s008.mp3", "easy": "こまる前に じゅんびしておくこと", "easyDist": ["なにも考えずに そのままにすること", "終わってから あとかたづけをすること"], "scene": "📰 ニュース・読み物", "level": 4, "hint": "台風や地震などが来る前に、まえもって用意しておくことです。", "tip": "最初はにごらず「そなえる」です。将来のことや防災の準備をするときによく使います。"}, {"id": 9, "part": 1, "s": "電車のドアがゆっくり【閉まる】。", "k": "閉まる", "r": "しまる", "e": "to close (intransitive)", "d": ["じまる", "ちまる"], "audio": "n3-verb-audio/v009.mp3", "saudio": "n3-verb-sent-audio/s009.mp3", "easy": "ドアや店が ひとりでに とじること", "easyDist": ["ドアや窓が 大きくひらくこと", "電気やテレビが つくこと"], "scene": "🚉 外出・旅行", "level": 1, "hint": "電車のドアやお店の入り口が、すっととじる様子です。", "tip": "にごらず「しまる」と読みます。ドアが自然にとじるときに「ドアが閉まる」と言います。"}, {"id": 10, "part": 1, "s": "寒いので部屋の窓を【閉める】。", "k": "閉める", "r": "しめる", "e": "to close (transitive)", "d": ["じめる", "ちめる"], "audio": "n3-verb-audio/v010.mp3", "saudio": "n3-verb-sent-audio/s010.mp3", "easy": "人の手で ドアや窓を とじること", "easyDist": ["窓をぜんぶ あけて風を入れること", "かぎをなくして さがすこと"], "scene": "🏠 くらし・家事", "level": 1, "hint": "自分の手で、窓やドアをぱたんととじる動きです。", "tip": "にごらず「しめる」です。人が手でとじるときは「窓を閉める」と「を」を使います。"}, {"id": 11, "part": 1, "s": "くじ引きで一等が【当たる】。", "k": "当たる", "r": "あたる", "e": "to hit / win", "d": ["あだる", "おたる"], "audio": "n3-verb-audio/v011.mp3", "saudio": "n3-verb-sent-audio/s011.mp3", "easy": "ぶつかること・くじで うまくいくこと", "easyDist": ["ぜんぜんちがって はずれること", "遠くへ 投げておとすこと"], "scene": "💬 まいにちの会話", "level": 2, "hint": "ボールがぶつかったり、くじでうれしい結果になることです。", "tip": "「た」はにごらず「あたる」です。くじや予想がぴたりと合うときにも使います。"}, {"id": 12, "part": 1, "s": "休みの日に公園で【遊ぶ】。", "k": "遊ぶ", "r": "あそぶ", "e": "to play", "d": ["あぞぶ", "あさぶ"], "audio": "n3-verb-audio/v012.mp3", "saudio": "n3-verb-sent-audio/s012.mp3", "easy": "楽しく 時間をすごすこと", "easyDist": ["会社で いそがしく働くこと", "夜おそくまで 勉強すること"], "scene": "💬 まいにちの会話", "level": 1, "hint": "友達や子どもと、楽しく過ごしたりゲームをしたりすることです。", "tip": "「そ」はにごらず「あそぶ」です。子どもだけでなく、大人の楽しいお出かけにも使います。"}, {"id": 13, "part": 1, "s": "受付でパスポートを【差し出す】。", "k": "差し出す", "r": "さしだす", "e": "to submit / present", "d": ["さじだす", "さしたす"], "audio": "n3-verb-audio/v013.mp3", "saudio": "n3-verb-sent-audio/s013.mp3", "easy": "相手のほうへ 手や紙を だすこと", "easyDist": ["相手のものを 後ろにかくすこと", "もらった紙を やぶること"], "scene": "💼 仕事・学校", "level": 4, "hint": "書類や手を、相手のほうへすっと前にのばす動きです。", "tip": "「し」はにごらず、「だ」だけにごる「さしだす」です。書類や手を前に出すイメージです。"}, {"id": 14, "part": 1, "s": "強い風で木の枝が【折れる】。", "k": "折れる", "r": "おれる", "e": "to break / be folded", "d": ["これる", "よれる"], "audio": "n3-verb-audio/v014.mp3", "saudio": "n3-verb-sent-audio/s014.mp3", "easy": "細いものが ポキッと きれること", "easyDist": ["木の枝が ぐんぐんのびること", "やわらかく まるくなること"], "scene": "🌤️ 天気・自然", "level": 2, "hint": "えんぴつのしんや木の枝が、ポキッと切れてしまう様子です。", "tip": "「おれる」と読みます。枝や傘の骨などが自然とポキッとなるときに「が」で使います。"}, {"id": 15, "part": 1, "s": "きれいな紙でひこうきを【折る】。", "k": "折る", "r": "おる", "e": "to fold / break", "d": ["こる", "よる"], "audio": "n3-verb-audio/v015.mp3", "saudio": "n3-verb-sent-audio/s015.mp3", "easy": "紙をたたんだり 枝をポキッとすること", "easyDist": ["紙をまっすぐ 広げておくこと", "はさみで まるく切ること"], "scene": "🏠 くらし・家事", "level": 2, "hint": "紙をきれいにたたんだり、手で枝をポキッとしたりする動きです。", "tip": "「おる」と読みます。折り紙の「折」で、紙をたたむときにもよく使う言葉です。"}, {"id": 16, "part": 1, "s": "朝になると星が【消える】。", "k": "消える", "r": "きえる", "e": "to disappear", "d": ["ぎえる", "けえる"], "audio": "n3-verb-audio/v016.mp3", "saudio": "n3-verb-sent-audio/s016.mp3", "easy": "あったものが 見えなくなること", "easyDist": ["あたらしく 目に見えるようになること", "まえより もっと明るくなること"], "scene": "🌤️ 天気・自然", "level": 1, "hint": "火や明かり、文字などが、すっと見えなくなる様子です。", "tip": "にごらず「きえる」と読みます。電気や雲などが自然となくなるときに使います。"}, {"id": 17, "part": 1, "s": "部屋を出るとき電気を【消す】。", "k": "消す", "r": "けす", "e": "to erase / turn off", "d": ["げす", "きす"], "audio": "n3-verb-audio/v017.mp3", "saudio": "n3-verb-sent-audio/s017.mp3", "easy": "電気をとめたり 文字をなくすこと", "easyDist": ["部屋の電気を ぜんぶつけること", "ノートに 大きく文字を書くこと"], "scene": "🏠 くらし・家事", "level": 1, "hint": "スイッチを切ったり、書いた文字をきれいに無くしたりする動きです。", "tip": "「きす」ではなく「けす」と読みます。電気や火を止めるときも、文字をなくすときも使います。"}, {"id": 18, "part": 1, "s": "手洗いでかぜを【防ぐ】。", "k": "防ぐ", "r": "ふせぐ", "e": "to prevent", "d": ["ふせく", "ぶせぐ"], "audio": "n3-verb-audio/v018.mp3", "saudio": "n3-verb-sent-audio/s018.mp3", "easy": "わるいことが 起きないようにすること", "easyDist": ["わるいことが 起きるのを待つこと", "みんなに ニュースを知らせること"], "scene": "🏥 健康・からだ", "level": 3, "hint": "病気や事故など、こまることが起きないように守ることです。", "tip": "最初は「ふ」、最後はにごる「ぐ」で「ふせぐ」です。事故や病気を止めるイメージです。"}, {"id": 19, "part": 1, "s": "医者が多くの命を【救う】。", "k": "救う", "r": "すくう", "e": "to save / rescue", "d": ["ずくう", "すかう"], "audio": "n3-verb-audio/v019.mp3", "saudio": "n3-verb-sent-audio/s019.mp3", "easy": "あぶない人や こまった人を助けること", "easyDist": ["あぶない場所へ ひとりで歩くこと", "こまっている人を そのままにすること"], "scene": "📰 ニュース・読み物", "level": 4, "hint": "危険な目にあった人や命を、しっかり助けることです。", "tip": "にごらず「すくう」と読みます。「助ける」よりも、命や大きなピンチを守る強い言葉です。"}, {"id": 20, "part": 1, "s": "雨が降って傘がなく【困る】。", "k": "困る", "r": "こまる", "e": "to be in trouble", "d": ["ごまる", "くまる"], "audio": "n3-verb-audio/v020.mp3", "saudio": "n3-verb-sent-audio/s020.mp3", "easy": "どうしたらいいか わからなくなること", "easyDist": ["いいアイデアを すぐに思いつくこと", "うれしくて 笑顔になること"], "scene": "💬 まいにちの会話", "level": 1, "hint": "ピンチになって「どうしよう！」と悩んでしまう気持ちです。", "tip": "にごらず「こまる」です。「木」が四角の中に閉じ込められて出られない漢字のイメージです。"}, {"id": 21, "part": 1, "s": "感謝の気持ちを言葉で【伝える】。", "k": "伝える", "r": "つたえる", "e": "to convey", "d": ["つだえる", "たたえる"], "audio": "n3-verb-audio/v021.mp3", "saudio": "n3-verb-sent-audio/s021.mp3", "easy": "自分の思いや話を 相手にとどけること", "easyDist": ["だれにも言わないで 心にしまうこと", "相手の話を まったく聞かないこと"], "scene": "💬 まいにちの会話", "level": 2, "hint": "大切な話や気持ちを、ほかの人にわかりやすく届けることです。", "tip": "「た」はにごらず「つたえる」です。伝言やニュース、気持ちを相手に届けるときに使います。"}, {"id": 22, "part": 1, "s": "冷蔵庫でスイカを【冷やす】。", "k": "冷やす", "r": "ひやす", "e": "to cool / chill", "d": ["びやす", "さやす"], "audio": "n3-verb-audio/v022.mp3", "saudio": "n3-verb-sent-audio/s022.mp3", "easy": "あついものや 飲み物を つめたくすること", "easyDist": ["おゆをわかして あつくすること", "フライパンで こんがり焼くこと"], "scene": "🍳 料理・食事", "level": 2, "hint": "飲み物や食べ物に氷などを使って、つめたくする動きです。", "tip": "最初はにごらず「ひやす」です。氷や冷蔵庫で物を冷たくするときに使います。"}, {"id": 23, "part": 1, "s": "お茶が【冷める】前に飲みましょう。", "k": "冷める", "r": "さめる", "e": "to cool down", "d": ["ざめる", "ひめる"], "audio": "n3-verb-audio/v023.mp3", "saudio": "n3-verb-sent-audio/s023.mp3", "easy": "あつかったものが ぬるくなること", "easyDist": ["つめたかったものが すごくあつくなること", "コップから 水があふれること"], "scene": "🍳 料理・食事", "level": 2, "hint": "せっかくのアツアツ料理が、時間がたってぬるくなる様子です。", "tip": "「冷やす（ひやす）」と同じ漢字ですが、「さめる」と読みます。熱が自然に引くイメージです。"}, {"id": 24, "part": 1, "s": "寒い朝は道が【凍る】ことがある。", "k": "凍る", "r": "こおる", "e": "to freeze", "d": ["こる", "ごおる"], "audio": "n3-verb-audio/v024.mp3", "saudio": "n3-verb-sent-audio/s024.mp3", "easy": "水が つめたくなって 氷になること", "easyDist": ["氷がとけて 水にもどること", "太陽の光で あたたまること"], "scene": "🌤️ 天気・自然", "level": 3, "hint": "とても寒くなって、水や地面がかたい氷になることです。", "tip": "「こる」ではなく「お」が入る「こおる」です。寒い冬に池や道が氷になる様子です。"}, {"id": 25, "part": 1, "s": "お客様がケーキを【召し上がる】。", "k": "召し上がる", "r": "めしあがる", "e": "to eat / drink (respectful)", "d": ["めじあがる", "めしあかる"], "audio": "n3-verb-audio/v025.mp3", "saudio": "n3-verb-sent-audio/s025.mp3", "easy": "「食べる・飲む」の ていねいな言いかた", "easyDist": ["「歩く・走る」の ていねいな言いかた", "「寝る・休む」の ていねいな言いかた"], "scene": "🙇 ていねいな会話", "level": 5, "hint": "お客様や先生が食べたり飲んだりするときの丁寧な言葉です。", "tip": "「し」はにごらず、「が」だけにごる「めしあがる」です。お客様に使う丁寧な表現です。"}, {"id": 26, "part": 2, "s": "参加できる人数を十人に【限る】。", "k": "限る", "r": "かぎる", "e": "to limit", "d": ["がぎる", "かきる"], "audio": "n3-verb-audio/v026.mp3", "saudio": "n3-verb-sent-audio/s026.mp3", "easy": "ここまでと はんいを きめること", "easyDist": ["だれでも いくつでも 自由に入れること", "きめたルールを ぜんぶなくすこと"], "scene": "💼 仕事・学校", "level": 3, "hint": "数や時間などを「ここまで」と決めて、それ以上は入れないことです。", "tip": "「か」はにごらず「ぎ」だけにごる「かぎる」です。「今日に限って」などでも使います。"}, {"id": 27, "part": 2, "s": "この工場では大きな船を【造る】。", "k": "造る", "r": "つくる", "e": "to make / produce", "d": ["づくる", "つぐる"], "audio": "n3-verb-audio/v027.mp3", "saudio": "n3-verb-sent-audio/s027.mp3", "easy": "船や建物・お酒などを しっかり作ること", "easyDist": ["古い建物を ぜんぶこわすこと", "できた品物を お店で売ること"], "scene": "📰 ニュース・読み物", "level": 3, "hint": "船や建物、お酒など、大きなものや特別なものを生み出すことです。", "tip": "にごらず「つくる」と読みます。建物や船、お酒などスケールの大きなものによく使います。"}, {"id": 28, "part": 2, "s": "たくさん歩いておなかが【減る】。", "k": "減る", "r": "へる", "e": "to decrease", "d": ["べる", "げる"], "audio": "n3-verb-audio/v028.mp3", "saudio": "n3-verb-sent-audio/s028.mp3", "easy": "量や数が まえより 少なくなること", "easyDist": ["量や数が どんどん 多くなること", "ぜんぶ同じ量のまま かわらないこと"], "scene": "💬 まいにちの会話", "level": 2, "hint": "残りの量や数が少なくなったり、おなかがすいたりすることです。", "tip": "最初はにごらず「へる」と読みます。「おなかが減る」は会話でもとてもよく使います。"}, {"id": 29, "part": 2, "s": "健康のために砂糖の量を【減らす】。", "k": "減らす", "r": "へらす", "e": "to reduce", "d": ["へらず", "べらす"], "audio": "n3-verb-audio/v029.mp3", "saudio": "n3-verb-sent-audio/s029.mp3", "easy": "じぶんで 量や数を 少なくすること", "easyDist": ["まえより もっとたくさん ふやすこと", "新しいものを どんどん買うこと"], "scene": "🏠 くらし・家事", "level": 2, "hint": "自分の工夫で、ごみやお菓子などの量を少なくすることです。", "tip": "最初も最後もにごらない「へらす」です。ごみ・塩分・むだを少なくするときに使います。"}, {"id": 30, "part": 2, "s": "春になると観光客が【増える】。", "k": "増える", "r": "ふえる", "e": "to increase", "d": ["ぶえる", "ぞえる"], "audio": "n3-verb-audio/v030.mp3", "saudio": "n3-verb-sent-audio/s030.mp3", "easy": "数や量が まえより 多くなること", "easyDist": ["数や量が どんどん 少なくなること", "ひとつも 残らなくなること"], "scene": "💬 まいにちの会話", "level": 2, "hint": "人や物、お金などが前よりどんどん多くなる様子です。", "tip": "「ぞえる」ではなく「ふえる」と読みます。数や量が自然と多くなるときに使います。"}, {"id": 31, "part": 2, "s": "毎日少しずつ貯金を【増やす】。", "k": "増やす", "r": "ふやす", "e": "to increase / add", "d": ["ぶやす", "ぞやす"], "audio": "n3-verb-audio/v031.mp3", "saudio": "n3-verb-sent-audio/s031.mp3", "easy": "じぶんで 数や量を 多くすること", "easyDist": ["もっているものを 少なくすること", "ぜんぶ使って からっぽにすること"], "scene": "💼 仕事・学校", "level": 2, "hint": "自分の力で、数や量を前より多くしていくことです。", "tip": "にごらず「ふやす」と読みます。時間や収入、練習の回数などを多くするときに使います。"}, {"id": 32, "part": 2, "s": "図書館に借りた本を【返す】。", "k": "返す", "r": "かえす", "e": "to return", "d": ["がえす", "かいす"], "audio": "n3-verb-audio/v032.mp3", "saudio": "n3-verb-sent-audio/s032.mp3", "easy": "借りたものを 持ち主にもどすこと", "easyDist": ["お店のものを 新しく買うこと", "友達に 自分のものをあげること"], "scene": "💬 まいにちの会話", "level": 1, "hint": "借りていた本やお金を、もとの持ち主へもどすことです。", "tip": "「かいす」ではなく「かえす」です。借りた物をもどすだけでなく、返事やあいさつにも使います。"}, {"id": 33, "part": 2, "s": "ボウルで卵と牛乳を【混ぜる】。", "k": "混ぜる", "r": "まぜる", "e": "to mix", "d": ["ませる", "もぜる"], "audio": "n3-verb-audio/v033.mp3", "saudio": "n3-verb-sent-audio/s033.mp3", "easy": "ふたつ以上のものを いっしょにすること", "easyDist": ["ひとつのものを 二つにわけること", "材料を べつべつにしまうこと"], "scene": "🍳 料理・食事", "level": 2, "hint": "料理のとき、いくつかの材料をぐるぐる一緒にする動きです。", "tip": "「ぜ」に点々がつく「まぜる」です。料理で材料や色を合わせるときによく使います。"}, {"id": 34, "part": 2, "s": "朝ごはんにパンを【焼く】。", "k": "焼く", "r": "やく", "e": "to bake / grill", "d": ["やぐ", "しゃく"], "audio": "n3-verb-audio/v034.mp3", "saudio": "n3-verb-sent-audio/s034.mp3", "easy": "火やオーブンで 食べ物に熱を通すこと", "easyDist": ["冷蔵庫に入れて つめたくすること", "水で きれいに洗うこと"], "scene": "🍳 料理・食事", "level": 1, "hint": "フライパンやトースターで、パンや魚をこんがり料理することです。", "tip": "最後はにごらず「やく」と読みます。パンや肉を料理するときに毎日使える言葉です。"}, {"id": 35, "part": 2, "s": "おいしそうにパンが【焼ける】。", "k": "焼ける", "r": "やける", "e": "to burn / be roasted", "d": ["やげる", "しゃける"], "audio": "n3-verb-audio/v035.mp3", "saudio": "n3-verb-sent-audio/s035.mp3", "easy": "熱が通って こんがりできること", "easyDist": ["なまのまま すこしもかわらないこと", "つめたく 氷のようになること"], "scene": "🍳 料理・食事", "level": 2, "hint": "パンがこんがりできたり、夏の太陽で肌の色が変わったりする様子です。", "tip": "「け」はにごらず「やける」です。料理ができたときや、太陽で肌の色が変わるときにも使います。"}, {"id": 36, "part": 2, "s": "こわれた自転車を【直す】。", "k": "直す", "r": "なおす", "e": "to fix / repair", "d": ["なおず", "なうす"], "audio": "n3-verb-audio/v036.mp3", "saudio": "n3-verb-sent-audio/s036.mp3", "easy": "こわれたものや まちがいを よくすること", "easyDist": ["きれいなものを わざとこわすこと", "そのまま ほったらかしにすること"], "scene": "🏠 くらし・家事", "level": 1, "hint": "こわれた機械や、作文のまちがいをきちんとよくすることです。", "tip": "「なうす」ではなく「なおす」と読みます。物や文章を修理するときは「直」の漢字を使います。"}, {"id": 37, "part": 2, "s": "昼休みが終わって席に【戻る】。", "k": "戻る", "r": "もどる", "e": "to return / go back", "d": ["もとる", "まどる"], "audio": "n3-verb-audio/v037.mp3", "saudio": "n3-verb-sent-audio/s037.mp3", "easy": "もとの場所や 状態へ かえること", "easyDist": ["はじめての場所へ どんどん進むこと", "どこへも行かずに 止まったままのこと"], "scene": "💬 まいにちの会話", "level": 1, "hint": "いったん離れた場所へ、もう一度帰ってくる動きです。", "tip": "「ど」に点々がつく「もどる」です。家だけでなく、席や元の状態にかえるときにも使います。"}, {"id": 38, "part": 2, "s": "読み終わった本を棚に【戻す】。", "k": "戻す", "r": "もどす", "e": "to put back", "d": ["もとす", "まどす"], "audio": "n3-verb-audio/v038.mp3", "saudio": "n3-verb-sent-audio/s038.mp3", "easy": "使ったものを もとの場所へ おくこと", "easyDist": ["使ったものを どこかへ かくすこと", "棚から ぜんぶ取りだすこと"], "scene": "🏠 くらし・家事", "level": 2, "hint": "取り出した物を、もともとあった場所へきちんとかえすことです。", "tip": "「ど」がにごる「もどす」です。使った物を元の場所へ片づけるときにぴったりな言葉です。"}, {"id": 39, "part": 2, "s": "毎日少しずつ勉強を【続ける】。", "k": "続ける", "r": "つづける", "e": "to continue", "d": ["つつける", "つづげる"], "audio": "n3-verb-audio/v039.mp3", "saudio": "n3-verb-sent-audio/s039.mp3", "easy": "やめないで ずっとやりつぐこと", "easyDist": ["とちゅうで すぐにやめてしまうこと", "まだ一度も はじめていないこと"], "scene": "💼 仕事・学校", "level": 1, "hint": "とちゅうであきらめずに、毎日コツコツやっていくことです。", "tip": "二文字目だけにごる「つづける」です。「け」はにごらないので気をつけましょう。"}, {"id": 40, "part": 2, "s": "グラフで結果をわかりやすく【示す】。", "k": "示す", "r": "しめす", "e": "to show / indicate", "d": ["じめす", "します"], "audio": "n3-verb-audio/v040.mp3", "saudio": "n3-verb-sent-audio/s040.mp3", "easy": "相手にわかるように 見せること", "easyDist": ["だれにも見せないで ふたをすること", "わからなくするために 消してしまうこと"], "scene": "💼 仕事・学校", "level": 4, "hint": "データや地図、態度などで、はっきり相手に伝えることです。", "tip": "にごらず「しめす」と読みます。「見せる」よりも少しかしこまった場面や発表でよく使います。"}, {"id": 41, "part": 2, "s": "時計の針が三時を【指す】。", "k": "指す", "r": "さす", "e": "to point", "d": ["さず", "ざす"], "audio": "n3-verb-audio/v041.mp3", "saudio": "n3-verb-sent-audio/s041.mp3", "easy": "指や針で 方向や場所をしめすこと", "easyDist": ["目を閉じて なにも見ないこと", "両手をうしろに かくすこと"], "scene": "💬 まいにちの会話", "level": 3, "hint": "「あそこだよ」と手や時計の針で方向をしめす動きです。", "tip": "最初も最後もにごらない「さす」です。時計の針や地図の方向をいうときによく使います。"}, {"id": 42, "part": 2, "s": "週末に友達と山に【登る】。", "k": "登る", "r": "のぼる", "e": "to climb", "d": ["のほる", "とぼる"], "audio": "n3-verb-audio/v042.mp3", "saudio": "n3-verb-sent-audio/s042.mp3", "easy": "山や階段を 上のほうへ行くこと", "easyDist": ["山の上から 下へおりること", "平らな道を まっすぐ歩くこと"], "scene": "🚉 外出・旅行", "level": 1, "hint": "山の頂上や高いところを目指して、上へ上へ歩くことです。", "tip": "「ぼ」に点々がつく「のぼる」です。山や木、階段を上がるときによく使います。"}, {"id": 43, "part": 2, "s": "レジで買い物の代金を【払う】。", "k": "払う", "r": "はらう", "e": "to pay", "d": ["ばらう", "はろう"], "audio": "n3-verb-audio/v043.mp3", "saudio": "n3-verb-sent-audio/s043.mp3", "easy": "買ったものや サービスの お金をだすこと", "easyDist": ["お店の人から お金をもらうこと", "お金を使わずに ただで借りること"], "scene": "🛍️ 買い物・お金", "level": 1, "hint": "お店やレストランで、レジでお金やカードを出すことです。", "tip": "最初はにごらず「はらう」です。お金を出す意味のほか、ほこりを手で落とす意味もあります。"}, {"id": 44, "part": 2, "s": "コップが床に落ちて【割れる】。", "k": "割れる", "r": "われる", "e": "to break / smash", "d": ["わられる", "かれる"], "audio": "n3-verb-audio/v044.mp3", "saudio": "n3-verb-sent-audio/s044.mp3", "easy": "ガラスや皿が こなごなに こわれること", "easyDist": ["こわれた皿が きれいにくっつくこと", "やわらかい紙が きれいに折れること"], "scene": "🏠 くらし・家事", "level": 2, "hint": "ガラスや卵、お皿などがパリンと壊れてしまう様子です。", "tip": "「われる」と読みます。ガラスや卵など、かたいものが自然にこわれるときに使います。"}, {"id": 45, "part": 2, "s": "料理のために卵を【割る】。", "k": "割る", "r": "わる", "e": "to divide / break", "d": ["かる", "はる"], "audio": "n3-verb-audio/v045.mp3", "saudio": "n3-verb-sent-audio/s045.mp3", "easy": "いくつかに分けたり カラをこわすこと", "easyDist": ["べつべつのものを ひとつに集めること", "お皿をきれいに ならべること"], "scene": "🍳 料理・食事", "level": 2, "hint": "卵をコンとあけたり、リンゴや数を半分に分けたりすることです。", "tip": "「わる」と読みます。卵をあけるときも、みんなで代金を分けるときにも使う便利な言葉です。"}, {"id": 46, "part": 2, "s": "銀行の窓口で家賃を【振り込む】。", "k": "振り込む", "r": "ふりこむ", "e": "to transfer money", "d": ["ぶりこむ", "ふりごむ"], "audio": "n3-verb-audio/v046.mp3", "saudio": "n3-verb-sent-audio/s046.mp3", "easy": "銀行から 相手の口座へ お金を送ること", "easyDist": ["銀行から 自分の現金を引きだすこと", "財布の中に 小銭をしまうこと"], "scene": "🛍️ 買い物・お金", "level": 3, "hint": "銀行の口座を通して、家賃や代金を送ることです。", "tip": "「ふ」も「こ」もにごらない「ふりこむ」です。家賃や授業料を銀行から送るときによく使います。"}, {"id": 47, "part": 2, "s": "ご飯が少しだけ鍋に【残る】。", "k": "残る", "r": "のこる", "e": "to remain", "d": ["のごる", "なこる"], "audio": "n3-verb-audio/v047.mp3", "saudio": "n3-verb-sent-audio/s047.mp3", "easy": "ぜんぶなくならず すこしあとにあること", "easyDist": ["ひとつもあまらず ぜんぶ消えること", "あたらしく たくさん増えること"], "scene": "💬 まいにちの会話", "level": 2, "hint": "全部は使われずに、少しあまっていたり心にとどまったりすることです。", "tip": "「こ」はにごらず「のこる」です。物だけでなく、「思い出が心に残る」のようにも使います。"}, {"id": 48, "part": 2, "s": "小さな子どもを【連れる】と時間がかかる。", "k": "連れる", "r": "つれる", "e": "to take along", "d": ["づれる", "くれる"], "audio": "n3-verb-audio/v048.mp3", "saudio": "n3-verb-sent-audio/s048.mp3", "easy": "人やペットを いっしょに ついてこさせること", "easyDist": ["ひとりで こっそり出かけること", "だれかを 家におきざりにすること"], "scene": "🚉 外出・旅行", "level": 2, "hint": "子どもや犬などを、自分といっしょに出かけさせることです。", "tip": "にごらず「つれる」と読みます。ふだんの会話では「連れて行く・連れて来る」の形でよく使います。"}, {"id": 49, "part": 2, "s": "先生がみんなにプリントを【配る】。", "k": "配る", "r": "くばる", "e": "to distribute", "d": ["ぐばる", "くはる"], "audio": "n3-verb-audio/v049.mp3", "saudio": "n3-verb-sent-audio/s049.mp3", "easy": "ひとりひとりに わけて わたすこと", "easyDist": ["みんなから プリントを集めること", "じぶんだけで ぜんぶ持つこと"], "scene": "💼 仕事・学校", "level": 2, "hint": "教室や駅前で、みんなに一枚ずつ紙や資料をわたす動きです。", "tip": "「く」はにごらず、「ば」だけにごる「くばる」です。資料やおみやげをみんなに分けるときに使います。"}, {"id": 50, "part": 2, "s": "注文した荷物が家に【届く】。", "k": "届く", "r": "とどく", "e": "to reach / arrive", "d": ["ととく", "とどぐ"], "audio": "n3-verb-audio/v050.mp3", "saudio": "n3-verb-sent-audio/s050.mp3", "easy": "手紙や荷物が 相手のところへ 着くこと", "easyDist": ["荷物が とちゅうで なくなってしまうこと", "これから 荷物を送る準備をすること"], "scene": "🏠 くらし・家事", "level": 2, "hint": "ネットで買った物や手紙が、無事に家へ着くことです。", "tip": "二文字目だけにごる「とどく」です。「く」はにごりません。高い棚に手が着くときにも使います。"}, {"id": 51, "part": 3, "s": "おいしいケーキを友達の家に【届ける】。", "k": "届ける", "r": "とどける", "e": "to deliver", "d": ["ととける", "とどげる"], "audio": "n3-verb-audio/v051.mp3", "saudio": "n3-verb-sent-audio/s051.mp3", "easy": "荷物や手紙を 相手のところへ もっていくこと", "easyDist": ["相手から 荷物を受けとること", "自分の家に ずっと置いておくこと"], "scene": "🏠 くらし・家事", "level": 2, "hint": "相手の家や職場まで、荷物や書類をきちんと持っていくことです。", "tip": "「ど」だけにごる「とどける」です。物を運ぶだけでなく、役所へ書類を出すときにも使います。"}, {"id": 52, "part": 3, "s": "世界中が平和になることを【望む】。", "k": "望む", "r": "のぞむ", "e": "to desire / hope", "d": ["のそむ", "もぞむ"], "audio": "n3-verb-audio/v052.mp3", "saudio": "n3-verb-sent-audio/s052.mp3", "easy": "「こうなったらいいな」と つよく願うこと", "easyDist": ["「もういやだ」と あきらめること", "なにも起きないように 忘れること"], "scene": "📰 ニュース・読み物", "level": 4, "hint": "将来のことや幸せを「そうなってほしい」と心から願うことです。", "tip": "「ぞ」に点々がつく「のぞむ」です。「ほしい」よりも少し大人っぽく、大きな願いに使います。"}, {"id": 53, "part": 3, "s": "駅のロッカーに大きな荷物を【預ける】。", "k": "預ける", "r": "あずける", "e": "to entrust", "d": ["あすける", "あずげる"], "audio": "n3-verb-audio/v053.mp3", "saudio": "n3-verb-sent-audio/s053.mp3", "easy": "荷物やお金を しばらくたのんで 置いてもらうこと", "easyDist": ["自分の荷物を ぜんぶ捨ててしまうこと", "お店で 新しいかばんを買うこと"], "scene": "🚉 外出・旅行", "level": 3, "hint": "銀行にお金を入れたり、ホテルで荷物を一時的にたのむことです。", "tip": "「ず」だけにごる「あずける」です。銀行にお金を入れるときや、ホテルで荷物をたのむときに使います。"}, {"id": 54, "part": 3, "s": "棚の上からコップを【取る】。", "k": "取る", "r": "とる", "e": "to take", "d": ["どる", "たる"], "audio": "n3-verb-audio/v054.mp3", "saudio": "n3-verb-sent-audio/s054.mp3", "easy": "手をのばして 自分のものにすること", "easyDist": ["持っているものを 遠くへ投げること", "だれかに きれいに渡すこと"], "scene": "💬 まいにちの会話", "level": 1, "hint": "近くにある物を手でつかんだり、休みや連絡を得たりすることです。", "tip": "にごらず「とる」と読みます。物をつかむほか、「休みを取る」「メモを取る」など幅広く使えます。"}, {"id": 55, "part": 3, "s": "毎日電車で会社に【通う】。", "k": "通う", "r": "かよう", "e": "to commute", "d": ["がよう", "かゆう"], "audio": "n3-verb-audio/v055.mp3", "saudio": "n3-verb-sent-audio/s055.mp3", "easy": "学校や会社へ 決まって 何度も行くこと", "easyDist": ["一生に一度だけ 旅行で行くこと", "ずっと家にいて 外へ出ないこと"], "scene": "💼 仕事・学校", "level": 2, "hint": "学校や仕事、習い事のために、同じ場所へ何度も行くことです。", "tip": "「かゆう」ではなく「かよう」と読みます。学校・会社・病院などにくり返し行くイメージです。"}, {"id": 56, "part": 3, "s": "明日の午後に事務所へ【伺う】予定です。", "k": "伺う", "r": "うかがう", "e": "to ask / visit (humble)", "d": ["うかかう", "うかごう"], "audio": "n3-verb-audio/v056.mp3", "saudio": "n3-verb-sent-audio/s056.mp3", "easy": "「行く・聞く」の ていねいな言いかた", "easyDist": ["「食べる・飲む」の ていねいな言いかた", "「寝る・起きる」の ていねいな言いかた"], "scene": "🙇 ていねいな会話", "level": 5, "hint": "目上の人の所へ訪問したり、質問したりするときの丁寧な言葉です。", "tip": "三文字目がにごる「うかがう」です。「聞く」「訪問する」の両方に使える便利な丁寧表現です。"}, {"id": 57, "part": 3, "s": "寝坊して約束の時間に【遅れる】。", "k": "遅れる", "r": "おくれる", "e": "to be late", "d": ["おぐれる", "おそれる"], "audio": "n3-verb-audio/v057.mp3", "saudio": "n3-verb-sent-audio/s057.mp3", "easy": "決まった時間より あとになること", "easyDist": ["決まった時間より ずっと早く着くこと", "時間ぴったりに スタートすること"], "scene": "🚉 外出・旅行", "level": 1, "hint": "電車がとまったり寝坊したりして、間に合わなくなることです。", "tip": "「く」はにごらず「おくれる」と読みます。電車や約束の時間に間に合わないときによく使います。"}, {"id": 58, "part": 3, "s": "おもしろい話を聞いてみんなで【笑う】。", "k": "笑う", "r": "わらう", "e": "to laugh", "d": ["わろう", "えらう"], "audio": "n3-verb-audio/v058.mp3", "saudio": "n3-verb-sent-audio/s058.mp3", "easy": "うれしくて 声をだしたり 笑顔になること", "easyDist": ["かなしくて なみだを流すこと", "おこって 大きな声をだすこと"], "scene": "💬 まいにちの会話", "level": 1, "hint": "楽しいことや面白いことがあって、にこにこうれしい顔をすることです。", "tip": "「わろう」ではなく「わらう」と読みます。笑顔になるときも、声を出して楽しむときも使います。"}, {"id": 59, "part": 3, "s": "水で皿の泡をきれいに【流す】。", "k": "流す", "r": "ながす", "e": "to drain / flow", "d": ["なかす", "ながず"], "audio": "n3-verb-audio/v059.mp3", "saudio": "n3-verb-sent-audio/s059.mp3", "easy": "水などを 動かして運ぶこと", "easyDist": ["水を止めて ためておくこと", "ぬれたものを タオルでふくこと"], "scene": "🏠 くらし・家事", "level": 2, "hint": "水で汚れを落としたり、音楽や涙を出したりする動きです。", "tip": "「が」だけにごる「ながす」です。水のほか、「音楽を流す」「涙を流す」のようにも使います。"}, {"id": 60, "part": 3, "s": "わからない言葉は辞書で【調べる】。", "k": "調べる", "r": "しらべる", "e": "to investigate", "d": ["じらべる", "しらへる"], "audio": "n3-verb-audio/v060.mp3", "saudio": "n3-verb-sent-audio/s060.mp3", "easy": "わからないことを さがして 確かめること", "easyDist": ["わからないまま そのままにしておくこと", "知っていることを ぜんぶ忘れること"], "scene": "💼 仕事・学校", "level": 1, "hint": "インターネットや辞書を使って、答えや情報をさがすことです。", "tip": "「し」はにごらず、「べ」だけにごる「しらべる」です。辞書やネットで検索するときによく使います。"}, {"id": 61, "part": 3, "s": "大きな鍋から皿に料理を【移す】。", "k": "移す", "r": "うつす", "e": "to transfer / move", "d": ["うづす", "いつす"], "audio": "n3-verb-audio/v061.mp3", "saudio": "n3-verb-sent-audio/s061.mp3", "easy": "ある場所から 別の場所へ うごかすこと", "easyDist": ["同じ場所に ずっと固定しておくこと", "新しいものを ゼロから作ること"], "scene": "🏠 くらし・家事", "level": 3, "hint": "料理をお皿に入れたり、データを別の場所へ動かしたりすることです。", "tip": "「つ」はにごらず「うつす」です。場所を動かす意味で、引っ越しやデータの移動にも使います。"}, {"id": 62, "part": 3, "s": "風が冷たくなり秋を【感じる】。", "k": "感じる", "r": "かんじる", "e": "to feel", "d": ["かんちる", "がんじる"], "audio": "n3-verb-audio/v062.mp3", "saudio": "n3-verb-sent-audio/s062.mp3", "easy": "からだや心で 様子にきづくこと", "easyDist": ["なにも考えずに ぐっすり寝ること", "大きな声で うたを歌うこと"], "scene": "💛 気持ち・こころ", "level": 2, "hint": "暑さや寒さ、うれしさなどを心やからだでキャッチすることです。", "tip": "最初はにごらず、後ろが「じ」になる「かんじる」です。季節や気持ちを表現するときに便利です。"}, {"id": 63, "part": 3, "s": "国によって文化や習慣が【違う】。", "k": "違う", "r": "ちがう", "e": "to differ", "d": ["ちかう", "じがう"], "audio": "n3-verb-audio/v063.mp3", "saudio": "n3-verb-sent-audio/s063.mp3", "easy": "同じではなく べつのものであること", "easyDist": ["ふたつのものが まったく同じこと", "どれを選んでも 変わりがないこと"], "scene": "💬 まいにちの会話", "level": 1, "hint": "ふたつの物を比べたとき、同じではないことです。", "tip": "「ち」はにごらず、「が」だけにごる「ちがう」です。会話で「ちがいます」と否定にもよく使います。"}, {"id": 64, "part": 3, "s": "乗る電車をうっかり【間違える】。", "k": "間違える", "r": "まちがえる", "e": "to make a mistake", "d": ["まちかえる", "まじがえる"], "audio": "n3-verb-audio/v064.mp3", "saudio": "n3-verb-sent-audio/s064.mp3", "easy": "正しいことと べつのことをしてしまうこと", "easyDist": ["ひとつもミスなく 完璧にできること", "テストで 満点をとること"], "scene": "💬 まいにちの会話", "level": 2, "hint": "うっかりミスをして、正しい答えや道と別のほうを選ぶことです。", "tip": "「ち」はにごらず、「が」だけにごる「まちがえる」です。道や名前をうっかりミスしたときに使います。"}, {"id": 65, "part": 3, "s": "来月で今の会社を【辞める】つもりだ。", "k": "辞める", "r": "やめる", "e": "to quit", "d": ["よめる", "じめる"], "audio": "n3-verb-audio/v065.mp3", "saudio": "n3-verb-sent-audio/s065.mp3", "easy": "仕事や学校を そこで終わりにして はなれること", "easyDist": ["新しい会社に 入って働きはじめること", "いまの仕事を ずっと続けること"], "scene": "💼 仕事・学校", "level": 3, "hint": "今まで続けていた会社やアルバイトなどを終了して離れることです。", "tip": "「よめる」ではなく「やめる」です。仕事や学校などを離れるときは「辞める」の漢字を使います。"}, {"id": 66, "part": 3, "s": "よく休んで風邪を【治す】。", "k": "治す", "r": "なおす", "e": "to cure", "d": ["なおず", "じおす"], "audio": "n3-verb-audio/v066.mp3", "saudio": "n3-verb-sent-audio/s066.mp3", "easy": "病気やけがを 元気な状態にもどすこと", "easyDist": ["病気やけがが もっとひどくなること", "こわれた時計を 修理すること"], "scene": "🏥 健康・からだ", "level": 2, "hint": "薬を飲んだりゆっくり休んだりして、病気やけがをよくすることです。", "tip": "「直す」と同じ「なおす」と読みますが、病気やけがのときはさんずいの「治す」を使います。"}, {"id": 67, "part": 3, "s": "今日は疲れたので早く【寝る】。", "k": "寝る", "r": "ねる", "e": "to sleep", "d": ["ぬる", "なる"], "audio": "n3-verb-audio/v067.mp3", "saudio": "n3-verb-sent-audio/s067.mp3", "easy": "ふとんに入って 目をとじて休むこと", "easyDist": ["朝早くおきて 顔を洗うこと", "外へ出て 元気に走ること"], "scene": "🏠 くらし・家事", "level": 1, "hint": "夜にベッドやふとんに入って、ぐっすり休むことです。", "tip": "「ねる」と読みます。ぐっすり眠ることだけでなく、ベッドに横になるときにも使います。"}, {"id": 68, "part": 3, "s": "テーブルの上に料理を【並べる】。", "k": "並べる", "r": "ならべる", "e": "to line up", "d": ["なられる", "ならへる"], "audio": "n3-verb-audio/v068.mp3", "saudio": "n3-verb-sent-audio/s068.mp3", "easy": "ものを きちんと列にして 置くこと", "easyDist": ["ものを ばらばらに ちらかすこと", "テーブルの上を ぜんぶ片づけること"], "scene": "🏠 くらし・家事", "level": 2, "hint": "食器や本、靴などをきれいにそろえて列に置く動きです。", "tip": "「べ」に点々がつく「ならべる」です。お皿をテーブルに出すときや、本をそろえるときに使います。"}, {"id": 69, "part": 3, "s": "朝のきれいな空気を深く【吸う】。", "k": "吸う", "r": "すう", "e": "to breathe / smoke", "d": ["ずう", "そう"], "audio": "n3-verb-audio/v069.mp3", "saudio": "n3-verb-sent-audio/s069.mp3", "easy": "空気や飲み物を 口や鼻から取りこむこと", "easyDist": ["息をふーっと 外へはきだすこと", "大きな声で 遠くへさけぶこと"], "scene": "🏥 健康・からだ", "level": 2, "hint": "鼻や口から空気を取り込んだり、ストローで飲んだりする動きです。", "tip": "にごらず「すう」と読みます。深呼吸で空気を入れるときや、掃除機がごみを集めるときにも使います。"}, {"id": 70, "part": 3, "s": "一日中歩いて足が【疲れる】。", "k": "疲れる", "r": "つかれる", "e": "to get tired", "d": ["つがれる", "づかれる"], "audio": "n3-verb-audio/v070.mp3", "saudio": "n3-verb-sent-audio/s070.mp3", "easy": "動きすぎて からだや心が だるくなること", "easyDist": ["ぐっすり休んで 元気いっぱいになること", "おなかがいっぱいで うれしくなること"], "scene": "💬 まいにちの会話", "level": 1, "hint": "たくさん働いたり歩いたりして、「休みたいな」と思う状態です。", "tip": "どこもにごらない「つかれる」です。会話では「疲れた！」と過去の形でよく使います。"}, {"id": 71, "part": 3, "s": "海のほうから涼しい風が【吹く】。", "k": "吹く", "r": "ふく", "e": "to blow", "d": ["ぶく", "ふぐ"], "audio": "n3-verb-audio/v071.mp3", "saudio": "n3-verb-sent-audio/s071.mp3", "easy": "風がうごいたり 口から息をだすこと", "easyDist": ["風がぴたりと とまって静かになること", "息をぐっと 口から吸いこむこと"], "scene": "🌤️ 天気・自然", "level": 2, "hint": "風がビューッと動いたり、笛やろうそくに息をかけたりすることです。", "tip": "最初も最後もにごらない「ふく」です。風が動くときだけでなく、笛を鳴らすときにも使います。"}, {"id": 72, "part": 3, "s": "最後まであきらめずに【戦う】。", "k": "戦う", "r": "たたかう", "e": "to fight", "d": ["ただかう", "たたがう"], "audio": "n3-verb-audio/v072.mp3", "saudio": "n3-verb-sent-audio/s072.mp3", "easy": "相手や むずかしいことと しょうぶすること", "easyDist": ["すぐに負けて 逃げてしまうこと", "みんなと仲よく お茶を飲むこと"], "scene": "📰 ニュース・読み物", "level": 3, "hint": "スポーツの試合や病気などに、負けまいと立ち向かうことです。", "tip": "どこもにごらない「たたかう」です。スポーツの試合や、病気・眠気と向き合うときにも使います。"}, {"id": 73, "part": 3, "s": "季節が秋から冬へ【変わる】。", "k": "変わる", "r": "かわる", "e": "to change (intransitive)", "d": ["がわる", "へわる"], "audio": "n3-verb-audio/v073.mp3", "saudio": "n3-verb-sent-audio/s073.mp3", "easy": "まえと べつの様子になること", "easyDist": ["まえと ずっと同じままでいること", "なにも起きず とまったままでいること"], "scene": "🌤️ 天気・自然", "level": 1, "hint": "季節や天気、信号の色などが、自然と別のものになる様子です。", "tip": "にごらず「かわる」と読みます。天気や信号などが自然にちがう様子になるときに使います。"}, {"id": 74, "part": 3, "s": "気分転換に髪型を【変える】。", "k": "変える", "r": "かえる", "e": "to change (transitive)", "d": ["がえる", "かいる"], "audio": "n3-verb-audio/v074.mp3", "saudio": "n3-verb-sent-audio/s074.mp3", "easy": "じぶんで まえと別のものにすること", "easyDist": ["まえのやり方を ずっと守ること", "なにも手をつけず そのままにすること"], "scene": "💬 まいにちの会話", "level": 1, "hint": "自分の考えで、予定や髪型などを別のものにする動きです。", "tip": "「かいる」ではなく「かえる」です。予定や場所を自分の手で別のものにするときに使います。"}, {"id": 75, "part": 3, "s": "お気に入りのコップが少し【欠ける】。", "k": "欠ける", "r": "かける", "e": "to be chipped / lack", "d": ["がける", "かげる"], "audio": "n3-verb-audio/v075.mp3", "saudio": "n3-verb-sent-audio/s075.mp3", "easy": "すこしこわれて 足りなくなること", "easyDist": ["ぜんぶそろって まんたんになること", "あたらしく きれいに直ること"], "scene": "🏠 くらし・家事", "level": 3, "hint": "お皿の端が少しこわれたり、必要なものが足りなかったりする様子です。", "tip": "最初も真ん中もにごらない「かける」です。お皿の端や月の一部が足りなくなるイメージです。"}, {"id": 76, "part": 4, "s": "困ったときは助けを【求める】。", "k": "求める", "r": "もとめる", "e": "to seek / request", "d": ["もどめる", "まとめる"], "audio": "n3-verb-audio/v076.mp3", "saudio": "n3-verb-sent-audio/s076.mp3", "easy": "ほしいものや 助けを さがして願うこと", "easyDist": ["もらった助けを ことわって返すこと", "いらないものを ぜんぶ捨てること"], "scene": "📰 ニュース・読み物", "level": 4, "hint": "必要な助けや意見などを「ほしい」と探したりお願いすることです。", "tip": "「と」はにごらず「もとめる」です。「さがす」「お願いする」より少しかしこまった言い方です。"}, {"id": 77, "part": 4, "s": "友達に誕生日のプレゼントを【渡す】。", "k": "渡す", "r": "わたす", "e": "to hand over", "d": ["わだす", "わたず"], "audio": "n3-verb-audio/v077.mp3", "saudio": "n3-verb-sent-audio/s077.mp3", "easy": "持っているものを 相手の手に とどけること", "easyDist": ["相手から プレゼントを受けとること", "プレゼントを かばんにかくすこと"], "scene": "💬 まいにちの会話", "level": 1, "hint": "自分の手から相手の手へ、物や書類を「どうぞ」と移す動きです。", "tip": "「た」も「す」もにごらない「わたす」です。手から手へ物をうつすときに毎日よく使います。"}, {"id": 78, "part": 4, "s": "ネットで日本語の試験に【申し込む】。", "k": "申し込む", "r": "もうしこむ", "e": "to apply", "d": ["もしこむ", "もうじこむ"], "audio": "n3-verb-audio/v078.mp3", "saudio": "n3-verb-sent-audio/s078.mp3", "easy": "参加したい・使いたいと れんらくすること", "easyDist": ["参加するのを やめてキャンセルすること", "試験の結果を あとで忘れること"], "scene": "💼 仕事・学校", "level": 3, "hint": "イベントやテスト、サービスに参加したいと手続きすることです。", "tip": "「も」のあとに「う」が入り、「し」はにごらない「もうしこむ」です。試験や旅行の予約に使います。"}, {"id": 79, "part": 4, "s": "大切な仕事を喜んで【引き受ける】。", "k": "引き受ける", "r": "ひきうける", "e": "to undertake", "d": ["ひきうげる", "びきうける"], "audio": "n3-verb-audio/v079.mp3", "saudio": "n3-verb-sent-audio/s079.mp3", "easy": "たのまれたことを 「いいですよ」と 受け持つこと", "easyDist": ["たのまれたことを 「できません」と ことわること", "じぶんの仕事を ほかの人におしつけること"], "scene": "💼 仕事・学校", "level": 3, "hint": "人から頼まれた仕事や役目を「私がやります」と返事することです。", "tip": "どこもにごらない「ひきうける」です。仕事や相談を責任をもって「いいですよ」と受ける言葉です。"}, {"id": 80, "part": 4, "s": "この曲を聴くと夏休みを【思い出す】。", "k": "思い出す", "r": "おもいだす", "e": "to remember", "d": ["おもいたす", "おもいだず"], "audio": "n3-verb-audio/v080.mp3", "saudio": "n3-verb-sent-audio/s080.mp3", "easy": "忘れていたことが 頭にうかぶこと", "easyDist": ["いま聞いたことを すぐに忘れること", "これからの未来を 予想すること"], "scene": "💬 まいにちの会話", "level": 2, "hint": "しばらく忘れていた昔のエピソードや名前が、頭に浮かぶことです。", "tip": "「だ」だけにごる「おもいだす」です。記憶の引き出しからパッと出てくるイメージです。"}, {"id": 81, "part": 4, "s": "温かいお茶を飲むと心が【落ち着く】。", "k": "落ち着く", "r": "おちつく", "e": "to calm down", "d": ["おじつく", "おちづく"], "audio": "n3-verb-audio/v081.mp3", "saudio": "n3-verb-sent-audio/s081.mp3", "easy": "あわてた気持ちが 静かで安心すること", "easyDist": ["ドキドキして とてもあわてること", "おこって 大きな声をだすこと"], "scene": "💛 気持ち・こころ", "level": 2, "hint": "ドキドキやあわてる気持ちがすっと静かになって、安心することです。", "tip": "「ち」も「つ」もにごらない「おちつく」です。緊張がとけるときや、静かなお店の雰囲気にも使います。"}, {"id": 82, "part": 4, "s": "覚えるまで何度も練習を【繰り返す】。", "k": "繰り返す", "r": "くりかえす", "e": "to repeat", "d": ["ぐりかえす", "くりがえす"], "audio": "n3-verb-audio/v082.mp3", "saudio": "n3-verb-sent-audio/s082.mp3", "easy": "同じことを 何回も やること", "easyDist": ["一度だけやって すぐやめること", "毎回ぜんぜん違うことを すること"], "scene": "💼 仕事・学校", "level": 3, "hint": "同じ言葉や練習を、一度だけでなく何回も続けて行うことです。", "tip": "「く」も「か」もにごらない「くりかえす」です。同じことを何度も行うときに使います。"}, {"id": 83, "part": 4, "s": "名前を呼ばれて席から【立ち上がる】。", "k": "立ち上がる", "r": "たちあがる", "e": "to stand up", "d": ["たちあかる", "だちあがる"], "audio": "n3-verb-audio/v083.mp3", "saudio": "n3-verb-sent-audio/s083.mp3", "easy": "すわっていた姿勢から すっと立つこと", "easyDist": ["いすに深く すわって休むこと", "床に横になって 寝てしまうこと"], "scene": "💬 まいにちの会話", "level": 2, "hint": "いすや床にすわっていたところから、体をまっすぐ起こす動きです。", "tip": "「た」はにごらず、「が」だけにごる「たちあがる」です。すわっていた姿勢から立つときに使います。"}, {"id": 84, "part": 4, "s": "みんなで力を合わせて壁を【乗り越える】。", "k": "乗り越える", "r": "のりこえる", "e": "to overcome", "d": ["のりごえる", "のりかえる"], "audio": "n3-verb-audio/v084.mp3", "saudio": "n3-verb-sent-audio/s084.mp3", "easy": "むずかしいことや じゃまなものを こえて進むこと", "easyDist": ["むずかしいことを見て 引きかえすこと", "電車をおりて 別の電車に乗ること"], "scene": "💛 気持ち・こころ", "level": 3, "hint": "たいへんな壁やピンチを、がんばって突破して前に進むことです。", "tip": "「こ」はにごらず「のりこえる」です。電車を「乗り換える（のりかえる）」と間違えないよう注意です。"}, {"id": 85, "part": 4, "s": "急いで走れば次の電車に【間に合う】。", "k": "間に合う", "r": "まにあう", "e": "to be in time", "d": ["まにおう", "かにあう"], "audio": "n3-verb-audio/v085.mp3", "saudio": "n3-verb-sent-audio/s085.mp3", "easy": "決まった時間より まえに ちゃんと着くこと", "easyDist": ["約束の時間より おそくなってしまうこと", "時計を見ないで のんびりすること"], "scene": "🚉 外出・旅行", "level": 2, "hint": "電車の発車や約束の時刻に遅れず、ちゃんと着くことです。", "tip": "「間」を「ま」と読んで「まにあう」です。時間に遅れないで済むとき、とてもよく使います。"}, {"id": 86, "part": 4, "s": "この辞書は日本語の勉強に【役に立つ】。", "k": "役に立つ", "r": "やくにたつ", "e": "to be useful", "d": ["やくにだつ", "やぐにたつ"], "audio": "n3-verb-audio/v086.mp3", "saudio": "n3-verb-sent-audio/s086.mp3", "easy": "だれかの助けになって べんりなこと", "easyDist": ["ぜんぜん使えなくて こまること", "おもくて 持ち運べないこと"], "scene": "💼 仕事・学校", "level": 2, "hint": "「これがあってよかった、便利だな」と助けになることです。", "tip": "どこもにごらない「やくにたつ」です。道具やアドバイスが便利なときに使います。"}, {"id": 87, "part": 4, "s": "駅に着いて忘れ物に【気がつく】。", "k": "気がつく", "r": "きがつく", "e": "to notice", "d": ["きかつく", "きがづく"], "audio": "n3-verb-audio/v087.mp3", "saudio": "n3-verb-sent-audio/s087.mp3", "easy": "まえは知らなかったことに 「あっ」とわかること", "easyDist": ["目の前にあるのに まったく見えないこと", "たいせつな約束を ずっと忘れていること"], "scene": "💬 まいにちの会話", "level": 2, "hint": "見えなかったことや忘れていたことに、「あっ！」とわかることです。", "tip": "「が」だけにごり、「つ」はにごらない「きがつく」です。忘れ物や変化に「あっ」と思う瞬間です。"}, {"id": 88, "part": 4, "s": "玄関で宅配便の荷物を【受け取る】。", "k": "受け取る", "r": "うけとる", "e": "to receive", "d": ["うげとる", "うけどる"], "audio": "n3-verb-audio/v088.mp3", "saudio": "n3-verb-sent-audio/s088.mp3", "easy": "相手から わたされた物を もらうこと", "easyDist": ["相手に 自分の荷物を送ること", "届いた荷物を そのまま返すこと"], "scene": "🏠 くらし・家事", "level": 2, "hint": "届いた荷物やメール、給料などを「ありがとう」ともらうことです。", "tip": "「け」も「と」もにごらない「うけとる」です。宅配便や手紙、お金をもらうときに使います。"}, {"id": 89, "part": 4, "s": "説明書を見ながら本棚を【組み立てる】。", "k": "組み立てる", "r": "くみたてる", "e": "to assemble", "d": ["ぐみたてる", "くみだてる"], "audio": "n3-verb-audio/v089.mp3", "saudio": "n3-verb-sent-audio/s089.mp3", "easy": "ばらばらの部品を あわせて 作ること", "easyDist": ["できあがった家具を ばらばらにすること", "お店で 完成した家具を見ること"], "scene": "🏠 くらし・家事", "level": 3, "hint": "家具のパーツやおもちゃのブロックを合わせて形にすることです。", "tip": "「く」も「た」もにごらない「くみたてる」です。家具や模型のパーツを合わせて作るときに使います。"}, {"id": 90, "part": 4, "s": "その青い帽子はとてもよく【似合う】。", "k": "似合う", "r": "にあう", "e": "to suit / match", "d": ["におう", "じあう"], "audio": "n3-verb-audio/v090.mp3", "saudio": "n3-verb-sent-audio/s090.mp3", "easy": "服や髪型が その人に よく合っていること", "easyDist": ["サイズがぜんぜん合わなくて 変なこと", "いいにおいが 部屋に広がること"], "scene": "💬 まいにちの会話", "level": 1, "hint": "服や髪型、めがねなどが、その人にぴったりで素敵なことです。", "tip": "「におう」ではなく「にあう」です。相手の服や髪型をほめるときにぜひ使ってみましょう。"}, {"id": 91, "part": 4, "s": "約束を破ると先生は【怒る】。", "k": "怒る", "r": "おこる", "e": "to get angry", "d": ["おごる", "おかる"], "audio": "n3-verb-audio/v091.mp3", "saudio": "n3-verb-sent-audio/s091.mp3", "easy": "いやなことがあって カッとなること", "easyDist": ["うれしいことがあって にこにこすること", "びっくりして 声をだすこと"], "scene": "💛 気持ち・こころ", "level": 1, "hint": "ルールを破られたりひどいことをされたりして、プンプンする気持ちです。", "tip": "「こ」はにごらず「おこる」です。「おごる（食事代を出す）」と間違えないようにしましょう。"}, {"id": 92, "part": 4, "s": "プレゼントをあげると妹が【喜ぶ】。", "k": "喜ぶ", "r": "よろこぶ", "e": "to rejoice", "d": ["よろごぶ", "よろこむ"], "audio": "n3-verb-audio/v092.mp3", "saudio": "n3-verb-sent-audio/s092.mp3", "easy": "とてもうれしくて にこにこすること", "easyDist": ["かなしくなって 元気がなくなること", "つまらなくて あくびをすること"], "scene": "💛 気持ち・こころ", "level": 2, "hint": "いいことがあって、心がはずんだり笑顔になったりすることです。", "tip": "「こ」はにごらず、最後が「ぶ」の「よろこぶ」です。うれしい気持ちを体や顔で表す言葉です。"}, {"id": 93, "part": 4, "s": "大切な友達との別れを【悲しむ】。", "k": "悲しむ", "r": "かなしむ", "e": "to feel sad", "d": ["がなしむ", "かなじむ"], "audio": "n3-verb-audio/v093.mp3", "saudio": "n3-verb-sent-audio/s093.mp3", "easy": "つらいことがあって 心が沈むこと", "easyDist": ["楽しいことがあって 大笑いすること", "やる気いっぱいで がんばること"], "scene": "💛 気持ち・こころ", "level": 3, "hint": "別れや残念な出来事があって、心がしゅんとつらくなることです。", "tip": "どこもにごらない「かなしむ」です。「悲しい」という気持ちを動詞として表すときに使います。"}, {"id": 94, "part": 4, "s": "週末はゆっくり映画を【楽しむ】。", "k": "楽しむ", "r": "たのしむ", "e": "to enjoy", "d": ["だのしむ", "たのじむ"], "audio": "n3-verb-audio/v094.mp3", "saudio": "n3-verb-sent-audio/s094.mp3", "easy": "ワクワクして いい時間をすごすこと", "easyDist": ["いやな仕事で ぐったりすること", "こわい夢を見て おきること"], "scene": "💬 まいにちの会話", "level": 1, "hint": "旅行や趣味、おいしい食事などをワクワクしながら味わうことです。", "tip": "どこもにごらない「たのしむ」です。「旅行を楽しむ」「会話を楽しむ」のように「を」で使います。"}, {"id": 95, "part": 4, "s": "毎年春に花粉症で【苦しむ】人が多い。", "k": "苦しむ", "r": "くるしむ", "e": "to suffer", "d": ["ぐるしむ", "くるじむ"], "audio": "n3-verb-audio/v095.mp3", "saudio": "n3-verb-sent-audio/s095.mp3", "easy": "いたみや悩みで とてもつらい思いをすること", "easyDist": ["毎日すこしも悩まず 気楽にすごすこと", "おいしいものを食べて 幸せになること"], "scene": "🏥 健康・からだ", "level": 3, "hint": "病気の痛みや大きな悩みで、とてもつらい状態が続くことです。", "tip": "どこもにごらない「くるしむ」です。体の痛みだけでなく、心の悩みがつらいときにも使います。"}, {"id": 96, "part": 4, "s": "突然のニュースを聞いて【驚く】。", "k": "驚く", "r": "おどろく", "e": "to be surprised", "d": ["おとろく", "おどろぐ"], "audio": "n3-verb-audio/v096.mp3", "saudio": "n3-verb-sent-audio/s096.mp3", "easy": "思いがけないことに びっくりすること", "easyDist": ["まえから知っていて なんとも思わないこと", "ねむくなって 目をとじること"], "scene": "💛 気持ち・こころ", "level": 2, "hint": "予想していなかったことが起きて、「わっ！」とびっくりすることです。", "tip": "「ど」だけにごり、「く」はにごらない「おどろく」です。「びっくりする」の少し丁寧な言い方です。"}, {"id": 97, "part": 4, "s": "ベランダで小さな花を【育てる】。", "k": "育てる", "r": "そだてる", "e": "to raise / rear", "d": ["そたてる", "ぞだてる"], "audio": "n3-verb-audio/v097.mp3", "saudio": "n3-verb-sent-audio/s097.mp3", "easy": "子どもや植物を 大切に大きくすること", "easyDist": ["花をつんで すぐに枯らしてしまうこと", "できた野菜を お店で売ること"], "scene": "🏠 くらし・家事", "level": 2, "hint": "世話をしたり水をあげたりして、子どもや花を大きくすることです。", "tip": "「そ」はにごらず、「だ」だけにごる「そだてる」です。子ども・ペット・植物・後輩にも使えます。"}, {"id": 98, "part": 4, "s": "台風の強い風で木が【倒れる】。", "k": "倒れる", "r": "たおれる", "e": "to fall down", "d": ["だおれる", "とうれる"], "audio": "n3-verb-audio/v098.mp3", "saudio": "n3-verb-sent-audio/s098.mp3", "easy": "立っていたものが バタンと 横になること", "easyDist": ["横になっていたものが すっと起きること", "まっすぐ 元気に立ちつづけること"], "scene": "🌤️ 天気・自然", "level": 2, "hint": "立っていた木や人、自転車などが、パタンと横に落ちてしまうことです。", "tip": "最初はにごらず「たおれる」です。木や建物だけでなく、人が体調を崩してバタンとなるときにも使います。"}, {"id": 99, "part": 4, "s": "猫がソファの後ろに【隠れる】。", "k": "隠れる", "r": "かくれる", "e": "to hide", "d": ["がくれる", "かぐれる"], "audio": "n3-verb-audio/v099.mp3", "saudio": "n3-verb-sent-audio/s099.mp3", "easy": "ほかの人から 見えないところへ 入ること", "easyDist": ["みんなの前の 真ん中に出てくること", "大きな声で 自分の居場所を呼ぶこと"], "scene": "💬 まいにちの会話", "level": 2, "hint": "だれにも見つからないように、物の後ろなどへそっと入ることです。", "tip": "「か」も「く」もにごらない「かくれる」です。かくれんぼや、雲の後ろに太陽が入るときにも使います。"}, {"id": 100, "part": 4, "s": "雨が強くなり店の中へ【逃げる】。", "k": "逃げる", "r": "にげる", "e": "to escape", "d": ["にける", "ねげる"], "audio": "n3-verb-audio/v100.mp3", "saudio": "n3-verb-sent-audio/s100.mp3", "easy": "あぶないことや いやなことから はなれること", "easyDist": ["あぶない場所へ 自分から近づくこと", "その場にずっと 立ちどまること"], "scene": "💬 まいにちの会話", "level": 2, "hint": "危険なことや怖いものから、急いで遠くへ走り去ることです。", "tip": "「げ」に点々がつく「にげる」です。危険から離れるときや、ペットが外へ出てしまったときにも使います。"}];
 
-    <!-- MODE 5: ALL LIST / QUICK REVIEW -->
-    <div class="panel" id="panel-list">
-        <div class="list-controls">
-            <span style="font-weight:700; font-size:0.9rem; color:var(--dark);" id="listTitle">📋 Word List</span>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="tool-pill" id="btnHideRead" onclick="toggleHideReadings()">🙈 Hide Readings (Self-Check)</button>
-                <button type="button" class="tool-pill" id="btnFilterWeak" onclick="toggleListWeakOnly()">🔴 Weak Only</button>
-            </div>
-        </div>
-        <div class="list-grid" id="listGrid"></div>
-    </div>
-</div>
+    function loadProgress() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        return (raw && typeof raw === 'object') ? raw : {};
+      } catch (e) { return {}; }
+    }
+    function saveProgress(map) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch (e) {}
+    }
+    function touchStreak() {
+      try {
+        const d = new Date();
+        const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const raw = JSON.parse(localStorage.getItem(STREAK_KEY) || '{}');
+        if (raw.lastDate === today) return;
+        const y = new Date(); y.setDate(y.getDate() - 1);
+        const yStr = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`;
+        const nextCount = (raw.lastDate === yStr) ? ((Number(raw.count) || 0) + 1) : 1;
+        localStorage.setItem(STREAK_KEY, JSON.stringify({ count: nextCount, lastDate: today }));
+      } catch (e) {}
+    }
 
-<!-- OHAYO_NEXT_CTA -->
-<section class="ohayo-cta-wrap" aria-label="Next materials and trial lesson">
-  <div class="ohayo-cta-next">
-    <p class="ohayo-cta-kicker">▶ Keep Going! Recommended Next</p>
-    <div class="ohayo-cta-grid">
-      <a class="ohayo-cta-link" href="N3noun1-1.html"><div><span class="ohayo-cta-tag">NEXT QUIZ</span><span class="ohayo-cta-name">N3 Kanji 100 (Nouns)</span></div><span class="ohayo-cta-arrow">→</span></a>
-      <a class="ohayo-cta-link" href="Kanji3-1.html"><div><span class="ohayo-cta-tag">PRACTICE</span><span class="ohayo-cta-name">N3 Kanji 3-1</span></div><span class="ohayo-cta-arrow">→</span></a>
-    </div>
-  </div>
-  <div class="ohayo-cta-lesson">
-    <div>
-      <p class="ohayo-cta-lesson-eyebrow">🗣️ SPEAK IT IN REAL CONVERSATION</p>
-      <h3>Want to use what you just practiced with a native teacher?</h3>
-      <p>Try a relaxed 30-min Trial Lesson with Shinya (¥1,500 / ≈ $10). English OK — zero pressure!</p>
-    </div>
-    <a class="ohayo-cta-btn" href="https://ohayocenter.com/#lessons">🍫 Book Trial Lesson →</a>
-  </div>
-</section>
+    let progress = loadProgress();
+    let mode = 'twostep';
+    let activePart = 1; // 1..4 | 'all' | 'review'
+    let queue = [];
+    let qIdx = 0;
+    let subStep = 'read';
+    let curWord = null;
+    let stepAAnsweredOk = true;
+    let autoAudio = true;
+    // N3 gentle default: English assist ON by default (1 tap to switch to Japanese-only!)
+    let showEn = true;
+    let curAudio = null;
 
-<div class="support-section">
-    <p>If you find these materials helpful, please consider supporting us!</p>
-    <a class="bmc-custom-btn" href="https://www.buymeacoffee.com/ohayocenter" target="_blank">
-        ☕️ <span style="margin-left: 8px;">SUPPORT OHAYO CENTER</span>
-    </a>
-    <br>
-    <button type="button" class="reset-link" onclick="resetProgress()">Reset All Progress</button>
-</div>
-
-<script>
-const WORDS = [{"id":1,"part":1,"k":"止まる","r":"とまる","e":"to stop","d":["どまる","やまる"],"audio":"n3-verb-audio/v001.mp3"},{"id":2,"part":1,"k":"過ぎる","r":"すぎる","e":"to pass","d":["すきる","つぎる"],"audio":"n3-verb-audio/v002.mp3"},{"id":3,"part":1,"k":"確かめる","r":"たしかめる","e":"to confirm","d":["たじかめる","たちかめる"],"audio":"n3-verb-audio/v003.mp3"},{"id":4,"part":1,"k":"認める","r":"みとめる","e":"to admit / recognize","d":["みどめる","めとめる"],"audio":"n3-verb-audio/v004.mp3"},{"id":5,"part":1,"k":"信じる","r":"しんじる","e":"to believe","d":["しんちる","じんじる"],"audio":"n3-verb-audio/v005.mp3"},{"id":6,"part":1,"k":"飛ぶ","r":"とぶ","e":"to fly","d":["どぶ","のぶ"],"audio":"n3-verb-audio/v006.mp3"},{"id":7,"part":1,"k":"捨てる","r":"すてる","e":"to throw away","d":["すでる","さてる"],"audio":"n3-verb-audio/v007.mp3"},{"id":8,"part":1,"k":"備える","r":"そなえる","e":"to prepare / equip","d":["ぞなえる","そなれる"],"audio":"n3-verb-audio/v008.mp3"},{"id":9,"part":1,"k":"閉まる","r":"しまる","e":"to close (intransitive)","d":["じまる","ちまる"],"audio":"n3-verb-audio/v009.mp3"},{"id":10,"part":1,"k":"閉める","r":"しめる","e":"to close (transitive)","d":["じめる","ちめる"],"audio":"n3-verb-audio/v010.mp3"},{"id":11,"part":1,"k":"当たる","r":"あたる","e":"to hit / win","d":["あだる","おたる"],"audio":"n3-verb-audio/v011.mp3"},{"id":12,"part":1,"k":"遊ぶ","r":"あそぶ","e":"to play","d":["あぞぶ","あさぶ"],"audio":"n3-verb-audio/v012.mp3"},{"id":13,"part":1,"k":"差し出す","r":"さしだす","e":"to submit / present","d":["さじだす","さしたす"],"audio":"n3-verb-audio/v013.mp3"},{"id":14,"part":1,"k":"折れる","r":"おれる","e":"to break / be folded","d":["これる","よれる"],"audio":"n3-verb-audio/v014.mp3"},{"id":15,"part":1,"k":"折る","r":"おる","e":"to fold / break","d":["こる","よる"],"audio":"n3-verb-audio/v015.mp3"},{"id":16,"part":1,"k":"消える","r":"きえる","e":"to disappear","d":["ぎえる","けえる"],"audio":"n3-verb-audio/v016.mp3"},{"id":17,"part":1,"k":"消す","r":"けす","e":"to erase / turn off","d":["げす","きす"],"audio":"n3-verb-audio/v017.mp3"},{"id":18,"part":1,"k":"防ぐ","r":"ふせぐ","e":"to prevent","d":["ふせく","ぶせぐ"],"audio":"n3-verb-audio/v018.mp3"},{"id":19,"part":1,"k":"救う","r":"すくう","e":"to save / rescue","d":["ずくう","すかう"],"audio":"n3-verb-audio/v019.mp3"},{"id":20,"part":1,"k":"困る","r":"こまる","e":"to be in trouble","d":["ごまる","くまる"],"audio":"n3-verb-audio/v020.mp3"},{"id":21,"part":1,"k":"伝える","r":"つたえる","e":"to convey","d":["つだえる","たたえる"],"audio":"n3-verb-audio/v021.mp3"},{"id":22,"part":1,"k":"冷やす","r":"ひやす","e":"to cool / chill","d":["びやす","さやす"],"audio":"n3-verb-audio/v022.mp3"},{"id":23,"part":1,"k":"冷める","r":"さめる","e":"to cool down","d":["ざめる","ひめる"],"audio":"n3-verb-audio/v023.mp3"},{"id":24,"part":1,"k":"凍る","r":"こおる","e":"to freeze","d":["こる","ごおる"],"audio":"n3-verb-audio/v024.mp3"},{"id":25,"part":1,"k":"召し上がる","r":"めしあがる","e":"to eat / drink (respectful)","d":["めじあがる","めしあかる"],"audio":"n3-verb-audio/v025.mp3"},{"id":26,"part":2,"k":"限る","r":"かぎる","e":"to limit","d":["がぎる","かきる"],"audio":"n3-verb-audio/v026.mp3"},{"id":27,"part":2,"k":"造る","r":"つくる","e":"to make / produce","d":["づくる","つぐる"],"audio":"n3-verb-audio/v027.mp3"},{"id":28,"part":2,"k":"減る","r":"へる","e":"to decrease","d":["べる","げる"],"audio":"n3-verb-audio/v028.mp3"},{"id":29,"part":2,"k":"減らす","r":"へらす","e":"to reduce","d":["へらず","べらす"],"audio":"n3-verb-audio/v029.mp3"},{"id":30,"part":2,"k":"増える","r":"ふえる","e":"to increase","d":["ぶえる","ぞえる"],"audio":"n3-verb-audio/v030.mp3"},{"id":31,"part":2,"k":"増やす","r":"ふやす","e":"to increase / add","d":["ぶやす","ぞやす"],"audio":"n3-verb-audio/v031.mp3"},{"id":32,"part":2,"k":"返す","r":"かえす","e":"to return","d":["がえす","かいす"],"audio":"n3-verb-audio/v032.mp3"},{"id":33,"part":2,"k":"混ぜる","r":"まぜる","e":"to mix","d":["ませる","もぜる"],"audio":"n3-verb-audio/v033.mp3"},{"id":34,"part":2,"k":"焼く","r":"やく","e":"to bake / grill","d":["やぐ","しゃく"],"audio":"n3-verb-audio/v034.mp3"},{"id":35,"part":2,"k":"焼ける","r":"やける","e":"to burn / be roasted","d":["やげる","しゃける"],"audio":"n3-verb-audio/v035.mp3"},{"id":36,"part":2,"k":"直す","r":"なおす","e":"to fix / repair","d":["なおず","なうす"],"audio":"n3-verb-audio/v036.mp3"},{"id":37,"part":2,"k":"戻る","r":"もどる","e":"to return / go back","d":["もとる","まどる"],"audio":"n3-verb-audio/v037.mp3"},{"id":38,"part":2,"k":"戻す","r":"もどす","e":"to put back","d":["もとす","まどす"],"audio":"n3-verb-audio/v038.mp3"},{"id":39,"part":2,"k":"続ける","r":"つづける","e":"to continue","d":["つつける","つづげる"],"audio":"n3-verb-audio/v039.mp3"},{"id":40,"part":2,"k":"示す","r":"しめす","e":"to show / indicate","d":["じめす","します"],"audio":"n3-verb-audio/v040.mp3"},{"id":41,"part":2,"k":"指す","r":"さす","e":"to point","d":["さず","ざす"],"audio":"n3-verb-audio/v041.mp3"},{"id":42,"part":2,"k":"登る","r":"のぼる","e":"to climb","d":["のほる","とぼる"],"audio":"n3-verb-audio/v042.mp3"},{"id":43,"part":2,"k":"払う","r":"はらう","e":"to pay","d":["ばらう","はろう"],"audio":"n3-verb-audio/v043.mp3"},{"id":44,"part":2,"k":"割れる","r":"われる","e":"to break / smash","d":["わられる","かれる"],"audio":"n3-verb-audio/v044.mp3"},{"id":45,"part":2,"k":"割る","r":"わる","e":"to divide / break","d":["かる","はる"],"audio":"n3-verb-audio/v045.mp3"},{"id":46,"part":2,"k":"振り込む","r":"ふりこむ","e":"to transfer money","d":["ぶりこむ","ふりごむ"],"audio":"n3-verb-audio/v046.mp3"},{"id":47,"part":2,"k":"残る","r":"のこる","e":"to remain","d":["のごる","なこる"],"audio":"n3-verb-audio/v047.mp3"},{"id":48,"part":2,"k":"連れる","r":"つれる","e":"to take along","d":["づれる","くれる"],"audio":"n3-verb-audio/v048.mp3"},{"id":49,"part":2,"k":"配る","r":"くばる","e":"to distribute","d":["ぐばる","くはる"],"audio":"n3-verb-audio/v049.mp3"},{"id":50,"part":2,"k":"届く","r":"とどく","e":"to reach / arrive","d":["ととく","とどぐ"],"audio":"n3-verb-audio/v050.mp3"},{"id":51,"part":3,"k":"届ける","r":"とどける","e":"to deliver","d":["ととける","とどげる"],"audio":"n3-verb-audio/v051.mp3"},{"id":52,"part":3,"k":"望む","r":"のぞむ","e":"to desire / hope","d":["のそむ","もぞむ"],"audio":"n3-verb-audio/v052.mp3"},{"id":53,"part":3,"k":"預ける","r":"あずける","e":"to entrust","d":["あすける","あずげる"],"audio":"n3-verb-audio/v053.mp3"},{"id":54,"part":3,"k":"取る","r":"とる","e":"to take","d":["どる","たる"],"audio":"n3-verb-audio/v054.mp3"},{"id":55,"part":3,"k":"通う","r":"かよう","e":"to commute","d":["がよう","かゆう"],"audio":"n3-verb-audio/v055.mp3"},{"id":56,"part":3,"k":"伺う","r":"うかがう","e":"to ask / visit (humble)","d":["うかかう","うかごう"],"audio":"n3-verb-audio/v056.mp3"},{"id":57,"part":3,"k":"遅れる","r":"おくれる","e":"to be late","d":["おぐれる","おそれる"],"audio":"n3-verb-audio/v057.mp3"},{"id":58,"part":3,"k":"笑う","r":"わらう","e":"to laugh","d":["わろう","えらう"],"audio":"n3-verb-audio/v058.mp3"},{"id":59,"part":3,"k":"流す","r":"ながす","e":"to drain / flow","d":["なかす","ながず"],"audio":"n3-verb-audio/v059.mp3"},{"id":60,"part":3,"k":"調べる","r":"しらべる","e":"to investigate","d":["じらべる","しらへる"],"audio":"n3-verb-audio/v060.mp3"},{"id":61,"part":3,"k":"移す","r":"うつす","e":"to transfer / move","d":["うづす","いつす"],"audio":"n3-verb-audio/v061.mp3"},{"id":62,"part":3,"k":"感じる","r":"かんじる","e":"to feel","d":["かんちる","がんじる"],"audio":"n3-verb-audio/v062.mp3"},{"id":63,"part":3,"k":"違う","r":"ちがう","e":"to differ","d":["ちかう","じがう"],"audio":"n3-verb-audio/v063.mp3"},{"id":64,"part":3,"k":"間違える","r":"まちがえる","e":"to make a mistake","d":["まちかえる","まじがえる"],"audio":"n3-verb-audio/v064.mp3"},{"id":65,"part":3,"k":"辞める","r":"やめる","e":"to quit","d":["よめる","じめる"],"audio":"n3-verb-audio/v065.mp3"},{"id":66,"part":3,"k":"治す","r":"なおす","e":"to cure","d":["なおず","じおす"],"audio":"n3-verb-audio/v066.mp3"},{"id":67,"part":3,"k":"寝る","r":"ねる","e":"to sleep","d":["ぬる","なる"],"audio":"n3-verb-audio/v067.mp3"},{"id":68,"part":3,"k":"並べる","r":"ならべる","e":"to line up","d":["なられる","ならへる"],"audio":"n3-verb-audio/v068.mp3"},{"id":69,"part":3,"k":"吸う","r":"すう","e":"to breathe / smoke","d":["ずう","そう"],"audio":"n3-verb-audio/v069.mp3"},{"id":70,"part":3,"k":"疲れる","r":"つかれる","e":"to get tired","d":["つがれる","づかれる"],"audio":"n3-verb-audio/v070.mp3"},{"id":71,"part":3,"k":"吹く","r":"ふく","e":"to blow","d":["ぶく","ふぐ"],"audio":"n3-verb-audio/v071.mp3"},{"id":72,"part":3,"k":"戦う","r":"たたかう","e":"to fight","d":["ただかう","たたがう"],"audio":"n3-verb-audio/v072.mp3"},{"id":73,"part":3,"k":"変わる","r":"かわる","e":"to change (intransitive)","d":["がわる","へわる"],"audio":"n3-verb-audio/v073.mp3"},{"id":74,"part":3,"k":"変える","r":"かえる","e":"to change (transitive)","d":["がえる","かいる"],"audio":"n3-verb-audio/v074.mp3"},{"id":75,"part":3,"k":"欠ける","r":"かける","e":"to be chipped / lack","d":["がける","かげる"],"audio":"n3-verb-audio/v075.mp3"},{"id":76,"part":4,"k":"求める","r":"もとめる","e":"to seek / request","d":["もどめる","まとめる"],"audio":"n3-verb-audio/v076.mp3"},{"id":77,"part":4,"k":"渡す","r":"わたす","e":"to hand over","d":["わだす","わたず"],"audio":"n3-verb-audio/v077.mp3"},{"id":78,"part":4,"k":"申し込む","r":"もうしこむ","e":"to apply","d":["もしこむ","もうじこむ"],"audio":"n3-verb-audio/v078.mp3"},{"id":79,"part":4,"k":"引き受ける","r":"ひきうける","e":"to undertake","d":["ひきうげる","びきうける"],"audio":"n3-verb-audio/v079.mp3"},{"id":80,"part":4,"k":"思い出す","r":"おもいだす","e":"to remember","d":["おもいたす","おもいだず"],"audio":"n3-verb-audio/v080.mp3"},{"id":81,"part":4,"k":"落ち着く","r":"おちつく","e":"to calm down","d":["おじつく","おちづく"],"audio":"n3-verb-audio/v081.mp3"},{"id":82,"part":4,"k":"繰り返す","r":"くりかえす","e":"to repeat","d":["ぐりかえす","くりがえす"],"audio":"n3-verb-audio/v082.mp3"},{"id":83,"part":4,"k":"立ち上がる","r":"たちあがる","e":"to stand up","d":["たちあかる","だちあがる"],"audio":"n3-verb-audio/v083.mp3"},{"id":84,"part":4,"k":"乗り越える","r":"のりこえる","e":"to overcome","d":["のりごえる","のりかえる"],"audio":"n3-verb-audio/v084.mp3"},{"id":85,"part":4,"k":"間に合う","r":"まにあう","e":"to be in time","d":["まにおう","かにあう"],"audio":"n3-verb-audio/v085.mp3"},{"id":86,"part":4,"k":"役に立つ","r":"やくにたつ","e":"to be useful","d":["やくにだつ","やぐにたつ"],"audio":"n3-verb-audio/v086.mp3"},{"id":87,"part":4,"k":"気がつく","r":"きがつく","e":"to notice","d":["きかつく","きがづく"],"audio":"n3-verb-audio/v087.mp3"},{"id":88,"part":4,"k":"受け取る","r":"うけとる","e":"to receive","d":["うげとる","うけどる"],"audio":"n3-verb-audio/v088.mp3"},{"id":89,"part":4,"k":"組み立てる","r":"くみたてる","e":"to assemble","d":["ぐみたてる","くみだてる"],"audio":"n3-verb-audio/v089.mp3"},{"id":90,"part":4,"k":"似合う","r":"にあう","e":"to suit / match","d":["におう","じあう"],"audio":"n3-verb-audio/v090.mp3"},{"id":91,"part":4,"k":"怒る","r":"おこる","e":"to get angry","d":["おごる","おかる"],"audio":"n3-verb-audio/v091.mp3"},{"id":92,"part":4,"k":"喜ぶ","r":"よろこぶ","e":"to rejoice","d":["よろごぶ","よろこむ"],"audio":"n3-verb-audio/v092.mp3"},{"id":93,"part":4,"k":"悲しむ","r":"かなしむ","e":"to feel sad","d":["がなしむ","かなじむ"],"audio":"n3-verb-audio/v093.mp3"},{"id":94,"part":4,"k":"楽しむ","r":"たのしむ","e":"to enjoy","d":["だのしむ","たのじむ"],"audio":"n3-verb-audio/v094.mp3"},{"id":95,"part":4,"k":"苦しむ","r":"くるしむ","e":"to suffer","d":["ぐるしむ","くるじむ"],"audio":"n3-verb-audio/v095.mp3"},{"id":96,"part":4,"k":"驚く","r":"おどろく","e":"to be surprised","d":["おとろく","おどろぐ"],"audio":"n3-verb-audio/v096.mp3"},{"id":97,"part":4,"k":"育てる","r":"そだてる","e":"to raise / rear","d":["そたてる","ぞだてる"],"audio":"n3-verb-audio/v097.mp3"},{"id":98,"part":4,"k":"倒れる","r":"たおれる","e":"to fall down","d":["だおれる","とうれる"],"audio":"n3-verb-audio/v098.mp3"},{"id":99,"part":4,"k":"隠れる","r":"かくれる","e":"to hide","d":["がくれる","かぐれる"],"audio":"n3-verb-audio/v099.mp3"},{"id":100,"part":4,"k":"逃げる","r":"にげる","e":"to escape","d":["にける","ねげる"],"audio":"n3-verb-audio/v100.mp3"}];
-const ALL_READINGS = WORDS.map(w => w.r);
-const STORAGE_KEY = 'ohayo_n3_verb_v2';
-const LEGACY_KEY = 'kanji_n3_verb_quiz_v1';
-
-let statusMap = {}; // word.id -> 'master' | 'weak'
-let currentPart = 0; // 0 = all, 1..4 = part
-let currentMode = 'quiz';
-let streak = 0;
-let autoAudio = true;
-
-let quizDeck = [];
-let quizIdx = 0;
-let quizAnswered = false;
-let currentChoices = [];
-
-let studyDeck = [];
-let studyIdx = 0;
-let studyFlipped = false;
-
-let testDeck = [];
-let testIdx = 0;
-let testWrong = [];
-let testTimerId = null;
-let testSec = 120;
-
-let hideReadings = false;
-let listWeakOnly = false;
-
-const audioPlayer = new Audio();
-function playMp3(path) {
-    if (!path) return;
     try {
-        audioPlayer.pause();
-        audioPlayer.src = path;
-        audioPlayer.currentTime = 0;
-        const p = audioPlayer.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
+      if (localStorage.getItem(AUTO_AUDIO_KEY) === '0') autoAudio = false;
+      if (localStorage.getItem(LANG_KEY) === 'ja') showEn = false;
     } catch (e) {}
-}
 
-function loadProgress() {
-    try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-        if (saved && typeof saved === 'object') {
-            statusMap = saved;
-            return;
-        }
-        // Migrate legacy v1 progress seamlessly if present
-        const legacy = JSON.parse(localStorage.getItem(LEGACY_KEY) || 'null');
-        if (legacy && typeof legacy === 'object') {
-            Object.keys(legacy).forEach(k => {
-                const parts = k.split('_');
-                if (parts.length === 2) {
-                    const id = (Number(parts[0]) - 1) * 25 + Number(parts[1]) + 1;
-                    if (id >= 1 && id <= WORDS.length) {
-                        statusMap[id] = legacy[k] === 'correct' ? 'master' : 'weak';
-                    }
-                }
-            });
-            saveProgress();
-        }
-    } catch (e) { statusMap = {}; }
-}
-
-function saveProgress() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(statusMap)); } catch (e) {}
-}
-
-function shuffle(arr) {
-    const a = arr.slice();
-    for (let i = a.length - 1; i > 0; i--) {
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
-    }
-    return a;
-}
-
-function getPool() {
-    return currentPart === 0 ? WORDS : WORDS.filter(w => w.part === currentPart);
-}
-
-function buildFourChoices(w) {
-    const set = new Set([w.r, ...w.d]);
-    // Pick a 4th plausible distractor from other verbs (prefer similar ending/length)
-    const sameEnd = ALL_READINGS.filter(r => !set.has(r) && r.slice(-1) === w.r.slice(-1));
-    const candidates = sameEnd.length > 0 ? sameEnd : ALL_READINGS.filter(r => !set.has(r));
-    if (candidates.length > 0) {
-        set.add(candidates[Math.floor(Math.random() * candidates.length)]);
-    }
-    return shuffle(Array.from(set).slice(0, 4));
-}
-
-function updateDashboard() {
-    const pool = getPool();
-    const total = pool.length;
-    const master = pool.filter(w => statusMap[w.id] === 'master').length;
-    const weak = pool.filter(w => statusMap[w.id] === 'weak').length;
-    const unseen = total - master - weak;
-    const allWeak = WORDS.filter(w => statusMap[w.id] === 'weak').length;
-
-    document.getElementById('cntMaster').textContent = master;
-    document.getElementById('cntWeak').textContent = weak;
-    document.getElementById('cntUnseen').textContent = unseen;
-    document.getElementById('cntTotal').textContent = total;
-    document.getElementById('weakTabCnt').textContent = allWeak;
-    document.getElementById('streakVal').textContent = streak;
-
-    const mPct = (master / total * 100) + '%';
-    const wPct = (weak / total * 100) + '%';
-    document.getElementById('barMaster').style.width = mPct;
-    document.getElementById('barWeak').style.width = wPct;
-    document.getElementById('topMasterBar').style.width = mPct;
-    document.getElementById('topWeakBar').style.width = wPct;
-}
-
-function toggleAutoAudio() {
-    autoAudio = !autoAudio;
-    const btn = document.getElementById('autoAudioBtn');
-    btn.classList.toggle('on', autoAudio);
-    btn.textContent = autoAudio ? '🔊 Auto-Play: ON' : '🔇 Auto-Play: OFF';
-}
-
-function selectPart(part) {
-    currentPart = part;
-    document.querySelectorAll('.part-btn').forEach(b => {
-        b.classList.toggle('active', Number(b.dataset.part) === part);
-    });
-    updateDashboard();
-    switchMode(currentMode);
-}
-
-function switchMode(mode) {
-    currentMode = mode;
-    if (testTimerId) { clearInterval(testTimerId); testTimerId = null; }
-
-    ['quiz', 'weak', 'study', 'test', 'list'].forEach(m => {
-        const btn = document.getElementById('tab-' + m);
-        btn.className = 'mode-btn' + (m === mode ? ' active-' + m : '');
-    });
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-
-    if (mode === 'quiz') {
-        const pool = getPool();
-        // Prioritize unseen & weak first, then mastered
-        const priority = shuffle(pool.filter(w => statusMap[w.id] !== 'master'));
-        const rest = shuffle(pool.filter(w => statusMap[w.id] === 'master'));
-        quizDeck = priority.length > 0 ? priority.concat(rest) : shuffle(pool);
-        quizIdx = 0;
-        document.getElementById('panel-quiz').classList.add('active');
-        document.getElementById('qModeLabel').textContent = '🎯 Focus Quiz · JLPT 4-Choice Shuffled';
-        document.getElementById('qModeLabel').style.color = '#d35400';
-        renderQuiz();
-    } else if (mode === 'weak') {
-        const weakWords = WORDS.filter(w => statusMap[w.id] === 'weak');
-        if (weakWords.length === 0) {
-            document.getElementById('panel-weak-empty').classList.add('active');
-        } else {
-            quizDeck = shuffle(weakWords);
-            quizIdx = 0;
-            document.getElementById('panel-quiz').classList.add('active');
-            document.getElementById('qModeLabel').textContent = '🔴 Review Weak Kanji · Clear every missed word!';
-            document.getElementById('qModeLabel').style.color = '#c0392b';
-            renderQuiz();
-        }
-    } else if (mode === 'study') {
-        studyDeck = getPool().slice();
-        studyIdx = 0;
-        document.getElementById('panel-study').classList.add('active');
-        renderStudy();
-    } else if (mode === 'test') {
-        document.getElementById('panel-test').classList.add('active');
-        document.getElementById('testIntro').style.display = 'block';
-        document.getElementById('testActive').style.display = 'none';
-        document.getElementById('testResult').style.display = 'none';
-    } else if (mode === 'list') {
-        document.getElementById('panel-list').classList.add('active');
-        renderList();
-    }
-}
-
-function renderQuiz() {
-    const w = quizDeck[quizIdx];
-    quizAnswered = false;
-    document.getElementById('qCounter').textContent = (quizIdx + 1) + ' / ' + quizDeck.length;
-    document.getElementById('qKanji').textContent = w.k;
-    document.getElementById('qHint').textContent = w.e;
-    document.getElementById('qHint').classList.remove('show');
-
-    const fb = document.getElementById('qFeedback');
-    fb.className = 'feedback-banner';
-    fb.textContent = '';
-    document.getElementById('qNextBtn').style.display = 'none';
-
-    currentChoices = buildFourChoices(w);
-    const box = document.getElementById('qOptions');
-    box.innerHTML = '';
-    currentChoices.forEach((opt, i) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'opt-choice';
-        btn.innerHTML = '<span class="opt-num">' + (i + 1) + '</span><span>' + opt + '</span>';
-        btn.onclick = () => answerQuiz(i);
-        box.appendChild(btn);
-    });
-}
-
-function answerQuiz(choiceIdx) {
-    if (quizAnswered) return;
-    quizAnswered = true;
-    const w = quizDeck[quizIdx];
-    const picked = currentChoices[choiceIdx];
-    const isCorrect = (picked === w.r);
-
-    document.getElementById('qHint').classList.add('show');
-    if (autoAudio) playMp3(w.audio);
-
-    const btns = document.querySelectorAll('#qOptions .opt-choice');
-    btns.forEach((b, i) => {
-        b.disabled = true;
-        if (currentChoices[i] === w.r) b.classList.add('is-correct');
-    });
-
-    const fb = document.getElementById('qFeedback');
-    if (isCorrect) {
-        streak++;
-        statusMap[w.id] = 'master';
-        fb.className = 'feedback-banner ok';
-        fb.textContent = '✅ Correct! ' + w.k + '（' + w.r + '）— ' + w.e + (currentMode === 'weak' ? ' · Cleared from Weak list!' : '');
-    } else {
-        streak = 0;
-        statusMap[w.id] = 'weak';
-        btns[choiceIdx].classList.add('is-wrong', 'shake');
-        fb.className = 'feedback-banner ng';
-        fb.textContent = '❌ Answer: ' + w.r + '（' + w.e + '）— Saved to Weak list for review!';
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
     }
 
-    saveProgress();
-    updateDashboard();
-
-    const nextBtn = document.getElementById('qNextBtn');
-    nextBtn.textContent = quizIdx + 1 < quizDeck.length ? 'Next Question →' : (currentMode === 'weak' ? 'Finish Review 🎉' : 'Shuffle & Practice Again 🔁');
-    nextBtn.style.display = 'inline-block';
-}
-
-function nextQuiz() {
-    if (quizIdx + 1 < quizDeck.length) {
-        quizIdx++;
-        renderQuiz();
-    } else {
-        switchMode(currentMode);
-    }
-}
-
-function toggleHint() { document.getElementById('qHint').classList.toggle('show'); }
-function playCurrentQuizAudio() { if (quizDeck[quizIdx]) playMp3(quizDeck[quizIdx].audio); }
-
-/* --- Study Cards --- */
-function renderStudy() {
-    const w = studyDeck[studyIdx];
-    studyFlipped = false;
-    document.getElementById('sCounter').textContent = (studyIdx + 1) + ' / ' + studyDeck.length;
-    document.getElementById('sKanji').textContent = w.k;
-    document.getElementById('sReading').textContent = w.r;
-    document.getElementById('sEnglish').textContent = w.e;
-    document.getElementById('sBack').classList.remove('show');
-    document.getElementById('sTapHint').style.display = 'block';
-}
-
-function flipStudy() {
-    studyFlipped = !studyFlipped;
-    document.getElementById('sBack').classList.toggle('show', studyFlipped);
-    document.getElementById('sTapHint').style.display = studyFlipped ? 'none' : 'block';
-    if (studyFlipped && autoAudio) playMp3(studyDeck[studyIdx].audio);
-}
-
-function playStudyAudio() { if (studyDeck[studyIdx]) playMp3(studyDeck[studyIdx].audio); }
-
-function markStudy(state) {
-    statusMap[studyDeck[studyIdx].id] = state;
-    saveProgress();
-    updateDashboard();
-    studyIdx = (studyIdx + 1) % studyDeck.length;
-    renderStudy();
-}
-
-/* --- JLPT Mock Test --- */
-function startMockTest(count, seconds) {
-    const pool = getPool();
-    const n = Math.min(count, pool.length);
-    testDeck = shuffle(pool).slice(0, n);
-    testIdx = 0;
-    testWrong = [];
-    testSec = seconds;
-
-    document.getElementById('testIntro').style.display = 'none';
-    document.getElementById('testResult').style.display = 'none';
-    document.getElementById('testActive').style.display = 'block';
-    document.getElementById('tTotal').textContent = n;
-    updateTimer();
-    if (testTimerId) clearInterval(testTimerId);
-    testTimerId = setInterval(() => {
-        testSec--;
-        updateTimer();
-        if (testSec <= 0) { clearInterval(testTimerId); finishMockTest(); }
-    }, 1000);
-    renderTestQ();
-}
-
-function updateTimer() {
-    const m = String(Math.floor(testSec / 60)).padStart(2, '0');
-    const s = String(testSec % 60).padStart(2, '0');
-    document.getElementById('tTimer').textContent = m + ':' + s;
-}
-
-function renderTestQ() {
-    const w = testDeck[testIdx];
-    document.getElementById('tNum').textContent = testIdx + 1;
-    document.getElementById('tKanji').textContent = w.k;
-    const choices = buildFourChoices(w);
-    const box = document.getElementById('tOptions');
-    box.innerHTML = '';
-    choices.forEach((opt, i) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'opt-choice';
-        btn.innerHTML = '<span class="opt-num">' + (i + 1) + '</span><span>' + opt + '</span>';
-        btn.onclick = () => {
-            if (opt === w.r) {
-                statusMap[w.id] = 'master';
-            } else {
-                statusMap[w.id] = 'weak';
-                testWrong.push({ word: w, picked: opt });
-            }
-            saveProgress();
-            updateDashboard();
-            testIdx++;
-            if (testIdx < testDeck.length) renderTestQ();
-            else finishMockTest();
+    function playMp3(src, fallbackText, btnEl) {
+      try {
+        if (curAudio) { curAudio.pause(); curAudio = null; }
+        const a = new Audio(src);
+        curAudio = a;
+        if (btnEl) btnEl.classList.add('playing');
+        a.onended = () => { if (btnEl) btnEl.classList.remove('playing'); };
+        a.onerror = () => {
+          if (btnEl) btnEl.classList.remove('playing');
+          fallbackSpeak(fallbackText);
         };
-        box.appendChild(btn);
-    });
-}
-
-function finishMockTest() {
-    if (testTimerId) { clearInterval(testTimerId); testTimerId = null; }
-    document.getElementById('testActive').style.display = 'none';
-    document.getElementById('testResult').style.display = 'block';
-    const score = testDeck.length - testWrong.length;
-    const pct = Math.round((score / testDeck.length) * 100);
-    const passed = pct >= 80;
-    document.getElementById('tEmoji').textContent = passed ? '🎉' : '💪';
-    document.getElementById('tVerdict').textContent = passed ? 'PASS! JLPT Ready!' : 'Keep Going! Review your misses below';
-    document.getElementById('tScoreText').textContent = 'Score: ' + score + ' / ' + testDeck.length + ' (' + pct + '%)';
-
-    const list = document.getElementById('tWrongList');
-    const revBtn = document.getElementById('tReviewBtn');
-    if (testWrong.length === 0) {
-        list.innerHTML = '<div class="feedback-banner ok" style="display:block;">🌟 Perfect score! Zero mistakes!</div>';
-        revBtn.style.display = 'none';
-    } else {
-        list.innerHTML = '<div class="wrong-review-list"><p style="font-weight:700; color:#c0392b; margin-bottom:8px;">🔴 Missed Kanji (saved to Weak list):</p>' +
-            testWrong.map(item =>
-                '<div class="wrong-row"><div><strong>' + item.word.k + '</strong>（' + item.word.r + '）<span style="color:#666; margin-left:6px;">' + item.word.e + '</span></div>' +
-                '<button type="button" class="mini-audio" onclick="playMp3(\'' + item.word.audio + '\')">🔊 Listen</button></div>'
-            ).join('') + '</div>';
-        revBtn.style.display = 'inline-block';
-    }
-}
-
-/* --- All List --- */
-function toggleHideReadings() {
-    hideReadings = !hideReadings;
-    document.getElementById('btnHideRead').textContent = hideReadings ? '👀 Show All Readings' : '🙈 Hide Readings (Self-Check)';
-    renderList();
-}
-
-function toggleListWeakOnly() {
-    listWeakOnly = !listWeakOnly;
-    document.getElementById('btnFilterWeak').style.borderColor = listWeakOnly ? '#e74c3c' : '#dce1e6';
-    document.getElementById('btnFilterWeak').style.color = listWeakOnly ? '#e74c3c' : '#2c3e50';
-    renderList();
-}
-
-function renderList() {
-    let pool = getPool();
-    if (listWeakOnly) pool = pool.filter(w => statusMap[w.id] === 'weak');
-    document.getElementById('listTitle').textContent = '📋 Word List (' + pool.length + ' words)';
-    const grid = document.getElementById('listGrid');
-    if (pool.length === 0) {
-        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#888; padding:24px;">No weak words in this part! 🎉</p>';
-        return;
-    }
-    grid.innerHTML = pool.map(w => {
-        const st = statusMap[w.id];
-        const cls = st === 'master' ? 'st-m' : (st === 'weak' ? 'st-w' : '');
-        const icon = st === 'master' ? '✅' : (st === 'weak' ? '🔴' : '⚪');
-        return '<div class="list-card ' + cls + (hideReadings ? ' hide-ans' : '') + '" onclick="this.classList.toggle(\'revealed\')">' +
-            '<span class="list-status">' + icon + '</span>' +
-            '<div class="list-kanji">' + w.k + '</div>' +
-            '<div class="list-read">' + w.r + '</div>' +
-            '<div class="list-eng">' + w.e + '</div>' +
-            '<button type="button" class="mini-audio" onclick="event.stopPropagation(); playMp3(\'' + w.audio + '\')">🔊 Listen</button>' +
-        '</div>';
-    }).join('');
-}
-
-function resetProgress() {
-    if (confirm('Reset all progress for JLPT N3 Kanji Verbs?')) {
-        statusMap = {};
-        streak = 0;
-        localStorage.removeItem(STORAGE_KEY);
-        localStorage.removeItem(LEGACY_KEY);
-        updateDashboard();
-        switchMode('quiz');
-    }
-}
-
-/* Keyboard shortcuts for Focus Quiz / Weak Review */
-document.addEventListener('keydown', function(e) {
-    if (currentMode !== 'quiz' && currentMode !== 'weak') return;
-    if (e.key >= '1' && e.key <= '4' && !quizAnswered) {
-        const idx = Number(e.key) - 1;
-        if (idx < currentChoices.length) answerQuiz(idx);
-    } else if (e.key === 'Enter' && quizAnswered) {
-        nextQuiz();
-    } else if (e.key === 'r' || e.key === 'R') {
-        playCurrentQuizAudio();
-    }
-});
-
-loadProgress();
-updateDashboard();
-switchMode('quiz');
-</script>
-<script id="ohayo-theme-sync">
-(function() {
-    function applyOhayoTheme(isDark) {
-        document.body.classList.toggle('dark-mode', isDark);
-        var btn = document.getElementById('ohayoThemeBtn');
-        if (btn) btn.textContent = isDark ? '☀️' : '🌙';
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', isDark ? '#0f172a' : '#ff9f43');
-    }
-    function syncOhayoTheme() {
-        var isDark = false;
-        try { isDark = localStorage.getItem('ohayo_theme') === 'dark'; } catch (e) {}
-        applyOhayoTheme(isDark);
-    }
-    syncOhayoTheme();
-    var btn = document.getElementById('ohayoThemeBtn');
-    if (btn) {
-        btn.addEventListener('click', function() {
-            var next = !document.body.classList.contains('dark-mode');
-            applyOhayoTheme(next);
-            try { localStorage.setItem('ohayo_theme', next ? 'dark' : 'light'); } catch (e) {}
+        a.play().catch(() => {
+          if (btnEl) btnEl.classList.remove('playing');
+          fallbackSpeak(fallbackText);
         });
+      } catch (e) {
+        fallbackSpeak(fallbackText);
+      }
     }
-    window.addEventListener('pageshow', function(e) { if (e.persisted) syncOhayoTheme(); });
-    window.addEventListener('storage', function(e) { if (e.key === 'ohayo_theme') syncOhayoTheme(); });
-})();
-</script>
+
+    function fallbackSpeak(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ja-JP';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    function updateStatsUI() {
+      const vals = Object.values(progress);
+      const mCnt = vals.filter(v => v === 'master').length;
+      const rCnt = vals.filter(v => v === 'review').length;
+      document.getElementById('statMaster').textContent = `${mCnt} / ${WORDS.length}`;
+      document.getElementById('statReview').textContent = String(rCnt);
+      document.getElementById('statFill').style.width = `${Math.round((mCnt / WORDS.length) * 100)}%`;
+      document.getElementById('reviewChipCnt').textContent = `(${rCnt})`;
+
+      const chipsBox = document.getElementById('themeChips');
+      chipsBox.innerHTML = PART_LABELS.map((lbl, i) => {
+        const pNum = i + 1;
+        const pWords = WORDS.filter(w => w.part === pNum);
+        const pDone = pWords.filter(w => progress[String(w.id)] === 'master').length;
+        const isAct = activePart === pNum;
+        return `<button type="button" class="t-chip ${isAct ? 'active' : ''}" data-part="${pNum}">${lbl} <span class="t-cnt">${pDone}/${pWords.length}</span></button>`;
+      }).join('');
+      chipsBox.querySelectorAll('[data-part]').forEach(b => {
+        b.onclick = () => selectPart(Number(b.dataset.part));
+      });
+      document.getElementById('btnAllRand').classList.toggle('active', activePart === 'all');
+      document.getElementById('btnReviewOnly').classList.toggle('active', activePart === 'review');
+    }
+
+    function buildQueue() {
+      if (activePart === 'all') queue = shuffle(WORDS);
+      else if (activePart === 'review') queue = WORDS.filter(w => progress[String(w.id)] === 'review');
+      else queue = WORDS.filter(w => w.part === activePart);
+      qIdx = 0;
+      subStep = (mode === 'twostep') ? 'read' : 'meaning';
+    }
+
+    function selectPart(partVal) {
+      activePart = partVal;
+      updateStatsUI();
+      if (mode === 'list') {
+        renderWordList();
+      } else {
+        buildQueue();
+        renderQuestion();
+      }
+    }
+
+    function renderQuestion() {
+      const emptyBox = document.getElementById('emptyReviewBox');
+      const innerBox = document.getElementById('quizCardInner');
+      if (!queue.length) {
+        document.getElementById('progLabel').textContent = '0 / 0';
+        document.getElementById('setScoreLabel').textContent = 'もういちどなし';
+        document.getElementById('progFill').style.width = '100%';
+        emptyBox.style.display = 'block';
+        innerBox.style.display = 'none';
+        return;
+      }
+      emptyBox.style.display = 'none';
+      innerBox.style.display = 'block';
+
+      const w = queue[qIdx];
+      curWord = w;
+      const doneInQueue = queue.filter(x => progress[String(x.id)] === 'master').length;
+      document.getElementById('progLabel').textContent = `第 ${qIdx + 1} 問 / ${queue.length}`;
+      document.getElementById('setScoreLabel').textContent = `マスター ${doneInQueue} / ${queue.length}`;
+      document.getElementById('progFill').style.width = `${Math.round(((qIdx + 1) / queue.length) * 100)}%`;
+
+      document.getElementById('curThemePill').textContent = PART_LABELS[w.part - 1];
+      document.getElementById('sentenceText').innerHTML =
+        w.s.replace(`【${w.k}】`, `<span class="target-word">${w.k}</span>`);
+
+      const readWrap = document.getElementById('revealedReadWrap');
+      const stepBadge = document.getElementById('stepBadge');
+      const promptText = document.getElementById('promptText');
+      const hintBox = document.getElementById('hintBox');
+      const expPanel = document.getElementById('expPanel');
+      const optsGrid = document.getElementById('optsGrid');
+
+      hintBox.classList.remove('show');
+      hintBox.textContent = `💡 ヒント：${w.hint}` + (showEn ? ` （EN: ${w.e}）` : '');
+      expPanel.classList.remove('show');
+      optsGrid.innerHTML = '';
+
+      if (mode === 'twostep' && subStep === 'read') {
+        stepAAnsweredOk = true;
+        readWrap.innerHTML = '';
+        stepBadge.textContent = showEn ? 'STEP A · よみをえらぶ (Reading)' : 'STEP A · よみをえらぶ';
+        stepBadge.className = 'step-indicator';
+        promptText.textContent = showEn ? `「${w.k}」の正しい読み方は？ (Choose the reading)` : `「${w.k}」の正しい読み方は？`;
+        optsGrid.className = 'opts-grid';
+
+        const rdPool = shuffle([w.r, ...w.d]).map(r => ({ label: r, ok: r === w.r }));
+        rdPool.forEach((c, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'opt-btn';
+          b.innerHTML = `<span class="opt-num">${i + 1}</span><span>${c.label}</span>`;
+          b.onclick = () => {
+            const all = [...optsGrid.querySelectorAll('.opt-btn')];
+            all.forEach((btn, bi) => {
+              btn.disabled = true;
+              if (rdPool[bi].ok) btn.classList.add('ok');
+            });
+            if (!c.ok) {
+              b.classList.add('ng');
+              stepAAnsweredOk = false;
+            }
+            if (autoAudio) playMp3(w.saudio, w.s.replace(/[【】]/g, ''), document.getElementById('playSentBtn'));
+            readWrap.innerHTML = `<span class="revealed-read">✓ ${w.k}（${w.r}）</span>`;
+            setTimeout(() => {
+              subStep = 'meaning';
+              renderQuestion();
+            }, c.ok ? 700 : 1100);
+          };
+          optsGrid.appendChild(b);
+        });
+      } else {
+        readWrap.innerHTML = `<span class="revealed-read">${w.k}（${w.r}）</span>`;
+        stepBadge.textContent = mode === 'twostep'
+          ? (showEn ? 'STEP B · やさしい日本語で言いかえる (Meaning)' : 'STEP B · やさしい日本語で言いかえる')
+          : (showEn ? '意味マッチ (Easy Japanese Meaning)' : '意味マッチ · やさしい日本語');
+        stepBadge.className = 'step-indicator step-b';
+        promptText.textContent = showEn ? `「${w.k}」に一番近いやさしい日本語は？ (Closest meaning)` : `「${w.k}」に一番近いやさしい日本語は？`;
+        optsGrid.className = 'opts-grid vertical';
+
+        const mPool = shuffle([
+          { label: w.easy, ok: true },
+          ...w.easyDist.map(d => ({ label: d, ok: false }))
+        ]);
+        mPool.forEach((c, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'opt-btn';
+          b.innerHTML = `<span class="opt-num">${i + 1}</span><span>${c.label}</span>`;
+          b.onclick = () => {
+            const all = [...optsGrid.querySelectorAll('.opt-btn')];
+            all.forEach((btn, bi) => {
+              btn.disabled = true;
+              if (mPool[bi].ok) btn.classList.add('ok');
+            });
+            const allCorrect = c.ok && (mode === 'paraphrase' || stepAAnsweredOk);
+            if (!c.ok) b.classList.add('ng');
+
+            progress[String(w.id)] = allCorrect ? 'master' : 'review';
+            saveProgress(progress);
+            touchStreak();
+            updateStatsUI();
+            const doneInQ = queue.filter(x => progress[String(x.id)] === 'master').length;
+            document.getElementById('setScoreLabel').textContent = `マスター ${doneInQ} / ${queue.length}`;
+
+            if (mode === 'paraphrase' && autoAudio) {
+              playMp3(w.saudio, w.s.replace(/[【】]/g, ''), document.getElementById('playSentBtn'));
+            }
+            showExplanation(w, c.ok, allCorrect);
+          };
+          optsGrid.appendChild(b);
+        });
+      }
+    }
+
+    function updateMarkBtn(w) {
+      const btn = document.getElementById('toggleMarkBtn');
+      const cur = progress[String(w.id)];
+      if (cur === 'master') {
+        btn.className = 'mark-btn is-master';
+        btn.textContent = '✓ マスター済（もういちどへ）';
+      } else {
+        btn.className = 'mark-btn is-review';
+        btn.textContent = '🔁 もういちど（マスターにする）';
+      }
+    }
+
+    function showExplanation(w, stepBOk, allCorrect) {
+      const st = document.getElementById('expStatus');
+      if (allCorrect) {
+        st.textContent = `✅ せいかい！「${w.k}（${w.r}）」をマスターしました！`;
+        st.style.color = 'var(--good)';
+      } else if (stepBOk) {
+        st.textContent = `👌 意味はせいかい！（よみ「${w.r}」を「もういちど」に入れました）`;
+        st.style.color = 'var(--primary-dark)';
+      } else {
+        st.textContent = `💡 こたえは「${w.easy}」です（「もういちど」に入れました）`;
+        st.style.color = 'var(--bad)';
+      }
+      updateMarkBtn(w);
+      document.getElementById('expEasy').textContent = `＝ ${w.easy}`;
+      document.getElementById('expEnGloss').textContent = `EN: ${w.e}`;
+      document.getElementById('expScene').textContent = w.scene;
+      document.getElementById('expGauge').innerHTML = [1, 2, 3, 4, 5]
+        .map(n => `<span class="dot ${n <= w.level ? 'on' : ''}"></span>`).join('');
+      document.getElementById('expTip').innerHTML = `<strong>💡 ポイント：</strong>${w.tip}`;
+      document.getElementById('expPanel').classList.add('show');
+    }
+
+    function renderWordList() {
+      const q = (document.getElementById('listSearch').value || '').trim().toLowerCase();
+      let list = WORDS;
+      if (activePart === 'review') list = WORDS.filter(w => progress[String(w.id)] === 'review');
+      else if (typeof activePart === 'number') list = WORDS.filter(w => w.part === activePart);
+      if (q) {
+        list = list.filter(w => `${w.k} ${w.r} ${w.easy} ${w.e} ${w.s} ${w.scene} ${w.tip}`.toLowerCase().includes(q));
+      }
+      const box = document.getElementById('listRows');
+      if (!list.length) {
+        box.innerHTML = `<div class="empty-state">さがしている言葉が見つかりませんでした。</div>`;
+        return;
+      }
+      box.innerHTML = list.map(w => {
+        const st = progress[String(w.id)] || '';
+        const cls = st === 'master' ? 'is-master' : (st === 'review' ? 'is-review' : '');
+        const badge = st === 'master' ? '✓ マスター' : (st === 'review' ? '🔁 もういちど' : '○ まだ');
+        return `
+          <div class="word-row ${cls}">
+            <div>
+              <div class="wr-kanji">${w.k}</div>
+              <div class="wr-read">${w.r} · #${w.id}</div>
+            </div>
+            <div class="wr-main">
+              <div class="wr-easy">＝ ${w.easy} <span class="en-gloss" style="margin-left:4px;">EN: ${w.e}</span></div>
+              <div class="wr-sent">${w.s}</div>
+              <div class="wr-tip">${w.scene} ／ 💡 ${w.tip}</div>
+            </div>
+            <div class="wr-btns">
+              <button type="button" class="audio-btn mini" data-play-sent="${w.id}"><i class="fa-solid fa-volume-high"></i> 例文</button>
+              <button type="button" class="mark-btn ${st === 'master' ? 'is-master' : (st === 'review' ? 'is-review' : '')}" data-toggle-id="${w.id}">${badge}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      box.querySelectorAll('[data-play-sent]').forEach(b => {
+        b.onclick = () => {
+          const w = WORDS.find(x => x.id === Number(b.dataset.playSent));
+          if (w) playMp3(w.saudio, w.s.replace(/[【】]/g, ''), b);
+        };
+      });
+      box.querySelectorAll('[data-toggle-id]').forEach(b => {
+        b.onclick = () => {
+          const id = b.dataset.toggleId;
+          progress[id] = progress[id] === 'master' ? 'review' : 'master';
+          saveProgress(progress);
+          updateStatsUI();
+          renderWordList();
+        };
+      });
+    }
+
+    function switchMode(nextMode) {
+      mode = nextMode;
+      document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+      document.getElementById('quizWrap').style.display = (mode === 'list') ? 'none' : 'block';
+      document.getElementById('listWrap').classList.toggle('show', mode === 'list');
+      if (mode === 'list') {
+        renderWordList();
+      } else {
+        if (!queue.length) buildQueue();
+        subStep = (mode === 'twostep') ? 'read' : 'meaning';
+        renderQuestion();
+      }
+    }
+
+    function applyLangUI() {
+      document.body.classList.toggle('show-en', showEn);
+      const btn = document.getElementById('langBtn');
+      btn.classList.toggle('on', showEn);
+      btn.textContent = showEn ? '🇺🇸 英語補助 ON' : '🇯🇵 日本語のみ';
+    }
+
+    function applyAutoAudioUI() {
+      const btn = document.getElementById('autoAudioBtn');
+      btn.classList.toggle('on', autoAudio);
+      btn.textContent = autoAudio ? '🔊 自動再生 ON' : '🔇 自動再生 OFF';
+    }
+
+    document.querySelectorAll('.mode-tab').forEach(b => {
+      b.onclick = () => switchMode(b.dataset.mode);
+    });
+    document.getElementById('btnAllRand').onclick = () => selectPart('all');
+    document.getElementById('btnReviewOnly').onclick = () => selectPart('review');
+    document.getElementById('emptyBackBtn').onclick = () => selectPart(1);
+    document.getElementById('listSearch').oninput = renderWordList;
+
+    document.getElementById('hintBtn').onclick = () => {
+      document.getElementById('hintBox').classList.toggle('show');
+    };
+    document.getElementById('playSentBtn').onclick = function () {
+      if (curWord) playMp3(curWord.saudio, curWord.s.replace(/[【】]/g, ''), this);
+    };
+    document.getElementById('replaySentBtn').onclick = function () {
+      if (curWord) playMp3(curWord.saudio, curWord.s.replace(/[【】]/g, ''), this);
+    };
+    document.getElementById('playWordOnlyBtn').onclick = function () {
+      if (curWord) playMp3(curWord.audio, curWord.r, this);
+    };
+    document.getElementById('toggleMarkBtn').onclick = () => {
+      if (!curWord) return;
+      const id = String(curWord.id);
+      progress[id] = progress[id] === 'master' ? 'review' : 'master';
+      saveProgress(progress);
+      updateStatsUI();
+      updateMarkBtn(curWord);
+    };
+    document.getElementById('nextBtn').onclick = () => {
+      if (!queue.length) return;
+      qIdx = (qIdx + 1) % queue.length;
+      subStep = (mode === 'twostep') ? 'read' : 'meaning';
+      renderQuestion();
+    };
+
+    document.getElementById('langBtn').onclick = () => {
+      showEn = !showEn;
+      try { localStorage.setItem(LANG_KEY, showEn ? 'en' : 'ja'); } catch (e) {}
+      applyLangUI();
+      if (mode === 'list') renderWordList();
+      else if (curWord && !document.getElementById('expPanel').classList.contains('show')) {
+        document.getElementById('hintBox').textContent = `💡 ヒント：${curWord.hint}` + (showEn ? ` （EN: ${curWord.e}）` : '');
+      }
+    };
+
+    document.getElementById('autoAudioBtn').onclick = () => {
+      autoAudio = !autoAudio;
+      try { localStorage.setItem(AUTO_AUDIO_KEY, autoAudio ? '1' : '0'); } catch (e) {}
+      applyAutoAudioUI();
+    };
+
+    const furiBtn = document.getElementById('furiBtn');
+    function applyFuri(on) {
+      document.body.classList.toggle('hide-furi', !on);
+      furiBtn.classList.toggle('on', on);
+      furiBtn.textContent = on ? 'あ ふりがな ON' : 'あ ふりがな OFF';
+    }
+    let furiOn = true;
+    try { if (localStorage.getItem(FURI_KEY) === '0') furiOn = false; } catch (e) {}
+    applyFuri(furiOn);
+    furiBtn.onclick = () => {
+      furiOn = !furiOn;
+      applyFuri(furiOn);
+      try { localStorage.setItem(FURI_KEY, furiOn ? '1' : '0'); } catch (e) {}
+    };
+
+    const themeBtn = document.getElementById('themeBtn');
+    function syncTheme() {
+      const isDark = localStorage.getItem('ohayo_theme') === 'dark';
+      document.body.classList.toggle('dark-mode', isDark);
+      themeBtn.textContent = isDark ? '☀️' : '🌙';
+    }
+    syncTheme();
+    themeBtn.onclick = () => {
+      const next = !document.body.classList.contains('dark-mode');
+      document.body.classList.toggle('dark-mode', next);
+      themeBtn.textContent = next ? '☀️' : '🌙';
+      try { localStorage.setItem('ohayo_theme', next ? 'dark' : 'light'); } catch (e) {}
+    };
+
+    document.addEventListener('keydown', e => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || mode === 'list') return;
+      if (['1', '2', '3'].includes(e.key)) {
+        const btns = document.querySelectorAll('#optsGrid .opt-btn:not(:disabled)');
+        const target = btns[Number(e.key) - 1];
+        if (target) target.click();
+      } else if (e.key === 'Enter' && document.getElementById('expPanel').classList.contains('show')) {
+        document.getElementById('nextBtn').click();
+      } else if (e.key.toLowerCase() === 'r' && curWord) {
+        playMp3(curWord.saudio, curWord.s.replace(/[【】]/g, ''), document.getElementById('playSentBtn'));
+      }
+    });
+
+    applyLangUI();
+    applyAutoAudioUI();
+    updateStatsUI();
+    buildQueue();
+    renderQuestion();
+  </script>
 </body>
 </html>
