@@ -7,12 +7,12 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OHAYO CENTER">
   <meta property="og:title" content="Japanese Idioms &amp; Modern Slang | OHAYO CENTER">
-  <meta property="og:description" content="Learn 40 Japanese idioms and modern slang with illustrations, native audio, romaji, furigana, interactive quizzes, and 3D flashcards.">
+  <meta property="og:description" content="Learn 40 Japanese idioms and modern slang (English / 中文 / 廣東話) with illustrations, native audio, romaji, furigana, interactive quizzes, and 3D flashcards.">
   <meta property="og:url" content="https://ohayocenter.com/idioms.html">
   <meta property="og:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Japanese Idioms &amp; Modern Slang | OHAYO CENTER">
-  <meta name="twitter:description" content="Learn 40 Japanese idioms and modern slang with illustrations, native audio, romaji, furigana, interactive quizzes, and 3D flashcards.">
+  <meta name="twitter:description" content="Learn 40 Japanese idioms and modern slang (English / 中文 / 廣東話) with illustrations, native audio, romaji, furigana, interactive quizzes, and 3D flashcards.">
   <meta name="twitter:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
   <title>Japanese Idioms | OHAYO CENTER</title>
 
@@ -197,6 +197,39 @@
     }
     .toggle-pill.on { background: var(--primary-light); border-color: var(--primary); color: #c8640b; }
     body.dark-mode .toggle-pill.on { color: #ffbe76; }
+    /* --- Translation Language Switcher (EN / 中文 / 廣東話) --- */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-pill {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+    .lang-pill:hover { color: var(--dark); }
+    .lang-pill.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(255, 159, 67, 0.35);
+    }
+    @media (max-width: 600px) {
+      .lang-pill { padding: 4px 8px; font-size: 0.72rem; }
+    }
+
     .prog-label { font-size: 0.78rem; font-weight: 800; color: var(--dark); }
     .prog-track { height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; }
     .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), #22c55e); transition: width 0.35s; }
@@ -549,7 +582,7 @@
 
   <main class="wrap">
     <header class="top-bar">
-      <h1>🎨 Japanese Idioms &amp; Slang (40)</h1>
+      <h1 id="pageTitle">🎨 Japanese Idioms &amp; Slang (40)</h1>
       <div class="mode-tabs">
         <button class="mode-tab active" data-mode="gallery">📚 Gallery</button>
         <button class="mode-tab" data-mode="quiz">🎯 10-Q Quiz</button>
@@ -561,6 +594,11 @@
     <div class="helper-card">
       <div class="helper-top">
         <div class="helper-toggles">
+          <div class="lang-switch" role="group" aria-label="Translation language">
+            <button type="button" class="lang-pill active" data-lang="en">🇺🇸 EN</button>
+            <button type="button" class="lang-pill" data-lang="zh">🇨🇳 中文</button>
+            <button type="button" class="lang-pill" data-lang="hk">🇭🇰 廣東話</button>
+          </div>
           <button class="toggle-pill on" id="romajiToggle">Aa Romaji ON</button>
           <button class="toggle-pill on" id="furiToggle">あ Furigana ON</button>
         </div>
@@ -625,7 +663,7 @@
             <div class="fc-face front">
               <div class="fc-img"><img id="fcImg" src="" alt=""></div>
               <div style="font-size:0.84rem; color:#e11d48; font-style:italic; font-weight:700;" id="fcLit"></div>
-              <div style="font-size:0.76rem; color:var(--muted); margin-top:6px;">👆 Tap card to reveal Japanese, Romaji &amp; Example!</div>
+              <div id="fcTapHint" style="font-size:0.76rem; color:var(--muted); margin-top:6px;">👆 Tap card to reveal Japanese, Romaji &amp; Example!</div>
             </div>
             <div class="fc-face back">
               <div style="font-family:'Sawarabi Mincho',serif; font-size:1.65rem; font-weight:700; color:var(--dark);" id="fcJp"></div>
@@ -1362,9 +1400,103 @@
   }
 ];
 
+    // Handcrafted Simplified Chinese (zh) & Hong Kong Cantonese (hk) translations
+    const TR_DATA = {"nekonote":{"zh":{"lit":"连猫爪子都想借来用","mean":"忙得不可开交","desc":"忙到恨不得随便谁都来帮一把的程度。","ex":"年底忙得不可开交，真是恨不得连猫爪子都借来用。"},"hk":{"lit":"連貓仔隻手都想借埋嚟用","mean":"忙到踢晒腳","desc":"忙到無論邊個幫到手都好、恨不得借多雙手。","ex":"年尾忙到踢晒腳，真係連貓手都想借埋嚟幫手。"}},"saba":{"zh":{"lit":"数青花鱼","mean":"虚报数字／谎报年龄","desc":"故意把数量或年龄往对自己有利的方向少报或多报。","ex":"他把自己的年龄虚报小了大概两岁。"},"hk":{"lit":"數鯖魚","mean":"報細數／報大數","desc":"為咗對自己有利，特登講大或者講細個數目或年齡。","ex":"佢將自己個年紀報細咗大約兩歲。"}},"atama":{"zh":{"lit":"脑袋很硬","mean":"死板／固执","desc":"墨守成规，不愿意接受新想法或新做法。","ex":"他思想很固执，根本不肯接受新的方法。"},"hk":{"lit":"個頭好硬","mean":"死牛一面頸／固執","desc":"唔肯轉彎，唔願意接受新諗法或者新方法。","ex":"佢死牛一面頸，點都唔肯接受新方法。"}},"yakimochi":{"zh":{"lit":"烤年糕","mean":"吃醋","desc":"在恋爱关系中产生嫉妒心理。","ex":"只要她和别人聊得很开心，他就会吃醋。"},"hk":{"lit":"燒年糕","mean":"呷醋","desc":"喺感情上面覺得嫉妒、唔開心。","ex":"只要佢見到女朋友同其他人傾得好開心，就會呷醋。"}},"mimi":{"zh":{"lit":"耳朵疼","mean":"听着刺耳／戳中痛处","desc":"别人直白指出自己的缺点，听起来很难受却又无法反驳。","ex":"被人提醒要注意生活习惯，听着真是刺耳（戳中痛处）。"},"hk":{"lit":"隻耳好痛","mean":"聽落刺耳／俾人講中痛處","desc":"人哋講中咗自己嘅弱點，聽落好唔舒服但又駁唔到。","ex":"俾人提要注意生活習慣，聽落真係有啲刺耳。"}},"mizu":{"zh":{"lit":"让它随水流走","mean":"一笔勾销／既往不咎","desc":"把过去的矛盾或不愉快彻底放下、不再计较。","ex":"吵架的事就一笔勾销，我们和好吧。"},"hk":{"lit":"隨水流走","mean":"一筆勾銷／唔好再提","desc":"將以前嘅唔開心或者拗撬放低，唔再追究。","ex":"之前鬧交啲嘢就一筆勾銷，和好啦。"}},"asameshi":{"zh":{"lit":"吃早饭之前","mean":"小菜一碟","desc":"轻而易举、吃早饭前顺手就能搞定的简单事。","ex":"这种程度的小修理，简直是小菜一碟。"},"hk":{"lit":"食早餐之前","mean":"濕濕碎／話咁易","desc":"簡單到食早餐前都可以輕鬆搞掂嘅事。","ex":"呢種程度嘅小修理，簡直濕濕碎啦！"}},"hone":{"zh":{"lit":"折断骨头","mean":"费尽心血／煞费苦心","desc":"为了某件事付出极大努力、非常辛苦。","ex":"为了这次谈判，真是费了九牛二虎之力。"},"hk":{"lit":"整斷骨頭","mean":"花盡心機／好辛苦咁去做","desc":"為咗搞掂一件事而付出極大努力、好費神。","ex":"為咗今次談判，真係花咗好多心機。"}},"abura":{"zh":{"lit":"卖油","mean":"摸鱼／偷懒闲聊","desc":"不好好工作，在半路或上班时磨蹭聊天打发时间。","ex":"工作到一半偷懒闲聊，结果被骂了一顿。"},"hk":{"lit":"賣油","mean":"蛇王／偷懶吹水","desc":"做嘢做到一半唔專心，走去吹水hea時間。","ex":"做嘢做到一半蛇王吹水，結果俾人鬧。"}},"nemawashi":{"zh":{"lit":"给树根松土扎根","mean":"提前打点／做好铺垫","desc":"在正式会议或决定前，先私下沟通达成共识。","ex":"开会前我已经先找大家打好招呼、做好铺垫了。"},"hk":{"lit":"圍住樹根掘鬆啲泥","mean":"事先打通關節／鋪好路","desc":"喺正式開會或者決定之前，私底下傾掂數、傾好共識。","ex":"開會之前我已經事先打通晒關節、鋪好路。"}},"kao":{"zh":{"lit":"脸很宽","mean":"人脉广／交游广阔","desc":"认识各行各业很多人，很有面子或影响力。","ex":"他在政界人脉很广。"},"hk":{"lit":"塊面好闊","mean":"人面廣／識好多人","desc":"識好多唔同界別或者有影響力嘅人，好食得開。","ex":"佢喺政界人面好廣。"}},"neko":{"zh":{"lit":"顶着一只猫","mean":"装乖／装无辜","desc":"隐藏真实本性，在外人面前装出温顺老实的样子。","ex":"他在家里脾气很暴躁，在外面却装得很乖。"},"hk":{"lit":"笠住隻貓喺頭","mean":"扮純情／扮斯文無辜","desc":"收埋自己真性情，喺外人面前扮乖、扮溫馴。","ex":"佢喺屋企好粗魯，但出到去就扮晒斯文乖巧。"}},"saru":{"zh":{"lit":"连猴子也会从树上掉下来","mean":"智者千虑，必有一失","desc":"再厉害的专家，也难免会有失误的时候。","ex":"名医竟然也会出错，真是智者千虑必有一失啊。"},"hk":{"lit":"連馬騮都會喺樹跌落嚟","mean":"老貓燒鬚","desc":"無論幾叻幾熟手嘅專家，都有失手嘅時候。","ex":"名醫竟然都會出錯，真係老貓燒鬚呀。"}},"unagi":{"zh":{"lit":"像鳗鱼一样往上爬","mean":"直线上升／节节攀升","desc":"销量、人气或数值迅速且持续地猛涨。","ex":"这款新产品的销量正在直线上升。"},"hk":{"lit":"好似鰻魚咁衝上去","mean":"直線上升／節節攀升","desc":"銷量、人氣或者數字好快咁不斷飆升。","ex":"隻新產品嘅銷量係咁直線上升。"}},"enjo":{"zh":{"lit":"燃起熊熊大火","mean":"炎上／引发网络群嘲","desc":"因为失言或争议，在网上招致大量批评和围攻。","ex":"那句失言在网上引发了轩然大波（炎上）。"},"hk":{"lit":"燒到著晒火","mean":"俾人炎上／網上公審","desc":"因為講錯嘢或者爭議，喺網上俾大量網民圍攻批評。","ex":"佢講錯嘢喺網上即刻俾人炎上公審。"}},"megaderu":{"zh":{"lit":"发出嫩芽","mean":"崭露头角／看到成功苗头","desc":"长久的默默努力终于开始开花结果、有了起色。","ex":"经历了多年的底层打拼，终于崭露头角了。"},"hk":{"lit":"生出新芽","mean":"捱出頭／見曙光","desc":"默默努力咗好耐，終於開始有成績、有起色。","ex":"捱咗咁多年，終於都捱出頭喇。"}},"kigamizikai":{"zh":{"lit":"气很短","mean":"急性子／脾气急","desc":"缺乏耐心，动不动就着急或发火。","ex":"他脾气很急，动不动就发火。"},"hk":{"lit":"道氣好短","mean":"性急／無耐性","desc":"好易忟憎、無乜耐性，好快就會發脾氣。","ex":"佢好性急，少少事就好易發脾氣。"}},"hanayori":{"zh":{"lit":"比起赏花更爱吃团子","mean":"重实惠胜过重外表","desc":"比起华丽的外观或情调，更看重吃喝等实际好处。","ex":"比起看风景更想吃美食，真是典型的“重实惠不重虚华”。"},"hk":{"lit":"比起睇花更鍾意食糰子","mean":"實際啲好過睇樣","desc":"比起靚唔靚或者浪漫，更重視美食同實際好處。","ex":"睇風景不如食餐好，真係好實際（花より団子）！"}},"fukusen":{"zh":{"lit":"收回埋好的伏线","mean":"回收伏笔","desc":"故事前面埋下的细节和暗示，在后面完美揭晓呼应。","ex":"大结局的伏笔回收太让人感动了。"},"hk":{"lit":"收返之前埋落嘅伏線","mean":"收伏筆","desc":"故事開頭埋落嘅細節同暗示，去到後面完美解開呼應返。","ex":"大結局收伏筆收得太靚，睇到好感動。"}},"unomi":{"zh":{"lit":"像鸬鹚一样整条吞下","mean":"全盘照收／盲目轻信","desc":"不加思考或核实，别人说什么就全信了。","ex":"把新闻内容全盘照收是很危险的。"},"hk":{"lit":"好似鸕鶿咁成條吞落肚","mean":"照單全收／盲目盡信","desc":"完全唔經大腦分析，人講乜就信晒。","ex":"將新聞講嘅嘢照單全收其實好危險。"}},"netabare":{"zh":{"lit":"梗／料露馅了","mean":"剧透","desc":"提前把电影、小说或游戏的关键剧情和结局说出来。","ex":"电影的结局被别人剧透了。"},"hk":{"lit":"穿咗橋／漏咗料","mean":"劇透","desc":"提早爆咗電影、動漫或者小說嘅關鍵劇情同結局。","ex":"套戲個結局俾人劇透咗。"}},"moto":{"zh":{"lit":"拿回本钱","mean":"吃回本／捞回本钱","desc":"享受或利用到足够多的价值，让花出去的钱值回票价。","ex":"去吃自助餐时拼命想吃回本。"},"hk":{"lit":"攞返個本","mean":"食返夠本／回本","desc":"盡情享用或者用盡佢，令自己使咗嘅錢值回票價。","ex":"去食自助餐梗係落力食返夠本啦！"}},"bottakuri":{"zh":{"lit":"硬生生扒下来","mean":"宰客／漫天要价","desc":"向顾客收取高得离谱、极其不合理的黑心价格。","ex":"这家店专门宰客，千万小心。"},"hk":{"lit":"夾硬剝走晒","mean":"劏客／撳住搶","desc":"向客人收離晒大譜、極唔合理嘅貴價。","ex":"呢間鋪專劏客，記住小心啲。"}},"buzz":{"zh":{"lit":"嗡嗡传开（Buzz）","mean":"爆火／刷屏","desc":"发在社交媒体上的帖子或视频在短时间内迅速走红传播。","ex":"她在社交媒体发的小猫视频一瞬间就爆火了。"},"hk":{"lit":"引起熱議（Buzz）","mean":"爆紅／洗版","desc":"放上網或者社交媒體嘅片同帖文喺極短時間內瘋傳爆紅。","ex":"佢喺社交媒體 post 條貓片轉眼間就爆紅洗版。"}},"kuuki":{"zh":{"lit":"读懂空气","mean":"看气氛／察言观色","desc":"不用别人明说，就能敏锐察觉现场氛围并做出得体反应。","ex":"他很会看气氛，立刻换了个话题。"},"hk":{"lit":"讀懂空氣","mean":"識睇眉頭眼額／睇氣氛","desc":"唔使人哋講出口，都即刻Feel到現場氣氛同識得執生。","ex":"佢好識睇眉頭眼額，即刻轉咗話題。"}},"marunage":{"zh":{"lit":"整坨全扔出去","mean":"全盘甩锅／全扔给别人","desc":"自己一点也不管，把整项工作原封不动推给别人负责。","ex":"他把整项工作全扔给了下属。"},"hk":{"lit":"成嚿掟晒出去","mean":"射波／成單嘢掟晒俾人","desc":"自己乜都唔理，將成項工作原封不動推晒俾人做。","ex":"佢將成單工作掟晒俾下屬做。"}},"dotakyan":{"zh":{"lit":"临门一脚取消","mean":"临时放鸽子","desc":"在约定时间马上要到之前，突然取消计划。","ex":"约会被临时放了鸽子，好失落。"},"hk":{"lit":"臨門一腳取消","mean":"臨尾放飛機","desc":"就快到約好嘅時間先突然話唔嚟、取消約會。","ex":"拍拖約會臨尾俾人放飛機，真係好失望。"}},"oshi":{"zh":{"lit":"你大力推荐支持的人","mean":"本命／主推","desc":"作为粉丝最喜爱、最用心应援的偶像、角色或人物。","ex":"我的本命（主推）是这个组合的主唱。"},"hk":{"lit":"你最力撐嗰個","mean":"本命／我推","desc":"作為粉絲最鍾意、最落力支持嘅偶像、角色或者人物。","ex":"我嘅本命（我推）係呢隊組合嘅主唱。"}},"uroko":{"zh":{"lit":"眼睛里掉下鳞片","mean":"豁然开朗／恍然大悟","desc":"一下子彻底明白过来，看清了以前没懂的道理。","ex":"听了老师的讲解，我真是豁然开朗。","note":"<strong>💡 小知识：</strong>日语和英语的 \"the scales fell from my eyes\" 一样，源自《圣经》典故，意思就像中文的「豁然开朗／如梦初醒」！"},"hk":{"lit":"對眼跌咗塊鱗片出嚟","mean":"茅塞頓開／恍然大悟","desc":"突然之間完全明晒，睇清以前諗唔通嘅嘢。","ex":"聽完老師嘅解釋，我即刻茅塞頓開。","note":"<strong>💡 小知識：</strong>呢句同英文 \"the scales fell from my eyes\" 同源（出自《聖經》），意思就好似廣東話嘅「茅塞頓開／一語驚醒」！"}},"nodo":{"zh":{"lit":"手从喉咙里伸出来","mean":"梦寐以求／渴望得要命","desc":"极度想要某样东西，恨不得立刻伸手抓住。","ex":"我对那款限定版简直梦寐以求、想要得不得了。"},"hk":{"lit":"喉嚨伸隻手出嚟","mean":"恨到流口水／超想要","desc":"極度想要某樣嘢，恨不得即刻伸手搶返嚟。","ex":"嗰隻限定版我真係恨到流口水、超想要！"}},"ashi":{"zh":{"lit":"拉住别人的腿","mean":"拖后腿","desc":"妨碍他人的进展或成功，或者成了团队的累赘。","ex":"他的失误拖了整个团队的后腿。","note":"<strong>💡 注意：</strong>中文里也是「拖后腿」，非常容易记住！但英文里的 \"pulling your leg\" 其实是「开玩笑／逗你玩」，意思完全不同哦！"},"hk":{"lit":"拉住人隻腳","mean":"拖後腿","desc":"阻住人哋進步或者成功，變咗團隊嘅負累。","ex":"佢嘅失誤拖咗成隊嘅後腿。","note":"<strong>💡 注意：</strong>同廣東話「拖後腿」字面同意思都一模一樣，超易記！但英文 \"pulling your leg\" 係「講笑／整蠱你」，千祈唔好搞亂！"}},"haraguroi":{"zh":{"lit":"肚子是黑的","mean":"腹黑／笑里藏刀","desc":"表面笑眯眯很友善，背地里却城府很深、打着坏主意。","ex":"他虽然满脸笑容，其实特别腹黑。"},"hk":{"lit":"個肚係黑嘅","mean":"腹黑／笑裡藏刀","desc":"表面笑騎騎好人樣，其實背地裡滿肚密圈、有機心。","ex":"佢雖然成日笑笑口，其實好腹黑。"}},"kuchi":{"zh":{"lit":"嘴巴很轻","mean":"大嘴巴／嘴不严","desc":"守不住秘密，一转头就容易说漏嘴的人。","ex":"她嘴巴不严，秘密最好别告诉她。"},"hk":{"lit":"把口好輕","mean":"口疏／大嘴巴","desc":"完全守唔住秘密，好易講晒俾人聽嘅人。","ex":"佢好口疏，有秘密千祈唔好同佢講。"}},"hanatakai":{"zh":{"lit":"鼻子很高","mean":"引以为傲／倍感自豪","desc":"因为自己或身边亲近的人取得好成绩而特别骄傲。","ex":"儿子拿了冠军，我真是倍感自豪。"},"hk":{"lit":"個鼻好高","mean":"覺得好威／引以為傲","desc":"因為自己或者身邊親人有好成績而覺得好自豪、好有面子。","ex":"個仔拎咗冠軍，我都覺得好威好自豪。"}},"nekokoban":{"zh":{"lit":"给猫金币","mean":"对牛弹琴／明珠暗投","desc":"把珍贵的东西送给不懂欣赏价值的人，白白浪费。","ex":"送了他一瓶好红酒，但对他来说简直是对牛弹琴。","note":"<strong>💡 小知识：</strong>日语说「给猫金币」，中文说「对牛弹琴」，英文说 \"pearls before swine\"（把珍珠丢给猪）——动物各不相同，意思一模一样！"},"hk":{"lit":"俾金幣隻貓","mean":"對牛彈琴／嘥晒","desc":"將好貴重嘅嘢送俾唔識欣賞嘅人，白白浪費。","ex":"送咗支貴價紅酒俾佢，但對佢嚟講根本係對牛彈琴。","note":"<strong>💡 小知識：</strong>日文講「俾金幣隻貓」，廣東話講「對牛彈琴」，英文講 \"pearls before swine\"（俾珍珠隻豬）——動物唔同，意思一樣！"}},"nanakorobi":{"zh":{"lit":"跌倒七次，爬起八次","mean":"百折不挠／永不言弃","desc":"无论失败多少次，都会重新站起来继续挑战。","ex":"我要秉持百折不挠的精神，不断挑战下去。"},"hk":{"lit":"跌低七次，企起身八次","mean":"百折不撓／永唔放棄","desc":"無論失敗幾多次，都會再企起身繼續挑戰。","ex":"我會抱住百折不撓嘅精神，繼續挑戰落去。"}},"ishi":{"zh":{"lit":"在石头上也要坐三年","mean":"持之以恒／坚持就是胜利","desc":"再冰冷的石头坐上三年也会变暖——只要耐心坚持，终会有成果。","ex":"俗话说坚持就是胜利，最重要的就是持之以恒。"},"hk":{"lit":"坐喺凍石頭上面都要坐三年","mean":"有恆心一定成功","desc":"再凍嘅石頭坐夠三年都會變暖——只要肯堅持落去，一定會有成果。","ex":"最重要係有恆心，肯堅持落去先會有收穫。"}},"chiri":{"zh":{"lit":"灰尘堆起来也能成山","mean":"积少成多／聚沙成塔","desc":"微小的努力只要日积月累，最终也能成就大事。","ex":"每天存一点钱，积少成多也能变成一大笔。"},"hk":{"lit":"塵埃積埋都可以變座山","mean":"積少成多／聚沙成塔","desc":"好微細嘅努力只要日積月累，最後都可以變成大成就。","ex":"每日儲少少錢，積少成多都會變大數目。"}},"kaeru":{"zh":{"lit":"井里的青蛙","mean":"井底之蛙／见识短浅","desc":"只了解自己小小的一方天地，不知道外面的世界有多大。","ex":"他简直是井底之蛙，完全不知道还有别的做法。"},"hk":{"lit":"水井入面隻青蛙","mean":"井底之蛙／見識短淺","desc":"淨係睇到自己小小嘅世界，唔知出面世界有幾大。","ex":"佢根本係井底之蛙，完全唔知原來仲有其他做法。"}},"imo":{"zh":{"lit":"像在桶里洗土豆一样","mean":"人山人海／挤得水泄不通","desc":"人多得挤在一起，就像木盆里互相碰撞的土豆一样。","ex":"早高峰的电车挤得水泄不通。"},"hk":{"lit":"好似喺盤水入面洗薯仔咁","mean":"逼到沙甸魚咁／人山人海","desc":"人多到互相逼埋一齊，就好似洗薯仔咁逼到水洩不通。","ex":"朝早返工時間架電車逼到沙甸魚咁。"}}};
+
+    const I18N = {
+      en: {
+        pageTitle: '🎨 Japanese Idioms & Slang (40)',
+        tabGallery: '📚 Gallery', tabQuiz: '🎯 10-Q Quiz', tabCards: '🃏 Flashcards',
+        romajiOn: 'Aa Romaji ON', romajiOff: 'Aa Romaji OFF',
+        furiOn: 'あ Furigana ON', furiOff: 'あ Furigana OFF',
+        masteredProg: (c, t) => `${c} / ${t} Mastered`,
+        searchPh: '🔍 Search English, Romaji, or Japanese...',
+        cats: { all: 'All (40)', body: '🧍 Body (11)', slang: '📱 Modern Slang (9)', animal: '🐱 Animals (7)', food: '🍙 Food (5)', work: '🌱 Work & Proverbs (8)' },
+        favBtn: n => `⭐ Favorites (${n})`, unlearnedBtn: '✨ Unlearned',
+        noMatch: 'No matching idioms found.',
+        litPrefix: 'Literally: ',
+        wordBtn: '🔊 Word', exBtn: '🗣️ Example',
+        markDone: 'Mastered ✓', markTodo: 'Mark as Learned',
+        favAdded: '⭐ Saved to Favorites!', favRemoved: 'Removed from Favorites',
+        qModeMeaning: '📖 Meaning Quiz', qModeSit: '💬 Situation Quiz (Art Reveal!)',
+        qProg: (i, t) => `Question ${i} / ${t}`,
+        qSubMeaning: lit => `Literally: ${lit} — What does it really mean?`,
+        qMystery: 'Answer to reveal the illustration & hear the audio!',
+        qCorrect: (jp, mean) => `✅ Correct! ${jp} = ${mean}`,
+        qWrong: (jp, rom, mean) => `❌ Answer: ${jp} (${rom}) — ${mean}`,
+        qNext: 'Next Question →',
+        qDoneTitle: rank => `Rank ${rank} — Quiz Complete!`,
+        qDoneScore: (s, t, m) => `Score: ${s} / ${t} (Max Combo 🔥 ${m})`,
+        qRetry: '🔄 Play Another 10 Questions',
+        fcCounter: (i, t) => `Card ${i} / ${t} · Tap card to flip!`,
+        fcTapHint: '👆 Tap card to reveal Japanese, Romaji & Example!',
+        fcPrev: '← Prev', fcGot: '✅ Mastered!', fcNext: 'Next →',
+        fcToast: '✅ Marked as Mastered!'
+      },
+      zh: {
+        pageTitle: '🎨 日语惯用句 & 流行语 (40)',
+        tabGallery: '📚 图鉴列表', tabQuiz: '🎯 10题测验', tabCards: '🃏 闪卡复习',
+        romajiOn: 'Aa 罗马音 开', romajiOff: 'Aa 罗马音 关',
+        furiOn: 'あ 假名注音 开', furiOff: 'あ 假名注音 关',
+        masteredProg: (c, t) => `已掌握 ${c} / ${t}`,
+        searchPh: '🔍 搜索中文、英文、罗马音或日语...',
+        cats: { all: '全部 (40)', body: '🧍 身体相关 (11)', slang: '📱 现代流行语 (9)', animal: '🐱 动物 (7)', food: '🍙 食物 (5)', work: '🌱 职场与谚语 (8)' },
+        favBtn: n => `⭐ 收藏 (${n})`, unlearnedBtn: '✨ 未掌握',
+        noMatch: '没有找到匹配的惯用句。',
+        litPrefix: '字面意思：',
+        wordBtn: '🔊 单词', exBtn: '🗣️ 例句',
+        markDone: '已掌握 ✓', markTodo: '标记为已掌握',
+        favAdded: '⭐ 已加入收藏！', favRemoved: '已取消收藏',
+        qModeMeaning: '📖 意思测验', qModeSit: '💬 情景填空（答完看插画！）',
+        qProg: (i, t) => `第 ${i} / ${t} 题`,
+        qSubMeaning: lit => `字面意思：${lit} — 实际是什么意思？`,
+        qMystery: '作答后即可揭晓插画并收听发音！',
+        qCorrect: (jp, mean) => `✅ 答对了！${jp} = ${mean}`,
+        qWrong: (jp, rom, mean) => `❌ 正确答案：${jp}（${rom}）— ${mean}`,
+        qNext: '下一题 →',
+        qDoneTitle: rank => `评级 ${rank} — 测验完成！`,
+        qDoneScore: (s, t, m) => `得分：${s} / ${t}（最高连击 🔥 ${m}）`,
+        qRetry: '🔄 再来 10 题',
+        fcCounter: (i, t) => `第 ${i} / ${t} 张 · 点击翻面！`,
+        fcTapHint: '👆 点击卡片查看日语、罗马音与例句！',
+        fcPrev: '← 上一张', fcGot: '✅ 已掌握！', fcNext: '下一张 →',
+        fcToast: '✅ 已标记为掌握！'
+      },
+      hk: {
+        pageTitle: '🎨 日文慣用語 & 潮語 (40)',
+        tabGallery: '📚 圖鑑列表', tabQuiz: '🎯 10題測驗', tabCards: '🃏 閃卡溫習',
+        romajiOn: 'Aa 羅馬音 開', romajiOff: 'Aa 羅馬音 關',
+        furiOn: 'あ 假名標音 開', furiOff: 'あ 假名標音 關',
+        masteredProg: (c, t) => `已掌握 ${c} / ${t}`,
+        searchPh: '🔍 搜尋廣東話、英文、羅馬音或日文...',
+        cats: { all: '全部 (40)', body: '🧍 身體相關 (11)', slang: '📱 現代潮語 (9)', animal: '🐱 動物 (7)', food: '🍙 食物 (5)', work: '🌱 職場同諺語 (8)' },
+        favBtn: n => `⭐ 收藏 (${n})`, unlearnedBtn: '✨ 未學識',
+        noMatch: '搵唔到相關嘅慣用語。',
+        litPrefix: '字面意思：',
+        wordBtn: '🔊 詞語', exBtn: '🗣️ 例句',
+        markDone: '已學識 ✓', markTodo: '標記為已學識',
+        favAdded: '⭐ 已加入收藏！', favRemoved: '已取消收藏',
+        qModeMeaning: '📖 意思測驗', qModeSit: '💬 情景填充（答完睇插畫！）',
+        qProg: (i, t) => `第 ${i} / ${t} 題`,
+        qSubMeaning: lit => `字面意思：${lit} — 實際係咩意思？`,
+        qMystery: '答完就會揭曉插畫同播發音！',
+        qCorrect: (jp, mean) => `✅ 答啱咗！${jp} = ${mean}`,
+        qWrong: (jp, rom, mean) => `❌ 正確答案：${jp}（${rom}）— ${mean}`,
+        qNext: '下一題 →',
+        qDoneTitle: rank => `評級 ${rank} — 測驗完成！`,
+        qDoneScore: (s, t, m) => `分數：${s} / ${t}（最高連擊 🔥 ${m}）`,
+        qRetry: '🔄 再玩 10 題',
+        fcCounter: (i, t) => `第 ${i} / ${t} 張 · 撳卡片翻面！`,
+        fcTapHint: '👆 撳卡片睇日文、羅馬音同例句！',
+        fcPrev: '← 上一張', fcGot: '✅ 學識咗！', fcNext: '下一張 →',
+        fcToast: '✅ 已標記為學識！'
+      }
+    };
+
     // Preserve existing localStorage key `idiomsLearned` (stores Japanese titles)
     const LEARNED_KEY = 'idiomsLearned';
     const FAV_KEY = 'ohayo_idioms_favs_v1';
+    const LANG_KEY = 'ohayo_idioms_lang_v1';
 
     function loadSet(key) {
       try { return new Set(JSON.parse(localStorage.getItem(key) || '[]')); } catch (e) { return new Set(); }
@@ -1375,6 +1507,11 @@
 
     let learned = loadSet(LEARNED_KEY);
     let favs = loadSet(FAV_KEY);
+    let curLang = 'en';
+    try {
+      const savedL = localStorage.getItem(LANG_KEY);
+      if (savedL && I18N[savedL]) curLang = savedL;
+    } catch (e) {}
     let mode = 'gallery';
     let cat = 'all';
     let unlearnedOnly = false;
@@ -1382,6 +1519,15 @@
     let qType = 'meaning';
     let qList = [], qIdx = 0, qScore = 0, qCombo = 0, qMaxCombo = 0;
     let fcIdx = 0;
+
+    function getText(item) {
+      if (curLang === 'en') {
+        return { lit: item.lit, mean: item.en, desc: item.meaning, ex: item.exEn, note: item.note || '' };
+      }
+      const tr = (TR_DATA[item.slug] && TR_DATA[item.slug][curLang]) || null;
+      if (!tr) return { lit: item.lit, mean: item.en, desc: item.meaning, ex: item.exEn, note: item.note || '' };
+      return { lit: tr.lit, mean: tr.mean, desc: tr.desc, ex: tr.ex, note: tr.note || '' };
+    }
 
     // Native MP3 player (100% idioms-audio/*.mp3)
     const player = new Audio();
@@ -1414,35 +1560,97 @@
       return a;
     }
 
+    function applyStaticUI() {
+      const ui = I18N[curLang];
+      document.getElementById('pageTitle').textContent = ui.pageTitle;
+      document.querySelector('[data-mode="gallery"]').textContent = ui.tabGallery;
+      document.querySelector('[data-mode="quiz"]').textContent = ui.tabQuiz;
+      document.querySelector('[data-mode="cards"]').textContent = ui.tabCards;
+
+      const rOff = document.body.classList.contains('hide-romaji');
+      document.getElementById('romajiToggle').textContent = rOff ? ui.romajiOff : ui.romajiOn;
+      const fOff = document.body.classList.contains('hide-furigana');
+      document.getElementById('furiToggle').textContent = fOff ? ui.furiOff : ui.furiOn;
+
+      document.getElementById('searchInput').placeholder = ui.searchPh;
+      Object.entries(ui.cats).forEach(([k, label]) => {
+        const btn = document.querySelector(`[data-cat="${k}"]`);
+        if (btn) btn.textContent = label;
+      });
+      document.getElementById('unlearnedBtn').textContent = ui.unlearnedBtn;
+
+      document.querySelector('[data-qtype="meaning"]').textContent = ui.qModeMeaning;
+      document.querySelector('[data-qtype="situation"]').textContent = ui.qModeSit;
+      document.getElementById('quizNextBtn').textContent = ui.qNext;
+      document.getElementById('quizRetryBtn').textContent = ui.qRetry;
+
+      document.getElementById('fcTapHint').textContent = ui.fcTapHint;
+      document.getElementById('fcWordBtn').textContent = ui.wordBtn;
+      document.getElementById('fcExBtn').textContent = ui.exBtn;
+      document.getElementById('fcPrev').textContent = ui.fcPrev;
+      document.getElementById('fcGot').textContent = ui.fcGot;
+      document.getElementById('fcNext').textContent = ui.fcNext;
+
+      document.querySelectorAll('.lang-pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.lang === curLang);
+      });
+      updateProgress();
+    }
+
+    function setLang(l) {
+      if (!I18N[l]) return;
+      curLang = l;
+      try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
+      applyStaticUI();
+      if (mode === 'gallery') renderGallery();
+      if (mode === 'quiz') renderQuiz();
+      if (mode === 'cards') {
+        const wasFlipped = document.getElementById('fcStage').classList.contains('flipped');
+        renderFC();
+        if (wasFlipped) document.getElementById('fcStage').classList.add('flipped');
+      }
+    }
+
     function updateProgress() {
+      const ui = I18N[curLang];
       const count = ITEMS.filter(x => learned.has(x.jp)).length;
-      document.getElementById('progText').textContent = `${count} / ${ITEMS.length} Mastered`;
+      document.getElementById('progText').textContent = ui.masteredProg(count, ITEMS.length);
       document.getElementById('progFill').style.width = `${(count / ITEMS.length) * 100}%`;
-      document.getElementById('favFilterBtn').textContent = `⭐ Favorites (${favs.size})`;
+      document.getElementById('favFilterBtn').textContent = ui.favBtn(favs.size);
     }
 
     function filteredItems() {
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      return ITEMS.filter(x =>
-        (cat === 'all' || x.cat === cat) &&
-        (!unlearnedOnly || !learned.has(x.jp)) &&
-        (!favOnly || favs.has(x.slug)) &&
-        (!q || x.jp.includes(q) || x.read.includes(q) || x.romaji.toLowerCase().includes(q) || x.en.toLowerCase().includes(q) || x.meaning.toLowerCase().includes(q))
-      );
+      return ITEMS.filter(x => {
+        if (cat !== 'all' && x.cat !== cat) return false;
+        if (unlearnedOnly && learned.has(x.jp)) return false;
+        if (favOnly && !favs.has(x.slug)) return false;
+        if (!q) return true;
+        const trZh = TR_DATA[x.slug] && TR_DATA[x.slug].zh;
+        const trHk = TR_DATA[x.slug] && TR_DATA[x.slug].hk;
+        return (
+          x.jp.includes(q) || x.read.includes(q) || x.romaji.toLowerCase().includes(q) ||
+          x.en.toLowerCase().includes(q) || x.meaning.toLowerCase().includes(q) ||
+          (trZh && (trZh.mean.includes(q) || trZh.desc.includes(q) || trZh.lit.includes(q))) ||
+          (trHk && (trHk.mean.includes(q) || trHk.desc.includes(q) || trHk.lit.includes(q)))
+        );
+      });
     }
 
     // 1. Gallery
     function renderGallery() {
+      const ui = I18N[curLang];
       const grid = document.getElementById('galleryGrid');
       grid.innerHTML = '';
       const list = filteredItems();
       if (!list.length) {
-        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:var(--muted); padding:28px;">No matching idioms found.</p>';
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--muted); padding:28px;">${ui.noMatch}</p>`;
         return;
       }
       list.forEach((item, i) => {
         const isL = learned.has(item.jp);
         const isF = favs.has(item.slug);
+        const tx = getText(item);
         const el = document.createElement('div');
         el.className = 'card' + (isL ? ' learned' : '') + (i === 0 ? ' open' : '');
         el.innerHTML = `
@@ -1450,20 +1658,20 @@
             <img src="${item.img}" alt="${item.slug}" loading="lazy">
             <button class="fav-btn ${isF ? 'on' : ''}" type="button" aria-label="Favorite">★</button>
             <div class="audio-row">
-              <button class="audio-fab" data-a="word" type="button">🔊 Word</button>
-              <button class="audio-fab" data-a="ex" type="button">🗣️ Example</button>
+              <button class="audio-fab" data-a="word" type="button">${ui.wordBtn}</button>
+              <button class="audio-fab" data-a="ex" type="button">${ui.exBtn}</button>
             </div>
           </div>
           <div class="card-body">
             <h3 class="jp-title">${item.jp}</h3>
             <div class="jp-read">${item.read}</div>
             <div class="romaji-line">${item.romaji}</div>
-            <div class="lit">Literally: ${item.lit}</div>
-            <div class="en-mean">"${item.en}"</div>
-            <div class="desc-line">${item.meaning}</div>
-            <div class="ex-box">${item.exRuby}<span class="ex-en">${item.exEn}</span></div>
-            ${item.note ? `<div class="note-box">${item.note}</div>` : ''}
-            <button class="mark-btn" type="button">${isL ? 'Mastered ✓' : 'Mark as Learned'}</button>
+            <div class="lit">${ui.litPrefix}${tx.lit}</div>
+            <div class="en-mean">"${tx.mean}"</div>
+            <div class="desc-line">${tx.desc}</div>
+            <div class="ex-box">${item.exRuby}<span class="ex-en">${tx.ex}</span></div>
+            ${tx.note ? `<div class="note-box">${tx.note}</div>` : ''}
+            <button class="mark-btn" type="button">${isL ? ui.markDone : ui.markTodo}</button>
           </div>
         `;
         el.onclick = e => {
@@ -1475,7 +1683,7 @@
           saveSet(FAV_KEY, favs);
           updateProgress();
           renderGallery();
-          showToast(favs.has(item.slug) ? '⭐ Saved to Favorites!' : 'Removed from Favorites');
+          showToast(favs.has(item.slug) ? I18N[curLang].favAdded : I18N[curLang].favRemoved);
         };
         el.querySelector('[data-a="word"]').onclick = () => playAudio(item.audioWord);
         el.querySelector('[data-a="ex"]').onclick = () => playAudio(item.audioEx);
@@ -1501,17 +1709,20 @@
     }
 
     function renderQuiz() {
+      const ui = I18N[curLang];
+      if (!qList.length) { startQuiz(); return; }
       if (qIdx >= qList.length) {
         document.getElementById('quizCard').classList.add('hidden');
         document.getElementById('quizDoneCard').classList.remove('hidden');
         const pct = Math.round((qScore / qList.length) * 100);
         const rank = pct === 100 ? 'S' : pct >= 80 ? 'A' : pct >= 60 ? 'B' : 'C';
-        document.getElementById('quizDoneTitle').textContent = `Rank ${rank} — Quiz Complete!`;
-        document.getElementById('quizDoneScore').textContent = `Score: ${qScore} / ${qList.length} (Max Combo 🔥 ${qMaxCombo})`;
+        document.getElementById('quizDoneTitle').textContent = ui.qDoneTitle(rank);
+        document.getElementById('quizDoneScore').textContent = ui.qDoneScore(qScore, qList.length, qMaxCombo);
         return;
       }
       const item = qList[qIdx];
-      document.getElementById('qProg').textContent = `Question ${qIdx + 1} / ${qList.length}`;
+      const tx = getText(item);
+      document.getElementById('qProg').textContent = ui.qProg(qIdx + 1, qList.length);
       document.getElementById('qScore').textContent = `⭐ ${qScore} · 🔥 ${qCombo}`;
       document.getElementById('quizFeedback').textContent = '';
       document.getElementById('quizNextBtn').classList.add('hidden');
@@ -1526,20 +1737,20 @@
         imgBox.innerHTML = `<img src="${item.img}" alt="${item.slug}">`;
         document.getElementById('quizPrompt').textContent = `${item.jp}（${item.read}）`;
         document.getElementById('quizRomaji').textContent = item.romaji;
-        document.getElementById('quizSub').textContent = `Literally: ${item.lit} — What does it really mean?`;
+        document.getElementById('quizSub').textContent = ui.qSubMeaning(tx.lit);
         opts.forEach(o => {
           const b = document.createElement('button');
           b.className = 'quiz-opt';
-          b.textContent = o.en;
+          b.textContent = getText(o).mean;
           b.onclick = () => handleQuizAnswer(o.slug === item.slug, b, opts, item, optsBox);
           optsBox.appendChild(b);
         });
       } else {
         imgBox.className = 'quiz-img mystery';
-        imgBox.innerHTML = `<div style="font-size:1.8rem; margin-bottom:4px;">🎁</div><div>Answer to reveal the illustration &amp; hear the audio!</div>`;
+        imgBox.innerHTML = `<div style="font-size:1.8rem; margin-bottom:4px;">🎁</div><div>${ui.qMystery}</div>`;
         document.getElementById('quizPrompt').innerHTML = item.exBlank;
         document.getElementById('quizRomaji').textContent = '';
-        document.getElementById('quizSub').textContent = `💡 "${item.exEn}"`;
+        document.getElementById('quizSub').textContent = `💡 "${tx.ex}"`;
         opts.forEach(o => {
           const b = document.createElement('button');
           b.className = 'quiz-opt';
@@ -1551,6 +1762,8 @@
     }
 
     function handleQuizAnswer(ok, btn, opts, item, box) {
+      const ui = I18N[curLang];
+      const tx = getText(item);
       [...box.children].forEach(c => c.disabled = true);
       if (ok) {
         btn.classList.add('ok');
@@ -1559,13 +1772,13 @@
         learned.add(item.jp);
         saveSet(LEARNED_KEY, learned);
         updateProgress();
-        document.getElementById('quizFeedback').textContent = `✅ Correct! ${item.jp} = ${item.en}`;
+        document.getElementById('quizFeedback').textContent = ui.qCorrect(item.jp, tx.mean);
         document.getElementById('quizFeedback').style.color = 'var(--good)';
       } else {
         btn.classList.add('ng');
         qCombo = 0;
         [...box.children].forEach((c, i) => { if (opts[i].slug === item.slug) c.classList.add('ok'); });
-        document.getElementById('quizFeedback').textContent = `❌ Answer: ${item.jp} (${item.romaji}) — ${item.en}`;
+        document.getElementById('quizFeedback').textContent = ui.qWrong(item.jp, item.romaji, tx.mean);
         document.getElementById('quizFeedback').style.color = 'var(--bad)';
       }
       if (qType === 'situation') {
@@ -1584,22 +1797,26 @@
       return f.length ? f : ITEMS;
     }
     function renderFC() {
+      const ui = I18N[curLang];
       const pool = fcPool();
       if (fcIdx >= pool.length) fcIdx = 0;
       const item = pool[fcIdx];
+      const tx = getText(item);
       document.getElementById('fcStage').classList.remove('flipped');
-      document.getElementById('fcCounter').textContent = `Card ${fcIdx + 1} / ${pool.length} · Tap card to flip!`;
+      document.getElementById('fcCounter').textContent = ui.fcCounter(fcIdx + 1, pool.length);
       document.getElementById('fcImg').src = item.img;
       document.getElementById('fcImg').alt = item.slug;
-      document.getElementById('fcLit').textContent = `Literally: ${item.lit}`;
+      document.getElementById('fcLit').textContent = `${ui.litPrefix}${tx.lit}`;
       document.getElementById('fcJp').textContent = item.jp;
       document.getElementById('fcRead').textContent = item.read;
       document.getElementById('fcRomaji').textContent = item.romaji;
-      document.getElementById('fcEn').textContent = `"${item.en}"`;
-      document.getElementById('fcEx').innerHTML = `${item.exRuby}<span class="ex-en">${item.exEn}</span>`;
+      document.getElementById('fcEn').textContent = `"${tx.mean}"`;
+      document.getElementById('fcEx').innerHTML = `${item.exRuby}<span class="ex-en">${tx.ex}</span>`;
     }
 
     // Wire events
+    document.querySelectorAll('.lang-pill').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+
     document.querySelectorAll('.mode-tab').forEach(b => b.onclick = () => {
       document.querySelectorAll('.mode-tab').forEach(x => x.classList.remove('active'));
       b.classList.add('active');
@@ -1615,12 +1832,12 @@
     document.getElementById('romajiToggle').onclick = e => {
       const off = document.body.classList.toggle('hide-romaji');
       e.target.classList.toggle('on', !off);
-      e.target.textContent = off ? 'Aa Romaji OFF' : 'Aa Romaji ON';
+      e.target.textContent = off ? I18N[curLang].romajiOff : I18N[curLang].romajiOn;
     };
     document.getElementById('furiToggle').onclick = e => {
       const off = document.body.classList.toggle('hide-furigana');
       e.target.classList.toggle('on', !off);
-      e.target.textContent = off ? 'あ Furigana OFF' : 'あ Furigana ON';
+      e.target.textContent = off ? I18N[curLang].furiOff : I18N[curLang].furiOn;
     };
 
     document.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => {
@@ -1667,7 +1884,7 @@
       updateProgress();
       fcIdx = (fcIdx + 1) % p.length;
       renderFC();
-      showToast('✅ Marked as Mastered!');
+      showToast(I18N[curLang].fcToast);
     };
 
     // Dark mode sync with ohayo_theme
@@ -1682,7 +1899,7 @@
       localStorage.setItem('ohayo_theme', isDark ? 'dark' : 'light');
     };
 
-    updateProgress();
+    applyStaticUI();
     renderGallery();
   </script>
 </body>
