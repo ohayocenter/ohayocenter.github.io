@@ -177,6 +177,7 @@
         .goal-btn .goal-title { font-size: 0.88rem; font-weight: bold; color: var(--dark); display: block; }
         .goal-btn .goal-sub { font-size: 0.74rem; color: #777; display: block; margin-top: 2px; }
         .starter-result { margin-top: 1.3rem; padding-top: 1.2rem; border-top: 1px dashed #eee; }
+        .starter-result:empty { display: none; }
         .starter-result-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.9rem; }
         .starter-result-title { font-weight: bold; color: var(--dark); font-size: 0.98rem; }
         .starter-result-tip { font-size: 0.8rem; color: #777; }
@@ -328,6 +329,12 @@
         .sub-cat-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 1.2rem; }
         .sub-cat-row .sub-category-title { margin-bottom: 0; }
         .sub-cat-prog { font-size: 0.76rem; font-weight: 700; color: #888; background: #fff; padding: 2px 10px; border-radius: 50px; border: 1px solid #ececec; white-space: nowrap; }
+        .katakana-accordion > summary { cursor: pointer; list-style: none; }
+        .katakana-accordion > summary::-webkit-details-marker { display: none; }
+        .katakana-accordion > summary::marker { content: ""; }
+        .katakana-accordion > summary::after { content: "+"; color: #d35400; font-size: 1.2rem; font-weight: 700; line-height: 1; }
+        .katakana-accordion[open] > summary::after { content: "−"; }
+        .katakana-accordion:not([open]) .swipe-hint { display: none; }
 
         .unified-card[data-mat] { padding-top: 2.3rem; border: 2px solid transparent; }
         .unified-card[data-mat] .badge-interactive { top: -11px; left: 50%; right: auto; transform: translateX(-50%); white-space: nowrap; z-index: 2; }
@@ -379,6 +386,18 @@
 
         .update-board { background: #fff; border-radius: 20px; padding: 1.8rem 2rem; margin: 1.5rem auto 2.5rem; max-width: 800px; box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.02); }
         .update-board h3 { font-family: 'Sawarabi Mincho', serif; font-size: 1.3rem; color: var(--dark); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 10px; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.8rem; text-align: left; }
+        .update-summary { cursor: pointer; list-style: none; }
+        .update-summary::-webkit-details-marker { display: none; }
+        .update-summary::marker { content: ""; }
+        .update-summary h3 { margin-bottom: 0; }
+        .update-summary h3::after { content: "+"; color: #d35400; font: 700 1.2rem/1 sans-serif; margin-left: auto; }
+        .update-board[open] > .update-summary { margin-bottom: 1.2rem; }
+        .update-board[open] .update-summary h3::after { content: "−"; }
+        .update-preview { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; padding-top: 0.8rem; }
+        .update-preview-title { flex: 1 1 100%; overflow: hidden; color: var(--dark); font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+        a.update-preview-title { text-decoration: none; }
+        a.update-preview-title:hover { color: var(--primary); }
+        .update-board[open] .update-preview { display: none; }
         .update-list { list-style: none; }
         .update-list li { display: flex; align-items: flex-start; gap: 15px; padding: 10px 0; border-bottom: 1px dashed #eee; font-size: 0.9rem; }
         .update-list li:nth-child(n+4) { display: none; }
@@ -1124,7 +1143,7 @@
                 <p>Tap one below to see the best 3 free materials for you right now.</p>
             </div>
             <div class="goal-btn-grid">
-                <button type="button" class="goal-btn active" onclick="pickStarterGoal('travel', this)">
+                <button type="button" class="goal-btn" onclick="pickStarterGoal('travel', this)">
                     <span class="goal-emoji">✈️</span>
                     <span class="goal-title">Trip to Japan</span>
                     <span class="goal-sub">Survival phrases</span>
@@ -1145,7 +1164,7 @@
                     <span class="goal-sub">Grammar &amp; Kanji</span>
                 </button>
             </div>
-            <div class="starter-result" id="starter-result"></div>
+            <div class="starter-result" id="starter-result" aria-live="polite"></div>
         </div>
 
         <!-- レベル別 ポータルカード（Travel → Culture → Beginner → Intermediate → Advanced） -->
@@ -1222,8 +1241,11 @@
             </a>
         </div>
 
-        <div class="update-board">
-            <h3><i class="fa-solid fa-bell" style="color: var(--primary);"></i> What's New </h3>
+        <details class="update-board">
+            <summary class="update-summary">
+                <h3><i class="fa-solid fa-bell" style="color: var(--primary);"></i> What's New</h3>
+                <div class="update-preview"></div>
+            </summary>
             <ul class="update-list">
                 <li><span class="update-date">2026.NOV.29</span><span class="update-badge" style="color: #3730a3; background: #eef2ff;">N3–N1 日本語版</span><span class="update-text">All-Japanese <a href="advanced.html">中上級・日本語道場 (JLPT N3–N1)</a> hub with 17 curated materials &amp; 24 N3–N1/Keigo daily challenges is now open!</span></li>
                 <li><span class="update-date">2026.NOV.29</span><span class="update-badge" style="color: #6d28d9; background: #f3e8ff;">QUEST N3 &amp; N2</span><span class="update-text"><a href="grammar-quest-n3.html">OHAYO Grammar Quest N3</a> &amp; <a href="grammar-quest-n2.html">Quest N2</a> (90 New Patterns · 810 Native Audio · Shared RPG Hero) are now available!</span></li>
@@ -1239,7 +1261,7 @@
                 <li><span class="update-date">2026.SEP.22</span><span class="update-badge" style="color: #ff9a9e; background: #fff5f5;">FLASH CARD</span><span class="update-text">い and な Adjective PRACTICE is now available!! </span></li>
                 <li><span class="update-date">2026.SEP.22</span><span class="update-badge" style="color: #9b59b6; background: #f4e9f7;">Culture &amp; Fun</span><span class="update-text">JAPANESE ONOMATOPOEIA is now available!</span></li>
             </ul>
-        </div>
+        </details>
 
 
         <!-- ================= ✈️ 1. TRAVEL SECTION ================= -->
@@ -1362,55 +1384,57 @@
                 </a>
             </div>
 
-            <div class="sub-cat-row">
-                <h4 class="sub-category-title" style="border-color: #d35400;">Katakana (Write → Read → Menu → Type → Match)</h4>
-                <span class="sub-cat-meta"><span class="swipe-hint">Swipe →</span><span class="sub-cat-prog" data-group-prog="beg-kata">0 / 5</span></span>
-            </div>
-            <div class="unified-grid horizontal-scroll-mobile" data-group="beg-kata">
-                <a href="katakana-nazori.html" class="unified-card" data-mat="katakana-nazori.html" data-title="Write Katakana">
-                    <span class="badge-interactive">Interactive✨</span>
-                    <span class="step-pill first">Step 1</span>
-                    <button type="button" class="done-stamp" aria-label="Mark as done"><i class="fa-solid fa-check"></i><span></span></button>
-                    <i class="fa-solid fa-pencil main-icon" style="color: #d35400;"></i>
-                    <h3>Write Katakana</h3>
-                    <p>Trace &amp; Practice Strokes</p>
-                    <div class="btn-bottom" style="color:#d35400; border:1px solid #d35400;">STUDY NOW</div>
-                </a>
-                <a href="Katakana1.html" class="unified-card" data-mat="Katakana1.html" data-title="Read Katakana">
-                    <span class="step-pill">Step 2</span>
-                    <button type="button" class="done-stamp" aria-label="Mark as done"><i class="fa-solid fa-check"></i><span></span></button>
-                    <i class="fa-solid fa-language main-icon" style="color: #d35400;"></i>
-                    <h3>Read Katakana</h3>
-                    <p>PC &amp; Real-World Fonts</p>
-                    <div class="btn-bottom" style="color:#d35400; border:1px solid #d35400;">STUDY NOW</div>
-                </a>
-                <a href="Katakana1-2.html" class="unified-card" data-mat="Katakana1-2.html" data-title="Menu Katakana">
-                    <span class="step-pill">Step 3</span>
-                    <button type="button" class="done-stamp" aria-label="Mark as done"><i class="fa-solid fa-check"></i><span></span></button>
-                    <i class="fa-solid fa-mug-saucer main-icon" style="color: #e67e22;"></i>
-                    <h3>Menu Katakana</h3>
-                    <p>Food, Drinks &amp; Daily Goods</p>
-                    <div class="btn-bottom" style="color:#e67e22; border:1px solid #e67e22;">STUDY NOW</div>
-                </a>
-                <a href="katakanatype.html" class="unified-card" data-mat="katakanatype.html" data-title="Type Katakana">
-                    <span class="badge-interactive badge-game">Game🎮</span>
-                    <span class="step-pill">Step 4</span>
-                    <button type="button" class="done-stamp" aria-label="Mark as done"><i class="fa-solid fa-check"></i><span></span></button>
-                    <i class="fa-solid fa-keyboard main-icon" style="color: #d35400;"></i>
-                    <h3>Type Katakana</h3>
-                    <p>Speed Typing Game</p>
-                    <div class="btn-bottom" style="color:#d35400; border:1px solid #d35400;">PLAY NOW</div>
-                </a>
-                <a href="matching.html" class="unified-card" data-mat="matching.html" data-title="Match Kana">
-                    <span class="badge-interactive badge-game">Game🎮</span>
-                    <span class="step-pill">Step 5</span>
-                    <button type="button" class="done-stamp" aria-label="Mark as done"><i class="fa-solid fa-check"></i><span></span></button>
-                    <i class="fa-solid fa-gamepad main-icon" style="color: #ff7675;"></i>
-                    <h3>Match Kana</h3>
-                    <p>Hiragana ↔ Katakana Game</p>
-                    <div class="btn-bottom" style="color:#ff7675; border:1px solid #ff7675;">PLAY NOW</div>
-                </a>
-            </div>
+            <details class="katakana-accordion">
+                <summary class="sub-cat-row">
+                    <h4 class="sub-category-title" style="border-color: #d35400;">Katakana (Write → Read → Menu → Type → Match)</h4>
+                    <span class="sub-cat-meta"><span class="swipe-hint">Swipe →</span><span class="sub-cat-prog" data-group-prog="beg-kata">0 / 5</span></span>
+                </summary>
+                <div class="unified-grid horizontal-scroll-mobile" data-group="beg-kata">
+                    <a href="katakana-nazori.html" class="unified-card" data-mat="katakana-nazori.html" data-title="Write Katakana">
+                        <span class="badge-interactive">Interactive✨</span>
+                        <span class="step-pill first">Step 1</span>
+                        <button type="button" class="done-stamp" aria-label="Mark as done"><i class="fa-solid fa-check"></i><span></span></button>
+                        <i class="fa-solid fa-pencil main-icon" style="color: #d35400;"></i>
+                        <h3>Write Katakana</h3>
+                        <p>Trace &amp; Practice Strokes</p>
+                        <div class="btn-bottom" style="color:#d35400; border:1px solid #d35400;">STUDY NOW</div>
+                    </a>
+                    <a href="Katakana1.html" class="unified-card" data-mat="Katakana1.html" data-title="Read Katakana">
+                        <span class="step-pill">Step 2</span>
+                        <button type="button" class="done-stamp" aria-label="Mark as done"><i class="fa-solid fa-check"></i><span></span></button>
+                        <i class="fa-solid fa-language main-icon" style="color: #d35400;"></i>
+                        <h3>Read Katakana</h3>
+                        <p>PC &amp; Real-World Fonts</p>
+                        <div class="btn-bottom" style="color:#d35400; border:1px solid #d35400;">STUDY NOW</div>
+                    </a>
+                    <a href="Katakana1-2.html" class="unified-card" data-mat="Katakana1-2.html" data-title="Menu Katakana">
+                        <span class="step-pill">Step 3</span>
+                        <button type="button" class="done-stamp" aria-label="Mark as done"><i class="fa-solid fa-check"></i><span></span></button>
+                        <i class="fa-solid fa-mug-saucer main-icon" style="color: #e67e22;"></i>
+                        <h3>Menu Katakana</h3>
+                        <p>Food, Drinks &amp; Daily Goods</p>
+                        <div class="btn-bottom" style="color:#e67e22; border:1px solid #e67e22;">STUDY NOW</div>
+                    </a>
+                    <a href="katakanatype.html" class="unified-card" data-mat="katakanatype.html" data-title="Type Katakana">
+                        <span class="badge-interactive badge-game">Game🎮</span>
+                        <span class="step-pill">Step 4</span>
+                        <button type="button" class="done-stamp" aria-label="Mark as done"><i class="fa-solid fa-check"></i><span></span></button>
+                        <i class="fa-solid fa-keyboard main-icon" style="color: #d35400;"></i>
+                        <h3>Type Katakana</h3>
+                        <p>Speed Typing Game</p>
+                        <div class="btn-bottom" style="color:#d35400; border:1px solid #d35400;">PLAY NOW</div>
+                    </a>
+                    <a href="matching.html" class="unified-card" data-mat="matching.html" data-title="Match Kana">
+                        <span class="badge-interactive badge-game">Game🎮</span>
+                        <span class="step-pill">Step 5</span>
+                        <button type="button" class="done-stamp" aria-label="Mark as done"><i class="fa-solid fa-check"></i><span></span></button>
+                        <i class="fa-solid fa-gamepad main-icon" style="color: #ff7675;"></i>
+                        <h3>Match Kana</h3>
+                        <p>Hiragana ↔ Katakana Game</p>
+                        <div class="btn-bottom" style="color:#ff7675; border:1px solid #ff7675;">PLAY NOW</div>
+                    </a>
+                </div>
+            </details>
 
             <div class="sub-cat-row">
                 <h4 class="sub-category-title" style="border-color: #f39c12;">Grammar N5–N4 (Step 1 → 7)</h4>
@@ -2411,8 +2435,21 @@
     }
 
     document.addEventListener('DOMContentLoaded', function() {
+        var updateBoard = document.querySelector('.update-board');
+        var latestUpdate = updateBoard.querySelector('.update-list li');
+        var updatePreview = updateBoard.querySelector('.update-preview');
+        updatePreview.appendChild(latestUpdate.querySelector('.update-date').cloneNode(true));
+        updatePreview.appendChild(latestUpdate.querySelector('.update-badge').cloneNode(true));
+        var latestTitle = latestUpdate.querySelector('.update-text a');
+        var previewTitle = latestTitle ? latestTitle.cloneNode(true) : document.createElement('span');
+        previewTitle.classList.add('update-preview-title');
+        if (!latestTitle) {
+            previewTitle.textContent = latestUpdate.querySelector('.update-text').textContent.trim();
+        }
+        updatePreview.appendChild(previewTitle);
+        updateBoard.open = !window.matchMedia('(max-width: 600px)').matches;
+
         initThemeToggle();
-        pickStarterGoal('travel');
         initStudyTracker();
         initDailyChallenge();
         renderStreakAndWelcome();
