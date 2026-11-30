@@ -773,6 +773,52 @@
     .mini-cell-lbl { font-size: 0.62rem; font-weight: 700; color: var(--muted); }
     .mini-cell-val { font-size: 0.78rem; font-weight: 800; color: var(--dark); margin-top: 1px; }
     .fb-footer { text-align: right; }
+    .learning-path {
+      margin: 0 0 1.2rem;
+      padding: 18px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+    .learning-path-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .learning-path-title { margin: 0; font-size: 1rem; font-weight: 800; color: var(--dark); }
+    .learning-start-btn { white-space: normal; }
+    .learning-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .learning-step { display: flex; align-items: flex-start; gap: 9px; min-width: 0; }
+    .learning-step-number {
+      display: inline-flex;
+      flex: 0 0 26px;
+      width: 26px;
+      height: 26px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .learning-step strong { display: block; color: var(--dark); font-size: 0.82rem; line-height: 1.35; }
+    .learning-step-description { display: block; margin-top: 3px; color: var(--muted); font-size: 0.74rem; line-height: 1.4; }
+    .quiz-reveal-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 12px; }
+    .quiz-reveal-note, .quiz-reveal-summary { color: var(--muted); font-size: 0.78rem; line-height: 1.45; }
+    .quiz-reveal-summary { margin: -4px 0 14px; font-weight: 700; }
+    .feedback-box.revealed { background: var(--primary-light); border-color: var(--primary); }
 
     .summary-box {
       text-align: center;
@@ -1022,6 +1068,29 @@
       .ohayo-cta-grid { grid-template-columns: 1fr; }
       .ohayo-cta-lesson { flex-direction: column; text-align: center; padding: 18px 16px; }
       .ohayo-cta-btn { width: 100%; text-align: center; }
+      .learning-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flip-inner,
+      .flip-face.front,
+      .flip-face.back {
+        transform: none;
+        -webkit-transform: none;
+      }
+      .flip-inner {
+        transform-style: flat;
+        -webkit-transform-style: flat;
+      }
+      .flip-stage.flipped .flip-inner { transform: none; -webkit-transform: none; }
+      .flip-face.front,
+      .flip-face.back {
+        transition: opacity 0.2s ease;
+      }
+      .flip-face.back { opacity: 0; pointer-events: none; }
+      .flip-stage.flipped .flip-face.front { opacity: 0; pointer-events: none; }
+      .flip-stage.flipped .flip-face.back { opacity: 1; pointer-events: auto; }
+    }
+    @media (max-width: 420px) {
+      .learning-steps { grid-template-columns: 1fr; }
+      .learning-path { padding: 14px; }
     }
   </style>
     <link rel="canonical" href="https://ohayocenter.com/adj.html">
@@ -1102,6 +1171,31 @@
     <div class="prog-track">
       <div class="prog-fill" id="masteryFill"></div>
     </div>
+  </section>
+
+  <section class="learning-path" aria-labelledby="learningPathTitle">
+    <div class="learning-path-header">
+      <h2 class="learning-path-title" id="learningPathTitle">New here? Follow this order</h2>
+      <button type="button" class="btn-main learning-start-btn" id="beginnerStartBtn">Beginner? Start with N5–N4</button>
+    </div>
+    <ol class="learning-steps">
+      <li class="learning-step">
+        <span class="learning-step-number">1</span>
+        <span><strong id="learningStep1Title">Flashcards</strong><span class="learning-step-description" id="learningStep1Desc">Learn meanings and forms.</span></span>
+      </li>
+      <li class="learning-step">
+        <span class="learning-step-number">2</span>
+        <span><strong id="learningStep2Title">Conjugation</strong><span class="learning-step-description" id="learningStep2Desc">Practice adjective forms.</span></span>
+      </li>
+      <li class="learning-step">
+        <span class="learning-step-number">3</span>
+        <span><strong id="learningStep3Title">Quiz / Listen</strong><span class="learning-step-description" id="learningStep3Desc">Test meaning and listening.</span></span>
+      </li>
+      <li class="learning-step">
+        <span class="learning-step-number">4</span>
+        <span><strong id="learningStep4Title">Weak Review</strong><span class="learning-step-description" id="learningStep4Desc">Review missed or revealed words.</span></span>
+      </li>
+    </ol>
   </section>
 
   <!-- 5 MODE TABS -->
@@ -1269,6 +1363,10 @@
       </div>
 
       <div class="choices-grid" id="quizChoices"></div>
+      <div class="quiz-reveal-actions" id="quizRevealActions">
+        <button type="button" class="btn-sub" id="quizRevealBtn">Reveal answer &amp; save for review</button>
+        <span class="quiz-reveal-note" id="quizRevealNote">Not counted as correct or incorrect.</span>
+      </div>
 
       <div class="feedback-box" id="quizFeedback">
         <div class="fb-head">
@@ -1289,6 +1387,7 @@
       <div class="summary-emoji" id="quizSumEmoji">🎉</div>
       <div class="summary-score" id="quizSumScore">0 / 10</div>
       <p class="summary-msg" id="quizSumMsg"></p>
+      <p class="quiz-reveal-summary hidden" id="quizSumReveal"></p>
       <div class="summary-btns">
         <button type="button" class="btn-main" id="quizRetryBtn">↺ Play 10 More</button>
         <button type="button" class="btn-sub hidden" id="quizGoWeakBtn">🔁 Review Weak Words</button>
@@ -1389,6 +1488,12 @@
       title: 'Adjectives 200 Master Trainer',
       sub: '3D flashcards with 4 conjugation forms, tricky i/na conjugation drills, audio quiz & searchable dictionary.',
       langLabel: 'Lang:',
+      learningTitle: 'New here? Follow this order',
+      beginnerStart: 'Beginner? Start with N5–N4',
+      learningStep1Title: 'Flashcards', learningStep1Desc: 'Learn meanings and forms.',
+      learningStep2Title: 'Conjugation', learningStep2Desc: 'Practice adjective forms.',
+      learningStep3Title: 'Quiz / Listen', learningStep3Desc: 'Test meaning and listening.',
+      learningStep4Title: 'Weak Review', learningStep4Desc: 'Review missed or revealed words.',
       autoAudio: '🔊 Auto Audio',
       lblMemorized: 'Memorized',
       lblStreak: 'Streak',
@@ -1429,13 +1534,19 @@
       qAskJ2M: 'What does this adjective mean?',
       qAskListen: '🎧 Listen to the native audio and pick its meaning:',
       playNormal: '🔊 Play Audio (1.0x)', playSlow: '🐢 Slow (0.75x)',
-      quizAddedWeak: '❌ Added to Weak Review',
+      quizRevealBtn: 'Reveal answer & save for review',
+      quizRevealNote: 'Not counted as correct or incorrect.',
+      quizRevealFeedback: 'Answer revealed — saved for review',
+      quizRevealSummary: '{count} answers revealed for review; not included in the score.',
+      quizScoreFormat: '{score} / {total} answered ({pct}%)',
+      quizNoAttempts: 'Answers were revealed for learning; try a fresh round when you are ready.',
+      quizAddedWeak: '❌ Not quite — saved for review',
       quizRetry: '↺ Play 10 More',
       quizPerf: 'Perfect score! Your adjective vocabulary is super sharp!',
       quizGreat: 'Awesome job! Try JP Only or Audio mode for an extra challenge!',
       quizKeep: 'Great practice! Missed adjectives were added to Weak Review.',
       weakEmptyTitle: 'No weak adjectives right now!',
-      weakEmptyDesc: 'Any adjective you miss in Conjugation Drill or Quiz is automatically saved here so you can focus on your weak spots.',
+      weakEmptyDesc: 'Any adjective you miss or reveal in Conjugation Drill or Quiz is automatically saved here for review.',
       weakStartConj: '🧩 Start Conjugation Drill', weakStartQuiz: '⚡ Start Quiz',
       weakToReview: 'weak words to review',
       weakDrillBtn: '🧩 Drill Weak Words', weakQuizBtn: '⚡ Quiz Weak Words',
@@ -1458,6 +1569,12 @@
       title: 'Treinador de 200 Adjetivos',
       sub: 'Flashcards 3D com 4 conjugações, treino de pegadinhas い/な, quiz de áudio e dicionário pesquisável.',
       langLabel: 'Idioma:',
+      learningTitle: 'Primeira vez? Siga esta ordem',
+      beginnerStart: 'Iniciante? Comece pelo N5–N4',
+      learningStep1Title: 'Flashcards', learningStep1Desc: 'Aprenda significados e formas.',
+      learningStep2Title: 'Conjugação', learningStep2Desc: 'Pratique as formas dos adjetivos.',
+      learningStep3Title: 'Quiz / Áudio', learningStep3Desc: 'Teste significado e compreensão oral.',
+      learningStep4Title: 'Revisão de Erros', learningStep4Desc: 'Revise erros e respostas reveladas.',
       autoAudio: '🔊 Áudio Auto',
       lblMemorized: 'Memorizados',
       lblStreak: 'Sequência',
@@ -1498,13 +1615,19 @@
       qAskJ2M: 'O que significa este adjetivo?',
       qAskListen: '🎧 Ouça o áudio nativo e escolha o significado:',
       playNormal: '🔊 Ouvir (1.0x)', playSlow: '🐢 Devagar (0.75x)',
-      quizAddedWeak: '❌ Adicionado à Revisão de Erros',
+      quizRevealBtn: 'Revelar resposta e salvar para revisar',
+      quizRevealNote: 'Não conta como acerto nem erro.',
+      quizRevealFeedback: 'Resposta revelada — salva para revisão',
+      quizRevealSummary: 'Respostas reveladas para revisão: {count} (fora da pontuação).',
+      quizScoreFormat: '{score} / {total} respondidas ({pct}%)',
+      quizNoAttempts: 'As respostas foram reveladas para estudo; tente uma nova rodada quando quiser.',
+      quizAddedWeak: '❌ Ainda não — salvo para revisão',
       quizRetry: '↺ Jogar mais 10',
       quizPerf: 'Pontuação perfeita! Seu vocabulário está afiado!',
       quizGreat: 'Muito bom! Tente o modo "JP Only" ou "Áudio" para mais desafio!',
       quizKeep: 'Bom treino! Os erros foram salvos na aba de Revisão.',
       weakEmptyTitle: 'Nenhum adjetivo para revisar agora!',
-      weakEmptyDesc: 'Os adjetivos que você errar no Treino de Conjugação ou no Quiz ficam salvos aqui automaticamente.',
+      weakEmptyDesc: 'Os adjetivos que você errar ou revelar no Treino de Conjugação ou no Quiz ficam salvos aqui para revisão.',
       weakStartConj: '🧩 Treinar Conjugação', weakStartQuiz: '⚡ Fazer Quiz',
       weakToReview: 'palavras para revisar',
       weakDrillBtn: '🧩 Conjugar Erros', weakQuizBtn: '⚡ Quiz dos Erros',
@@ -1527,6 +1650,12 @@
       title: 'Trainer di 200 Aggettivi',
       sub: 'Flashcard 3D con 4 coniugazioni, esercizi sui trabocchetti い/な, quiz audio e dizionario.',
       langLabel: 'Lingua:',
+      learningTitle: 'Prima volta? Segui questo ordine',
+      beginnerStart: 'Principiante? Inizia da N5–N4',
+      learningStep1Title: 'Flashcard', learningStep1Desc: 'Impara significati e forme.',
+      learningStep2Title: 'Coniugazione', learningStep2Desc: 'Esercitati con le forme.',
+      learningStep3Title: 'Quiz / Audio', learningStep3Desc: 'Verifica significato e ascolto.',
+      learningStep4Title: 'Ripasso Errori', learningStep4Desc: 'Ripassa errori e risposte rivelate.',
       autoAudio: '🔊 Audio Auto',
       lblMemorized: 'Imparati',
       lblStreak: 'Serie',
@@ -1567,13 +1696,19 @@
       qAskJ2M: 'Cosa significa questo aggettivo?',
       qAskListen: '🎧 Ascolta l’audio nativo e scegli il significato:',
       playNormal: '🔊 Ascolta (1.0x)', playSlow: '🐢 Lento (0.75x)',
-      quizAddedWeak: '❌ Aggiunto al Ripasso Errori',
+      quizRevealBtn: 'Mostra risposta e salva per il ripasso',
+      quizRevealNote: 'Non conta come risposta corretta o errata.',
+      quizRevealFeedback: 'Risposta mostrata — salvata per il ripasso',
+      quizRevealSummary: 'Risposte mostrate per il ripasso: {count} (escluse dal punteggio).',
+      quizScoreFormat: '{score} su {total} risposte ({pct}%)',
+      quizNoAttempts: 'Le risposte sono state mostrate per studiare; prova un nuovo quiz quando vuoi.',
+      quizAddedWeak: '❌ Non ancora — salvato per il ripasso',
       quizRetry: '↺ Altre 10 Domande',
       quizPerf: 'Punteggio perfetto! Vocabolario solidissimo!',
       quizGreat: 'Ottimo lavoro! Prova "JP Only" o "Audio" per una sfida in più!',
       quizKeep: 'Buon allenamento! Gli errori sono stati salvati nel Ripasso.',
       weakEmptyTitle: 'Nessun aggettivo da ripassare!',
-      weakEmptyDesc: 'Ogni aggettivo sbagliato negli esercizi o nel quiz viene salvato qui per un ripasso mirato.',
+      weakEmptyDesc: 'Gli aggettivi sbagliati o rivelati negli esercizi o nel quiz vengono salvati qui per il ripasso.',
       weakStartConj: '🧩 Inizia Coniugazioni', weakStartQuiz: '⚡ Inizia Quiz',
       weakToReview: 'parole da ripassare',
       weakDrillBtn: '🧩 Coniuga Errori', weakQuizBtn: '⚡ Quiz sugli Errori',
@@ -1596,6 +1731,12 @@
       title: 'Entrenador de 200 Adjetivos',
       sub: 'Flashcards 3D con 4 conjugaciones, práctica de trampas い/な, quiz de audio y diccionario.',
       langLabel: 'Idioma:',
+      learningTitle: '¿Primera vez? Sigue este orden',
+      beginnerStart: '¿Principiante? Empieza por N5–N4',
+      learningStep1Title: 'Flashcards', learningStep1Desc: 'Aprende significados y formas.',
+      learningStep2Title: 'Conjugación', learningStep2Desc: 'Practica las formas adjetivales.',
+      learningStep3Title: 'Quiz / Audio', learningStep3Desc: 'Comprueba significado y escucha.',
+      learningStep4Title: 'Repaso de Errores', learningStep4Desc: 'Repasa fallos y respuestas reveladas.',
       autoAudio: '🔊 Audio Auto',
       lblMemorized: 'Memorizados',
       lblStreak: 'Racha',
@@ -1636,13 +1777,19 @@
       qAskJ2M: '¿Qué significa este adjetivo?',
       qAskListen: '🎧 Escucha el audio nativo y elige el significado:',
       playNormal: '🔊 Escuchar (1.0x)', playSlow: '🐢 Lento (0.75x)',
-      quizAddedWeak: '❌ Añadido a Repaso de Errores',
+      quizRevealBtn: 'Ver respuesta y guardar para repasar',
+      quizRevealNote: 'No cuenta como correcta ni incorrecta.',
+      quizRevealFeedback: 'Respuesta revelada — guardada para repasar',
+      quizRevealSummary: 'Respuestas reveladas para repasar: {count} (no cuentan en la puntuación).',
+      quizScoreFormat: '{score} / {total} respondidas ({pct}%)',
+      quizNoAttempts: 'Las respuestas se revelaron para estudiar; prueba otra ronda cuando quieras.',
+      quizAddedWeak: '❌ Aún no — guardado para repasar',
       quizRetry: '↺ Jugar 10 Más',
       quizPerf: '¡Puntuación perfecta! ¡Tu vocabulario está genial!',
       quizGreat: '¡Excelente! ¡Prueba "JP Only" o "Audio" para más reto!',
       quizKeep: '¡Buena práctica! Los fallos se guardaron en Repaso.',
       weakEmptyTitle: '¡No hay errores pendientes ahora!',
-      weakEmptyDesc: 'Los adjetivos que falles en Conjugación o Quiz se guardan aquí automáticamente para repasarlos.',
+      weakEmptyDesc: 'Los adjetivos que falles o reveles en Conjugación o Quiz se guardan aquí para repasarlos.',
       weakStartConj: '🧩 Empezar Conjugación', weakStartQuiz: '⚡ Empezar Quiz',
       weakToReview: 'palabras para repasar',
       weakDrillBtn: '🧩 Conjugar Errores', weakQuizBtn: '⚡ Quiz de Errores',
@@ -2040,6 +2187,8 @@
     quizDeck: [],
     quizIdx: 0,
     quizScore: 0,
+    quizAttempted: 0,
+    quizRevealed: 0,
     quizCurrent: null,
     quizAnswered: false,
     quizPicked: -1,
@@ -2194,6 +2343,8 @@
     state.quizDeck = shuffleArr(pool).slice(0, count);
     state.quizIdx = 0;
     state.quizScore = 0;
+    state.quizAttempted = 0;
+    state.quizRevealed = 0;
     state.quizDone = false;
     buildQuizQuestion();
   }
@@ -2201,7 +2352,7 @@
   function buildQuizQuestion() {
     if (state.quizIdx >= state.quizDeck.length) {
       state.quizDone = true;
-      if (state.quizDeck.length === 10) {
+      if (state.quizDeck.length === 10 && state.quizAttempted === 10) {
         if (state.bestQuiz === null || state.quizScore > state.bestQuiz) {
           state.bestQuiz = state.quizScore;
           persist();
@@ -2245,6 +2396,16 @@
     document.getElementById('uiTitle').textContent = t.title;
     document.getElementById('uiSub').textContent = t.sub;
     document.getElementById('uiLangLabel').textContent = t.langLabel;
+    document.getElementById('learningPathTitle').textContent = t.learningTitle;
+    document.getElementById('beginnerStartBtn').textContent = t.beginnerStart;
+    document.getElementById('learningStep1Title').textContent = t.learningStep1Title;
+    document.getElementById('learningStep1Desc').textContent = t.learningStep1Desc;
+    document.getElementById('learningStep2Title').textContent = t.learningStep2Title;
+    document.getElementById('learningStep2Desc').textContent = t.learningStep2Desc;
+    document.getElementById('learningStep3Title').textContent = t.learningStep3Title;
+    document.getElementById('learningStep3Desc').textContent = t.learningStep3Desc;
+    document.getElementById('learningStep4Title').textContent = t.learningStep4Title;
+    document.getElementById('learningStep4Desc').textContent = t.learningStep4Desc;
     document.getElementById('autoAudioBtn').textContent = t.autoAudio;
 
     document.getElementById('lblMemorized').textContent = t.lblMemorized;
@@ -2289,6 +2450,8 @@
     document.getElementById('qSubListen').textContent = t.qSubListen;
     document.getElementById('quizListen1').textContent = t.playNormal;
     document.getElementById('quizListenSlow').textContent = t.playSlow;
+    document.getElementById('quizRevealBtn').textContent = t.quizRevealBtn;
+    document.getElementById('quizRevealNote').textContent = t.quizRevealNote;
     document.getElementById('quizRetryBtn').textContent = t.quizRetry;
     document.getElementById('quizGoWeakBtn').textContent = t.goWeak;
 
@@ -2517,12 +2680,20 @@
     document.getElementById('quizSummary').classList.toggle('hidden', !state.quizDone);
 
     if (state.quizDone) {
-      var total = state.quizDeck.length || 1;
-      var pct = Math.round((state.quizScore / total) * 100);
+      var answered = state.quizAttempted;
+      var pct = answered ? Math.round((state.quizScore / answered) * 100) : 0;
       document.getElementById('quizSumEmoji').textContent = pct === 100 ? '🏆' : pct >= 80 ? '🎉' : pct >= 60 ? '👏' : '💪';
-      document.getElementById('quizSumScore').textContent = state.quizScore + ' / ' + total + ' (' + pct + '%)';
+      document.getElementById('quizSumScore').textContent = ui.quizScoreFormat
+        .replace('{score}', state.quizScore)
+        .replace('{total}', answered)
+        .replace('{pct}', pct);
       document.getElementById('quizSumMsg').textContent =
-        pct === 100 ? ui.quizPerf : pct >= 80 ? ui.quizGreat : ui.quizKeep;
+        state.quizRevealed > 0 && answered === 0
+          ? ui.quizNoAttempts
+          : pct === 100 ? ui.quizPerf : pct >= 80 ? ui.quizGreat : ui.quizKeep;
+      var revealSummary = document.getElementById('quizSumReveal');
+      revealSummary.textContent = ui.quizRevealSummary.replace('{count}', state.quizRevealed);
+      revealSummary.classList.toggle('hidden', state.quizRevealed === 0);
       document.getElementById('quizGoWeakBtn').classList.toggle('hidden', state.weak.size === 0);
       return;
     }
@@ -2530,6 +2701,7 @@
     if (!state.quizCurrent) buildQuizQuestion();
     var q = state.quizCurrent;
     var target = q.target;
+    document.getElementById('quizRevealActions').classList.toggle('hidden', state.quizAnswered);
 
     document.getElementById('quizProgress').textContent = 'Q ' + (state.quizIdx + 1) + ' / ' + state.quizDeck.length + ' · ' + ui.scoreWord + ': ' + state.quizScore;
 
@@ -2583,10 +2755,13 @@
 
     var fb = document.getElementById('quizFeedback');
     if (state.quizAnswered) {
-      var ok = q.choices[state.quizPicked] && q.choices[state.quizPicked].id === target.id;
+      var revealed = state.quizPicked === -1;
+      var ok = !revealed && q.choices[state.quizPicked] && q.choices[state.quizPicked].id === target.id;
       var c = conjugate(target);
-      fb.className = 'feedback-box show ' + (ok ? 'good' : 'bad');
-      document.getElementById('quizFbTitle').textContent = ok ? ui.correctPrefix : ui.quizAddedWeak;
+      fb.className = 'feedback-box show ' + (revealed ? 'revealed' : ok ? 'good' : 'bad');
+      document.getElementById('quizFbTitle').textContent = revealed
+        ? ui.quizRevealFeedback
+        : ok ? ui.correctPrefix : ui.quizAddedWeak;
       document.getElementById('quizFbDetail').textContent =
         target.jp + ' (' + target.romaji + ') = ' + wordMeaning(target) + '  |  ' + ui.formNeg + ': ' + c.neg.jp + ' · ' + ui.formPast + ': ' + c.past.jp;
       document.getElementById('quizNextBtn').textContent = (state.quizIdx === state.quizDeck.length - 1) ? ui.seeResults : ui.nextQ;
@@ -2601,6 +2776,7 @@
     var ok = q.choices[idx].id === q.target.id;
     state.quizAnswered = true;
     state.quizPicked = idx;
+    state.quizAttempted += 1;
 
     if (ok) {
       state.quizScore += 1;
@@ -2614,6 +2790,19 @@
     renderHeaderAndStats();
     renderQuiz();
     if (state.autoAudio) playWordAudio(q.target, 1.0);
+  }
+
+  function revealQuizAnswer() {
+    if (state.quizAnswered) return;
+    var target = state.quizCurrent.target;
+    state.quizAnswered = true;
+    state.quizPicked = -1;
+    state.quizRevealed += 1;
+    state.weak.add(target.id);
+    persist();
+    renderHeaderAndStats();
+    renderQuiz();
+    if (state.autoAudio) playWordAudio(target, 1.0);
   }
 
   function renderWeak() {
@@ -2796,6 +2985,20 @@
     };
   });
 
+  document.getElementById('beginnerStartBtn').onclick = function () {
+    state.mode = 'cards';
+    state.typeFilter = 'all';
+    state.levelFilter = 'basic';
+    state.unmemOnly = false;
+    state.conjDeck = [];
+    state.conjDone = false;
+    state.quizDeck = [];
+    state.quizDone = false;
+    refreshFcDeck(false);
+    renderAll();
+    document.getElementById('view-cards').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   document.querySelectorAll('#typeFilterGroup [data-type]').forEach(function (b) {
     b.onclick = function () {
       state.typeFilter = b.dataset.type;
@@ -2904,6 +3107,8 @@
       }
     };
   });
+
+  document.getElementById('quizRevealBtn').onclick = revealQuizAnswer;
   document.getElementById('quizListen1').onclick = function () {
     if (state.quizCurrent) playWordAudio(state.quizCurrent.target, 1.0);
   };
