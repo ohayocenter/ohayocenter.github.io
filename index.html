@@ -801,6 +801,52 @@
         @media (max-width: 600px) {
             .adv-dojo-subtle { font-size: 0.76rem; padding: 8px 12px; flex-wrap: wrap; }
         }
+
+        /* ===== Level navigation: nav dropdown / hero level cards / sticky level tabs ===== */
+        .lv-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+        .nav-links .nav-dd { position: relative; }
+        .nav-links .dd-caret { font-size: 0.55rem; margin-left: 3px; opacity: 0.7; }
+        .nav-dd-menu { display: none; list-style: none; position: absolute; top: 100%; right: -14px; width: 290px; padding: 8px; margin-top: 12px; background: #fff; border: 1px solid #f1e3d3; border-radius: 14px; box-shadow: 0 14px 34px rgba(44,62,80,0.18); }
+        .nav-dd-menu::before { content: ''; position: absolute; top: -16px; left: 0; right: 0; height: 16px; }
+        .nav-dd:hover .nav-dd-menu, .nav-dd:focus-within .nav-dd-menu { display: block; }
+        .nav-links .nav-dd-menu a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; letter-spacing: 0; font-size: 0.88rem; }
+        .nav-links .nav-dd-menu a::after { display: none; }
+        .nav-links .nav-dd-menu a:hover, .nav-links .nav-dd-menu a:focus-visible { background: var(--primary-light); }
+        .nav-dd-menu .lv-name { flex-grow: 1; font-weight: 700; }
+        .nav-dd-menu .lv-sub { font-size: 0.75rem; color: #6b7280; }
+
+        .hero-levels { margin-top: 1.6rem; width: 100%; max-width: 760px; padding: 0 1rem; }
+        .hero-levels-title { color: rgba(255,255,255,0.92); font-size: 0.75rem; letter-spacing: 2px; margin-bottom: 0.7rem; }
+        .hero-levels-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+        .hero-level-card { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px; background: rgba(255,255,255,0.97); color: var(--dark); text-decoration: none; text-align: left; box-shadow: 0 6px 18px rgba(0,0,0,0.18); transition: transform 0.2s ease, box-shadow 0.2s ease; min-height: 56px; }
+        .hero-level-card:hover, .hero-level-card:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.25); }
+        .hero-level-card .hl-body { flex-grow: 1; display: flex; flex-direction: column; line-height: 1.35; }
+        .hero-level-card strong { font-size: 0.98rem; }
+        .hero-level-card small { font-size: 0.72rem; color: #4b5563; }
+        .hero-level-card .hl-go { font-size: 0.7rem; color: #6b7280; }
+        .hero-levels-more { margin-top: 0.8rem; font-size: 0.85rem; font-weight: bold; color: #fff; display: flex; gap: 12px; justify-content: center; }
+        .hero-levels-more a { color: #fff; text-decoration: underline; }
+
+        .level-tabs { position: sticky; top: 70px; z-index: 900; display: flex; gap: 6px; overflow-x: auto; margin: 0 0 1.2rem; padding: 0 4px; background: rgba(255,255,255,0.96); backdrop-filter: blur(5px); border-bottom: 1px solid #f1e3d3; box-shadow: 0 4px 12px rgba(44,62,80,0.06); scrollbar-width: none; }
+        .level-tabs::-webkit-scrollbar { display: none; }
+        .level-tabs a { display: inline-flex; align-items: center; gap: 8px; padding: 14px 14px 11px; white-space: nowrap; text-decoration: none; color: var(--dark); font-weight: 700; font-size: 0.88rem; border-bottom: 3px solid transparent; }
+        .level-tabs a:hover { background: var(--primary-light); }
+        .level-tabs a.active { border-bottom-color: var(--primary); }
+        .level-section { scroll-margin-top: 140px; }
+        body.dark-mode .nav-dd-menu { background: #1e293b; border-color: #334155; }
+        body.dark-mode .nav-dd-menu .lv-sub { color: #94a3b8; }
+        body.dark-mode .nav-links .nav-dd-menu a:hover, body.dark-mode .nav-links .nav-dd-menu a:focus-visible { background: #0f172a; }
+        body.dark-mode .level-tabs { background: rgba(15,23,42,0.96); border-bottom-color: #334155; }
+        body.dark-mode .level-tabs a { color: #f8fafc; }
+        body.dark-mode .level-tabs a:hover { background: #1e293b; }
+        @media (max-width: 600px) {
+            .nav-dd-menu { display: none !important; }
+            .logo a span { display: inline-block; white-space: normal; max-width: 5.6em; line-height: 1.15; font-size: 0.95rem; vertical-align: middle; }
+            nav .logo a { display: inline-flex; align-items: center; gap: 6px; }
+            .nav-links .dd-caret { display: none; }
+            .hero-levels-grid { grid-template-columns: 1fr; gap: 8px; }
+            .level-tabs a { padding: 13px 12px 10px; font-size: 0.82rem; }
+        }
     </style>
 <style id="ohayo-logo-icon-style">
 .logo a, .site-logo a { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
@@ -881,7 +927,15 @@
         <ul class="nav-links">
             <li><a href="#lessons">LESSONS</a></li>
             <li><a href="#profile">PROFILE</a></li>
-            <li><a href="#resources">MATERIAL</a></li>
+            <li class="nav-dd"><a href="#resources" aria-haspopup="true">MATERIAL <i class="fa-solid fa-chevron-down dd-caret" aria-hidden="true"></i></a>
+                <ul class="nav-dd-menu" aria-label="Study material by level">
+                    <li><a href="#section-beginner"><span class="lv-dot" style="background:#2ecc71"></span><span class="lv-name">Beginner</span><span class="lv-sub">N5–N4</span></a></li>
+                    <li><a href="#section-intermediate"><span class="lv-dot" style="background:#3498db"></span><span class="lv-name">Intermediate</span><span class="lv-sub">N4→N2</span></a></li>
+                    <li><a href="#section-advanced"><span class="lv-dot" style="background:#e74c3c"></span><span class="lv-name">Advanced</span><span class="lv-sub">N1+</span></a></li>
+                    <li><a href="#section-travel"><span class="lv-dot" style="background:#e67e22"></span><span class="lv-name">Travel</span><span class="lv-sub">Trip Japan</span></a></li>
+                    <li><a href="#section-culture"><span class="lv-dot" style="background:#ff9f43"></span><span class="lv-name">Culture & Fun</span><span class="lv-sub">Audio, idioms, anime</span></a></li>
+                </ul>
+            </li>
         </ul>
         <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
     </div>
@@ -902,6 +956,15 @@
     <div class="hero-btn-container">
         <a href="#lessons" class="hero-btn primary-btn"><i class="fa-solid fa-seedling"></i><span>New Students | Lessons</span><i class="fa-solid fa-arrow-down hero-btn-arrow"></i></a>
         <a href="#resources" class="hero-btn secondary-btn"><i class="fa-solid fa-book-open"></i><span>FREE Learning Materials</span><i class="fa-solid fa-arrow-down hero-btn-arrow"></i></a>
+    </div>
+    <div class="hero-levels" role="group" aria-label="Free materials by level">
+        <p class="hero-levels-title">FREE MATERIALS BY LEVEL</p>
+        <div class="hero-levels-grid">
+            <a class="hero-level-card" href="#section-beginner"><span class="lv-dot" style="background:#2ecc71"></span><span class="hl-body"><strong>Beginner</strong><small>JLPT N5–N4 · Kana, grammar, kanji</small></span><i class="fa-solid fa-chevron-right hl-go" aria-hidden="true"></i></a>
+            <a class="hero-level-card" href="#section-intermediate"><span class="lv-dot" style="background:#3498db"></span><span class="hl-body"><strong>Intermediate</strong><small>JLPT N4→N2 · Grammar RPG, N3 / N2</small></span><i class="fa-solid fa-chevron-right hl-go" aria-hidden="true"></i></a>
+            <a class="hero-level-card" href="#section-advanced"><span class="lv-dot" style="background:#e74c3c"></span><span class="hl-body"><strong>Advanced</strong><small>JLPT N1+ · Kanji challenge, Dojo</small></span><i class="fa-solid fa-chevron-right hl-go" aria-hidden="true"></i></a>
+        </div>
+        <p class="hero-levels-more"><a href="#section-travel">Travel</a><span aria-hidden="true">·</span><a href="#section-culture">Culture &amp; Fun</a></p>
     </div>
     <div>
         <a href="advanced.html" class="hero-jp-link">🇯🇵 日本語中上級者の方はこちら（N3〜N1・全日本語版） →</a>
@@ -1155,6 +1218,14 @@
     <!-- ================= RESOURCES PORTAL ================= -->
     <section id="resources">
         <h2 id="materials">Study Material</h2>
+
+        <nav class="level-tabs" id="levelTabs" aria-label="Jump to a level">
+            <a href="#section-travel" data-target="section-travel"><span class="lv-dot" style="background:#e67e22"></span>Travel</a>
+            <a href="#section-culture" data-target="section-culture"><span class="lv-dot" style="background:#ff9f43"></span>Culture & Fun</a>
+            <a href="#section-beginner" data-target="section-beginner"><span class="lv-dot" style="background:#2ecc71"></span>Beginner</a>
+            <a href="#section-intermediate" data-target="section-intermediate"><span class="lv-dot" style="background:#3498db"></span>Intermediate</a>
+            <a href="#section-advanced" data-target="section-advanced"><span class="lv-dot" style="background:#e74c3c"></span>Advanced</a>
+        </nav>
 
         <!-- 🇯🇵 中上級者専用（JLPT N3〜N1・全日本語版）への控えめな1行リンク -->
         <a href="advanced.html" class="adv-dojo-subtle" aria-label="日本語中上級者専用ページへ">
@@ -2577,6 +2648,31 @@
         });
         calendar.render();
     });
+</script>
+
+<script>
+/* Level tabs: highlight the tab of the level section currently on screen */
+(function () {
+    try {
+        var tabs = document.querySelectorAll('#levelTabs a[data-target]');
+        if (!tabs.length || !('IntersectionObserver' in window)) return;
+        var map = {};
+        tabs.forEach(function (a) { map[a.getAttribute('data-target')] = a; });
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                tabs.forEach(function (a) { a.classList.remove('active'); });
+                var a = map[e.target.id];
+                if (a) {
+                    a.classList.add('active');
+                    var bar = document.getElementById('levelTabs');
+                    if (bar && bar.scrollWidth > bar.clientWidth) { bar.scrollLeft = a.offsetLeft - 16; }
+                }
+            });
+        }, { rootMargin: '-150px 0px -60% 0px' });
+        Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    } catch (e) {}
+})();
 </script>
 </body>
 </html>
