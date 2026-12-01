@@ -1217,7 +1217,87 @@ body.dark-mode .ohayo-dojo-crumb a, [data-theme="dark"] .ohayo-dojo-crumb a {
 body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb a:hover {
   border-color: #ff9f43; color: #ffbe76; background: #273449;
 }
-</style>
+
+    /* ===== UX update: How-to guide, ⚙️ settings, one-card Learn, bigger mobile targets, compact battle ===== */
+    .quick-prefs-right { display: flex; gap: 8px; }
+    .gqx-settings {
+      background: var(--r-card); border: 2px solid var(--r-border); border-bottom-width: 5px;
+      border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .gqx-settings-title { font-size: 0.8rem; font-weight: 900; color: var(--r-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+    .gqx-lang-bar { background: var(--r-soft); align-self: flex-start; }
+    .gqx-lang-bar .lang-btn { color: var(--r-dark); }
+    .gqx-lang-bar .lang-btn.active { background: #ff9f43; color: #ffffff; }
+
+    .gqx-modal { position: fixed; inset: 0; z-index: 2000; background: rgba(20,16,12,0.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .gqx-modal-card {
+      position: relative; width: 100%; max-width: 440px; max-height: calc(100vh - 32px); overflow-y: auto;
+      background: var(--r-card); color: var(--r-dark); border: 2px solid var(--r-border); border-bottom-width: 6px;
+      border-radius: 22px; padding: 22px 20px 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .gqx-modal-eyebrow { font-size: 0.78rem; font-weight: 900; color: #ea580c; letter-spacing: 0.05em; }
+    .gqx-modal-title { font-size: 1.45rem; font-weight: 900; margin: 2px 0 8px; color: var(--r-dark); }
+    .gqx-step { display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-top: 1.5px dashed var(--r-border); }
+    .gqx-step-num { flex: 0 0 34px; height: 34px; border-radius: 50%; background: #ff9f43; color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .gqx-step h3 { font-size: 1rem; margin: 0 0 3px; font-weight: 900; color: var(--r-dark); }
+    .gqx-step p { margin: 0; font-size: 0.9rem; line-height: 1.55; color: var(--r-muted); font-weight: 600; }
+    .gqx-tip { margin-top: 6px; padding: 11px 13px; border-radius: 12px; background: var(--r-soft); font-size: 0.88rem; font-weight: 700; line-height: 1.5; }
+    .gqx-start { width: 100%; margin-top: 14px; min-height: 50px; font-size: 1rem !important; }
+    .gqx-close { position: absolute; top: 10px; right: 10px; width: 42px; height: 42px; border-radius: 50%; border: none; background: var(--r-soft); color: var(--r-dark); font-size: 1rem; font-weight: 900; cursor: pointer; }
+    body.gqx-noscroll { overflow: hidden; }
+
+    #sec-learn { scroll-margin-top: 82px; }
+    .gqx-learn-nav:empty { display: none; }
+    .gqx-learn-nav { max-width: 720px; width: 100%; margin: 0 auto; }
+    .gqx-nav-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .gqx-count { font-weight: 800; color: var(--r-muted); font-size: 0.95rem; white-space: nowrap; }
+    .gqx-count b { color: var(--r-dark); font-size: 1.2rem; }
+    .gqx-prog { height: 8px; border-radius: 999px; background: var(--r-soft); overflow: hidden; margin-top: 10px; }
+    .gqx-prog div { height: 100%; background: #ff9f43; border-radius: 999px; transition: width 0.25s ease; }
+    .gqx-nav-sub { text-align: right; }
+    .gqx-link { background: none; border: none; color: var(--r-muted); font-family: inherit; font-weight: 800; font-size: 0.86rem; text-decoration: underline; cursor: pointer; padding: 10px 4px 0; }
+    .learn-grid.gqx-single { grid-template-columns: 1fr; max-width: 720px; width: 100%; margin: 0 auto; }
+
+    @media (max-width: 600px) {
+      /* Easier tapping & reading on phones */
+      .site-nav-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.72rem; }
+      .game-btn { min-height: 40px; padding: 8px 12px; font-size: 0.84rem; }
+      .lang-btn { min-height: 40px; padding: 6px 12px; font-size: 0.86rem; }
+      .wallet-btn, .hud-pin-btn { min-height: 40px; }
+      .mode-tab-main { font-size: 0.92rem; }
+      .mode-tab-sub, .series-tab-sub { font-size: 0.76rem; }
+      .pill-white, .pill-indigo, .pill-red { font-size: 0.78rem; }
+      .quick-prefs-left { font-size: 0.78rem; }
+      /* Compact battle: boss, question and answers fit on one phone screen */
+      .arena-stage { padding: 8px 12px !important; }
+      .arena-top { margin-bottom: 2px !important; gap: 6px !important; }
+      .arena-fighters { padding: 0 !important; gap: 8px !important; }
+      .sprite-box { width: 58px !important; height: 58px !important; }
+      .ground-shadow { width: 48px; height: 7px; }
+      .hero-hearts { font-size: 0.85rem; }
+      .boss-speech { margin-top: 4px; padding: 5px 9px; font-size: 0.8rem; }
+      .boss-speech-tr { display: none; }
+      .item-cmd-bar { padding: 6px 10px; }
+      .arena-body { padding: 10px 12px 14px !important; gap: 9px !important; }
+      .q-sentence { font-size: 1.1rem !important; line-height: 1.55 !important; }
+      #blitzChoices.choices-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+      #blitzChoices .game-btn-choice { padding: 8px 9px !important; min-height: 52px; gap: 7px; font-size: 0.9rem !important; line-height: 1.35; }
+      #blitzChoices .choice-num { width: 22px; height: 22px; min-width: 22px; font-size: 0.72rem; border-radius: 7px; }
+      .item-cmd-bar { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 6px 10px; scrollbar-width: none; }
+      .item-cmd-bar::-webkit-scrollbar { display: none; }
+      .item-cmd-label { display: none; }
+      .item-cmd-btn { flex-shrink: 0; }
+      .boss-speech-jp { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .boss-speech > div { min-width: 0; }
+    }
+    .gqx-lang-bar { align-self: stretch; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .gqx-lang-bar .lang-btn { padding-left: 4px; padding-right: 4px; white-space: nowrap; }
+    @media (max-width: 360px) {
+      .site-nav-links { gap: 8px; }
+      .site-nav-links a { font-size: 0.64rem; }
+    }
+
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -1267,6 +1347,22 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
           <span id="audioNoteTxt">Native Neural Audio · 45 JLPT N3 Patterns</span>
         </div>
         <div class="quick-prefs-right">
+          <button id="btnHowTo" onclick="openHowTo()" class="game-btn gqx-howto-btn">❓ <span id="gqxHowToLbl">How to play</span></button>
+          <button id="btnSettings" onclick="toggleSettings()" class="game-btn" aria-expanded="false" aria-controls="gqxSettings">⚙️ <span id="gqxLangCode">EN</span></button>
+        </div>
+      </div>
+
+      <!-- ⚙️ SETTINGS PANEL (language, furigana, sound, dark mode) -->
+      <div id="gqxSettings" class="gqx-settings hidden">
+        <div class="gqx-settings-title" id="gqxSettingsTitle">Settings</div>
+        <div class="lang-bar gqx-lang-bar" role="group" aria-label="Language">
+          <button onclick="setLang('en')" id="lang-en" class="lang-btn active">🇺🇸 EN</button>
+          <button onclick="setLang('pt')" id="lang-pt" class="lang-btn">🇧🇷 PT</button>
+          <button onclick="setLang('it')" id="lang-it" class="lang-btn">🇮🇹 IT</button>
+          <button onclick="setLang('es')" id="lang-es" class="lang-btn">🇪🇸 ES</button>
+          <button onclick="setLang('hk')" id="lang-hk" class="lang-btn">🇭🇰 粵</button>
+        </div>
+        <div class="btn-row">
           <button id="btnFuri" onclick="toggleFuri()" class="game-btn">あ ON</button>
           <button id="btnSfx" onclick="toggleSfx()" class="game-btn">🔔 Sound</button>
           <button id="btnTheme" onclick="toggleTheme()" class="game-btn" aria-label="Toggle dark mode">🌙</button>
@@ -1299,14 +1395,6 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
               <span class="level-pill" style="background:rgba(109,40,217,0.88);border-color:rgba(255,255,255,0.5);">JLPT N3</span>
             </div>
             <p id="heroSub" class="rpg-sub">Learn → Battle → Build → Speak live in your lesson!</p>
-          </div>
-          <!-- 5-Language Switcher -->
-          <div class="lang-bar" role="group" aria-label="Language">
-            <button onclick="setLang('en')" id="lang-en" class="lang-btn active">🇺🇸 EN</button>
-            <button onclick="setLang('pt')" id="lang-pt" class="lang-btn">🇧🇷 PT</button>
-            <button onclick="setLang('it')" id="lang-it" class="lang-btn">🇮🇹 IT</button>
-            <button onclick="setLang('es')" id="lang-es" class="lang-btn">🇪🇸 ES</button>
-            <button onclick="setLang('hk')" id="lang-hk" class="lang-btn">🇭🇰 粵</button>
           </div>
         </div>
 
@@ -1425,7 +1513,9 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
 
       <!-- ① LEARN TAB -->
       <section id="sec-learn" class="stack anim-in">
+        <div id="gqxLearnNav" class="gqx-learn-nav"></div>
         <div id="learnGrid" class="learn-grid"></div>
+        <div id="gqxLearnNavBottom" class="gqx-learn-nav"></div>
         <div style="text-align:center; padding-top:4px;">
           <button onclick="setMode('blitz')" class="game-btn game-btn-orange game-btn-lg">
             ⚔️ <span id="learnToBattleBtn">Ready? Challenge Stage Boss!</span> →
@@ -1632,6 +1722,16 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
       </div>
 
     </div>
+      <!-- ❓ HOW TO PLAY GUIDE (shown automatically on a player's first visit) -->
+      <div id="gqxHowTo" class="gqx-modal hidden" role="dialog" aria-modal="true" aria-labelledby="gqxHowToTitle" onclick="if (event.target === this) closeHowTo()">
+        <div class="gqx-modal-card">
+          <button class="gqx-close" onclick="closeHowTo()" aria-label="Close">✕</button>
+          <div class="gqx-modal-eyebrow">OHAYO Grammar Quest ⚔️</div>
+          <h2 id="gqxHowToTitle" class="gqx-modal-title">How to play</h2>
+          <div id="gqxHowToBody"></div>
+          <button id="gqxStartBtn" class="game-btn game-btn-orange game-btn-lg gqx-start" onclick="closeHowTo()">Let's start!</button>
+        </div>
+      </div>
   </main>
 
   <script>
@@ -2054,7 +2154,7 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
         activeWeapon: null, activeArmor: null, shopCat: 'items',
         bag: { 'item-matcha': 1, 'item-shield': 0, 'item-scroll': 0 },
         heroHp: 3, bossHp: 150, bossMaxHp: 150, shieldOn: false, scrollOn: false, heroKo: false, bossLineKey: 'intro',
-        pinned: new Set(['n3_01', 'n3_31']), mastered: new Set(), spoken: new Set(), weak: new Set(),
+        pinned: new Set(), mastered: new Set(), spoken: new Set(), weak: new Set(),
         clearedBlitz: new Set(), clearedBuild: new Set(),
         lessonFilter: 'pinned', lessonShowTrans: false, blitzShowTrans: true, screenMode: false, memos: {},
         searchLearn: '', searchLesson: '',
@@ -2791,11 +2891,20 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
         ? DATA.filter(d => SEARCH_INDEX[d.id].includes(q))
         : getFilteredData();
       const grid = document.getElementById('learnGrid');
+      const nav = document.getElementById('gqxLearnNav');
       if (!items.length) {
+        if (nav) nav.innerHTML = '';
         grid.innerHTML = `<div class="game-panel" style="grid-column:1/-1;padding:28px;text-align:center;font-weight:800;color:var(--r-muted);">🔍 ${t.searchEmpty}</div>`;
         return;
       }
-      grid.innerHTML = items.map(item => {
+      const oneByOne = !q && !state.learnAll;
+      if (state.learnIdx == null || state.learnIdx >= items.length) state.learnIdx = 0;
+      const shown = oneByOne ? [items[state.learnIdx]] : items;
+      grid.classList.toggle('gqx-single', oneByOne);
+      if (nav) nav.innerHTML = q ? '' : gqxLearnNavHtml(items.length);
+      const navB = document.getElementById('gqxLearnNavBottom');
+      if (navB) navB.innerHTML = oneByOne ? gqxLearnNavRow(items.length) : '';
+      grid.innerHTML = shown.map(item => {
         const isPinned = state.pinned.has(item.id), isMastered = state.mastered.has(item.id);
         return `
           <article class="game-panel learn-card">
@@ -2974,6 +3083,7 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
           <div class="btn-row" style="justify-content:center;padding-top:8px;">
             ${hasNext ? `<button onclick="goNextStage('blitz')" class="game-btn game-btn-orange game-btn-lg">${t.nextStageBtn} →</button>` : ''}
             <button onclick="openShopFromBattle()" class="game-btn game-btn-indigo game-btn-lg">🎁 ${t.shopCta.replace('🎁 ', '')}</button>
+            ${passed ? `<button onclick="shareStageResult()" class="game-btn game-btn-teal game-btn-lg">📸 ${gqxT().share}</button>` : ''}
             <button onclick="replayBlitz()" class="game-btn game-btn-lg">${t.rematchBtn}</button>
             <button onclick="setMode('lesson')" class="game-btn game-btn-green game-btn-lg">${t.goLessonBtn}</button>
           </div>`;
@@ -3414,6 +3524,236 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
     }
 
     // =========================================================================
+    // ✨ UX HELPERS — How-to guide, ⚙️ settings panel, one-card Learn, result share card
+    // =========================================================================
+    const GQX_TXT = {
+      en: { howto: 'How to play', settings: 'Settings', start: "Let's start!",
+        steps: [
+          ['📜 Learn', 'Read each grammar card. Tap 🔊 to hear native audio, and 📌 Pin the cards you want to practice.'],
+          ['⚔️ Battle', 'Choose the natural Japanese to attack the boss. Get 70% right to clear the stage!'],
+          ['🪵 Build', 'Tap the wooden tiles in the right order to build a real sentence.'],
+          ['🗣️ Speak', 'Bring your 📌 pinned cards to a live lesson and use them in real conversation.']
+        ],
+        tip: '🍙 Earn points as you play, then spend them in the 🎁 Shop on potions and weapons!',
+        prev: 'Prev', next: 'Next', showAll: 'Show all cards', oneByOne: 'One card at a time', toBattle: 'Battle the boss!',
+        share: 'Share my result', shareMsg: (stg, sc) => `I cleared ${stg} in OHAYO Grammar Quest! ⭐ ${sc} — can you beat my score?` },
+      pt: { howto: 'Como jogar', settings: 'Ajustes', start: 'Vamos começar!',
+        steps: [
+          ['📜 Aprender', 'Leia cada cartão de gramática. Toque 🔊 para ouvir o áudio nativo e 📌 fixe os cartões que quer praticar.'],
+          ['⚔️ Batalha', 'Escolha o japonês natural para atacar o chefe. Acerte 70% para passar de fase!'],
+          ['🪵 Montar', 'Toque nas peças de madeira na ordem certa para montar uma frase real.'],
+          ['🗣️ Falar', 'Leve seus cartões 📌 fixados para uma aula ao vivo e use-os numa conversa real.']
+        ],
+        tip: '🍙 Ganhe pontos jogando e gaste na 🎁 Loja com poções e armas!',
+        prev: 'Anterior', next: 'Próximo', showAll: 'Ver todos os cartões', oneByOne: 'Um cartão por vez', toBattle: 'Enfrente o chefe!',
+        share: 'Compartilhar resultado', shareMsg: (stg, sc) => `Passei ${stg} no OHAYO Grammar Quest! ⭐ ${sc} — consegue me superar?` },
+      it: { howto: 'Come si gioca', settings: 'Impostazioni', start: 'Iniziamo!',
+        steps: [
+          ['📜 Impara', "Leggi ogni scheda di grammatica. Tocca 🔊 per l'audio madrelingua e 📌 fissa le schede da ripassare."],
+          ['⚔️ Battaglia', 'Scegli il giapponese naturale per attaccare il boss. Fai il 70% giusto per superare il livello!'],
+          ['🪵 Costruisci', "Tocca le tessere di legno nell'ordine giusto per creare una frase vera."],
+          ['🗣️ Parla', 'Porta le tue schede 📌 fissate a una lezione dal vivo e usale in una conversazione reale.']
+        ],
+        tip: '🍙 Guadagna punti giocando e spendili nel 🎁 Negozio per pozioni e armi!',
+        prev: 'Indietro', next: 'Avanti', showAll: 'Mostra tutte le schede', oneByOne: 'Una scheda alla volta', toBattle: 'Sfida il boss!',
+        share: 'Condividi il risultato', shareMsg: (stg, sc) => `Ho superato ${stg} in OHAYO Grammar Quest! ⭐ ${sc} — riesci a battermi?` },
+      es: { howto: 'Cómo jugar', settings: 'Ajustes', start: '¡Empecemos!',
+        steps: [
+          ['📜 Aprende', 'Lee cada tarjeta de gramática. Toca 🔊 para oír el audio nativo y 📌 fija las tarjetas que quieras practicar.'],
+          ['⚔️ Batalla', 'Elige el japonés natural para atacar al jefe. ¡Acierta el 70% para superar la etapa!'],
+          ['🪵 Construye', 'Toca las fichas de madera en el orden correcto para formar una frase real.'],
+          ['🗣️ Habla', 'Lleva tus tarjetas 📌 fijadas a una clase en vivo y úsalas en una conversación real.']
+        ],
+        tip: '🍙 ¡Gana puntos jugando y gástalos en la 🎁 Tienda en pociones y armas!',
+        prev: 'Anterior', next: 'Siguiente', showAll: 'Ver todas las tarjetas', oneByOne: 'Una tarjeta a la vez', toBattle: '¡Enfrenta al jefe!',
+        share: 'Compartir resultado', shareMsg: (stg, sc) => `¡Superé ${stg} en OHAYO Grammar Quest! ⭐ ${sc} — ¿puedes superarme?` },
+      hk: { howto: '點樣玩', settings: '設定', start: '開始啦！',
+        steps: [
+          ['📜 學習', '睇晒每張文法卡。㩒 🔊 聽母語發音，㩒 📌 收藏想練嘅卡。'],
+          ['⚔️ 戰鬥', '揀最自然嘅日文去攻擊大佬。答啱 70% 就過關！'],
+          ['🪵 砌句', '跟次序㩒啲木牌，砌出一句真正嘅句子。'],
+          ['🗣️ 開口講', '帶住你 📌 收藏咗嘅卡去上真人堂，喺真實對話入面用出嚟。']
+        ],
+        tip: '🍙 玩嘅時候會賺分，可以去 🎁 商店買藥水同武器！',
+        prev: '上一張', next: '下一張', showAll: '全部顯示', oneByOne: '逐張睇', toBattle: '挑戰大佬！',
+        share: '分享成績', shareMsg: (stg, sc) => `我喺 OHAYO Grammar Quest 打低咗 ${stg}！⭐ ${sc} — 你打唔打得贏我？` }
+    };
+    const GQX_HOWTO_KEY = 'ohayo_gq_howto_seen_v1';
+    // Checked before any progress is loaded or saved: players who already have saved Grammar Quest data are not "new"
+    const GQX_RETURNING = (() => {
+      try { return Object.keys(localStorage).some(k => /^ohayo_(grammar_quest|gq_hero)/.test(k)); } catch (e) { return false; }
+    })();
+    function gqxT() { return GQX_TXT[state.lang] || GQX_TXT.en; }
+
+    function gqxRenderHowTo() {
+      const t = gqxT();
+      document.getElementById('gqxHowToTitle').textContent = t.howto;
+      document.getElementById('gqxStartBtn').textContent = t.start;
+      document.getElementById('gqxHowToBody').innerHTML =
+        t.steps.map((st, i) => `
+          <div class="gqx-step">
+            <div class="gqx-step-num">${i + 1}</div>
+            <div><h3>${st[0]}</h3><p>${st[1]}</p></div>
+          </div>`).join('') + `<div class="gqx-tip">${t.tip}</div>`;
+    }
+    function openHowTo() {
+      gqxRenderHowTo();
+      document.getElementById('gqxHowTo').classList.remove('hidden');
+      document.body.classList.add('gqx-noscroll');
+    }
+    function closeHowTo() {
+      document.getElementById('gqxHowTo').classList.add('hidden');
+      document.body.classList.remove('gqx-noscroll');
+      try { localStorage.setItem(GQX_HOWTO_KEY, '1'); } catch (e) {}
+    }
+    function gqxInitHowTo() {
+      gqxUpdateTexts();
+      let seen = null;
+      try { seen = localStorage.getItem(GQX_HOWTO_KEY); } catch (e) {}
+      const isNewPlayer = !GQX_RETURNING && !state.totalXp && !state.mastered.size;
+      if (!seen && isNewPlayer) openHowTo();
+    }
+    function toggleSettings() {
+      const p = document.getElementById('gqxSettings');
+      p.classList.toggle('hidden');
+      document.getElementById('btnSettings').setAttribute('aria-expanded', String(!p.classList.contains('hidden')));
+    }
+    function gqxUpdateTexts() {
+      const t = gqxT();
+      document.getElementById('gqxHowToLbl').textContent = t.howto;
+      document.getElementById('gqxSettingsTitle').textContent = t.settings;
+      document.getElementById('gqxLangCode').textContent = state.lang === 'hk' ? '粵' : state.lang.toUpperCase();
+      const lb = document.getElementById('lessonBadge');
+      if (lb) lb.style.display = state.pinned.size ? '' : 'none';
+      if (!document.getElementById('gqxHowTo').classList.contains('hidden')) gqxRenderHowTo();
+    }
+    const _gqxSetLang = setLang;
+    setLang = function (l) { _gqxSetLang(l); gqxUpdateTexts(); };
+    const _gqxUpdateHud = updateHud;
+    updateHud = function () {
+      _gqxUpdateHud();
+      const lb = document.getElementById('lessonBadge');
+      if (lb) lb.style.display = state.pinned.size ? '' : 'none';
+    };
+    // After answering on a phone, bring the feedback + Next button into view
+    const _gqxAnswerBlitz = answerBlitz;
+    answerBlitz = function (btn, isRight) {
+      _gqxAnswerBlitz(btn, isRight);
+      if (window.innerWidth <= 600) {
+        const fb = document.getElementById('blitzFeedback');
+        if (fb && !fb.classList.contains('hidden')) setTimeout(() => fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 350);
+      }
+    };
+    const _gqxSetStage = setStage;
+    setStage = function (stg) { state.learnIdx = 0; _gqxSetStage(stg); };
+
+    // ① Learn — one card at a time (with "show all" option)
+    function gqxLearnNavRow(n) {
+      const t = gqxT(), i = state.learnIdx || 0, last = i >= n - 1;
+      return `<div class="gqx-nav-row">
+          <button class="game-btn" onclick="gqxLearnGo(-1)" ${i === 0 ? 'disabled' : ''}>← ${t.prev}</button>
+          <span class="gqx-count"><b>${i + 1}</b> / ${n}</span>
+          ${last
+            ? `<button class="game-btn game-btn-orange" onclick="setMode('blitz')">⚔️ ${t.toBattle}</button>`
+            : `<button class="game-btn game-btn-orange" onclick="gqxLearnGo(1)">${t.next} →</button>`}
+        </div>`;
+    }
+    function gqxLearnNavHtml(n) {
+      const t = gqxT();
+      if (state.learnAll) {
+        return `<div class="gqx-nav-row"><span class="gqx-count"><b>${n}</b></span>
+          <button class="game-btn" onclick="gqxSetLearnAll(false)">🃏 ${t.oneByOne}</button></div>`;
+      }
+      const pct = Math.round(((state.learnIdx || 0) + 1) / n * 100);
+      return gqxLearnNavRow(n) +
+        `<div class="gqx-prog"><div style="width:${pct}%"></div></div>
+         <div class="gqx-nav-sub"><button class="gqx-link" onclick="gqxSetLearnAll(true)">📜 ${t.showAll}</button></div>`;
+    }
+    function gqxLearnGo(d) {
+      stopMp3();
+      state.learnIdx = Math.max(0, (state.learnIdx || 0) + d);
+      renderLearn();
+      document.getElementById('sec-learn').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function gqxSetLearnAll(v) { state.learnAll = v; renderLearn(); }
+
+    // ② Stage-clear share card (1080×1920 image for Instagram Stories)
+    function gqxStar(c, cx, cy, r, fill) {
+      c.beginPath();
+      for (let k = 0; k < 10; k++) {
+        const rad = k % 2 ? r * 0.45 : r, a = -Math.PI / 2 + k * Math.PI / 5;
+        c.lineTo(cx + rad * Math.cos(a), cy + rad * Math.sin(a));
+      }
+      c.closePath(); c.fillStyle = fill; c.fill();
+    }
+    function gqxRoundRect(c, x, y, w, h, r) {
+      c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+    }
+    function gqxResultData() {
+      const answered = Math.max(1, state.blitzIdx), total = state.blitzQueue.length;
+      const shown = Math.min(total, answered), score = state.blitzCorrectInRound;
+      const pct = Math.round((score / shown) * 100);
+      const stars = (state.bossHp <= 0 && pct === 100) ? 3 : 2;
+      const w = (UI.en && UI.en.worlds) || {};
+      const stageEn = state.stage === 'all' ? (w.all || 'All Stages') : `Stage ${state.stage} · ${w[state.stage] || ''}`;
+      const pill = document.querySelector('.rpg-banner .level-pill');
+      let level = pill ? pill.textContent.trim() : '';
+      if (level && !/^JLPT/i.test(level)) level = 'JLPT ' + level;
+      const page = (location.pathname.split('/').pop() || 'grammar-quest.html');
+      return { score, shown, pct, stars, stageEn, level, url: 'https://ohayocenter.com/' + page, stageLocal: stageBadgeLabel(state.stage).replace(/^\S+\s/, '') };
+    }
+    async function gqxDrawShareCard(cv, d) {
+      const W = 1080, H = 1920, c = cv.getContext('2d');
+      cv.width = W; cv.height = H;
+      try { await document.fonts.ready; } catch (e) {}
+      const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#ffb15c'); g.addColorStop(1, '#e8640f');
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.fillStyle = 'rgba(255,255,255,0.10)';
+      c.beginPath(); c.arc(960, 200, 260, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.arc(90, 1760, 300, 0, Math.PI * 2); c.fill();
+      c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+      const F = (w, px) => `${w} ${px}px "Noto Sans JP", "Hiragino Sans", sans-serif`;
+      c.fillStyle = '#ffffff'; c.font = F(900, 54); c.fillText('OHAYO Grammar Quest', W / 2, 190);
+      c.font = F(800, 38); c.fillStyle = 'rgba(255,255,255,0.88)'; c.fillText(d.level || 'JLPT', W / 2, 250);
+      // card
+      c.save(); c.shadowColor = 'rgba(0,0,0,0.18)'; c.shadowBlur = 40; c.shadowOffsetY = 14;
+      gqxRoundRect(c, 90, 440, W - 180, 1010, 56); c.fillStyle = '#fffdf9'; c.fill(); c.restore();
+      try {
+        const img = await new Promise((ok, ng) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ng; i.src = 'icon.png'; });
+        c.save(); c.beginPath(); c.arc(W / 2, 440, 110, 0, Math.PI * 2); c.fillStyle = '#ffffff'; c.fill();
+        c.beginPath(); c.arc(W / 2, 440, 96, 0, Math.PI * 2); c.clip(); c.drawImage(img, W / 2 - 96, 344, 192, 192); c.restore();
+      } catch (e) {}
+      c.fillStyle = '#ea580c'; c.font = F(900, 96); c.fillText('STAGE CLEAR!', W / 2, 680);
+      c.fillStyle = '#2c3e50'; c.font = F(900, 60); c.fillText(d.stageEn, W / 2, 780);
+      for (let k = 0; k < 3; k++) gqxStar(c, W / 2 + (k - 1) * 150, 910, 62, k < d.stars ? '#fbbf24' : '#e7dccb');
+      c.fillStyle = '#2c3e50'; c.font = F(900, 150); c.fillText(`${d.score} / ${d.shown}`, W / 2, 1140);
+      c.fillStyle = '#7a6a58'; c.font = F(800, 44); c.fillText(`correct · ${d.pct}%`, W / 2, 1210);
+      c.fillStyle = '#ff9f43'; gqxRoundRect(c, 200, 1290, W - 400, 100, 50); c.fill();
+      c.fillStyle = '#ffffff'; c.font = F(900, 46); c.fillText('Can you beat my score?', W / 2, 1356);
+      c.fillStyle = '#ffffff'; c.font = F(800, 46); c.fillText('Play free at', W / 2, 1590);
+      c.font = F(900, 58); c.fillText('ohayocenter.com', W / 2, 1670);
+      c.font = F(700, 36); c.fillStyle = 'rgba(255,255,255,0.9)'; c.fillText('@ohayo_center', W / 2, 1750);
+    }
+    async function shareStageResult() {
+      const d = gqxResultData();
+      const cv = document.createElement('canvas');
+      await gqxDrawShareCard(cv, d);
+      const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+      if (!blob) return;
+      const file = new File([blob], 'ohayo-grammar-quest-result.png', { type: 'image/png' });
+      const text = gqxT().shareMsg(d.stageLocal, `${d.score}/${d.shown}`) + ' ' + d.url;
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], text }); return; }
+        catch (e) { if (e && e.name === 'AbortError') return; }
+      }
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+
+    // =========================================================================
     // INIT
     // =========================================================================
     loadSaved();
@@ -3421,6 +3761,7 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
     initBlitzQueue();
     setLang(state.lang);
     setMode('learn');
+    gqxInitHowTo();
   </script>
 </body>
 </html>
