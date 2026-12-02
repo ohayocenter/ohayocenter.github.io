@@ -693,25 +693,25 @@ const DAYS = [
       BG('airport'),
       N('✈️ You just landed at an airport in Japan. Your 7-day trip starts now!'),
       O('normal', 'ようこそ、 {日本|にほん} ^へ！ ぼく ^は おにまる！', 'Welcome to Japan! I’m Onimaru, your rice-ball travel buddy!'),
-      O('hint', '{日本語|にほんご} で はなそう！', 'Speak good Japanese, and people’s 💓 will grow. You’ll clear ⭐ Can-dos, too. Let’s go!'),
+      O('hint', '{日本語|にほんご} で はなそう！', 'Choose natural Japanese, and people’s 💓 will grow! You’ll clear ⭐ Can-dos, too. Let’s go!'),
       SH('haruka', 'normal'),
       S('haruka', 'normal', 'あの…、 {P}さん です か？', 'Um… are you {P}?'),
       ASK({ cando: 'd1a', c: 'haruka', q: 'This is Haruka, your tour guide. It’s 2 p.m. Greet her!', opts: [
         { jp: 'こんにち^は。', en: 'Hello. / Good afternoon.', ok: 1, r: [S('haruka', 'happy', 'こんにち^は！ ようこそ、 {日本|にほん} ^へ！', 'Hello! Welcome to Japan!')] },
-        { jp: 'おやすみ なさい。', en: 'Good night.', hint: 'おやすみなさい means “Good night”. You say it before going to bed.' },
-        { jp: 'いただきます。', en: '(said before eating)', hint: 'いただきます is what you say before you start eating.' }
+        { jp: 'おはよう ございます。', en: 'Good morning.', hint: 'おはようございます means “Good morning”. It’s 2 p.m. now, so say こんにちは.' },
+        { jp: 'こんばん^は。', en: 'Good evening.', hint: 'こんばんは means “Good evening”. At 2 p.m., say こんにちは.' }
       ] }),
-      S('haruka', 'normal', 'わたし ^は ハルカ です。 ガイド です。 よろしく おねがいします。', 'I’m Haruka. I’m your guide. Nice to meet you.'),
+      S('haruka', 'normal', 'わたし ^は ガイド の ハルカ です。 よろしく おねがいします。', 'I’m Haruka, your guide. Nice to meet you.'),
       ASK({ cando: 'd1b', c: 'haruka', q: 'Introduce yourself to Haruka.', opts: [
         { jp: 'はじめまして。 {P} です。 よろしく おねがいします。', en: 'Nice to meet you. I’m {P}.', ok: 1, r: [S('haruka', 'happy', '{P}さん です ね。 よろしく おねがいします！', '{P}, right? Nice to meet you!')] },
-        { jp: 'はじめまして。 ハルカ です。', en: 'Nice to meet you. I’m Haruka.', hint: 'Oops! You just said YOUR name is Haruka. Use your own name: はじめまして。{P}です。' },
-        { jp: 'ごちそうさま でした。', en: 'Thank you for the meal.', hint: 'ごちそうさまでした is said after a meal.' }
+        { jp: 'はじめまして。 {P}さん です。', en: 'Nice to meet you. I’m Mr./Ms. {P}.', hint: 'Don’t add 〜さん to your OWN name! Just say: はじめまして。{P}です。' },
+        { jp: 'はじめまして。 {P} です。 さようなら。', en: 'Nice to meet you. I’m {P}. Goodbye.', hint: 'さようなら means goodbye! When you meet someone, end with よろしく おねがいします.' }
       ] }),
       S('haruka', 'normal', '{P}さん ^は どこ から きました か？', 'Where are you from, {P}?'),
       ASK({ cando: 'd1b', c: 'haruka', q: 'Tell Haruka which country you are from.', opts: [
-        { jp: '{C} から きました。', en: 'I came from {CE}.', ok: 1, r: [S('haruka', 'happy', '{C} です か！ いい です ね！', '{CE}! How nice!')] },
+        { jp: '{C} から きました。', en: 'I’m from {CE}.', ok: 1, r: [S('haruka', 'happy', '{C} です か！ いい です ね！', '{CE}! How nice!')] },
         { jp: '{C} ^へ いきます。', en: 'I will go to {CE}.', hint: '〜へ いきます means “I will go to ~”. To say where you are from, use 〜から きました.' },
-        { jp: '{C} です か？', en: 'Is it {CE}?', hint: 'That’s a question: “Is it {CE}?” Say 〜から きました.' }
+        { jp: '{C} ^へ きました。', en: 'I came to {CE}.', hint: '〜へ きました means “I came TO ~”. To say where you’re from, use 〜から きました.' }
       ] }),
       S('haruka', 'normal', 'ホテル ^は {東京駅|とうきょうえき} の ちかく です ね。 バス で いきましょう！', 'Your hotel is near Tokyo Station, right? Let’s go by bus!'),
       S('haruka', 'surprised', 'あっ、 でんわ…。 すみません、 ちょっと まって ください！', 'Oh, a phone call… Sorry, please wait a moment!'),
@@ -735,7 +735,7 @@ const DAYS = [
       NPC(DRIVER[0], DRIVER[1], 'はい、 いきます よ。 {東京駅|とうきょうえき} まで {50分|ごじゅっぷん} ぐらい です。', '(He speaks super fast… you can’t catch it! 😵)', { fast: 1 }),
       ASK({ cando: 'd1c', who: DRIVER[0], whoEn: DRIVER[1], q: 'He spoke too fast! Ask him to say it again.', opts: [
         { jp: 'すみません、 もう いちど おねがいします。', en: 'Sorry, once more, please.', ok: 1 },
-        { jp: 'いってきます。', en: 'I’m off! (said when leaving home)', hint: 'いってきます is said when you leave home. Try もう いちど…' },
+        { jp: 'すみません、 おねがいします。', en: 'Sorry, please.', hint: 'Please… what? Add もう いちど (once more): もう いちど おねがいします.' },
         { jp: 'だいじょうぶ です。', en: 'I’m fine. / It’s OK.', hint: 'だいじょうぶです means “I’m fine.” But you didn’t understand! Ask again.' }
       ] }),
       LISTEN({ cando: 'd1d', who: DRIVER[0], whoEn: DRIVER[1], voice: 'はい。 {東京駅|とうきょうえき} まで、 {50分|ごじゅっぷん} ぐらい です。', rate: 0.8,
@@ -745,7 +745,7 @@ const DAYS = [
           { txt: 'About 5 minutes', hint: '5 minutes would be ごふん. Listen again!' }
         ] }),
       ASK({ cando: 'd1a', who: DRIVER[0], whoEn: DRIVER[1], q: 'He helped you. Say thank you!', opts: [
-        { jp: 'ありがとう ございます！', en: 'Thank you very much!', ok: 1, r: [NPC(DRIVER[0], DRIVER[1], 'どう いたしまして。 どうぞ！', 'You’re welcome. Please, get on!')] },
+        { jp: 'ありがとう ございます！', en: 'Thank you very much!', ok: 1, r: [NPC(DRIVER[0], DRIVER[1], 'はい、 どうぞ お{乗|の}り ください！', 'Sure, please get on!')] },
         { jp: 'すみません、 わかりません。', en: 'Sorry, I don’t understand.', hint: 'But you DID understand this time! Say ありがとう ございます.' },
         { jp: 'さようなら。', en: 'Goodbye.', hint: 'さようなら is goodbye. First, say thank you: ありがとう ございます.' }
       ] }),
@@ -764,7 +764,7 @@ const DAYS = [
     nodes: [
       BG('station'),
       N('Day 2. Haruka sent you a message: “Let’s meet at Asakusa Station at 11:00!” Time to take the train by yourself. 🚃'),
-      O('hint', 'まず、 きっぷ を かおう！', 'First, let’s buy a ticket. Read the signs!'),
+      O('hint', 'まず、 きっぷ を かおう！', 'First, let’s buy a ticket (or use an IC card). Read the signs!'),
       READ({ cando: 'd2a', q: 'Where can you buy a ticket (きっぷ)?', fixed: 1,
         card: { type: 'signs', items: [['⬅', '{出口|でぐち}'], ['⬆', 'きっぷうりば'], ['➡', 'トイレ']] },
         opts: [
@@ -781,7 +781,7 @@ const DAYS = [
       SH('sota', 'normal'),
       S('sota', 'normal', 'おはよう ございます。 どう しました か？', 'Good morning. Can I help you?'),
       ASK({ cando: 'd2c', c: 'sota', q: 'Ask him how to get to Asakusa.', opts: [
-        { jp: 'すみません、 {浅草|あさくさ} まで どう やって いきます か？', en: 'Excuse me, how do I get to Asakusa?', ok: 1, r: [S('sota', 'happy', '{浅草|あさくさ} です ね。 ええと…', 'Asakusa? Let’s see…')] },
+        { jp: 'すみません、 {浅草|あさくさ} まで どう やって いきます か？', en: 'Excuse me, how do I get to Asakusa?', ok: 1, r: [S('sota', 'happy', '{浅草|あさくさ} です ね。 ごあんない します ね。', 'Asakusa? Let me tell you the way.')] },
         { jp: '{浅草|あさくさ} ^は なん です か？', en: 'What is Asakusa?', hint: 'なんですか means “What is it?” Ask the way: 〜まで どうやって いきますか？' },
         { jp: '{浅草|あさくさ} が すき です。', en: 'I like Asakusa.', hint: 'That means “I like Asakusa.” Ask how to get there: どうやって いきますか？' }
       ] }),
@@ -792,7 +792,7 @@ const DAYS = [
           { txt: 'Platform 2, the 2nd stop', hint: 'Platform 2 is right! But よっつめ = the 4th one.' }
         ] }),
       ASK({ cando: 'd2b', c: 'sota', q: 'Before the train, you need the toilet! Ask where it is.', opts: [
-        { jp: 'すみません、 トイレ ^は どこ です か？', en: 'Excuse me, where is the toilet?', ok: 1, r: [S('sota', 'normal', 'トイレ ^は あそこ です。 {右|みぎ} です よ。', 'The toilet is over there, on the right.')] },
+        { jp: 'すみません、 トイレ ^は どこ です か？', en: 'Excuse me, where is the toilet?', ok: 1, r: [S('sota', 'normal', 'トイレ ^は あちら です。 {右|みぎ}がわ に あります よ。', 'The toilet is over there, on the right.')] },
         { jp: 'トイレ を ください。', en: 'Please give me a toilet.', hint: 'ください = “Please give me…” 😄 To ask where something is: 〜は どこですか？' },
         { jp: 'トイレ ^は いくら です か？', en: 'How much is the toilet?', hint: 'いくら = how much. Station toilets are free! Ask どこですか？ (where?)' }
       ] }),
@@ -802,7 +802,7 @@ const DAYS = [
         { jp: 'コインロッカー ^は いつ です か？', en: 'When is the coin locker?', hint: 'いつ = when. Use どこ (where).' }
       ] }),
       ASK({ c: 'sota', q: 'Thank him for his help.', opts: [
-        { jp: 'どうも ありがとう ございました！', en: 'Thank you very much!', ok: 1, r: [S('sota', 'happy', 'いいえ。 {気|き} を つけて。 いってらっしゃい！', 'Not at all. Take care, and have a nice trip!')] },
+        { jp: 'どうも ありがとう ございました！', en: 'Thank you very much!', ok: 1, r: [S('sota', 'happy', 'どう いたしまして。 お{気|き} を つけて、 いってらっしゃい！', 'You’re welcome. Take care, and have a nice trip!')] },
         { jp: 'おかえり なさい。', en: 'Welcome home.', hint: 'おかえりなさい = “Welcome home.” Say ありがとうございました!' }
       ] }),
       IF('sota', 6, [
@@ -866,13 +866,13 @@ const DAYS = [
       S('minami', 'happy', 'きょう の おすすめ ^は {天|てん}ぷらそば です よ！ えび が おいしい です！', 'Today’s special is tempura soba! The shrimp is delicious!'),
       ASK({ cando: 'd3c', c: 'minami', q: 'Oh no, you are allergic to shrimp (えび). Tell her politely.', opts: [
         { jp: 'すみません、 えび ^は たべられません。', en: 'Sorry, I can’t eat shrimp.', ok: 1, r: [
-          S('minami', 'surprised', 'あ、 そう です か！', 'Oh, I see!'),
-          S('minami', 'normal', 'じゃ、 カレーライス ^は どう です か？ えび ^は はいって いません よ。', 'Then how about curry rice? It has no shrimp.')] },
+          S('minami', 'surprised', 'あ、 そう なん です ね！ わかりました。', 'Oh, I see! Got it.'),
+          S('minami', 'normal', 'では、 カレーライス ^は どう です か？ えび ^は はいって いません よ。', 'Then how about curry rice? It has no shrimp.')] },
         { jp: 'えび が だいすき です！', en: 'I love shrimp!', hint: 'だいすき = love! To say you can’t eat it: 〜は たべられません.' },
         { jp: 'えび ^は おいしい です ね。', en: 'Shrimp is delicious, isn’t it?', hint: 'That says shrimp is delicious! Use 〜は たべられません (I can’t eat ~).' }
       ] }),
       ASK({ cando: 'd3b', c: 'minami', q: 'Order the curry rice and a cola.', opts: [
-        { jp: 'じゃ、 カレーライス と コーラ を おねがいします。', en: 'Then, curry rice and a cola, please.', ok: 1, r: [S('minami', 'happy', 'カレーライス と コーラ です ね。 しょうしょう おまち ください！', 'Curry rice and a cola. Just a moment, please!')] },
+        { jp: 'カレーライス と コーラ を おねがいします。', en: 'Curry rice and a cola, please.', ok: 1, r: [S('minami', 'happy', 'カレーライス と コーラ です ね。 しょうしょう おまち ください！', 'Curry rice and a cola. Just a moment, please!')] },
         { jp: 'カレーライス と コーラ ^は どこ です か？', en: 'Where are the curry rice and cola?', hint: 'どこですか = Where is it? To order: 〜を おねがいします.' },
         { jp: 'カレーライス と コーラ が きらい です。', en: 'I hate curry rice and cola.', hint: 'きらい = dislike! To order: 〜を おねがいします.' }
       ] }),
@@ -889,7 +889,7 @@ const DAYS = [
         S('minami', 'happy', 'じゃーん！ これ、 サービス です！ ミニ ラーメン、 どうぞ！', 'Ta-da! This is on the house! A mini ramen for you!'),
         S('minami', 'happy', 'えび ^は はいって いません よ！', 'Don’t worry, there’s no shrimp in it!'),
         ASK({ c: 'minami', q: '💓 Tokimeki moment! What do you say before eating?', opts: [
-          { jp: 'わあ、 ありがとう ございます！ いただきます！', en: 'Wow, thank you! (before eating)', ok: 1, r: [S('minami', 'happy', 'えへへ、 めしあがれ！', 'Hehe, enjoy!')] },
+          { jp: 'わあ、 ありがとう ございます！ いただきます！', en: 'Wow, thank you! (before eating)', ok: 1, r: [S('minami', 'happy', 'えへへ、 どうぞ！ ゆっくり たべて ください ね！', 'Hehe, here you go! Take your time and enjoy!')] },
           { jp: 'ごちそうさま でした！', en: 'Thank you for the meal! (after eating)', hint: 'That is said AFTER eating. Before eating: いただきます！' }
         ] }),
         CG(null)
@@ -929,7 +929,7 @@ const DAYS = [
     nodes: [
       BG('konbini'),
       N('Day 4. Good morning! Before sightseeing, you stop by a convenience store (コンビニ) to buy breakfast.'),
-      O('normal', 'コンビニ ^は なんでも ある よ！', 'Japanese convenience stores have everything! Let’s check the prices first.'),
+      O('normal', 'コンビニ ^は なんでも ある よ！ まず、 ねだん を みよう！', 'Japanese convenience stores have everything! Let’s check the prices first.'),
       READ({ cando: 'd4a', q: 'The sign says “おにぎり 2こ で 250円”. What does it mean?', card: 'KONBINI', fixed: 1, opts: [
         { txt: 'Two onigiri for 250 yen', ok: 1, en: '2こ = two (things), で = for → 2 for 250円' },
         { txt: 'Each onigiri is 250 yen', hint: '2こ means “two pieces”. 2こで 250円 = two for 250 yen.' },
@@ -942,7 +942,7 @@ const DAYS = [
       ] }),
       NPC(CLERK[0], CLERK[1], 'いらっしゃいませ！', 'Welcome!'),
       ASK({ cando: 'd4b', who: CLERK[0], whoEn: CLERK[1], q: 'You can’t find any coffee. Ask the clerk if they have hot coffee.', opts: [
-        { jp: 'すみません、 ホットコーヒー ^は あります か？', en: 'Excuse me, do you have hot coffee?', ok: 1, r: [NPC(CLERK[0], CLERK[1], 'はい、 あります。 レジ で ちゅうもん して ください。', 'Yes, we do. Please order at the register.')] },
+        { jp: 'すみません、 ホットコーヒー ^は あります か？', en: 'Excuse me, do you have hot coffee?', ok: 1, r: [NPC(CLERK[0], CLERK[1], 'はい、 あります よ。 レジ で ご{注文|ちゅうもん} ください。', 'Yes, we do. Please order at the register.')] },
         { jp: 'ホットコーヒー ^は だれ です か？', en: 'Who is hot coffee?', hint: 'だれ = who. To ask if they have it: 〜は ありますか？' },
         { jp: 'ホットコーヒー が すき です。', en: 'I like hot coffee.', hint: 'That just says you like it. Ask: 〜は ありますか？ (Do you have ~?)' }
       ] }),
@@ -1003,7 +1003,7 @@ const DAYS = [
         { jp: 'わあ、 からい です ね！', en: 'Wow, it’s spicy!', hint: 'からい = spicy 🌶️ For a pretty place, say きれいですね！' },
         { jp: 'わあ、 ねむい です ね！', en: 'Wow, I’m sleepy!', hint: 'ねむい = sleepy 😴 Try きれいですね (It’s beautiful).' }
       ] }),
-      S('haruka', 'normal', 'あ、 {P}さん、 げんきん ^は あります か？ この みち の お{店|みせ} ^は げんきん だけ です よ。', 'Oh, {P}, do you have cash? The shops on this street take cash only.'),
+      S('haruka', 'normal', 'あ、 {P}さん、 げんきん ^は あります か？ この あたり の お{店|みせ} ^は、 げんきん だけ です よ。', 'Oh, {P}, do you have cash? The shops around here take cash only.'),
       N('You need cash! Haruka waits while you go and ask a shopkeeper.'),
       HD('haruka'),
       ASK({ cando: 'd5a', who: SHOP[0], whoEn: SHOP[1], q: 'Ask the shopkeeper where the ATM is.', opts: [
@@ -1054,9 +1054,9 @@ const DAYS = [
       ] }),
       S('haruka', 'normal', '{P}さん、 こんや、 じかん あります か？ やけい が きれい な ところ が あります。', '{P}, are you free tonight? I know a place with a beautiful night view.'),
       ASK({ cando: 'd5d', c: 'haruka', q: 'Accept her invitation!', opts: [
-        { jp: 'はい、 ぜひ！ いきたい です！', en: 'Yes, I’d love to! I want to go!', ok: 1, r: [S('haruka', 'blush', 'よかった…！ じゃ、 {7時|しちじ} に {駅|えき} で。', 'Great…! Then at 7 at the station.')] },
+        { jp: 'はい、 ぜひ！ いきたい です！', en: 'Yes, I’d love to! I want to go!', ok: 1, r: [S('haruka', 'blush', 'よかった…！ じゃ、 {7時|しちじ} に {駅|えき} で あいましょう！', 'Great…! Let’s meet at the station at 7, then!')] },
         { jp: 'いいえ、 いきたい です。', en: 'No, I want to go.', hint: 'いいえ = no. To accept: はい、ぜひ！' },
-        { jp: 'やけい ^は たべられません。', en: 'I can’t eat night views.', hint: '😄 やけい = night view. Say はい、ぜひ！' }
+        { jp: 'はい、 いきません。', en: 'Yes, I won’t go.', hint: 'いきません means “won’t go”! To accept, say はい、ぜひ！ いきたいです！' }
       ] }),
       IF('haruka', 14, [
         CG('ev_haruka'),
@@ -1081,7 +1081,7 @@ const DAYS = [
       SH('haruka', 'happy', 'l'),
       S('haruka', 'happy', 'ここ が ゲンさん の りょかん です。 すてき でしょう？', 'This is Gen’s inn. Isn’t it lovely?'),
       SH('gen', 'normal', 'r'),
-      S('gen', 'laugh', 'いらっしゃい！ りょかん 「ゆけむり」 ^へ ようこそ！ わし ^は ゲン です。', 'Welcome to the Yukemuri Inn! I’m Gen.'),
+      S('gen', 'laugh', 'いらっしゃい！ りょかん 「ゆけむり」 ^へ ようこそ！ わし ^は {主人|しゅじん} の ゲン だよ。', 'Welcome to the Yukemuri Inn! I’m Gen, the owner.'),
       ASK({ c: 'gen', q: 'It’s evening. Greet Gen politely.', opts: [
         { jp: 'こんばん^は。 よろしく おねがいします。', en: 'Good evening. Nice to meet you.', ok: 1, r: [S('gen', 'laugh', 'はっはっは！ げんき な おきゃくさん だ！', 'Ha ha ha! What a cheerful guest!')] },
         { jp: 'おはよう ございます。', en: 'Good morning.', hint: 'おはようございます is for the morning. In the evening: こんばんは.' },
@@ -1090,14 +1090,14 @@ const DAYS = [
       HD('haruka'), SH('gen', 'normal', 'c'),
       S('gen', 'normal', 'じゃ、 かんたん に せつめい します ね。', 'Now, let me explain a few things.'),
       LISTEN({ cando: 'd6c', c: 'gen', voice: 'ゆうごはん ^は {7時|しちじ} です。 おふろ ^は {夜|よる} {11時|じゅういちじ} まで です。', q: 'When is dinner, and until when is the bath open?', fixed: 1, opts: [
-        { txt: 'Dinner at 7:00 / Bath until 11:00 p.m.', ok: 1, en: 'しちじ = 7:00, じゅういちじ まで = until 11:00' },
-        { txt: 'Dinner at 1:00 / Bath until 7:00 p.m.', hint: 'しちじ = 7 o’clock. 1 o’clock would be いちじ.' },
-        { txt: 'Dinner at 11:00 / Bath until 7:00 p.m.', hint: 'Listen again: ゆうごはんは しちじ (dinner at 7).' }
+        { txt: 'Dinner at 7:00 p.m. / Bath until 11:00 p.m.', ok: 1, en: 'しちじ = 7:00, じゅういちじ まで = until 11:00' },
+        { txt: 'Dinner at 1:00 p.m. / Bath until 7:00 p.m.', hint: 'しちじ = 7 o’clock. 1 o’clock would be いちじ.' },
+        { txt: 'Dinner at 11:00 p.m. / Bath until 7:00 p.m.', hint: 'Listen again: ゆうごはんは しちじ (dinner at 7).' }
       ] }),
-      LISTEN({ cando: 'd6c', c: 'gen', voice: 'へや の なか ^は、 くつ を ぬいで ください。', q: 'What does Gen ask you to do in the room?', fixed: 1, opts: [
+      LISTEN({ cando: 'd6c', c: 'gen', voice: 'りょかん の なか ^は、 くつ を ぬいで ください。', q: 'What does Gen ask you to do inside the inn?', fixed: 1, opts: [
         { txt: 'Take off your shoes', ok: 1, en: 'くつ を ぬいで ください = Please take off your shoes' },
         { txt: 'Open the window', hint: 'くつ = shoes, ぬいで = take off.' },
-        { txt: 'Don’t eat in the room', hint: 'くつ = shoes, ぬいで = take off.' }
+        { txt: 'Don’t eat inside', hint: 'くつ = shoes, ぬいで = take off.' }
       ] }),
       ASK({ cando: 'd6d', c: 'gen', q: 'You want to take a photo of the garden. Ask if it’s OK.', opts: [
         { jp: 'にわ の しゃしん を とって も いい です か？', en: 'May I take a photo of the garden?', ok: 1, r: [S('gen', 'laugh', 'もちろん！ どうぞ、 どうぞ！', 'Of course! Go ahead!')] },
@@ -1105,8 +1105,8 @@ const DAYS = [
         { jp: 'にわ の しゃしん ^は どこ です か？', en: 'Where is the photo of the garden?', hint: 'To ask permission: とっても いいですか？ (May I take…?)' }
       ] }),
       ASK({ cando: 'd6d', c: 'gen', q: 'You’d like to wear a yukata (cotton robe). Ask if you may.', opts: [
-        { jp: 'ゆかた を きて も いい です か？', en: 'May I wear a yukata?', ok: 1, r: [S('gen', 'normal', 'はい、 へや に あります よ。', 'Sure, there’s one in your room.')] },
-        { jp: 'ゆかた を たべて も いい です か？', en: 'May I eat a yukata?', hint: 'たべる = eat 😄 For clothes, use きる (wear): きても いいですか？' },
+        { jp: 'ゆかた を きて も いい です か？', en: 'May I wear a yukata?', ok: 1, r: [S('gen', 'normal', 'はい、 いい です よ。 へや に あります。', 'Sure! There’s one in your room.')] },
+        { jp: 'ゆかた を きて ください。', en: 'Please wear a yukata.', hint: '〜てください is a request (“Please…”). To ask permission: きても いいですか？ (May I wear…?)' },
         { jp: 'ゆかた ^は いくら です か？', en: 'How much is a yukata?', hint: 'That asks the price. Ask permission: きても いいですか？' }
       ] }),
       N('Next to the inn, there is a public hot spring, too. Let’s read the price board.'),
@@ -1122,8 +1122,8 @@ const DAYS = [
       ] }),
       S('gen', 'normal', '{P}さん、 いま なに を したい です か？', '{P}, what would you like to do now?'),
       ASK({ cando: 'd6b', c: 'gen', q: 'Tell him you want to take a hot spring bath!', opts: [
-        { jp: '{温泉|おんせん} に はいりたい です！', en: 'I want to get in the hot spring!', ok: 1, r: [S('gen', 'laugh', 'いい ねえ！ ゆっくり あたたまって ね！', 'Great! Warm yourself up nicely!')] },
-        { jp: '{温泉|おんせん} を たべたい です！', en: 'I want to eat the hot spring!', hint: 'たべたい = want to EAT 😄 Use はいりたい (want to get in).' },
+        { jp: '{温泉|おんせん} に はいりたい です！', en: 'I want to take a hot spring bath!', ok: 1, r: [S('gen', 'laugh', 'いい ねえ！ ゆっくり あたたまって ね！', 'Great! Warm yourself up nicely!')] },
+        { jp: '{温泉|おんせん} に はいりました！', en: 'I got in the hot spring!', hint: 'はいりました = past tense (“I got in”). For “want to”, use はいりたいです！' },
         { jp: '{温泉|おんせん} ^は いりません。', en: 'I don’t need the hot spring.', hint: 'いりません = I don’t need it. Say: おんせんに はいりたいです！' }
       ] }),
       N('You relax in the hot spring under the red autumn leaves… ♨️ Ahh, wonderful.'),
@@ -1198,7 +1198,7 @@ const DAYS = [
         O('cheer', 'みんな きて くれた よ！', 'Everyone came for you! Thank them all!'),
         ASK({ cando: 'd7c', q: 'Thank everyone together.', opts: [
           { jp: 'みなさん、 ほんとう に ありがとう ございました！', en: 'Everyone, thank you so much!', ok: 1 },
-          { jp: 'みなさん、 いただきます！', en: 'Everyone, let’s eat!', hint: 'いただきます is said before eating. Say ありがとうございました！' },
+          { jp: 'みなさん、 よろしく おねがいします！', en: 'Everyone, please treat me well!', hint: 'よろしく おねがいします is for meeting someone or asking a favor. When saying goodbye, say ありがとうございました！' },
           { jp: 'みなさん、 はじめまして！', en: 'Everyone, nice to meet you!', hint: 'You already know them! Say ありがとうございました！' }
         ] }),
         SH('haruka', 'happy')
