@@ -1246,7 +1246,7 @@ const MENU = { type: 'menu', title: 'おしながき', sub: 'MENU', items: [['�
    ===================================================================== */
 const SAVE_KEY = 'ohayo_tokimeki7_v1';
 function defState() {
-  return { name: '', country: null, settings: { furi: true, romaji: true, en: true, sfx: true, voice: false }, dayRes: {}, self: {}, album: {}, last: 0 };
+  return { name: '', country: null, settings: { furi: true, romaji: true, en: true, sfx: true, voice: true, answerVoice: true }, dayRes: {}, self: {}, album: {}, last: 0 };
 }
 let SV = defState();
 function load() {
@@ -1349,6 +1349,32 @@ function speak(s, rate) {
     u.lang = 'ja-JP'; if (jaVoice) u.voice = jaVoice; u.rate = rate || 0.95;
     speechSynthesis.speak(u);
   } catch (e) { /* ignore */ }
+}
+/* ----- Recorded natural voices (tokimeki-audio/*.mp3), browser voice as fallback ----- */
+const AUDIO_DIR = 'tokimeki-audio/';
+/*AUDIO_MAP_START*/const AUDIO_MAP = {};/*AUDIO_MAP_END*/
+let curAudio = null;
+function spkKey(n) { return n.c || n.who || 'player'; }
+function hasLine(spk, s) { return !!AUDIO_MAP[spk + '|' + s]; }
+function stopVoice() {
+  if (curAudio) { try { curAudio.pause(); } catch (e) { /* ignore */ } curAudio = null; }
+  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+}
+/* Plays a line; resolves when it ends (or after a safety timeout). */
+function playLine(spk, s, rate) {
+  stopVoice();
+  const file = AUDIO_MAP[spk + '|' + s];
+  if (!file) { speak(s, rate); return Promise.resolve(false); }
+  return new Promise(resolve => {
+    const a = new Audio(AUDIO_DIR + file);
+    a.playbackRate = rate >= 1.3 ? 1.5 : (rate && rate < 0.8 ? 0.75 : 1);
+    curAudio = a;
+    const done = () => resolve(true);
+    a.onended = done;
+    a.onerror = () => { if (curAudio === a) speak(s, rate); done(); };
+    setTimeout(done, 8000);
+    a.play().catch(() => done());
+  });
 }
 let actx = null;
 function sfx(kind) {
@@ -1507,8 +1533,8 @@ function say(n) {
   tb.innerHTML = (n.jp || n.en ? namePlate(n) : '') + (n.jp || n.c ? '' : '<div class="nameplate narr">✿</div>') + lineHTML(n) +
     (n.jp && 'speechSynthesis' in window ? '<button class="spk" title="Listen" aria-label="Listen">🔊</button>' : '') + '<span class="next-ind">▼</span>';
   const spk = tb.querySelector('.spk');
-  if (spk) spk.onclick = ev => { ev.stopPropagation(); speak(n.jp, n.fast ? 1.6 : 0.9); };
-  if (n.jp && (n.fast || SV.settings.voice)) speak(n.jp, n.fast ? 1.6 : 0.95);
+  if (spk) spk.onclick = ev => { ev.stopPropagation(); playLine(spkKey(n), n.jp, n.fast ? 1.6 : 0.95); };
+  if (n.jp && (n.fast || SV.settings.voice)) playLine(spkKey(n), n.jp, n.fast ? 1.6 : 0.95); else stopVoice();
   RUN.wait = true;
   tb.onclick = () => { if (!RUN || !RUN.wait) return; RUN.wait = false; sfx('tap'); next(); };
 }
@@ -1559,16 +1585,16 @@ function ask(n) {
 
   if (n.card) $('card').innerHTML = cardHTML(n.card);
   if (n.t === 'listen') {
-    const has = canSpeak();
+    const has = canSpeak() || hasLine(spkKey(n), n.voice);
     $('card').innerHTML = '<div class="rcard c-listen"><div class="row-btns">' +
       '<button class="play-btn" id="playBtn">🔊 Listen</button><button class="play-btn sub" id="slowBtn">🐢 Slow</button>' +
       '<button class="play-btn sub" id="scriptBtn">📝 Script</button></div>' +
       (has ? '' : '<div class="no-voice">No Japanese voice found in this browser. Tap 📝 Script to read it.</div>') +
       '<div id="scriptBox" class="script hidden">' + jp(n.voice) + '</div></div>';
-    $('playBtn').onclick = () => speak(n.voice, n.rate || 0.9);
-    $('slowBtn').onclick = () => speak(n.voice, 0.65);
+    $('playBtn').onclick = () => playLine(spkKey(n), n.voice, n.rate || 0.95);
+    $('slowBtn').onclick = () => playLine(spkKey(n), n.voice, 0.65);
     $('scriptBtn').onclick = () => $('scriptBox').classList.toggle('hidden');
-    setTimeout(() => speak(n.voice, n.rate || 0.9), 350);
+    setTimeout(() => playLine(spkKey(n), n.voice, n.rate || 0.95), 350);
   }
   const opts = n.fixed ? n.opts.slice() : shuffle(n.opts);
   RUN.order = opts;
@@ -1617,7 +1643,9 @@ function choose(n, o, btn, skill) {
   const follow = (o.r || n.r || []).slice();
   if (n.t === 'listen') follow.unshift(Object.assign({ t: 'say', jp: n.voice, en: '' }, n.c ? { c: n.c } : { who: n.who, whoEn: n.whoEn }));
   RUN.q.splice(RUN.i + 1, 0, ...follow);
-  setTimeout(() => { if (RUN) next(); }, n.t === 'listen' ? 1300 : 1000);
+  const minWait = new Promise(r => setTimeout(r, n.t === 'listen' ? 1300 : 1000));
+  const said = (o.jp && SV.settings.answerVoice && hasLine('player', o.jp)) ? new Promise(r => setTimeout(r, 350)).then(() => playLine('player', o.jp, 0.95)) : Promise.resolve();
+  Promise.all([minWait, said]).then(() => { if (RUN && RUN.busy) next(); });
 }
 function endDay() {
   const d = dayDef(RUN.day);
@@ -1829,7 +1857,8 @@ function openSettings() {
     row('furi', 'あ Furigana', 'Show readings above kanji') +
     row('romaji', 'Aa Romaji', 'Show Japanese in Latin letters') +
     row('en', '🇬🇧 English', 'Show English translations of the story') +
-    row('voice', '🔊 Read every line aloud', canSpeak() ? 'Uses your browser’s Japanese voice' : 'No Japanese voice found in this browser') +
+    row('voice', '🔊 Read every line aloud', 'Natural recorded voices (browser voice for a few lines)') +
+    row('answerVoice', '🗣️ Say the right answer aloud', 'Hear a model pronunciation after you answer') +
     row('sfx', '🔔 Sound effects', 'Small sounds for right and wrong answers') +
     '<div class="btn-row"><button class="btn" onclick="closeModal(); refreshLine()">Done</button><button class="btn ghost small" onclick="resetAll()">↺ Reset all data</button></div></div>');
 }
@@ -1849,7 +1878,7 @@ function resetAll() {
 }
 function confirmLeave() {
   if (RUN && !confirm('Leave this day? Your progress for today will be lost.')) return;
-  try { speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+  stopVoice();
   renderCalendar();
 }
 
