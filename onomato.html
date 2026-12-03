@@ -327,8 +327,44 @@
     }
     .fav-btn.on { color: #f59e0b; background: #fffbeb; }
     .card-body { padding: 13px 15px; display: flex; flex-direction: column; flex: 1; }
-    .word-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .word-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .jp-title { font-family: 'Sawarabi Mincho', serif; font-size: 1.38rem; font-weight: 800; color: var(--dark); margin: 0; }
+    .audio-btn {
+      border: 1.5px solid var(--border);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.14s, background 0.14s, border-color 0.14s;
+      padding: 0;
+    }
+    .audio-btn:hover { border-color: var(--primary); transform: scale(1.06); }
+    .audio-btn.playing { background: var(--primary); color: #fff; border-color: var(--primary); transform: scale(1.08); }
+    .audio-btn.sm { width: 28px; height: 28px; font-size: 0.8rem; margin-top: 1px; }
+    .audio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1.5px solid var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-family: inherit;
+      margin: 4px 0 6px;
+      transition: 0.14s;
+    }
+    .audio-pill:hover, .audio-pill.playing { background: var(--primary); color: #fff; }
     .romaji-line { font-size: 0.8rem; font-weight: 700; color: #0284c7; margin: 2px 0 6px; }
     body.dark-mode .romaji-line { color: #38bdf8; }
     .en-mean { font-size: 0.94rem; font-weight: 800; color: var(--primary-dark); margin: 0 0 9px; }
@@ -340,7 +376,12 @@
       padding: 7px 10px;
       font-size: 0.82rem;
       line-height: 1.55;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
     }
+    .ex-text { flex: 1; min-width: 0; }
     .ex-en { display: block; color: var(--muted); font-size: 0.74rem; margin-top: 2px; }
     .mark-btn {
       margin-top: auto;
@@ -678,6 +719,7 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
           <div class="quiz-img" id="quizImgBox"></div>
           <div class="quiz-prompt" id="quizPrompt"></div>
           <div class="romaji-line" id="quizRomaji"></div>
+          <button class="audio-pill hidden" id="quizAudioBtn" type="button">🔊 Listen</button>
           <div class="quiz-sub" id="quizSub"></div>
           <div class="quiz-opts" id="quizOpts"></div>
           <div id="quizFeedback" style="margin-top:10px; font-weight:800; min-height:20px; font-size:0.88rem;"></div>
@@ -704,7 +746,10 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
               <div id="fcTapHint" style="font-size:0.76rem; color:var(--muted); margin-top:6px;">👆 Which Japanese onomatopoeia is this? Tap to flip!</div>
             </div>
             <div class="fc-face back">
-              <div style="font-family:'Sawarabi Mincho',serif; font-size:1.85rem; font-weight:800; color:var(--dark);" id="fcJp"></div>
+              <div style="display:flex; align-items:center; justify-content:center; gap:10px;">
+                <div style="font-family:'Sawarabi Mincho',serif; font-size:1.85rem; font-weight:800; color:var(--dark);" id="fcJp"></div>
+                <button class="audio-btn" id="fcWordAudio" type="button" aria-label="Play word audio">🔊</button>
+              </div>
               <div class="romaji-line" style="margin:4px 0 8px; font-size:0.95rem;" id="fcRomaji"></div>
               <div style="font-size:0.96rem; font-weight:700; color:var(--primary-dark); margin-bottom:10px;" id="fcMeanBack"></div>
               <div class="ex-list" style="width:100%; text-align:left;" id="fcExList"></div>
@@ -743,6 +788,7 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
       <a class="bmc-btn" href="https://www.buymeacoffee.com/ohayocenter" target="_blank" rel="noopener">
         ☕️ <span>SUPPORT OHAYO CENTER</span>
       </a>
+      <p style="font-size:0.74rem; color:var(--muted); margin:10px 0 4px;">Voice: VOICEVOX:もち子(cv 明日葉よもぎ) / 青山龍星 / ずんだもん</p>
       <p>&copy; OHAYO CENTER</p>
     </footer>
   </main>
@@ -1753,6 +1799,35 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
       });
     }
 
+    // Audio Player (Expressive VOICEVOX MP3s in onomato-audio/)
+    let activeAudio = null;
+    let activeAudioBtn = null;
+    function playOnomatoAudio(src, btn) {
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+        activeAudio = null;
+      }
+      if (activeAudioBtn) {
+        activeAudioBtn.classList.remove('playing');
+        activeAudioBtn = null;
+      }
+      const audio = new Audio(src);
+      activeAudio = audio;
+      if (btn) {
+        btn.classList.add('playing');
+        activeAudioBtn = btn;
+      }
+      const cleanup = () => {
+        if (activeAudio === audio) activeAudio = null;
+        if (btn) btn.classList.remove('playing');
+        if (activeAudioBtn === btn) activeAudioBtn = null;
+      };
+      audio.onended = cleanup;
+      audio.onerror = cleanup;
+      audio.play().catch(cleanup);
+    }
+
     // 1. Gallery
     function renderGallery() {
       const ui = I18N[curLang];
@@ -1768,7 +1843,12 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
         const isF = favs.has(item.slug);
         const el = document.createElement('div');
         el.className = 'card' + (isL ? ' learned' : '') + (i === 0 ? ' open' : '');
-        const exHtml = item.examples.map((ex, idx) => `<div class="ex-box">${ex.ja}<span class="ex-en">${getExTrans(item, idx)}</span></div>`).join('');
+        const exHtml = item.examples.map((ex, idx) => `
+          <div class="ex-box">
+            <div class="ex-text">${ex.ja}<span class="ex-en">${getExTrans(item, idx)}</span></div>
+            <button class="audio-btn sm" type="button" aria-label="Play example audio" data-audio="onomato-audio/${item.slug}-ex${idx + 1}.mp3">🔊</button>
+          </div>
+        `).join('');
         el.innerHTML = `
           <div class="img-wrap">
             <img src="${item.img}" alt="${item.jp}" loading="lazy">
@@ -1776,7 +1856,10 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
             <button class="fav-btn ${isF ? 'on' : ''}" type="button" aria-label="Favorite">★</button>
           </div>
           <div class="card-body">
-            <div class="word-head"><h3 class="jp-title">${item.jp}</h3></div>
+            <div class="word-head">
+              <h3 class="jp-title">${item.jp}</h3>
+              <button class="audio-btn" type="button" aria-label="Play word audio" data-audio="onomato-audio/${item.slug}.mp3">🔊</button>
+            </div>
             <div class="romaji-line">${item.romaji}</div>
             <div class="en-mean">${getMean(item)}</div>
             <div class="ex-list">${exHtml}</div>
@@ -1786,6 +1869,12 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
         el.onclick = e => {
           if (!e.target.closest('button') && window.innerWidth <= 680) el.classList.toggle('open');
         };
+        el.querySelectorAll('.audio-btn').forEach(ab => {
+          ab.onclick = e => {
+            e.stopPropagation();
+            playOnomatoAudio(ab.dataset.audio, ab);
+          };
+        });
         el.querySelector('.fav-btn').onclick = () => {
           if (favs.has(item.slug)) favs.delete(item.slug);
           else favs.add(item.slug);
@@ -1853,6 +1942,7 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
 
       const imgBox = document.getElementById('quizImgBox');
       const optsBox = document.getElementById('quizOpts');
+      const qAudioBtn = document.getElementById('quizAudioBtn');
       optsBox.innerHTML = '';
 
       if (qType === 'meaning') {
@@ -1861,6 +1951,9 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
         document.getElementById('quizPrompt').textContent = item.jp;
         document.getElementById('quizRomaji').textContent = item.romaji;
         document.getElementById('quizSub').textContent = ui.qSubMeaning;
+        qAudioBtn.classList.remove('hidden');
+        qAudioBtn.textContent = '🔊 Listen';
+        qAudioBtn.onclick = () => playOnomatoAudio(`onomato-audio/${item.slug}.mp3`, qAudioBtn);
         opts.forEach(o => {
           const b = document.createElement('button');
           b.className = 'quiz-opt full';
@@ -1879,9 +1972,13 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
         if (qAnswered) {
           imgBox.className = 'quiz-img';
           imgBox.innerHTML = `<img src="${item.img}" alt="${item.jp}">`;
+          qAudioBtn.classList.remove('hidden');
+          qAudioBtn.textContent = '🔊 Listen Example';
+          qAudioBtn.onclick = () => playOnomatoAudio(`onomato-audio/${item.slug}-ex1.mp3`, qAudioBtn);
         } else {
           imgBox.className = 'quiz-img mystery';
           imgBox.innerHTML = `<div style="font-size:1.8rem; margin-bottom:4px;">🎁</div><div>${ui.qMystery}</div>`;
+          qAudioBtn.classList.add('hidden');
         }
         document.getElementById('quizPrompt').textContent = bl.ja;
         document.getElementById('quizRomaji').textContent = '';
@@ -1927,7 +2024,12 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
         const imgBox = document.getElementById('quizImgBox');
         imgBox.className = 'quiz-img';
         imgBox.innerHTML = `<img src="${item.img}" alt="${item.jp}">`;
+        const qAudioBtn = document.getElementById('quizAudioBtn');
+        qAudioBtn.classList.remove('hidden');
+        qAudioBtn.textContent = '🔊 Listen Example';
+        qAudioBtn.onclick = () => playOnomatoAudio(`onomato-audio/${item.slug}-ex1.mp3`, qAudioBtn);
       }
+      playOnomatoAudio(`onomato-audio/${item.slug}.mp3`, null);
       document.getElementById('qScore').textContent = `⭐ ${qScore} · 🔥 ${qCombo}`;
       document.getElementById('quizNextBtn').classList.remove('hidden');
     }
@@ -1951,7 +2053,24 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
       document.getElementById('fcJp').textContent = item.jp;
       document.getElementById('fcRomaji').textContent = item.romaji;
       document.getElementById('fcMeanBack').textContent = mean;
-      document.getElementById('fcExList').innerHTML = item.examples.map((ex, idx) => `<div class="ex-box">${ex.ja}<span class="ex-en">${getExTrans(item, idx)}</span></div>`).join('');
+      const fcWordAudio = document.getElementById('fcWordAudio');
+      fcWordAudio.onclick = e => {
+        e.stopPropagation();
+        playOnomatoAudio(`onomato-audio/${item.slug}.mp3`, fcWordAudio);
+      };
+      const fcExList = document.getElementById('fcExList');
+      fcExList.innerHTML = item.examples.map((ex, idx) => `
+        <div class="ex-box">
+          <div class="ex-text">${ex.ja}<span class="ex-en">${getExTrans(item, idx)}</span></div>
+          <button class="audio-btn sm" type="button" aria-label="Play example audio" data-audio="onomato-audio/${item.slug}-ex${idx + 1}.mp3">🔊</button>
+        </div>
+      `).join('');
+      fcExList.querySelectorAll('.audio-btn').forEach(ab => {
+        ab.onclick = e => {
+          e.stopPropagation();
+          playOnomatoAudio(ab.dataset.audio, ab);
+        };
+      });
     }
 
     // Wire events
@@ -2003,7 +2122,10 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
     document.getElementById('quizRetryBtn').onclick = startQuiz;
 
     const fcStage = document.getElementById('fcStage');
-    fcStage.onclick = () => fcStage.classList.toggle('flipped');
+    fcStage.onclick = e => {
+      if (e.target.closest('button')) return;
+      fcStage.classList.toggle('flipped');
+    };
     fcStage.onkeydown = e => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fcStage.classList.toggle('flipped'); }
     };
