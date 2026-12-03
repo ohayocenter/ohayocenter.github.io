@@ -569,7 +569,7 @@
           <div class="step"><b>3. Grow your 💓</b><p>Good Japanese makes people happy. Their heart grows, and you may see special moments.</p></div>
           <div class="step"><b>4. Clear Can-dos ⭐</b><p>At the end of each day, check what you can do now, and rate yourself from ★ to ★★★.</p></div>
         </div>
-        <p style="margin:12px 0 0;font-size:0.82rem;color:#8a6d55;">🔊 Tap 🔊 to hear any line. New to Tokimeki? Try <a href="trip-tokimeki.html">Tokimeki 7 Days (A1)</a> first: if you finished it in this browser, Haruka will remember you! Turn furigana, romaji and English on or off in ⚙️ Settings. Your progress is saved in this browser only.</p>
+        <p style="margin:12px 0 0;font-size:0.82rem;color:#8a6d55;">🔊 Tap 🔊 to hear any line. New to Tokimeki? Try <a href="trip-tokimeki.html">Tokimeki 7 Days (A1)</a> first: if you finished it in this browser, Haruka will remember you! Turn furigana, romaji and English on or off in ⚙️ Settings. Your progress is saved automatically after every line, so you can stop anytime and continue later (in this browser only).</p>
       </div>
       <div class="info-card">
         <h2>⭐ What you will be able to do</h2>
@@ -1264,17 +1264,18 @@ function stopVoice() {
   try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { /* ignore */ }
 }
 /* Plays a line; resolves when it ends (or after a safety timeout). */
-function playLine(spk, s, rate) {
+/* auto = true: only play a recorded file, never the robotic browser voice. */
+function playLine(spk, s, rate, auto) {
   stopVoice();
   const file = AUDIO_MAP[spk + '|' + s];
-  if (!file) { speak(s, rate); return Promise.resolve(false); }
+  if (!file) { if (!auto) speak(s, rate); return Promise.resolve(false); }
   return new Promise(resolve => {
     const a = new Audio(AUDIO_DIR + file);
     a.playbackRate = rate >= 1.3 ? 1.5 : (rate && rate < 0.8 ? 0.75 : 1);
     curAudio = a;
     const done = () => resolve(true);
     a.onended = done;
-    a.onerror = () => { if (curAudio === a) speak(s, rate); done(); };
+    a.onerror = () => { if (curAudio === a && !auto) speak(s, rate); done(); };
     setTimeout(done, 8000);
     a.play().catch(() => done());
   });
@@ -1300,7 +1301,9 @@ function sfx(kind) {
    ===================================================================== */
 const $ = id => document.getElementById(id);
 let bgFront = 'bgA';
+let CURBG = null, CURCG = null;
 function setBg(key) {
+  CURBG = key;
   const url = 'url(' + IMG + BGS[key] + '.webp)';
   const front = $(bgFront), back = $(bgFront === 'bgA' ? 'bgB' : 'bgA');
   if (front.style.backgroundImage === url) return;
@@ -1308,6 +1311,7 @@ function setBg(key) {
   bgFront = back.id;
 }
 function setCG(v) {
+  CURCG = v || null;
   const el = $('cg');
   if (!v) { el.classList.remove('on'); return; }
   el.style.backgroundImage = 'url(' + IMG + v + '.webp)';
@@ -1389,12 +1393,37 @@ function playable(n) { const d = dayDef(n); return d && !d.soon && (n === 1 || !
 function startDay(n) {
   const d = dayDef(n);
   RUN = { day: n, q: d.nodes.slice(), i: -1, hearts: {}, stats: { speak: 0, listen: 0, read: 0 }, miss: {}, done: {}, nodeMiss: 0, busy: false };
-  SV.last = n; save();
-  hideSprite(); oni(null); closePanel(); setCG(null);
-  $('hud').classList.remove('hidden'); $('dock').classList.remove('hidden');
-  $('dateChip').innerHTML = 'Day ' + n + ' · ' + jp(d.date) + '（' + jp(d.dow) + '）<small>' + esc(d.placeEn) + '</small>';
+  SV.last = n; SV.mid = null; save();
+  dayScreen(d);
   setBg(d.bg);
   next();
+}
+function dayScreen(d) {
+  hideSprite(); oni(null); closePanel(); setCG(null);
+  $('hud').classList.remove('hidden'); $('dock').classList.remove('hidden');
+  $('dateChip').innerHTML = 'Day ' + d.n + ' · ' + jp(d.date) + '（' + jp(d.dow) + '）<small>' + esc(d.placeEn) + '</small>';
+}
+/* ----- Mid-day save: every line is saved, so you can stop anytime and continue later ----- */
+function snapshot() {
+  if (!RUN) return;
+  const spr = [...document.querySelectorAll('.spr[data-c]')].filter(e => e.dataset.c !== '_gone').map(e => ({
+    c: e.dataset.c, e: ((e.getAttribute('src') || '').match(/_([a-z]+)\.webp$/) || [])[1] || 'normal',
+    pos: e.classList.contains('l') ? 'l' : e.classList.contains('r') ? 'r' : 'c' }));
+  SV.mid = { day: RUN.day, q: RUN.q, i: RUN.i, hearts: RUN.hearts, stats: RUN.stats, miss: RUN.miss, done: RUN.done, bg: CURBG, cg: CURCG, spr };
+  save();
+}
+function resumeDay() {
+  const m = SV.mid;
+  if (!m || !dayDef(m.day)) return renderCalendar();
+  const d = dayDef(m.day);
+  RUN = { day: m.day, q: m.q, i: m.i - 1, hearts: m.hearts || {}, stats: m.stats || { speak: 0, listen: 0, read: 0 }, miss: m.miss || {}, done: m.done || {}, nodeMiss: 0, busy: false };
+  dayScreen(d);
+  setBg(m.bg || d.bg);
+  setTimeout(() => {
+    (m.spr || []).forEach(x => showSprite(x.c, x.e, x.pos));
+    if (m.cg) setCG(m.cg);
+    next();
+  }, 400);
 }
 function next() {
   if (!RUN) return;
@@ -1433,6 +1462,7 @@ function lineHTML(n) {
   return h;
 }
 function say(n) {
+  snapshot();
   if (n.c === 'oni') oni(n.e || 'normal'); else oni(null);
   if (n.c && CH[n.c] && n.e && n.c !== 'oni') setExpr(n.c, n.e);
   const tb = $('tb');
@@ -1441,7 +1471,7 @@ function say(n) {
     (n.jp && 'speechSynthesis' in window ? '<button class="spk" title="Listen" aria-label="Listen">🔊</button>' : '') + '<span class="next-ind">▼</span>';
   const spk = tb.querySelector('.spk');
   if (spk) spk.onclick = ev => { ev.stopPropagation(); playLine(spkKey(n), n.jp, n.fast ? 1.6 : 0.95); };
-  if (n.jp && (n.fast || SV.settings.voice)) playLine(spkKey(n), n.jp, n.fast ? 1.6 : 0.95); else stopVoice();
+  if (n.jp && (n.fast || SV.settings.voice)) playLine(spkKey(n), n.jp, n.fast ? 1.6 : 0.95, !n.fast); else stopVoice();
   RUN.wait = true;
   tb.onclick = () => { if (!RUN || !RUN.wait) return; RUN.wait = false; sfx('tap'); next(); };
 }
@@ -1479,6 +1509,7 @@ function cardHTML(card) {
   return '';
 }
 function ask(n) {
+  snapshot();
   RUN.wait = false; RUN.nodeMiss = 0; RUN.busy = false;
   oni(null);
   const tb = $('tb');
@@ -1551,7 +1582,7 @@ function choose(n, o, btn, skill) {
   if (n.t === 'listen') follow.unshift(Object.assign({ t: 'say', jp: n.voice, en: '' }, n.c ? { c: n.c } : { who: n.who, whoEn: n.whoEn }));
   RUN.q.splice(RUN.i + 1, 0, ...follow);
   const minWait = new Promise(r => setTimeout(r, n.t === 'listen' ? 1300 : 1000));
-  const said = (o.jp && SV.settings.answerVoice && hasLine('player', o.jp)) ? new Promise(r => setTimeout(r, 350)).then(() => playLine('player', o.jp, 0.95)) : Promise.resolve();
+  const said = (o.jp && SV.settings.answerVoice && hasLine('player', o.jp)) ? new Promise(r => setTimeout(r, 350)).then(() => playLine('player', o.jp, 0.95, true)) : Promise.resolve();
   Promise.all([minWait, said]).then(() => { if (RUN && RUN.busy) next(); });
 }
 function endDay() {
@@ -1560,6 +1591,7 @@ function endDay() {
   d.candos.forEach(id => { const m = RUN.miss[id] || 0; stars[id] = RUN.done[id] ? (m === 0 ? 3 : m === 1 ? 2 : 1) : 0; });
   const res = { hearts: RUN.hearts, stats: RUN.stats, stars };
   SV.dayRes[RUN.day] = res;
+  SV.mid = null;
   d.candos.forEach(id => { if (!SV.self[id]) SV.self[id] = stars[id]; });
   save();
   const day = RUN.day;
@@ -1587,7 +1619,7 @@ function renderTitle() {
     '<div class="t-jp">' + jp('{京都|きょうと} ホームステイ {物語|ものがたり}', true) + '</div>' +
     '<p class="t-tag">A week with a host family. Polite, casual, and from the heart.</p>' +
     '<div class="btn-row">' +
-    (has ? '<button class="btn" onclick="renderCalendar()">▶ Continue</button><button class="btn ghost" onclick="renderName()">✿ New Game</button>'
+    (has ? (SV.mid ? '<button class="btn" onclick="resumeDay()">▶ Continue Day ' + SV.mid.day + '</button>' : '<button class="btn" onclick="renderCalendar()">▶ Continue</button>') + '<button class="btn ghost" onclick="renderName()">✿ New Game</button>'
          : '<button class="btn" onclick="renderName()">▶ Start</button>') +
     '</div><div class="t-meta" style="margin-top:12px">Pre-intermediate (A2–B1) · Furigana · Romaji · Audio · Free</div></div>' +
     '<img class="title-heroine" src="' + IMG + 'fumiko_normal.webp" alt="Fumiko"></div>', 'clear');
@@ -1629,6 +1661,7 @@ function renderCalendar() {
   const days = DAYS.map(d => {
     const res = SV.dayRes[d.n], ok = playable(d.n);
     const st = d.soon ? '<div class="ds lock">🔒 Coming soon</div>'
+      : (SV.mid && SV.mid.day === d.n) ? '<div class="ds play">⏸ Saved · Continue</div>'
       : res ? '<div class="ds">✅ ★ ' + Object.values(res.stars).reduce((a, b) => a + b, 0) + ' / ' + d.candos.length * 3 + ' · Replay</div>'
       : ok ? '<div class="ds play">▶ Play</div>' : '<div class="ds lock">🔒 Locked</div>';
     const cur = ok && !res && !d.soon;
@@ -1657,7 +1690,7 @@ function renderDayIntro(n) {
     '<div class="intro-en">' + esc(d.dateEn) + '</div>' +
     '<div class="intro-place">' + d.icon + ' ' + jp(d.place, true) + ' · ' + esc(d.placeEn) + '</div>' +
     '<ul class="cd-list">' + cds + '</ul>' +
-    '<div class="btn-row"><button class="btn" onclick="startDay(' + n + ')">Start Day ' + n + ' ▶</button><button class="btn ghost small" onclick="renderCalendar()">🗓️ Calendar</button></div>' +
+    '<div class="btn-row">' + ((SV.mid && SV.mid.day === n) ? '<button class="btn" onclick="resumeDay()">⏸ Continue where you stopped ▶</button><button class="btn ghost small" onclick="startDay(' + n + ')">↺ Start over</button>' : '<button class="btn" onclick="startDay(' + n + ')">Start Day ' + n + ' ▶</button>') + '<button class="btn ghost small" onclick="renderCalendar()">🗓️ Calendar</button></div>' +
     '</div></div>');
 }
 function starsTxt(n) { return '★'.repeat(n) + '☆'.repeat(3 - n); }
@@ -1768,7 +1801,7 @@ function openSettings() {
     row('furi', 'あ Furigana', 'Show readings above kanji') +
     row('romaji', 'Aa Romaji', 'Show Japanese in Latin letters') +
     row('en', '🇬🇧 English', 'Show English translations of the story') +
-    row('voice', '🔊 Read every line aloud', 'Natural recorded voices (browser voice for a few lines)') +
+    row('voice', '🔊 Read every line aloud', 'Plays recorded voices automatically. Tap 🔊 on any line to hear it.') +
     row('answerVoice', '🗣️ Say the right answer aloud', 'Hear a model pronunciation after you answer') +
     row('sfx', '🔔 Sound effects', 'Small sounds for right and wrong answers') +
     '<div class="btn-row"><button class="btn" onclick="closeModal(); refreshLine()">Done</button><button class="btn ghost small" onclick="resetAll()">↺ Reset all data</button></div></div>');
@@ -1788,7 +1821,7 @@ function resetAll() {
   SV = defState(); save(); closeModal(); renderTitle();
 }
 function confirmLeave() {
-  if (RUN && !confirm('Leave this day? Your progress for today will be lost.')) return;
+  if (RUN) { snapshot(); RUN = null; }
   stopVoice();
   renderCalendar();
 }
