@@ -569,7 +569,7 @@
           <div class="step"><b>3. Grow your 💓</b><p>Good Japanese makes people happy. Their heart grows, and you may see special moments.</p></div>
           <div class="step"><b>4. Clear Can-dos ⭐</b><p>At the end of each day, check what you can do now, and rate yourself from ★ to ★★★.</p></div>
         </div>
-        <p style="margin:12px 0 0;font-size:0.82rem;color:#8a6d55;">🔊 Audio uses your browser's Japanese voice. Turn furigana, romaji and English on or off in ⚙️ Settings. Your progress is saved in this browser only.</p>
+        <p style="margin:12px 0 0;font-size:0.82rem;color:#8a6d55;">🔊 Characters speak with natural Japanese voices (a few lines with your name use your browser’s voice). Turn furigana, romaji and English on or off in ⚙️ Settings. Your progress is saved in this browser only.</p>
       </div>
       <div class="info-card">
         <h2>⭐ What you will be able to do</h2>
@@ -1637,7 +1637,7 @@ function choose(n, o, btn, skill) {
   }
   RUN.stats[skill] = (RUN.stats[skill] || 0) + (first ? 2 : 1);
   if (n.cando) RUN.done[n.cando] = true;
-  const meaning = o.jp ? jp(o.jp, true) + (o.en ? ' = ' + mix(o.en) : '') : (o.en ? mix(o.en) : esc(subst(o.txt)));
+  const meaning = o.jp ? jp(o.jp) + (o.en ? ' = ' + mix(o.en) : '') : (o.en ? mix(o.en) : esc(subst(o.txt)));
   toast((first ? '⭕ Great! ' : '⭕ Good! ') + meaning);
   if (n.t === 'listen') $('scriptBox') && $('scriptBox').classList.remove('hidden');
   const follow = (o.r || n.r || []).slice();
@@ -1699,10 +1699,11 @@ function submitName() {
   const nm = ($('nmIn').value || '').replace(/[{}|^<>&"\\]/g, '').trim().slice(0, 14) || 'Alex';
   const ct = COUNTRIES[+$('ctIn').value] || COUNTRIES[0];
   const keep = SV.settings;
-  SV = defState(); SV.settings = keep; SV.name = nm; SV.country = ct; save();
+  const album = SV.album || {};
+  SV = defState(); SV.settings = keep; SV.album = album; SV.name = nm; SV.country = ct; save();
   renderDayIntro(1);
 }
-function levelName(h) { return h >= 7 ? 'なかよし 💕 Close' : h >= 3 ? 'ともだち · Friends' : h > 0 ? 'はじめまして · New' : '— not met yet —'; }
+function levelName(h) { return h >= 10 ? 'なかよし 💕 Close' : h >= 5 ? 'ともだち · Friends' : h > 0 ? 'はじめまして · New' : '— not met yet —'; }
 function renderCalendar() {
   LAST_PANEL = renderCalendar;
   RUN = null; hudOff(); hideSprite(); oni(null); setBg('title');
@@ -1736,13 +1737,14 @@ function renderCalendar() {
 }
 function renderDayIntro(n) {
   LAST_PANEL = () => renderDayIntro(n);
+  preloadFor(n);
   RUN = null; hudOff(); hideSprite(); oni(null);
   const d = dayDef(n); setBg(d.bg);
   const cds = d.candos.map(id => '<li><span class="sk">' + SKILL[CANDO[id].s] + '</span><span>' + esc(CANDO[id].en) + '<span class="cdjp">' + jp(CANDO[id].jp) + '</span></span></li>').join('');
   openPanel('<div class="p-inner"><div class="intro-card">' +
     '<div class="intro-day">DAY ' + n + ' / 7</div>' +
     '<div class="intro-date">' + jp(d.date, true) + '（' + jp(d.dow, true) + '）</div>' +
-    '<div class="intro-ro">' + esc(romaji(d.date)) + ' (' + esc(romaji(d.dow)) + 'youbi)</div>' +
+    '<div class="intro-ro">' + esc(romaji(d.date)) + ' (' + esc(romaji(d.dow + 'ようび').toLowerCase()) + ')</div>' +
     '<div class="intro-en">' + esc(d.dateEn) + '</div>' +
     '<div class="intro-place">' + d.icon + ' ' + jp(d.place, true) + ' · ' + esc(d.placeEn) + '</div>' +
     '<ul class="cd-list">' + cds + '</ul>' +
@@ -1897,13 +1899,17 @@ function renderInfo() {
 }
 
 /* ----- Boot ----- */
-function preload() {
-  const list = Object.values(BGS).map(b => IMG + b + '.webp');
-  Object.keys(CH).forEach(c => CH[c].ex.forEach(e => list.push(sprSrc(c, e))));
-  ALBUM.forEach(a => list.push(IMG + a[0] + '.webp'));
-  list.forEach(src => { const i = new Image(); i.src = src; });
+const PRE = new Set();
+function pre(src) { if (PRE.has(src)) return; PRE.add(src); const i = new Image(); i.src = src; }
+/* Load only what the next scenes need, so phones don't download every image at once. */
+function preloadFor(n) {
+  [n, n + 1].forEach(k => { const d = dayDef(k); if (d) pre(IMG + BGS[d.bg] + '.webp'); });
+  ['haruka', 'oni'].concat(FRIENDS.filter(f => f.day <= n + 1).map(f => f.c)).forEach(c => CH[c].ex.forEach(e => pre(sprSrc(c, e))));
+  const cg = { 2: 'ev_sota', 3: 'ev_minami', 5: 'ev_haruka', 6: 'ev_gen' }[n];
+  if (cg) pre(IMG + cg + '.webp');
+  if (n === 7) ['end_best', 'end_good', 'end_again'].forEach(x => pre(IMG + x + '.webp'));
 }
-load(); renderInfo(); renderTitle(); preload();
+load(); renderInfo(); renderTitle(); preloadFor(1);
 window.TK = { DAYS, CANDO, get run() { return RUN; }, get save() { return SV; }, romaji };
 </script>
 </body>
