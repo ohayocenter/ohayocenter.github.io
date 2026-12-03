@@ -419,6 +419,9 @@
     /* Settings */
     .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 4px; border-bottom: 1px dashed #f1d5c0; font-weight: 700; color: var(--dark); font-size: 0.92rem; }
     .toggle-row small { display: block; font-weight: 500; color: #8a6d55; font-size: 0.74rem; }
+    .lang-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
+    .lang-btn { border: 2px solid #ffd2b3; background: #fff; color: var(--dark); border-radius: 999px; padding: 5px 11px; font-size: 0.8rem; font-weight: 800; cursor: pointer; font-family: inherit; }
+    .lang-btn.on { background: linear-gradient(135deg, var(--pink), var(--primary)); color: #fff; border-color: transparent; }
     .sw { position: relative; width: 52px; height: 30px; border-radius: 99px; border: none; background: #e7d6c8; cursor: pointer; flex: 0 0 auto; transition: background 0.2s; }
     .sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.2); transition: left 0.2s; }
     .sw.on { background: linear-gradient(135deg, var(--pink), var(--primary)); }
@@ -1379,6 +1382,34 @@ function playLine(spk, s, rate, auto) {
     a.play().catch(() => done());
   });
 }
+/* ----- Explanation language (English / Japanese / other languages) ----- */
+const LANGS = [['en', '🇺🇸 English'], ['ja', '🇯🇵 日本語'], ['pt', '🇧🇷 Português'], ['es', '🇪🇸 Español'], ['it', '🇮🇹 Italiano'], ['hk', '🇭🇰 粵語']];
+const I18N_DIR = 'tokimeki-i18n/';
+const I18N = {};
+function lang() { return SV.settings.lang || 'en'; }
+function L(s) { if (!s || lang() === 'en') return s; const d = I18N[lang()]; return (d && d[s]) || s; }
+function loadLang(lg, cb) {
+  if (lg === 'en' || I18N[lg]) { if (cb) cb(); return; }
+  fetch(I18N_DIR + lg + '.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => { I18N[lg] = d || {}; if (cb) cb(); });
+}
+function setLang(lg) {
+  SV.settings.lang = lg; save();
+  loadLang(lg, () => {
+    document.documentElement.lang = lg === 'hk' ? 'zh-HK' : lg;
+    renderInfo();
+    const m = $('modal');
+    if (!m.classList.contains('hidden') && m.dataset.kind === 'settings') openSettings();
+    refreshLine();
+  });
+}
+function langRow() {
+  return '<div class="lang-row" role="group" aria-label="Language">' + LANGS.map(([k, t]) =>
+    '<button class="lang-btn' + (lang() === k ? ' on' : '') + '" onclick="setLang(\'' + k + '\')">' + t + '</button>').join('') + '</div>';
+}
+/* In Japanese mode, translations of Japanese lines are not needed. */
+function placeTxt(d, sep) { return lang() === 'ja' ? '' : (sep || '') + mix(L(d.placeEn)); }
+function cdTxt(id) { const c = CANDO[id]; return lang() === 'ja' ? jp(c.jp) : mix(L(c.en)) + '<span class="cdjp">' + jp(c.jp) + '</span>'; }
+function showTr(n) { return !(lang() === 'ja' && n.jp && n.c !== 'oni' && !n.fast); }
 let actx = null;
 function sfx(kind) {
   if (!SV.settings.sfx) return;
@@ -1497,7 +1528,7 @@ function startDay(n) {
 function dayScreen(d) {
   hideSprite(); oni(null); closePanel(); setCG(null);
   $('hud').classList.remove('hidden'); $('dock').classList.remove('hidden');
-  $('dateChip').innerHTML = 'Day ' + d.n + ' · ' + jp(d.date) + '（' + jp(d.dow) + '）<small>' + esc(d.placeEn) + '</small>';
+  $('dateChip').innerHTML = 'Day ' + d.n + ' · ' + jp(d.date) + '（' + jp(d.dow) + '）<small>' + (lang() === 'ja' ? jp(d.place) : mix(L(d.placeEn))) + '</small>';
 }
 /* ----- Mid-day save: every line is saved, so you can stop anytime and continue later ----- */
 function snapshot() {
@@ -1550,9 +1581,9 @@ function lineHTML(n) {
   if (n.jp) {
     h += '<div class="l-jp' + (n.fast ? ' blur' : '') + '">' + jp(n.jp) + '</div>';
     if (SV.settings.romaji && !n.fast) h += '<div class="l-ro">' + esc(romaji(n.jp)) + '</div>';
-    if (n.en && (SV.settings.en || n.fast || n.c === 'oni')) h += '<div class="l-en">' + mix(n.en) + '</div>';
+    if (n.en && (SV.settings.en || n.fast || n.c === 'oni') && showTr(n)) h += '<div class="l-en">' + mix(L(n.en)) + '</div>';
   } else if (n.en) {
-    h += '<div class="l-narr">' + mix(n.en) + '</div>';
+    h += '<div class="l-narr">' + mix(L(n.en)) + '</div>';
   }
   return h;
 }
@@ -1611,18 +1642,18 @@ function ask(n) {
   tb.className = 'tb ask'; tb.onclick = null;
   const cd = n.cando ? CANDO[n.cando] : null;
   const skill = n.t === 'ask' ? 'speak' : n.t;
-  const plate = '<div class="nameplate">🎯 Your turn</div>';
+  const plate = '<div class="nameplate">🎯 ' + mix(L('Your turn')) + '</div>';
   tb.innerHTML = plate +
-    (cd ? '<div class="chip-cd">' + SKILL[skill] + ' Can-do: ' + esc(cd.en) + '</div>' : '<div class="chip-cd">💓 ' + SKILL[skill] + ' ' + SKILL_EN[skill] + '</div>') +
-    '<div class="ask-q">' + mix(n.q) + '</div><div id="hintBox"></div>';
+    (cd ? '<div class="chip-cd">' + SKILL[skill] + ' Can-do: ' + (lang() === 'ja' ? jp(cd.jp) : mix(L(cd.en))) + '</div>' : '<div class="chip-cd">💓 ' + SKILL[skill] + ' ' + mix(L(SKILL_EN[skill])) + '</div>') +
+    '<div class="ask-q">' + mix(L(n.q)) + '</div><div id="hintBox"></div>';
 
   if (n.card) $('card').innerHTML = cardHTML(n.card);
   if (n.t === 'listen') {
     const has = canSpeak() || hasLine(spkKey(n), n.voice);
     $('card').innerHTML = '<div class="rcard c-listen"><div class="row-btns">' +
-      '<button class="play-btn" id="playBtn">🔊 Listen</button><button class="play-btn sub" id="slowBtn">🐢 Slow</button>' +
-      '<button class="play-btn sub" id="scriptBtn">📝 Script</button></div>' +
-      (has ? '' : '<div class="no-voice">No Japanese voice found in this browser. Tap 📝 Script to read it.</div>') +
+      '<button class="play-btn" id="playBtn">🔊 ' + mix(L('Listen')) + '</button><button class="play-btn sub" id="slowBtn">🐢 ' + mix(L('Slow')) + '</button>' +
+      '<button class="play-btn sub" id="scriptBtn">📝 ' + mix(L('Script')) + '</button></div>' +
+      (has ? '' : '<div class="no-voice">' + mix(L('No Japanese voice found in this browser. Tap 📝 Script to read it.')) + '</div>') +
       '<div id="scriptBox" class="script hidden">' + jp(n.voice) + '</div></div>';
     $('playBtn').onclick = () => playLine(spkKey(n), n.voice, n.rate || 0.95);
     $('slowBtn').onclick = () => playLine(spkKey(n), n.voice, 0.65);
@@ -1639,7 +1670,7 @@ function ask(n) {
     b.className = 'opt';
     b.innerHTML = '<span class="num">' + (i + 1) + '</span>' + (o.jp
       ? '<div class="o-jp">' + jp(o.jp) + '</div>' + (SV.settings.romaji ? '<div class="o-ro">' + esc(romaji(o.jp)) + '</div>' : '')
-      : '<div class="o-txt">' + esc(subst(o.txt)) + '</div>');
+      : '<div class="o-txt">' + mix(L(o.txt)) + '</div>');
     b.onclick = () => choose(n, o, b, skill);
     box.appendChild(b);
   });
@@ -1654,7 +1685,7 @@ function choose(n, o, btn, skill) {
     sfx('bad');
     if (n.c && CH[n.c] && CH[n.c].oops) setExpr(n.c, CH[n.c].oops, 'shake');
     oni('hint');
-    $('hintBox').innerHTML = '<div class="l-hint">🍙 ' + (o.en ? '<b>' + mix(o.en) + '</b><br>' : '') + mix(o.hint || 'Try again!') + '</div>';
+    $('hintBox').innerHTML = '<div class="l-hint">🍙 ' + (o.en && !(lang() === 'ja' && o.jp) ? '<b>' + mix(L(o.en)) + '</b><br>' : '') + mix(L(o.hint || 'Try again!')) + '</div>';
     return;
   }
   RUN.busy = true;
@@ -1670,8 +1701,8 @@ function choose(n, o, btn, skill) {
   }
   RUN.stats[skill] = (RUN.stats[skill] || 0) + (first ? 2 : 1);
   if (n.cando) RUN.done[n.cando] = true;
-  const meaning = o.jp ? jp(o.jp) + (o.en ? ' = ' + mix(o.en) : '') : (o.en ? mix(o.en) : esc(subst(o.txt)));
-  toast((first ? '⭕ Great! ' : '⭕ Good! ') + meaning);
+  const meaning = o.jp ? jp(o.jp) + (o.en && lang() !== 'ja' ? ' = ' + mix(L(o.en)) : '') : (o.en ? mix(L(o.en)) : mix(L(o.txt)));
+  toast('⭕ ' + mix(L(first ? 'Great!' : 'Good!')) + ' ' + meaning);
   if (n.t === 'listen') $('scriptBox') && $('scriptBox').classList.remove('hidden');
   const follow = (o.r || n.r || []).slice();
   if (n.t === 'listen') follow.unshift(Object.assign({ t: 'say', jp: n.voice, en: '' }, n.c ? { c: n.c } : { who: n.who, whoEn: n.whoEn }));
@@ -1716,7 +1747,7 @@ function renderTitle() {
     '<div class="btn-row">' +
     (has ? (SV.mid ? '<button class="btn" onclick="resumeDay()">▶ Continue Day ' + SV.mid.day + '</button>' : '<button class="btn" onclick="renderCalendar()">▶ Continue</button>') + '<button class="btn ghost" onclick="renderName()">✿ New Game</button>'
          : '<button class="btn" onclick="renderName()">▶ Start</button>') +
-    '</div><div class="t-meta" style="margin-top:12px">Beginner (A1) · Furigana · Romaji · Audio · Free</div></div>' +
+    '</div>' + langRow() + '<div class="t-meta" style="margin-top:12px">Beginner (A1) · Furigana · Romaji · Audio · Free</div></div>' +
     '<img class="title-heroine" src="' + IMG + 'haruka_normal.webp" alt="Haruka"></div>', 'clear');
 }
 function renderName() {
@@ -1748,7 +1779,7 @@ function renderCalendar() {
   const friends = FRIENDS.map(f => {
     const h = heartOf(f.c), met = lastDone >= f.day;
     return '<div class="friend' + (met ? '' : ' locked') + '"><div class="face" style="background-image:url(' + sprSrc(f.c, f.c === 'gen' ? 'normal' : 'normal') + ')"></div>' +
-      '<div class="fn">' + (met ? esc(CH[f.c].en) : '???') + '</div><div class="hearts">💓 ' + (met ? h : '?') + '</div><div class="fl">' + (met ? esc(levelName(h)) : esc(f.role)) + '</div></div>';
+      '<div class="fn">' + (met ? esc(CH[f.c].en) : '???') + '</div><div class="hearts">💓 ' + (met ? h : '?') + '</div><div class="fl">' + (met ? esc(levelName(h)) : mix(L(f.role))) + '</div></div>';
   }).join('');
   const stat = s => { const v = statOf(s); return '<div class="stat-card"><div class="lbl"><span>' + SKILL[s] + ' ' + SKILL_EN[s] + '</span><span>' + v + '</span></div><div class="bar"><i style="width:' + Math.min(100, v) + '%"></i></div></div>'; };
   const days = DAYS.map(d => {
@@ -1760,7 +1791,7 @@ function renderCalendar() {
     const cur = ok && !res && !d.soon;
     return '<button class="day' + (cur ? ' cur' : '') + '"' + (ok ? ' onclick="renderDayIntro(' + d.n + ')"' : ' disabled') + '>' +
       '<span class="di">' + d.icon + '</span><div class="dn">DAY ' + d.n + '</div><div class="dd">' + jp(d.date) + '（' + jp(d.dow) + '）</div>' +
-      '<div class="dp">' + jp(d.place) + ' · ' + esc(d.placeEn) + '</div>' + st + '</button>';
+      '<div class="dp">' + jp(d.place) + placeTxt(d, ' · ') + '</div>' + st + '</button>';
   }).join('');
   openPanel('<div class="p-inner"><div class="p-title">🗓️ ' + esc(SV.name || 'Your') + '’s trip</div>' +
     '<p class="p-sub">⭐ Can-dos cleared: <b>' + cleared + ' / ' + totalCd + '</b> · Stars: ' + starSum + '</p>' +
@@ -1775,13 +1806,13 @@ function renderDayIntro(n) {
   preloadFor(n);
   RUN = null; hudOff(); hideSprite(); oni(null);
   const d = dayDef(n); setBg(d.bg);
-  const cds = d.candos.map(id => '<li><span class="sk">' + SKILL[CANDO[id].s] + '</span><span>' + esc(CANDO[id].en) + '<span class="cdjp">' + jp(CANDO[id].jp) + '</span></span></li>').join('');
+  const cds = d.candos.map(id => '<li><span class="sk">' + SKILL[CANDO[id].s] + '</span><span>' + cdTxt(id) + '</span></li>').join('');
   openPanel('<div class="p-inner"><div class="intro-card">' +
     '<div class="intro-day">DAY ' + n + ' / 7</div>' +
     '<div class="intro-date">' + jp(d.date, true) + '（' + jp(d.dow, true) + '）</div>' +
     '<div class="intro-ro">' + esc(romaji(d.date)) + ' (' + esc(romaji(d.dow + 'ようび').toLowerCase()) + ')</div>' +
-    '<div class="intro-en">' + esc(d.dateEn) + '</div>' +
-    '<div class="intro-place">' + d.icon + ' ' + jp(d.place, true) + ' · ' + esc(d.placeEn) + '</div>' +
+    (lang() === 'ja' ? '' : '<div class="intro-en">' + mix(L(d.dateEn)) + '</div>') +
+    '<div class="intro-place">' + d.icon + ' ' + jp(d.place, true) + placeTxt(d, ' · ') + '</div>' +
     '<ul class="cd-list">' + cds + '</ul>' +
     '<div class="btn-row">' + ((SV.mid && SV.mid.day === n) ? '<button class="btn" onclick="resumeDay()">⏸ Continue where you stopped ▶</button><button class="btn ghost small" onclick="startDay(' + n + ')">↺ Start over</button>' : '<button class="btn" onclick="startDay(' + n + ')">Start Day ' + n + ' ▶</button>') + '<button class="btn ghost small" onclick="renderCalendar()">🗓️ Calendar</button></div>' +
     '</div></div>');
@@ -1796,12 +1827,12 @@ function setSelf(id, k, el) {
   SV.self[id] = k; save();
   const wrap = el.parentNode; [...wrap.children].forEach((b, i) => b.classList.toggle('on', i < k));
 }
-const LEGEND = '<div class="legend"><b>★☆☆</b> まだ むずかしかった · I did it, but could do it better &nbsp; <b>★★☆</b> できた · I did it &nbsp; <b>★★★</b> よく できた · I did it well<br>The game gives you stars. Tap the stars on the right to rate yourself, too!</div>';
+function legend() { return '<div class="legend"><b>★☆☆</b> まだ むずかしかった · ' + mix(L('I did it, but could do it better')) + ' &nbsp; <b>★★☆</b> できた · ' + mix(L('I did it')) + ' &nbsp; <b>★★★</b> よく できた · ' + mix(L('I did it well')) + '<br>' + mix(L('The game gives you stars. Tap the stars on the right to rate yourself, too!')) + '</div>'; }
 function checkRows(d) {
   const res = SV.dayRes[d.n];
   return d.candos.map(id => {
     const a = res ? res.stars[id] : 0;
-    return '<div class="ck-row"><div class="ck-text">' + SKILL[CANDO[id].s] + ' ' + esc(CANDO[id].en) + '<span class="cdjp">' + jp(CANDO[id].jp) + '</span>' +
+    return '<div class="ck-row"><div class="ck-text">' + SKILL[CANDO[id].s] + ' ' + cdTxt(id) +
       '<div class="ck-auto">Game: <b>' + (a ? starsTxt(a) : '—') + '</b> · Me:</div></div>' + selfRow(id, a) + '</div>';
   }).join('');
 }
@@ -1814,8 +1845,8 @@ function renderDayEnd(n, res) {
   const nextBtn = nextDay ? '<button class="btn" onclick="renderDayIntro(' + (n + 1) + ')">Next: Day ' + (n + 1) + ' ▶</button>'
     : '<button class="btn" onclick="renderEnding()">See your ending 💓</button>';
   openPanel('<div class="p-inner"><div class="p-title">🎉 Day ' + n + ' Clear!</div>' +
-    '<p class="p-sub">Can-do check · ' + jp(d.date) + '（' + jp(d.dow) + '） · ' + esc(d.placeEn) + '</p>' +
-    (gains ? '<div class="gain">' + gains + '</div>' : '') + LEGEND +
+    '<p class="p-sub">Can-do check · ' + jp(d.date) + '（' + jp(d.dow) + '）' + placeTxt(d, ' · ') + '</p>' +
+    (gains ? '<div class="gain">' + gains + '</div>' : '') + legend() +
     '<div class="check">' + checkRows(d) + '</div>' +
     '<div class="btn-row">' + nextBtn + '<button class="btn ghost small" onclick="renderCalendar()">🗓️ Calendar</button><button class="btn ghost small" onclick="startDay(' + n + ')">↻ Replay</button></div></div>');
 }
@@ -1853,11 +1884,11 @@ function renderEnding() {
     '<div class="p-title">' + esc(E.title) + '</div>' +
     '<div class="l-jp" style="text-align:center">' + jp(E.jp) + '</div>' +
     (SV.settings.romaji ? '<div class="l-ro" style="text-align:center">' + esc(romaji(E.jp)) + '</div>' : '') +
-    '<div class="l-en" style="text-align:center">' + mix(E.en) + '</div>' +
-    '<p class="end-desc">' + esc(E.desc) + '</p>' +
+    (lang() !== 'ja' ? '<div class="l-en" style="text-align:center">' + mix(L(E.en)) + '</div>' : '') +
+    '<p class="end-desc">' + mix(L(E.desc)) + '</p>' +
     '<div class="end-stats"><span>⭐ Can-dos: <b>' + t.cleared + ' / ' + t.total + '</b></span><span>★ ' + t.st + ' / ' + t.max + '</span></div>' +
     '<div class="gain">' + hearts + '</div>' +
-    '<p class="end-hint">' + esc(other) + '</p>' +
+    '<p class="end-hint">' + mix(L(other)) + '</p>' +
     '<div class="btn-row"><button class="btn" onclick="openAlbum()">📷 Album</button><button class="btn ghost small" onclick="openCando()">📋 Can-do list</button>' +
     '<button class="btn ghost small" onclick="renderCalendar()">🗓️ Calendar</button><button class="btn ghost small" onclick="renderName()">✿ New trip</button></div>' +
     '</div></div></div>');
@@ -1865,39 +1896,41 @@ function renderEnding() {
 }
 
 /* ----- Modals ----- */
-function openModal(html) { const m = $('modal'); m.innerHTML = '<div class="p-inner">' + html + '</div>'; m.classList.remove('hidden'); m.scrollTop = 0; }
+function openModal(html) { const m = $('modal'); m.dataset.kind = ''; m.innerHTML = '<div class="p-inner">' + html + '</div>'; m.classList.remove('hidden'); m.scrollTop = 0; }
 function closeModal() { $('modal').classList.add('hidden'); }
 function openCando() {
   const blocks = DAYS.map(d => {
     if (d.soon) return '<div class="check"><h4>' + d.icon + ' Day ' + d.n + ' · ' + esc(d.placeEn) + '</h4><div class="soon-box">🔒 Coming soon: ' + d.soonCan.map(esc).join(' / ') + '</div></div>';
-    return '<div class="check"><h4>' + d.icon + ' Day ' + d.n + ' · ' + jp(d.place) + ' ' + esc(d.placeEn) + '</h4>' + checkRows(d) + '</div>';
+    return '<div class="check"><h4>' + d.icon + ' Day ' + d.n + ' · ' + jp(d.place) + placeTxt(d, ' ') + '</h4>' + checkRows(d) + '</div>';
   }).join('');
-  openModal('<div class="p-title">📋 Can-do check</div><p class="p-sub">What can you do in Japanese now?</p>' + LEGEND + blocks +
+  openModal('<div class="p-title">📋 Can-do check</div><p class="p-sub">' + mix(L('What can you do in Japanese now?')) + '</p>' + legend() + blocks +
     '<div class="btn-row"><button class="btn" onclick="closeModal()">Close</button></div>');
 }
 function openAlbum() {
   const items = ALBUM.map(([id, name, how]) => SV.album[id]
-    ? '<button class="alb on" onclick="viewPhoto(\'' + id + '\')"><img src="' + IMG + id + '.webp" alt="' + esc(name) + '" loading="lazy"><span>' + esc(name) + '</span></button>'
-    : '<div class="alb"><div class="alb-lock">🔒</div><span>???</span><small>' + esc(how) + '</small></div>').join('');
+    ? '<button class="alb on" onclick="viewPhoto(\'' + id + '\')"><img src="' + IMG + id + '.webp" alt="' + esc(name) + '" loading="lazy"><span>' + mix(L(name)) + '</span></button>'
+    : '<div class="alb"><div class="alb-lock">🔒</div><span>???</span><small>' + mix(L(how)) + '</small></div>').join('');
   const got = ALBUM.filter(a => SV.album[a[0]]).length;
   openModal('<div class="p-title">📷 Memories</div><p class="p-sub">' + got + ' / ' + ALBUM.length + ' photos · Grow everyone’s 💓 to unlock special moments!</p>' +
     '<div class="album">' + items + '</div><div class="btn-row"><button class="btn" onclick="closeModal()">Close</button></div>');
 }
 function viewPhoto(id) {
   const a = ALBUM.find(x => x[0] === id);
-  openModal('<div class="p-title">' + esc(a[1]) + '</div><img class="photo-big" src="' + IMG + id + '.webp" alt="' + esc(a[1]) + '">' +
+  openModal('<div class="p-title">' + mix(L(a[1])) + '</div><img class="photo-big" src="' + IMG + id + '.webp" alt="' + esc(a[1]) + '">' +
     '<div class="btn-row"><button class="btn" onclick="openAlbum()">← Album</button><button class="btn ghost small" onclick="closeModal()">Close</button></div>');
 }
 function openSettings() {
   const row = (k, t, s) => '<div class="toggle-row"><div>' + t + '<small>' + s + '</small></div><button class="sw' + (SV.settings[k] ? ' on' : '') + '" aria-pressed="' + !!SV.settings[k] + '" onclick="toggleSet(\'' + k + '\',this)" aria-label="' + esc(t) + '"></button></div>';
   openModal('<div class="p-title">⚙️ Settings</div><div class="form" style="max-width:520px">' +
+    '<div class="toggle-row" style="display:block"><div>🌐 ' + mix(L('Explanation language')) + '<small>' + mix(L('Hints, instructions and story translations')) + '</small></div>' + langRow() + '</div>' +
     row('furi', 'あ Furigana', 'Show readings above kanji') +
     row('romaji', 'Aa Romaji', 'Show Japanese in Latin letters') +
-    row('en', '🇬🇧 English', 'Show English translations of the story') +
+    row('en', '🌐 ' + L('Translations'), L('Show translations of the story')) +
     row('voice', '🔊 Read every line aloud', 'Plays recorded voices automatically. Tap 🔊 on any line to hear it.') +
     row('answerVoice', '🗣️ Say the right answer aloud', 'Hear a model pronunciation after you answer') +
     row('sfx', '🔔 Sound effects', 'Small sounds for right and wrong answers') +
-    '<div class="btn-row"><button class="btn" onclick="closeModal(); refreshLine()">Done</button><button class="btn ghost small" onclick="resetAll()">↺ Reset all data</button></div></div>');
+    '<div class="btn-row"><button class="btn" onclick="closeModal(); refreshLine()">' + mix(L('Done')) + '</button><button class="btn ghost small" onclick="resetAll()">↺ Reset all data</button></div></div>');
+  $('modal').dataset.kind = 'settings';
 }
 function toggleSet(k, el) { SV.settings[k] = !SV.settings[k]; save(); el.classList.toggle('on', SV.settings[k]); el.setAttribute('aria-pressed', SV.settings[k]); }
 function refreshLine() {
@@ -1929,8 +1962,8 @@ document.addEventListener('keydown', e => {
 
 /* ----- Info section (Can-do overview) ----- */
 function renderInfo() {
-  $('infoDays').innerHTML = DAYS.map(d => '<div class="info-day' + (d.soon ? ' soon' : '') + '"><h3>' + d.icon + ' Day ' + d.n + ' · ' + esc(d.placeEn) + (d.soon ? ' (coming soon)' : '') + '</h3><ul>' +
-    (d.soon ? d.soonCan.map(s => '<li>' + esc(s) + '</li>').join('') : d.candos.map(id => '<li>' + esc(CANDO[id].en) + '</li>').join('')) + '</ul></div>').join('');
+  $('infoDays').innerHTML = DAYS.map(d => '<div class="info-day' + (d.soon ? ' soon' : '') + '"><h3>' + d.icon + ' Day ' + d.n + ' · ' + (lang() === 'ja' ? jp(d.place) : mix(L(d.placeEn))) + (d.soon ? ' (coming soon)' : '') + '</h3><ul>' +
+    (d.soon ? d.soonCan.map(s => '<li>' + esc(s) + '</li>').join('') : d.candos.map(id => '<li>' + (lang() === 'ja' ? jp(CANDO[id].jp) : mix(L(CANDO[id].en))) + '</li>').join('')) + '</ul></div>').join('');
 }
 
 /* ----- Boot ----- */
@@ -1945,6 +1978,7 @@ function preloadFor(n) {
   if (n === 7) ['end_best', 'end_good', 'end_again'].forEach(x => pre(IMG + x + '.webp'));
 }
 load(); renderInfo(); renderTitle(); preloadFor(1);
+if (lang() !== 'en') loadLang(lang(), () => { renderInfo(); if (LAST_PANEL) LAST_PANEL(); });
 window.TK = { DAYS, CANDO, get run() { return RUN; }, get save() { return SV; }, romaji };
 </script>
 </body>
