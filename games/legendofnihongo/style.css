@@ -357,6 +357,11 @@ html, body {
   padding: 0 2px;
   letter-spacing: 0;
 }
+.t-space {
+  display: inline-block;
+  width: 12px;
+  height: 1px;
+}
 
 .typing-input-row {
   display: flex;
@@ -425,6 +430,98 @@ html, body {
 .battle-stage.fever {
   border-color: #fde047;
   box-shadow: 0 0 0 2px #0f172a, 0 0 28px rgba(253, 224, 71, 0.85);
+}
+.battle-stage.midboss {
+  border-color: #c084fc;
+  box-shadow: 0 0 0 2px #0f172a, 0 0 22px rgba(168, 85, 247, 0.72), inset 0 0 24px rgba(168, 85, 247, 0.28);
+}
+.battle-stage.finalboss {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 2px #0f172a, 0 0 28px rgba(239, 68, 68, 0.9), inset 0 0 32px rgba(220, 38, 38, 0.35);
+  animation: bossFramePulse 1.4s ease-in-out infinite alternate;
+}
+@keyframes bossFramePulse {
+  from { box-shadow: 0 0 0 2px #0f172a, 0 0 16px rgba(239, 68, 68, 0.75); border-color: #ef4444; }
+  to   { box-shadow: 0 0 0 2px #0f172a, 0 0 34px rgba(253, 224, 71, 0.95); border-color: #fde047; }
+}
+
+.q-stage-badge.midboss {
+  background: linear-gradient(180deg, rgba(147, 51, 234, 0.55), rgba(88, 28, 135, 0.75));
+  border-color: #e9d5ff;
+  color: #f5d0fe;
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.7);
+}
+.q-stage-badge.finalboss {
+  background: linear-gradient(180deg, rgba(220, 38, 38, 0.78), rgba(127, 29, 29, 0.92));
+  border-color: #fde047;
+  color: #fef08a;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.85);
+}
+
+/* Boss Cinematic WARNING Cut-in Overlay */
+.boss-intro-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 12px;
+  text-align: center;
+  background: radial-gradient(ellipse at center, rgba(127, 29, 29, 0.84) 0%, rgba(2, 6, 23, 0.92) 100%);
+  pointer-events: none;
+  animation: bossIntroIn 1.45s ease-out forwards;
+}
+.boss-intro-overlay.midboss {
+  background: radial-gradient(ellipse at center, rgba(88, 28, 135, 0.84) 0%, rgba(2, 6, 23, 0.92) 100%);
+}
+.boss-intro-stripe {
+  width: 92%;
+  height: 5px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #fde047 0px, #fde047 10px,
+    #dc2626 10px, #dc2626 20px
+  );
+  box-shadow: 0 0 12px rgba(253, 224, 71, 0.8);
+}
+.boss-intro-overlay.midboss .boss-intro-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    #fde047 0px, #fde047 10px,
+    #9333ea 10px, #9333ea 20px
+  );
+}
+.boss-intro-kicker {
+  font-size: clamp(1.1rem, 4.5vw, 1.85rem);
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #fde047;
+  text-shadow: 2px 2px 0 #000, 0 0 16px rgba(239, 68, 68, 0.95);
+}
+.boss-intro-name {
+  font-size: clamp(0.95rem, 3.6vw, 1.45rem);
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #000, 0 0 12px rgba(255, 255, 255, 0.55);
+}
+.boss-intro-sub {
+  font-size: clamp(0.72rem, 2.4vw, 0.92rem);
+  color: #fecaca;
+  letter-spacing: 1.5px;
+  text-shadow: 1px 1px 0 #000;
+}
+.boss-intro-overlay.midboss .boss-intro-sub {
+  color: #e9d5ff;
+}
+@keyframes bossIntroIn {
+  0%   { opacity: 0; transform: scale(1.12); }
+  12%  { opacity: 1; transform: scale(1.0); }
+  80%  { opacity: 1; transform: scale(1.0); }
+  100% { opacity: 0; transform: scale(0.96); }
 }
 
 .title-controls {
@@ -899,6 +996,9 @@ html, body {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 9px;
+}
+.cmd-grid.choices-3 {
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .ff-cmd-btn {
@@ -1386,7 +1486,7 @@ html, body {
 
 .roadmap-track {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
   position: relative;
 }
@@ -1501,37 +1601,205 @@ html, body {
 
 /* --- Mobile Responsive (<= 600px) --- */
 @media (max-width: 600px) {
+  .game-shell {
+    padding: 5px 6px calc(12px + env(safe-area-inset-bottom));
+    gap: 6px;
+  }
+  .screen { gap: 6px; }
+
+  /* Compact single-row top HUD (no wrap / no overflow) */
+  .top-hud {
+    padding: 5px 7px;
+    gap: 4px;
+  }
+  .hud-title,
+  .hud-bgm-tag {
+    display: none !important;
+  }
+  .hud-home {
+    font-size: 0.74rem;
+  }
+  .hud-audio-group {
+    gap: 4px;
+  }
+  .hud-mute-btn {
+    font-size: 0.7rem;
+    padding: 4px 6px;
+  }
+
+  /* Title Screen: bring Course + START BATTLE to the top for instant mobile play */
+  .title-hero {
+    padding: 4px 4px 2px;
+  }
+  #titleCanvas {
+    margin: 0 auto 8px;
+    max-height: 145px;
+    object-fit: cover;
+  }
+  .title-eyebrow { font-size: 0.68rem; letter-spacing: 2px; }
+  .title-sub { font-size: 0.86rem; margin-top: 2px; }
+  .title-menu-win {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 10px 12px;
+    gap: 8px;
+  }
+  .title-save-badge { order: 1; margin-bottom: 0; font-size: 0.74rem; padding: 3px 10px; }
+  .course-switch-row {
+    order: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 0;
+  }
+  .course-pill { font-size: 0.84rem; padding: 8px 6px; text-align: center; }
+  .title-actions { order: 3; margin: 2px 0; }
+  .title-start-btn { width: 100%; min-width: 0; font-size: 1.08rem !important; padding: 12px 14px !important; }
+  .mode-switch-row { order: 4; margin-bottom: 0; gap: 6px; }
+  .mode-pill { flex: 1; font-size: 0.76rem; padding: 6px 8px; text-align: center; }
+  .party-picker-box { order: 5; margin: 0; padding: 8px; }
+  .roadmap-box { order: 6; margin: 0; padding: 8px; }
+  .title-desc { order: 7; margin: 0; font-size: 0.8rem; line-height: 1.5; }
+  .title-controls { order: 8; margin: 0; font-size: 0.7rem; }
+  .title-credit { order: 9; margin: 0; font-size: 0.64rem; }
+
   .roadmap-track {
     grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
+    gap: 6px;
   }
   .rm-node:not(:last-child)::after {
     display: none;
   }
   .hero-roster-grid {
     grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
   }
   .hero-card img {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
   }
-  .game-shell {
-    padding: 6px 8px 18px;
-    gap: 8px;
+
+  /* Battle Screen: Fit Question + Stage + Controls + 4-Choices + Party HP on 1 screen */
+  .ff-window { padding: 7px 9px; border-width: 2px; border-radius: 8px; }
+  .question-win { padding: 6px 9px; }
+  .q-meta { margin-bottom: 3px; font-size: 0.7rem; gap: 4px; }
+  .q-enemy-name { display: none; }
+  .q-main-line { font-size: 0.96rem; line-height: 1.35; }
+  .q-verb { font-size: 1.2em; }
+  .q-reading { font-size: 0.76em; }
+
+  /* Prevent Enemy HP & ATB HUD overlap on narrow phones */
+  .battle-stage { border-width: 2px; border-radius: 8px; }
+  .enemy-hp-hud {
+    top: 5px;
+    left: 6px;
+    min-width: 0;
+    width: 44%;
+    padding: 3px 6px;
+    border-width: 1.5px;
   }
-  .top-hud { padding: 5px 8px; }
-  .hud-title { font-size: 0.8rem; letter-spacing: 1.5px; }
-  .hud-home, .hud-mute-btn { font-size: 0.74rem; padding: 3px 7px; }
-  .ff-window { padding: 10px 11px; }
-  .bottom-windows { grid-template-columns: 1fr; }
+  .enemy-hp-top { font-size: 0.62rem; margin-bottom: 2px; }
+  .enemy-hp-track { height: 6px; }
+  .atb-hud {
+    top: 5px;
+    left: auto;
+    right: 6px;
+    transform: none;
+    min-width: 0;
+    width: 49%;
+    padding: 3px 7px;
+    gap: 5px;
+    border-width: 1.5px;
+  }
+  .atb-label { font-size: 0.64rem; letter-spacing: 0.5px; }
+  .atb-track { height: 7px; }
+  .atb-sec { font-size: 0.68rem; min-width: 26px; }
+  .esper-banner {
+    top: 34px;
+    padding: 4px 10px;
+    font-size: 0.76rem;
+    letter-spacing: 0.5px;
+    max-width: 94%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Slim Tactical Bar */
+  .tactical-bar {
+    padding: 5px 6px;
+    gap: 4px;
+    justify-content: center;
+  }
+  .tactical-group {
+    gap: 4px;
+    justify-content: center;
+  }
+  .tac-btn {
+    font-size: 0.68rem;
+    padding: 5px 6px;
+    gap: 3px;
+    border-width: 1.5px;
+    border-radius: 6px;
+  }
+  .tac-req { font-size: 0.62rem; }
+  .tac-cnt { min-width: 15px; height: 15px; font-size: 0.64rem; }
+
+  /* Bottom Windows: Thumb-friendly 2x2 choices + Ultra-compact 3-member HP bar */
+  .bottom-windows {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .cmd-win { padding: 7px; }
+  .cmd-grid { gap: 7px; }
+  .cmd-grid.choices-3 { grid-template-columns: 1fr; gap: 6px; }
+  .cmd-grid.choices-3 .ff-cmd-btn { min-height: 46px; font-size: 1.06rem; }
+  .ff-cmd-btn {
+    min-height: 52px;
+    padding: 10px 8px;
+    font-size: 0.98rem;
+    justify-content: center;
+  }
+  .typing-head { font-size: 0.7rem; }
+  .typing-slots { min-height: 38px; padding: 4px 6px; }
+  .typing-input { font-size: 16px; padding: 8px 10px; } /* 16px prevents iOS Safari auto-zoom */
+
   .status-win {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 6px 12px;
-    font-size: 0.84rem;
+    gap: 4px 8px;
+    padding: 6px 8px;
+    font-size: 0.74rem;
   }
-  .st-hp-block, .party-hp-list { grid-column: 1 / -1; }
-  .ff-cmd-btn { padding: 10px 8px; }
-  .atb-hud { min-width: 170px; padding: 3px 9px; }
-  .fb-actions { width: 100%; justify-content: flex-end; }
+  .st-name-row { grid-column: 1 / -1; margin-bottom: 0; }
+  .party-hp-list {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .pm-row { padding: 3px 5px; gap: 2px; }
+  .pm-head { font-size: 0.64rem; }
+  .pm-atk { display: none; }
+  .pm-hp-txt { font-size: 0.62rem; }
+  .pm-bar-track { height: 5px; }
+  .st-score-row { grid-column: 1 / -1; }
+
+  /* Overlay Feedback Bar at bottom on mobile -> zero layout shift! */
+  .feedback-win {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    z-index: 40;
+    padding: 10px 12px;
+    gap: 8px;
+    box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.85), 0 0 0 2px #0f172a;
+    cursor: pointer;
+  }
+  .fb-left { min-width: 0; }
+  .fb-headline { font-size: 0.9rem; }
+  .fb-example { font-size: 0.78rem; }
+  .fb-tip { font-size: 0.72rem; }
+  .fb-actions { width: 100%; justify-content: flex-end; gap: 6px; }
+  .ff-mini-btn { font-size: 0.8rem; padding: 7px 11px; }
 }

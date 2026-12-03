@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>LEGEND OF 「N」 | OHAYO CENTER</title>
   <meta name="description" content="スーパーファミコンRPG風のコマンド＆タイピングバトルで、ひらがな・カタカナ・動詞活用を楽しくマスター！オーケストラBGM＆幻獣召喚付き日本語学習RPG。">
   <meta property="og:type" content="website">
@@ -52,7 +52,7 @@
         <div class="roadmap-box" id="titleRoadmapBox" aria-label="冒険ロードマップ">
           <div class="roadmap-head">
             <span class="roadmap-title">🗺️ 冒険ロードマップ</span>
-            <span class="roadmap-summary" id="titleRoadmapSummary">0 / 4 CLEAR</span>
+            <span class="roadmap-summary" id="titleRoadmapSummary">0 / 6 CLEAR</span>
           </div>
           <div class="roadmap-track" id="titleRoadmapTrack"></div>
         </div>
@@ -64,11 +64,13 @@
           <button type="button" class="course-pill active" data-course="hiragana">🌱 ひらがな</button>
           <button type="button" class="course-pill" data-course="katakana">⚡ カタカナ</button>
           <button type="button" class="course-pill" data-course="verb">⚔️ 動詞活用</button>
+          <button type="button" class="course-pill" data-course="kanji_read">🈶 漢字よみ</button>
+          <button type="button" class="course-pill" data-course="kanji_pick">✍️ 漢字えらび</button>
           <button type="button" class="course-pill ultra" data-course="ultra">💀 超上級</button>
         </div>
         <div class="mode-switch-row" role="radiogroup" aria-label="プレイモード選択">
-          <button type="button" class="mode-pill active" id="btnModeTyping" data-mode="typing">⌨️ タイピング（おすすめ）</button>
-          <button type="button" class="mode-pill" id="btnModeChoice" data-mode="choice">👆 4択（スマホ向け）</button>
+          <button type="button" class="mode-pill active" id="btnModeTyping" data-mode="typing">⌨️ タイピング（PC向け）</button>
+          <button type="button" class="mode-pill" id="btnModeChoice" data-mode="choice">👆 選択（スマホ向け）</button>
         </div>
         <div class="party-picker-box" aria-label="勇者パーティ編成">
           <div class="party-picker-head">
@@ -98,7 +100,7 @@
       <!-- Question Prompt Window -->
       <div class="ff-window question-win" id="questionWin">
         <div class="q-meta">
-          <span class="q-stage-badge" id="qStageBadge">BATTLE 1 / 10</span>
+          <span class="q-stage-badge" id="qStageBadge">BATTLE 1 / 5</span>
           <span class="q-enemy-name" id="qEnemyName">SLIME ×2</span>
           <span class="q-group-badge" id="qGroupBadge">Ⅱグループ</span>
         </div>
@@ -115,6 +117,13 @@
       <div class="battle-stage" id="battleStage">
         <canvas id="battleCanvas" width="860" height="360"></canvas>
         <div class="flash-overlay" id="flashOverlay" aria-hidden="true"></div>
+        <div class="boss-intro-overlay hidden" id="bossIntroOverlay" aria-live="assertive">
+          <div class="boss-intro-stripe"></div>
+          <div class="boss-intro-kicker" id="bossIntroKicker">WARNING!!</div>
+          <div class="boss-intro-name" id="bossIntroName">BOSS</div>
+          <div class="boss-intro-sub" id="bossIntroSub">♪ BOSS BGM START</div>
+          <div class="boss-intro-stripe"></div>
+        </div>
         <div class="esper-banner" id="esperBanner" aria-live="polite"></div>
         <div class="damage-popup" id="damagePopup" aria-live="polite"></div>
 
@@ -242,7 +251,7 @@
         <div class="res-stats">
           <div class="res-stat-box"><span>RANK</span><strong id="resRank" class="rank-s">S</strong></div>
           <div class="res-stat-box"><span>SCORE</span><strong id="resScore">0</strong></div>
-          <div class="res-stat-box"><span id="resThirdLabel">DEFEATED</span><strong id="resDefeated">10 / 10</strong></div>
+          <div class="res-stat-box"><span id="resThirdLabel">DEFEATED</span><strong id="resDefeated">5 / 5</strong></div>
         </div>
 
         <div class="res-unlock-banner hidden" id="resUnlockBanner" aria-live="polite"></div>
@@ -250,7 +259,7 @@
         <div class="roadmap-box res-roadmap-box" id="resRoadmapBox" aria-label="クリア進捗ロードマップ">
           <div class="roadmap-head">
             <span class="roadmap-title">🗺️ 冒険ロードマップ</span>
-            <span class="roadmap-summary" id="resRoadmapSummary">0 / 4 CLEAR</span>
+            <span class="roadmap-summary" id="resRoadmapSummary">0 / 6 CLEAR</span>
           </div>
           <div class="roadmap-track" id="resRoadmapTrack"></div>
         </div>
