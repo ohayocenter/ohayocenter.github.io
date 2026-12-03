@@ -694,7 +694,7 @@ const DAYS = [
     nodes: [
       BG('platform'),
       N('🍁 Half a year later… You are back in Japan! This time, you will spend one week with a host family in Kyoto.'),
-      O('normal', 'おかえり、 {日本|にほん} ^へ！', 'Welcome back! Your Japanese is level A2–B1 now. This week, watch how people speak: polite です/ます with adults, casual words with friends.'),
+      O('normal', '{日本|にほん} ^へ おかえり！', 'Welcome back! Your Japanese is level A2–B1 now. This week, watch how people speak: polite です/ます with hosts, staff and people you just met; casual words with friends.'),
       SH('haruka', 'happy'),
       PREV([
         S('haruka', 'happy', '{P}さん！ {約束|やくそく}、 {覚|おぼ}えて いて くれたんですね！', '{P}! You remembered our promise!'),
@@ -747,7 +747,7 @@ const DAYS = [
       HD('daiki'), SH('fumiko', 'normal', 'c'),
       BG('living'),
       S('fumiko', 'normal', 'じゃあ、 {家|いえ}の {中|なか}を {案内|あんない}しますね。', 'Let me show you around the house.'),
-      LISTEN({ cando: 'd1a', c: 'fumiko', voice: 'ここが {居間|いま}です。 トイレは {廊下|ろうか}の {右|みぎ}で、 おふろは その となりです。 {部屋|へや}は {二階|にかい}ですよ。',
+      LISTEN({ cando: 'd1a', c: 'fumiko', voice: 'ここが {居間|いま}です。 トイレは {廊下|ろうか}の {右|みぎ}で、 おふろは その となりです。 お{部屋|へや}は {二階|にかい}ですよ。',
         q: 'Listen. Where is your room?', fixed: 1, opts: [
           { txt: 'On the second floor', ok: 1, en: '{二階|にかい} = second floor' },
           { txt: 'Next to the bathroom', hint: 'The bath (おふろ) is next to the toilet. Your room (へや) is on the 2nd floor.' },
@@ -764,6 +764,7 @@ const DAYS = [
         { jp: 'せんたくきを {使|つか}って ください。', en: 'Please use the washing machine.', hint: '〜てください is a request. To ask permission: 〜てもいいですか？' },
         { jp: 'せんたくきは {使|つか}っては いけません。', en: 'You must not use the washing machine.', hint: 'That is a rule that forbids it! Ask: 使ってもいいですか？' }
       ] }),
+      O('hint', 'ゴミの {分別|ぶんべつ}', '🍙 House tip: Japanese homes sort their trash (burnable, plastic, cans…). In the bath, wash your body BEFORE you get in, and don’t drain the water: the family shares it!'),
       SH('daiki', 'happy', 'l'), SH('fumiko', 'normal', 'r'),
       S('daiki', 'happy', '{晩|ばん}ごはん、 まじで うまいから、 {楽|たの}しみに してて！', 'Dinner here is seriously good. Look forward to it!'),
       O('hint', 'お{世話|せわ}に なります。', '💡 Today’s tip: Polite です/ます with Fumiko, casual words with Daiki. Choosing the right style is a big step up from A1!'),
@@ -781,7 +782,7 @@ const DAYS = [
       ASK({ cando: 'd2a', c: 'leo', q: 'Tell Leo that you try to listen to Japanese songs every day and learn the lyrics.', opts: [
         { jp: '{毎日|まいにち} {日本|にほん}の {歌|うた}を {聞|き}いて、 {歌詞|かし}を {覚|おぼ}える ように して いるよ。', en: 'I try to listen to Japanese songs every day and learn the lyrics.', ok: 1, r: [S('leo', 'happy', 'いい ね！ ぼくも やって みよう。', 'Nice! I’ll try that too.')] },
         { jp: '{毎日|まいにち} {日本|にほん}の {歌|うた}を {聞|き}く ように なるよ。', en: 'I will come to listen to Japanese songs every day.', hint: '〜ようになる = to come to be able / to change. For a habit you keep trying: 〜ようにしている.' },
-        { jp: '{毎日|まいにち} {日本|にほん}の {歌|うた}が {勉強|べんきょう}するよ。', en: 'Japanese songs study every day.', hint: 'Particle! The song is what you study, so use を: 歌を聞いて….' }
+        { jp: '{毎日|まいにち} {日本|にほん}の {歌|うた}を {聞|き}く ように するよ。', en: 'I will try to listen to Japanese songs every day (from now on).', hint: '〜ようにする is a new decision (“I’ll try to start”). For a habit you already keep, use 〜ようにしている.' }
       ] }),
       LISTEN({ cando: 'd2a', c: 'leo', voice: 'ぼくは {毎朝|まいあさ} {漢字|かんじ}を {五|いつ}つ {覚|おぼ}えて、 {夜|よる} カードで {復習|ふくしゅう}してる。',
         q: 'Listen. How does Leo study kanji?', fixed: 1, opts: [
@@ -837,7 +838,7 @@ const DAYS = [
       S('haruka', 'happy', '{今日|きょう}は {紅葉|こうよう}が きれいな お{寺|てら}に {行|い}きましょう。', 'Today, let’s visit a temple with beautiful autumn leaves.'),
       ASK({ cando: 'd3a', c: 'haruka', q: 'Ask Haruka if there is anything you should be careful about.', opts: [
         { jp: 'お{寺|てら}に {行|い}く とき、 {気|き}を つけた ほうが いい ことは ありますか？', en: 'Is there anything I should be careful about when visiting a temple?', ok: 1 },
-        { jp: 'お{寺|てら}は {何時|なんじ}に {寝|ね}ますか？', en: 'What time does the temple go to bed?', hint: '😄 Temples don’t sleep! Ask for advice: 気をつけたほうがいいことは ありますか？' },
+        { jp: 'お{寺|てら}に {行|い}く とき、 {気|き}を つけなくても いいですか？', en: 'Is it OK not to be careful when visiting a temple?', hint: '〜なくてもいいですか asks if something is unnecessary! Ask for advice: 気をつけたほうがいいことは ありますか？' },
         { jp: 'お{寺|てら}に {行|い}った ほうが よかったですか？', en: 'Would it have been better to go to the temple?', hint: 'That asks about the past. You want advice before you go: 〜たほうがいいことは ありますか？' }
       ] }),
       LISTEN({ cando: 'd3a', c: 'haruka', voice: '{歩|ある}きやすい くつで {行|い}った ほうが いいですよ。 それから、 {中|なか}では {大|おお}きい {声|こえ}で {話|はな}さない ほうが いいです。',
@@ -881,7 +882,7 @@ const DAYS = [
       S('yukino', 'normal', 'いらっしゃいませ。 {秋|あき}の {和菓子|わがし}は いかがですか。', 'Welcome. Would you like some autumn sweets?'),
       ASK({ cando: 'd3d', c: 'yukino', q: 'You see a sweet shaped like a maple leaf. Ask what it is and what it is made of.', opts: [
         { jp: 'すみません、 これは {何|なん}ですか？ {何|なに}で できて いるんですか？', en: 'Excuse me, what is this? What is it made of?', ok: 1 },
-        { jp: 'すみません、 これは だれですか？', en: 'Excuse me, who is this?', hint: 'だれ = who. For things, use なん: これは何ですか？' },
+        { jp: 'すみません、 これは {何|なん}ですか？ {何|なに}を {作|つく}って いるんですか？', en: 'Excuse me, what is this? What is it making?', hint: '作っている means “is making”. To ask about ingredients (“made of”), use できている: 何でできているんですか？' },
         { jp: 'すみません、 これを {食|た}べても よかったですか？', en: 'Excuse me, was it OK to eat this?', hint: 'That asks about the past. Ask what it is: 何でできているんですか？' }
       ] }),
       LISTEN({ cando: 'd3d', c: 'yukino', voice: 'こちらは 「もみじ」と いう {和菓子|わがし}で、 {白|しろ}あんで できて おります。 あまり {甘|あま}く ないので、 お{茶|ちゃ}に よく {合|あ}いますよ。',
@@ -921,7 +922,7 @@ const DAYS = [
       ASK({ cando: 'd4b', c: 'fumiko', q: 'Say you are usually busy, so you only have bread and coffee.', opts: [
         { jp: '{朝|あさ}は いそがしいので、 たいてい パンと コーヒーだけです。', en: 'Mornings are busy, so I usually just have bread and coffee.', ok: 1, r: [S('fumiko', 'surprised', 'まあ、 それだけ？ ここに いる {間|あいだ}は、 しっかり {食|た}べて くださいね。', 'Oh, just that? While you’re here, please eat properly!')] },
         { jp: '{朝|あさ}は いそがしいので、 たいてい パンと コーヒーを {食|た}べたいです。', en: 'Mornings are busy, so I usually want bread and coffee.', hint: 'たいてい (usually) goes with a habit, not 〜たい (want to). Say: パンとコーヒーだけです.' },
-        { jp: '{朝|あさ}ごはんは パンが {食|た}べます。', en: 'Bread eats breakfast.', hint: 'Particle! You eat bread: パンを食べます.' }
+        { jp: '{朝|あさ}は いそがしいので、 パンと コーヒーを {食|た}べます。', en: 'Mornings are busy, so I eat bread and coffee.', hint: 'You don’t “eat” coffee (コーヒーを飲む)! And to say “only”, use だけです: パンとコーヒーだけです.' }
       ] }),
       S('fumiko', 'normal', 'じゃあ、 おにぎりの {作|つく}り{方|かた}を {教|おし}えますね。', 'Now, let me show you how to make onigiri.'),
       LISTEN({ cando: 'd4c', c: 'fumiko', voice: 'まず、 {手|て}を {水|みず}で ぬらして、 {塩|しお}を {少|すこ}し つけます。 それから、 ごはんを のせて、 {三角|さんかく}に にぎります。 {最後|さいご}に、 のりを まきます。',
@@ -975,7 +976,7 @@ const DAYS = [
       ASK({ cando: 'd5d', c: 'daiki', q: 'Ask Daiki casually what you will do if it rains.', opts: [
         { jp: 'もし {雨|あめ}が {降|ふ}ったら、 どう する？', en: 'If it rains, what shall we do?', ok: 1 },
         { jp: 'もし {雨|あめ}が {降|ふ}るたら、 どう する？', en: '(grammar mistake)', hint: 'The 〜たら form comes from the た-form: 降った → 降ったら.' },
-        { jp: 'もし {雨|あめ}が {降|ふ}ったら、 {雨|あめ}です。', en: 'If it rains, it’s rain.', hint: '😅 True, but not helpful! Ask: どうする？' }
+        { jp: 'もし {雨|あめ}が {降|ふ}ったら、 どう しましたか？', en: 'If it rains, what did we do?', hint: 'どうしましたか is past tense AND polite! Ask about the plan casually: どうする？' }
       ] }),
       LISTEN({ cando: 'd5d', c: 'daiki', voice: '{降|ふ}ったら、 {試合|しあい}は あしたに なるから、 {近|ちか}くの ラーメン{屋|や}に {行|い}こう。',
         q: 'Listen. What is Daiki’s plan if it rains?', fixed: 1, opts: [
@@ -1003,7 +1004,7 @@ const DAYS = [
       SH('daiki', 'happy'),
       S('daiki', 'happy', '{今日|きょう}の {試合|しあい}、 どうだった？', 'So, how was today’s game?'),
       ASK({ cando: 'd5c', c: 'daiki', q: 'Say it was really fun, and the home run at the end was the best.', opts: [
-        { jp: 'すごく おもしろかった！ {最後|さいご}の ホームランが {一番|いちばん} すごかったね。', en: 'It was so much fun! The home run at the end was the best.', ok: 1, r: [S('daiki', 'happy', 'だろ？ また いっしょに {来|こ}ようぜ！', 'Right? Let’s come again!')] },
+        { jp: 'すごく おもしろかった！ {最後|さいご}の ホームランが {一番|いちばん} すごかったね。', en: 'It was so much fun! The home run at the end was the best.', ok: 1, r: [S('daiki', 'happy', 'だろ？ いい {試合|しあい}だったな！ また いっしょに {来|こ}ようぜ！', 'Right? It was a great game! Let’s come again!')] },
         { jp: 'すごく おもしろいだった！', en: '(grammar mistake)', hint: 'Past of い-adjectives: おもしろい → おもしろかった.' },
         { jp: 'すごく おもしろく なかった。 また {来|き}たい！', en: 'It wasn’t fun at all. I want to come again!', hint: 'Those don’t match! おもしろくなかった = it was NOT fun.' }
       ] }),
@@ -1019,7 +1020,7 @@ const DAYS = [
       SH('leo', 'normal'),
       ASK({ cando: 'd6a', c: 'leo', q: 'Leo looks down. Ask him what’s wrong.', opts: [
         { jp: 'レオ、 {元気|げんき} ない みたいだけど、 どうしたの？', en: 'Leo, you don’t look so good. What’s wrong?', ok: 1 },
-        { jp: 'レオ、 {元気|げんき}ですか？ じゃあ、 さようなら。', en: 'Leo, how are you? OK, bye.', hint: 'You didn’t wait for his answer! Show you care: どうしたの？' },
+        { jp: 'レオ、 {元気|げんき} ない ようですね。 どう しましたか？', en: 'Leo, you don’t seem well. What’s wrong? (very polite)', hint: 'Not rude, but too distant! Leo is your classmate and talks casually, so match him: 元気ないみたいだけど、どうしたの？' },
         { jp: 'レオ、 {元気|げんき}が ない そうだね。', en: 'Leo, I heard you’re feeling down.', hint: '〜そうだ after a plain form means “I heard”. For what you see now, use みたい: 元気ないみたい.' }
       ] }),
       S('leo', 'normal', 'じつは、 {漢字|かんじ}の テストが ぜんぜん できなくて…。 {国|くに}の {家族|かぞく}にも {会|あ}いたいし…。', 'Actually, I totally failed my kanji test… And I miss my family back home…'),
@@ -1030,12 +1031,12 @@ const DAYS = [
       ] }),
       HD('leo'),
       BG('koban'),
-      N('On the way home, you stop at the sweets shop to buy a present for Fumiko. A little later… your wallet is gone! 😱 You run to a police box (交番).'),
+      N('On the way home, you go back to Yukino’s sweets shop to buy another box as a goodbye present for Fumiko. A little later… your wallet is gone! 😱 You run to a police box (交番).'),
       NPC(POLICE[0], POLICE[1], 'どう しましたか？', 'What happened?'),
       ASK({ cando: 'd6c', who: POLICE[0], whoEn: POLICE[1], q: 'Explain that you lost your wallet and ask for help.', opts: [
         { jp: 'すみません、 {財布|さいふ}を なくして しまったんです。 {助|たす}けて いただけませんか。', en: 'Excuse me, I’ve lost my wallet. Could you please help me?', ok: 1 },
         { jp: '{財布|さいふ}を {拾|ひろ}いました。', en: 'I found a wallet.', hint: '拾う = to pick up / find. You LOST it: なくしてしまったんです.' },
-        { jp: '{財布|さいふ}を なくしました。 ありがとうございました。', en: 'I lost my wallet. Thank you very much.', hint: 'Don’t say goodbye yet! Ask for help: 助けていただけませんか.' }
+        { jp: 'すみません、 {財布|さいふ}を なくして しまったんです。 {助|たす}けて あげませんか。', en: 'Excuse me, I’ve lost my wallet. Won’t I help you?', hint: '〜てあげる means YOU help someone else! To ask for help: 助けていただけませんか.' }
       ] }),
       LISTEN({ cando: 'd6d', who: POLICE[0], whoEn: POLICE[1], voice: 'いつ、 どこで なくしたか わかりますか？ それから、 どんな {財布|さいふ}ですか？',
         q: 'Listen. What does the officer want to know?', fixed: 1, opts: [
@@ -1105,7 +1106,7 @@ const DAYS = [
         { jp: 'わあ、 すてきな お{守|まも}り！ いくらでしたか？', en: 'Wow, a lovely charm! How much was it?', hint: 'Asking the price of a gift is rude! Say: 大切にします.' },
         { jp: 'いいえ、 いりません。', en: 'No, I don’t need it.', hint: 'Ouch! Accept with thanks: 大切にします.' }
       ] }),
-      S('daiki', 'happy', '{P}、 また {来|こ}いよ！ {次|つぎ}は {俺|おれ}の {試合|しあい}、 {見|み}に {来|こ}いよな！', '{P}, come back! Next time, come watch me play!'),
+      S('daiki', 'happy', '{P}、 また {来|こ}いよ！ {撮|と}った {写真|しゃしん}、 あとで {送|おく}ってな！', '{P}, come back! And send me the photos you took!'),
       IF(['leo', 'yukino'], 6, [
         N('More footsteps on the platform…!'),
         HD('fumiko'), HD('daiki'),
