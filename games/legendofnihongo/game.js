@@ -12,112 +12,166 @@
   const TIME_LIMIT_CHOICE = 12.0;
   const TIME_LIMIT_TYPING = 16.0;
 
-  // 10-Stage FF6 Campaign Formations (Mid-Boss at Battle 5, Final Boss at Battle 10!)
+  // 10-Stage FF6 Campaign Formations (All 18 New Monsters + Individual HP + AoE Specials!)
   const FORMATIONS = [
     {
-      label: 'CRYSTAL SLIME ×2（スライム部隊）',
+      label: 'FIRE IMP & POISON SHROOM（炎の小悪魔と毒キノコ）',
       bg: 'bgPlains', tint: 'rgba(14, 165, 233, 0.06)', isBoss: false,
       enemies: [
-        { id: 'slime', cx: 165, gy: 286, h: 100, yOff: 6 },
-        { id: 'slime', cx: 285, gy: 322, h: 118, yOff: 8 }
+        { id: 'monFireImp',      name: 'ファイアインプ',     hp: 100, cx: 162, gy: 288, h: 128, yOff: 4 },
+        { id: 'monPoisonShroom', name: 'ポイズンシュルーム', hp: 100, cx: 298, gy: 322, h: 118, yOff: 6 }
       ]
     },
     {
-      label: 'GOBLIN SCOUTS ×2（ゴブリン偵察隊）',
-      bg: 'bgPlains', tint: 'rgba(15, 23, 42, 0.22)', isBoss: false,
+      label: 'ICE WOLF & HARPY（氷狼と蒼翼のハーピー）',
+      bg: 'bgPlains', tint: 'rgba(15, 23, 42, 0.20)', isBoss: false,
       enemies: [
-        { id: 'goblin', cx: 168, gy: 288, h: 136, yOff: 4 },
-        { id: 'goblin', cx: 302, gy: 320, h: 146, yOff: 4 }
+        { id: 'monHarpy',   name: 'ハーピー',     hp: 100, cx: 164, gy: 274, h: 138, yOff: -8 },
+        { id: 'monIceWolf', name: 'アイスウルフ', hp: 100, cx: 296, gy: 322, h: 148, yOff: 4 }
       ]
     },
     {
-      label: 'GOBLIN SQUAD ×3（ゴブリン襲撃隊）',
-      bg: 'bgPlains', tint: 'rgba(15, 23, 42, 0.30)', isBoss: false,
+      label: 'SAND WORM & CLOCKWORK SPIDER（巨蟲と機巧蜘蛛）',
+      bg: 'bgPlains', tint: 'rgba(120, 53, 15, 0.16)', isBoss: false,
       enemies: [
-        { id: 'goblin', cx: 145, gy: 278, h: 130, yOff: 4 },
-        { id: 'slime',  cx: 235, gy: 324, h: 98,  yOff: 6 },
-        { id: 'goblin', cx: 318, gy: 306, h: 142, yOff: 4 }
+        { id: 'monSandWorm',        name: 'サンドワーム', hp: 100, cx: 165, gy: 294, h: 158, yOff: 4 },
+        { id: 'monClockworkSpider', name: '機巧蜘蛛',     hp: 100, cx: 306, gy: 322, h: 132, yOff: 6 }
       ]
     },
     {
-      label: 'DARK SKELETON ×2（暗黒騎士団）',
-      bg: 'bgPlains', tint: 'rgba(49, 46, 129, 0.36)', isBoss: false,
+      label: 'MINOTAUR & GRIFFIN（牛頭鬼と聖獣グリフォン）',
+      bg: 'bgPlains', tint: 'rgba(49, 46, 129, 0.28)', isBoss: false,
       enemies: [
-        { id: 'skeleton', cx: 162, gy: 288, h: 152, yOff: 2 },
-        { id: 'skeleton', cx: 298, gy: 322, h: 164, yOff: 2 }
+        { id: 'monGriffin',  name: 'グリフォン',   hp: 100, cx: 164, gy: 280, h: 148, yOff: -4 },
+        { id: 'monMinotaur', name: 'ミノタウロス', hp: 100, cx: 302, gy: 322, h: 168, yOff: 2 }
       ]
     },
     {
-      label: 'MID-BOSS: MAGITEK KNIGHT（魔導アーマー将軍）',
+      label: 'MID-BOSS: CHIMERA & SEA SERPENT（合成魔獣キメラ＆海竜）',
       bg: 'bgBoss', tint: 'rgba(15, 23, 42, 0.18)', isBoss: false, maxHp: 200,
       enemies: [
-        { id: 'orc',    cx: 185, gy: 312, h: 186, yOff: 0 },
-        { id: 'goblin', cx: 322, gy: 326, h: 132, yOff: 4 }
+        { id: 'monSeaSerpent', name: '海竜サーペント', hp: 200, cx: 166, gy: 304, h: 186, yOff: 0 },
+        { id: 'monChimera',    name: 'キメラ',         hp: 100, cx: 312, gy: 322, h: 152, yOff: 2 }
       ]
     },
     {
-      label: 'CRYSTAL SWARM ×3（深淵スライム群）',
-      bg: 'bgBoss', tint: 'rgba(14, 165, 233, 0.16)', isBoss: false,
+      label: 'LAVA GOLEM & DARK ELF（溶岩巨人＆闇エルフ）',
+      bg: 'bgBoss', tint: 'rgba(127, 29, 29, 0.16)', isBoss: false,
       enemies: [
-        { id: 'slime', cx: 142, gy: 278, h: 96,  yOff: 6 },
-        { id: 'slime', cx: 236, gy: 324, h: 112, yOff: 8 },
-        { id: 'slime', cx: 326, gy: 298, h: 104, yOff: 6 }
+        { id: 'monLavaGolem', name: '溶岩ゴーレム', hp: 100, cx: 168, gy: 306, h: 184, yOff: 2 },
+        { id: 'monDarkElf',   name: 'ダークエルフ', hp: 100, cx: 314, gy: 322, h: 132, yOff: 4 }
       ]
     },
     {
-      label: 'SKELETON & GOBLIN（魔城の伏兵）',
-      bg: 'bgBoss', tint: 'rgba(49, 46, 129, 0.24)', isBoss: false,
+      label: 'WRAITH & VOID EYE（死霊レイス＆虚無の魔眼）',
+      bg: 'bgBoss', tint: 'rgba(49, 46, 129, 0.28)', isBoss: false,
       enemies: [
-        { id: 'skeleton', cx: 165, gy: 294, h: 158, yOff: 2 },
-        { id: 'goblin',   cx: 295, gy: 324, h: 140, yOff: 4 }
+        { id: 'monVoidEye', name: 'ヴォイドアイ', hp: 100, cx: 162, gy: 278, h: 138, yOff: -10 },
+        { id: 'monWraith',  name: '死霊レイス',   hp: 100, cx: 302, gy: 312, h: 148, yOff: -4 }
       ]
     },
     {
-      label: 'DARK LEGION ×3（暗黒騎士連隊）',
-      bg: 'bgBoss', tint: 'rgba(30, 27, 75, 0.30)', isBoss: false,
+      label: 'VAMPIRE LORD & SKELETON（吸血鬼卿＆暗黒騎士）',
+      bg: 'bgBoss', tint: 'rgba(88, 28, 135, 0.26)', isBoss: false,
       enemies: [
-        { id: 'skeleton', cx: 140, gy: 282, h: 144, yOff: 2 },
-        { id: 'orc',      cx: 245, gy: 320, h: 166, yOff: 0 },
-        { id: 'skeleton', cx: 338, gy: 304, h: 148, yOff: 2 }
+        { id: 'monVampireLord', name: '吸血鬼卿', hp: 100, cx: 174, gy: 302, h: 156, yOff: 0 },
+        { id: 'skeleton',       name: '暗黒騎士', hp: 100, cx: 316, gy: 322, h: 146, yOff: 2 }
       ]
     },
     {
-      label: 'MAGITEK GUARD ×2（親衛魔導騎士）',
-      bg: 'bgBoss', tint: 'rgba(127, 29, 29, 0.12)', isBoss: false, maxHp: 200,
+      label: 'MID-BOSS: BEHEMOTH & CHAOS DEMON（魔獣王＆混沌魔人）',
+      bg: 'bgBoss', tint: 'rgba(127, 29, 29, 0.14)', isBoss: false, maxHp: 200,
       enemies: [
-        { id: 'orc', cx: 168, gy: 296, h: 174, yOff: 0 },
-        { id: 'orc', cx: 306, gy: 322, h: 184, yOff: 0 }
+        { id: 'monBehemoth',   name: '魔獣王ベヒーモス', hp: 200, cx: 170, gy: 308, h: 174, yOff: 2 },
+        { id: 'monChaosDemon', name: 'カオスデーモン',   hp: 100, cx: 316, gy: 322, h: 178, yOff: 0 }
       ]
     },
     {
-      label: 'FINAL BOSS: RED DRAGON ＋ 骸骨騎士（終焉の紅蓮竜）',
-      bg: 'bgBoss', tint: 'rgba(127, 29, 29, 0.16)', isBoss: true, maxHp: 300,
+      label: 'FINAL BOSS: FALLEN SERAPH & RED DRAGON（堕天使セラフ＆紅蓮竜）',
+      bg: 'bgBoss', tint: 'rgba(127, 29, 29, 0.18)', isBoss: true, maxHp: 300,
       enemies: [
-        { id: 'dragon',   cx: 198, gy: 314, h: 228, yOff: -12 },
-        { id: 'skeleton', cx: 342, gy: 326, h: 136, yOff: 2 }
+        { id: 'dragon',          name: '終焉の紅蓮竜', hp: 250, cx: 172, gy: 314, h: 214, yOff: -10 },
+        { id: 'monFallenSeraph', name: '堕天使セラフ', hp: 150, cx: 324, gy: 316, h: 178, yOff: -8 }
       ]
     }
   ];
 
+  // 15 Playable Heroes (Unique base HP / ATK stats + Course-Clear Unlocks!)
+  const UNLOCK_LABELS = {
+    hiragana: '🌱クリア',
+    katakana: '⚡クリア',
+    verb:     '⚔️クリア',
+    ultra:    '💀クリア'
+  };
+  const HERO_ROSTER = [
+    { id: 'heroSword',       atkId: 'heroSwordAtk', name: '冒険者',       gender: 'm', src: 'assets/hero-sword.webp',         scale: 1.0,  baseHp: 100, baseAtk: 100, unlock: null },
+    { id: 'hero',            atkId: 'heroAtk',      name: '魔導騎士',     gender: 'f', src: 'assets/hero.webp',               scale: 1.0,  baseHp: 110, baseAtk: 105, unlock: null },
+    { id: 'heroMage',        atkId: 'heroMageAtk',  name: '魔導士',       gender: 'f', src: 'assets/hero-mage.webp',          scale: 0.96, baseHp: 85,  baseAtk: 120, unlock: null },
+    { id: 'heroArcher',      atkId: null,           name: '弓使い',       gender: 'm', src: 'assets/hero-archer.webp',        scale: 1.04, baseHp: 90,  baseAtk: 115, unlock: null },
+    { id: 'heroMonk',        atkId: null,           name: 'モンク',       gender: 'm', src: 'assets/hero-monk.webp',          scale: 0.98, baseHp: 125, baseAtk: 105, unlock: null },
+    { id: 'heroPriest',      atkId: null,           name: '白魔道士',     gender: 'm', src: 'assets/hero-priest.webp',        scale: 0.94, baseHp: 95,  baseAtk: 90,  unlock: null },
+    { id: 'heroSamurai',     atkId: null,           name: '侍',           gender: 'f', src: 'assets/hero-samurai.webp?v=2',   scale: 0.95, baseHp: 90,  baseAtk: 135, unlock: 'hiragana' },
+    { id: 'heroNinja',       atkId: null,           name: '忍者',         gender: 'm', src: 'assets/hero-ninja.webp',         scale: 0.92, baseHp: 85,  baseAtk: 130, unlock: 'hiragana' },
+    { id: 'heroBard',        atkId: null,           name: '吟遊詩人',     gender: 'm', src: 'assets/hero-bard.webp',          scale: 1.0,  baseHp: 100, baseAtk: 105, unlock: 'hiragana' },
+    { id: 'heroPaladin',     atkId: null,           name: 'パラディン',   gender: 'm', src: 'assets/hero-paladin.webp',       scale: 1.06, baseHp: 145, baseAtk: 90,  unlock: 'katakana' },
+    { id: 'heroAlchemist',   atkId: null,           name: '錬金術師',     gender: 'm', src: 'assets/hero-alchemist.webp',     scale: 0.9,  baseHp: 105, baseAtk: 115, unlock: 'katakana' },
+    { id: 'heroDragoon',     atkId: null,           name: '竜騎士',       gender: 'f', src: 'assets/hero-dragoon.webp',       scale: 0.94, baseHp: 115, baseAtk: 135, unlock: 'verb' },
+    { id: 'heroGunner',      atkId: null,           name: 'ガンナー',     gender: 'm', src: 'assets/hero-gunner.webp',        scale: 0.96, baseHp: 95,  baseAtk: 130, unlock: 'verb' },
+    { id: 'heroNecromancer', atkId: null,           name: 'ネクロ',       gender: 'f', src: 'assets/hero-necromancer.webp',   scale: 0.96, baseHp: 95,  baseAtk: 150, unlock: 'ultra' },
+    { id: 'heroTamer',       atkId: null,           name: 'テイマー',     gender: 'm', src: 'assets/hero-tamer.webp',         scale: 1.0,  baseHp: 135, baseAtk: 125, unlock: 'ultra' }
+  ];
+  const HERO_BY_ID = Object.fromEntries(HERO_ROSTER.map(h => [h.id, h]));
+  const DEFAULT_PARTY = ['heroSword', 'hero', 'heroMage'];
+
   // =========================================================================
-  // 1. ASSET LOADER (16-bit WebP Backgrounds, Monsters, Hero & Phoenix Esper)
+  // 1. ASSET LOADER (16-bit WebP Backgrounds, Monsters, Heroes & Phoenix Esper)
   // =========================================================================
   const ASSETS = {};
   const ASSET_MANIFEST = {
-    bgPlains:     'assets/bg-plains.webp',
-    bgBoss:       'assets/bg-boss.webp',
-    heroSword:    'assets/hero-sword.webp',
-    heroSwordAtk: 'assets/hero-sword-atk.webp',
-    hero:         'assets/hero.webp',
-    heroAtk:      'assets/hero-atk.webp',
-    heroMage:     'assets/hero-mage.webp',
-    heroMageAtk:  'assets/hero-mage-atk.webp',
-    slime:        'assets/slime.webp',
-    goblin:       'assets/goblin.webp',
-    skeleton:     'assets/skeleton.webp',
-    orc:          'assets/orc.webp',
-    dragon:       'assets/dragon.webp',
-    esper:        'assets/esper.webp'
+    bgPlains:           'assets/bg-plains.webp',
+    bgBoss:             'assets/bg-boss.webp',
+    heroSword:          'assets/hero-sword.webp',
+    heroSwordAtk:       'assets/hero-sword-atk.webp',
+    hero:               'assets/hero.webp',
+    heroAtk:            'assets/hero-atk.webp',
+    heroMage:           'assets/hero-mage.webp',
+    heroMageAtk:        'assets/hero-mage-atk.webp',
+    heroAlchemist:      'assets/hero-alchemist.webp',
+    heroArcher:         'assets/hero-archer.webp',
+    heroBard:           'assets/hero-bard.webp',
+    heroDragoon:        'assets/hero-dragoon.webp',
+    heroGunner:         'assets/hero-gunner.webp',
+    heroMonk:           'assets/hero-monk.webp',
+    heroNecromancer:    'assets/hero-necromancer.webp',
+    heroNinja:          'assets/hero-ninja.webp',
+    heroPaladin:        'assets/hero-paladin.webp',
+    heroPriest:         'assets/hero-priest.webp',
+    heroSamurai:        'assets/hero-samurai.webp?v=2',
+    heroTamer:          'assets/hero-tamer.webp',
+    slime:              'assets/slime.webp',
+    goblin:             'assets/goblin.webp',
+    skeleton:           'assets/skeleton.webp',
+    orc:                'assets/orc.webp',
+    dragon:             'assets/dragon.webp',
+    monBehemoth:        'assets/mon-behemoth.webp',
+    monChaosDemon:      'assets/mon-chaos-demon.webp',
+    monChimera:         'assets/mon-chimera.webp',
+    monClockworkSpider: 'assets/mon-clockwork-spider.webp',
+    monDarkElf:         'assets/mon-dark-elf.webp',
+    monFallenSeraph:    'assets/mon-fallen-seraph.webp',
+    monFireImp:         'assets/mon-fire-imp.webp',
+    monGriffin:         'assets/mon-griffin.webp',
+    monHarpy:           'assets/mon-harpy.webp',
+    monIceWolf:         'assets/mon-ice-wolf.webp',
+    monLavaGolem:       'assets/mon-lava-golem.webp',
+    monMinotaur:        'assets/mon-minotaur.webp',
+    monPoisonShroom:    'assets/mon-poison-shroom.webp',
+    monSandWorm:        'assets/mon-sand-worm.webp',
+    monSeaSerpent:      'assets/mon-sea-serpent.webp',
+    monVampireLord:     'assets/mon-vampire-lord.webp',
+    monVoidEye:         'assets/mon-void-eye.webp',
+    monWraith:          'assets/mon-wraith.webp',
+    esper:              'assets/esper.webp'
   };
 
   function preloadAssets() {
@@ -825,26 +879,50 @@
   const cmdButtons   = Array.from(document.querySelectorAll('#cmdGrid .ff-cmd-btn'));
 
   const titleSaveBadge = $('titleSaveBadge');
+  const titleRoadmapTrack   = $('titleRoadmapTrack');
+  const titleRoadmapSummary = $('titleRoadmapSummary');
+  const resRoadmapTrack     = $('resRoadmapTrack');
+  const resRoadmapSummary   = $('resRoadmapSummary');
+  const heroRosterGrid = $('heroRosterGrid');
+  const partySlotTabs  = Array.from(document.querySelectorAll('#partySlotTabs .slot-tab'));
+  const slotNameEls    = [$('slotName0'), $('slotName1'), $('slotName2')];
+  const btnRandomParty = $('btnRandomParty');
   const stJob        = $('stJob');
   const stLv         = $('stLv');
-  const stHp         = $('stHp');
-  const stMaxHp      = $('stMaxHp');
-  const hpFill       = $('hpFill');
+  const partyHpList  = $('partyHpList');
   const stExpTxt     = $('stExpTxt');
   const expFill      = $('expFill');
   const stScore      = $('stScore');
   const stEsperTxt   = $('stEsperTxt');
   const esperPips    = Array.from(document.querySelectorAll('#esperPips .pip'));
 
-  const resEyebrow    = $('resEyebrow');
-  const resTitle      = $('resTitle');
-  const resRank       = $('resRank');
-  const resScore      = $('resScore');
-  const resThirdLabel = $('resThirdLabel');
-  const resDefeated   = $('resDefeated');
-  const resReviewList = $('resReviewList');
+  const resEyebrow      = $('resEyebrow');
+  const resTitle        = $('resTitle');
+  const resRank         = $('resRank');
+  const resScore        = $('resScore');
+  const resThirdLabel   = $('resThirdLabel');
+  const resDefeated     = $('resDefeated');
+  const resUnlockBanner = $('resUnlockBanner');
+  const resReviewList   = $('resReviewList');
 
   const SAVE_KEY = 'ohayo_ff6_verb_save_v1';
+
+  const ROADMAP_COURSES = [
+    { id: 'hiragana', step: 'AREA 1', icon: '🌱', name: 'ひらがな', area: 'はじまりの草原' },
+    { id: 'katakana', step: 'AREA 2', icon: '⚡', name: 'カタカナ', area: '雷鳴の遺跡' },
+    { id: 'verb',     step: 'AREA 3', icon: '⚔️', name: '動詞活用', area: '魔導帝国城' },
+    { id: 'ultra',    step: 'FINAL',  icon: '💀', name: '超上級',   area: '終焉の塔' }
+  ];
+  const RANK_ORDER = { S: 4, A: 3, B: 2, C: 1, '': 0 };
+
+  function makeEmptyCourseProgress() {
+    return {
+      hiragana: { cleared: false, bestRank: '', bestStage: 0, clears: 0 },
+      katakana: { cleared: false, bestRank: '', bestStage: 0, clears: 0 },
+      verb:     { cleared: false, bestRank: '', bestStage: 0, clears: 0 },
+      ultra:    { cleared: false, bestRank: '', bestStage: 0, clears: 0 }
+    };
+  }
 
   function getJobTitle(lv) {
     if (lv >= 11) return '伝説の勇者';
@@ -870,10 +948,27 @@
         if (typeof d.lv === 'number' && d.lv >= 1) state.lv = d.lv;
         if (typeof d.exp === 'number' && d.exp >= 0) state.exp = d.exp;
         if (typeof d.highScore === 'number' && d.highScore >= 0) state.highScore = d.highScore;
+        if (Array.isArray(d.party) && d.party.length === 3 && d.party.every(id => HERO_BY_ID[id])) {
+          state.party = d.party.slice();
+        }
+        if (d.courseProgress && typeof d.courseProgress === 'object') {
+          ROADMAP_COURSES.forEach(c => {
+            const p = d.courseProgress[c.id];
+            if (p && typeof p === 'object') {
+              state.courseProgress[c.id] = {
+                cleared: !!p.cleared,
+                bestRank: typeof p.bestRank === 'string' ? p.bestRank : '',
+                bestStage: typeof p.bestStage === 'number' ? p.bestStage : 0,
+                clears: typeof p.clears === 'number' ? p.clears : 0
+              };
+            }
+          });
+        }
       }
     } catch (_) {}
     state.maxHp = getMaxHpForLv(state.lv);
     updateTitleSaveBadge();
+    renderRoadmaps();
   }
 
   function saveProgress() {
@@ -882,10 +977,181 @@
       localStorage.setItem(SAVE_KEY, JSON.stringify({
         lv: state.lv,
         exp: state.exp,
-        highScore: state.highScore
+        highScore: state.highScore,
+        party: state.party,
+        courseProgress: state.courseProgress
       }));
     } catch (_) {}
     updateTitleSaveBadge();
+  }
+
+  function renderRoadmaps(justClearedCourseId = null) {
+    const clearedCount = ROADMAP_COURSES.filter(c => state.courseProgress[c.id]?.cleared).length;
+    const allDone = clearedCount === ROADMAP_COURSES.length;
+    const summaryText = allDone ? '🏆 ALL CLEAR! 全制覇' : `${clearedCount} / ${ROADMAP_COURSES.length} CLEAR`;
+
+    const targets = [
+      { track: titleRoadmapTrack, summary: titleRoadmapSummary, isResult: false },
+      { track: resRoadmapTrack,   summary: resRoadmapSummary,   isResult: true }
+    ];
+
+    targets.forEach(({ track, summary, isResult }) => {
+      if (summary) {
+        summary.textContent = summaryText;
+        summary.classList.toggle('complete', allDone);
+      }
+      if (!track) return;
+      track.innerHTML = '';
+      ROADMAP_COURSES.forEach(c => {
+        const p = state.courseProgress[c.id] || { cleared: false, bestRank: '', bestStage: 0, clears: 0 };
+        const isSel = state.course === c.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'rm-node'
+          + (p.cleared ? ' cleared' : '')
+          + (isSel ? ' selected' : '')
+          + (isResult && justClearedCourseId === c.id ? ' just-cleared' : '');
+        btn.dataset.course = c.id;
+        btn.title = `${c.name}（${c.area}）を選択`;
+
+        const statusTxt = p.cleared
+          ? `CLEAR ★${p.bestRank || 'C'}`
+          : (p.bestStage > 0 ? `${p.bestStage}/${TOTAL_BATTLES}戦` : '未挑戦');
+
+        btn.innerHTML = `
+          ${p.cleared ? '<span class="rm-crown" aria-hidden="true">👑</span>' : ''}
+          <span class="rm-step">${c.step}</span>
+          <span class="rm-icon" aria-hidden="true">${c.icon}</span>
+          <span class="rm-name">${c.name}</span>
+          <span class="rm-area">${c.area}</span>
+          <span class="rm-status">${statusTxt}</span>
+        `;
+        btn.addEventListener('click', () => {
+          RetroAudio.cursor();
+          setCourse(c.id);
+          if (isResult) {
+            startNewGame();
+          }
+        });
+        track.appendChild(btn);
+      });
+    });
+  }
+
+  function isHeroUnlocked(hero) {
+    if (!hero || !hero.unlock) return true;
+    return !!state.courseProgress[hero.unlock]?.cleared;
+  }
+
+  function getUnlockedHeroes() {
+    return HERO_ROSTER.filter(isHeroUnlocked);
+  }
+
+  function sanitizeParty() {
+    const unlockedIds = getUnlockedHeroes().map(h => h.id);
+    const next = [];
+    state.party.forEach(id => {
+      if (unlockedIds.includes(id) && !next.includes(id)) next.push(id);
+    });
+    for (const id of unlockedIds) {
+      if (next.length >= 3) break;
+      if (!next.includes(id)) next.push(id);
+    }
+    state.party = next.slice(0, 3);
+  }
+
+  function initPartyMembers() {
+    sanitizeParty();
+    const lvBonusHp = (state.lv - 1) * 8;
+    state.partyMembers = state.party.map((id, slot) => {
+      const hero = HERO_BY_ID[id] || HERO_ROSTER[0];
+      // Slight per-run random roll (±10%) so every adventure feels alive!
+      const hpRoll = 0.90 + Math.random() * 0.20;
+      const atkRoll = 0.90 + Math.random() * 0.20;
+      const maxHp = Math.max(50, Math.round((hero.baseHp + lvBonusHp) * hpRoll));
+      const atk = Math.max(70, Math.round(hero.baseAtk * atkRoll));
+      return {
+        slot,
+        id: hero.id,
+        hero,
+        hp: maxHp,
+        maxHp,
+        atk,
+        hurt: 0,
+        fade: 1,
+        dead: false
+      };
+    });
+    syncPartyHpSummary();
+  }
+
+  function getAliveParty() {
+    return state.partyMembers.filter(m => !m.dead && m.hp > 0);
+  }
+
+  function getPartyAtkFactor() {
+    const alive = getAliveParty();
+    if (!alive.length) return 1.0;
+    const avgAtk = alive.reduce((s, m) => s + m.atk, 0) / alive.length;
+    return avgAtk / 100;
+  }
+
+  function syncPartyHpSummary() {
+    if (!state.partyMembers.length) return;
+    state.hp = state.partyMembers.reduce((s, m) => s + Math.max(0, m.hp), 0);
+    state.maxHp = state.partyMembers.reduce((s, m) => s + m.maxHp, 0);
+  }
+
+  function renderPartyPicker() {
+    if (!heroRosterGrid) return;
+    sanitizeParty();
+    const badges = ['①', '②', '③'];
+    partySlotTabs.forEach((tab, idx) => {
+      tab.classList.toggle('active', idx === state.activePartySlot);
+      const hero = HERO_BY_ID[state.party[idx]] || HERO_ROSTER[0];
+      if (slotNameEls[idx]) slotNameEls[idx].textContent = hero.name;
+    });
+
+    heroRosterGrid.innerHTML = '';
+    HERO_ROSTER.forEach(hero => {
+      const unlocked = isHeroUnlocked(hero);
+      const slotIdx = unlocked ? state.party.indexOf(hero.id) : -1;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'hero-card' + (slotIdx !== -1 ? ' picked' : '') + (!unlocked ? ' locked' : '');
+      btn.dataset.heroId = hero.id;
+      btn.disabled = !unlocked;
+      btn.title = unlocked
+        ? `${hero.name}（HP ${hero.baseHp} / ATK ${hero.baseAtk}）をパーティに編成`
+        : `未解放：${UNLOCK_LABELS[hero.unlock] || 'クリア'}で仲間に！`;
+      btn.innerHTML = `
+        ${slotIdx !== -1 ? `<span class="hero-slot-badge">${badges[slotIdx]}</span>` : ''}
+        ${!unlocked ? `<span class="hero-lock-badge">🔒${UNLOCK_LABELS[hero.unlock] || ''}</span>` : ''}
+        <img src="${hero.src}" alt="${hero.name}" loading="lazy">
+        <span class="hero-card-name">${hero.name}</span>
+        <span class="hero-card-stats">${unlocked ? `HP${hero.baseHp} 攻${hero.baseAtk}` : '???'}</span>
+      `;
+      if (unlocked) {
+        btn.addEventListener('click', () => {
+          RetroAudio.cursor();
+          const existingSlot = state.party.indexOf(hero.id);
+          if (existingSlot !== -1) {
+            if (existingSlot !== state.activePartySlot) {
+              const tmp = state.party[state.activePartySlot];
+              state.party[state.activePartySlot] = hero.id;
+              state.party[existingSlot] = tmp;
+            }
+            state.activePartySlot = (state.activePartySlot + 1) % 3;
+          } else {
+            state.party[state.activePartySlot] = hero.id;
+            state.activePartySlot = (state.activePartySlot + 1) % 3;
+          }
+          saveProgress();
+          renderPartyPicker();
+        });
+      }
+      heroRosterGrid.appendChild(btn);
+    });
   }
 
   function updateTitleSaveBadge() {
@@ -902,12 +1168,17 @@
       leveledUp = true;
     }
     if (leveledUp) {
-      state.maxHp = getMaxHpForLv(state.lv);
-      state.hp = state.maxHp; // Full heal on Level Up!
+      state.partyMembers.forEach(m => {
+        m.maxHp += 8;
+        m.hp = m.maxHp;
+        m.dead = false;
+        m.fade = 1;
+      });
+      syncPartyHpSummary();
       RetroAudio.levelUp();
       playHeroVoice('levelup', 0);
       spawnParticles(655, 290, ['#fde047', '#fef08a', '#38bdf8', '#ffffff'], 34, -220);
-      showBanner(`⭐ LEVEL UP!! LV ${state.lv}「${getJobTitle(state.lv)}」（最大HP ${state.maxHp}＆全回復！）`);
+      showBanner(`⭐ LEVEL UP!! LV ${state.lv}「${getJobTitle(state.lv)}」（全員HP上昇＆全回復！）`);
     }
     saveProgress();
     return leveledUp;
@@ -917,10 +1188,16 @@
     screen: 'title',
     course: 'hiragana', // 'hiragana' | 'katakana' | 'verb'
     playMode: 'typing', // 'typing' | 'choice'
+    party: DEFAULT_PARTY.slice(), // [front, mid, back]
+    partyMembers: [],             // Battle runtime instances [{ slot, id, hero, hp, maxHp, atk, hurt, fade, dead }]
+    activePartySlot: 0,
+    courseProgress: makeEmptyCourseProgress(),
     allQuestions: [],
     runQuestions: [],
     battleIdx: 0,
     currentQ: null,
+    enemies: [],       // Individual enemy instances { id, name, hp, maxHp, cx, gy, h, yOff, blink, fade, dying }
+    slashTargets: [],  // Enemies hit by current slash arc
     enemyHp: 100,
     enemyMaxHp: 100,
     hp: MAX_HP,
@@ -992,13 +1269,40 @@
     esperBanner.classList.add('show');
   }
 
+  function getAliveEnemies() {
+    return state.enemies.filter(e => e.hp > 0);
+  }
+
+  // Target front-most alive enemy (rightmost in formation) one by one!
+  function getTargetEnemy() {
+    for (let i = state.enemies.length - 1; i >= 0; i--) {
+      if (state.enemies[i].hp > 0) return state.enemies[i];
+    }
+    return state.enemies[0] || null;
+  }
+
   function updateEnemyHpUI() {
     const form = FORMATIONS[state.battleIdx % FORMATIONS.length];
+    const alive = getAliveEnemies();
+    const totalHp = state.enemies.reduce((s, e) => s + Math.max(0, e.hp), 0);
+    const totalMax = state.enemies.reduce((s, e) => s + e.maxHp, 0) || 100;
+    state.enemyHp = totalHp;
+    state.enemyMaxHp = totalMax;
+
     if (!enemyHpHud) return;
-    enemyHpHud.classList.toggle('boss', state.enemyMaxHp >= 200);
-    enemyHpLabel.textContent = form.isBoss ? 'BOSS HP' : (state.enemyMaxHp >= 200 ? 'MID-BOSS HP' : 'ENEMY HP');
-    enemyHpVal.textContent = `${Math.max(0, state.enemyHp)} / ${state.enemyMaxHp}`;
-    enemyHpFill.style.width = `${Math.max(0, (state.enemyHp / state.enemyMaxHp) * 100)}%`;
+    const target = getTargetEnemy();
+    const showHp = target ? Math.max(0, target.hp) : 0;
+    const showMax = target ? target.maxHp : totalMax;
+    enemyHpHud.classList.toggle('boss', form.isBoss || showMax >= 200);
+    if (alive.length > 0 && target) {
+      enemyHpLabel.textContent = `🎯 ${target.name}（残${alive.length}体）`;
+      enemyHpVal.textContent = `${showHp} / ${showMax}`;
+      enemyHpFill.style.width = `${Math.max(0, (showHp / showMax) * 100)}%`;
+    } else {
+      enemyHpLabel.textContent = form.isBoss ? 'BOSS DEFEATED' : 'ALL CLEAR!';
+      enemyHpVal.textContent = `0 / ${showMax}`;
+      enemyHpFill.style.width = '0%';
+    }
   }
 
   function pickExtraQuestion(excludeId) {
@@ -1008,14 +1312,30 @@
   }
 
   function updateStatusAndTacticalUI() {
+    syncPartyHpSummary();
     stLv.textContent = state.lv;
     if (stJob) stJob.textContent = getJobTitle(state.lv);
-    stHp.textContent = Math.max(0, state.hp);
-    if (stMaxHp) stMaxHp.textContent = state.maxHp;
-    const pct = Math.max(0, (state.hp / state.maxHp) * 100);
-    hpFill.style.width = `${pct}%`;
-    hpFill.classList.toggle('mid', pct <= 50 && pct > 25);
-    hpFill.classList.toggle('low', pct <= 25);
+
+    if (partyHpList) {
+      partyHpList.innerHTML = '';
+      state.partyMembers.forEach(m => {
+        const pct = Math.max(0, (m.hp / m.maxHp) * 100);
+        const cls = pct <= 25 ? 'low' : (pct <= 50 ? 'mid' : '');
+        const row = document.createElement('div');
+        row.className = 'pm-row' + (m.dead ? ' dead' : '') + (m.hurt > 0.2 ? ' hurt' : '');
+        row.innerHTML = `
+          <div class="pm-head">
+            <span class="pm-name">${m.hero.name}<small class="pm-atk">攻${m.atk}</small></span>
+            <span class="pm-hp-txt">${m.dead ? '💀 戦闘不能' : `${Math.max(0, m.hp)} / ${m.maxHp}`}</span>
+          </div>
+          <div class="pm-bar-track">
+            <div class="pm-bar-fill ${cls}" style="width:${m.dead ? 0 : pct}%;"></div>
+          </div>
+        `;
+        partyHpList.appendChild(row);
+      });
+    }
+
     const need = getExpNeeded(state.lv);
     if (stExpTxt) stExpTxt.textContent = `${state.exp} / ${need}`;
     if (expFill) expFill.style.width = `${Math.min(100, (state.exp / need) * 100)}%`;
@@ -1038,7 +1358,8 @@
     cntLibra.textContent = state.items.libra;
     cntStop.textContent = state.items.stop;
 
-    btnPotion.disabled = !choosing || state.items.potion <= 0 || state.hp >= state.maxHp;
+    const anyNeedsHeal = state.partyMembers.some(m => m.dead || m.hp < m.maxHp);
+    btnPotion.disabled = !choosing || state.items.potion <= 0 || !anyNeedsHeal;
     btnLibra.disabled = !choosing || state.items.libra <= 0 || state.libraUsedThisTurn;
     btnStop.disabled = !choosing || state.items.stop <= 0 || state.atbFrozen;
   }
@@ -1150,27 +1471,32 @@
       const isFever = state.keyCombo >= 15;
       RetroAudio.keyHit(state.keyCombo);
 
-      // Direct FF6 rapid sword-slash combo on enemy + active party member lunges forward!
-      const targetEnemy = form.enemies[state.keyCombo % form.enemies.length];
-      const hitDmg = (isFever ? 220 : 85) + Math.floor(Math.random() * 55) + state.keyCombo * 3;
-      const attackerSlot = (state.keyCombo - 1) % 3; // Rotate Sword -> Knight -> Mage
+      // Direct FF6 rapid sword-slash combo focused on the current single target!
+      const targetEnemy = getTargetEnemy() || form.enemies[form.enemies.length - 1];
+      const aliveParty = getAliveParty();
+      const attackerMember = aliveParty.length ? aliveParty[(state.keyCombo - 1) % aliveParty.length] : state.partyMembers[0];
+      const attackerSlot = attackerMember ? attackerMember.slot : 0;
+      const atkMult = attackerMember ? (attackerMember.atk / 100) : 1.0;
+      const hitDmg = Math.round(((isFever ? 220 : 85) + Math.floor(Math.random() * 55) + state.keyCombo * 3) * atkMult);
       state.partyLunge[attackerSlot] = 1.0;
-      spawnQuickSlash(
-        targetEnemy.cx,
-        targetEnemy.gy - targetEnemy.h * 0.45,
-        isFever,
-        hitDmg,
-        state.keyCombo
-      );
-      state.enemyBlink = Math.max(state.enemyBlink, 0.25);
+      if (targetEnemy) {
+        spawnQuickSlash(
+          targetEnemy.cx,
+          targetEnemy.gy - targetEnemy.h * 0.45,
+          isFever,
+          hitDmg,
+          state.keyCombo
+        );
+        targetEnemy.blink = Math.max(targetEnemy.blink || 0, 0.25);
+      }
       state.score += isFever ? 24 : 10;
       stScore.textContent = state.score;
 
-      // Party shouts every 3rd hit (male adventurer + female heroines!)
-      if (state.keyCombo % 3 === 1) {
+      // Party shouts every 3rd hit matched to the living attacker's gender!
+      if (state.keyCombo % 3 === 1 && attackerMember) {
         const maleShouts = ['hit1', 'hit2', 'hit3'];
         const femaleShouts = ['fhit1', 'fhit2', 'fhit3'];
-        if (attackerSlot === 0) {
+        if (attackerMember.hero.gender === 'm') {
           playHeroVoice(maleShouts[Math.floor(state.keyCombo / 3) % maleShouts.length], 400);
         } else {
           playHeroVoice(femaleShouts[Math.floor(state.keyCombo / 3) % femaleShouts.length], 400);
@@ -1222,54 +1548,68 @@
 
     const isPerfect = state.typosThisWord === 0;
     const speedBonus = Math.round(state.timeLeft * 55);
-    const hpDmg = isPerfect ? 120 : 100;
-    const dmg = isPerfect ? 999 : 520 + Math.floor(Math.random() * 140);
+    const atkFactor = getPartyAtkFactor();
+    const hpDmg = Math.max(100, Math.round((isPerfect ? 120 : 100) * atkFactor));
+    const dmg = Math.round((isPerfect ? 999 : 520 + Math.floor(Math.random() * 140)) * atkFactor);
 
-    state.enemyHp = Math.max(0, state.enemyHp - hpDmg);
-    const enemyKilled = state.enemyHp <= 0;
+    // Single-target normal attack! Hits only the front-most alive enemy!
+    const target = getTargetEnemy();
+    let targetKilled = false;
+    if (target) {
+      target.hp = Math.max(0, target.hp - hpDmg);
+      target.blink = 1.1;
+      targetKilled = target.hp <= 0;
+    }
+    const formationCleared = getAliveEnemies().length === 0;
     updateEnemyHpUI();
 
     if (isPerfect) state.noMissStreak += 1;
     state.score += (isPerfect ? 320 : 180) + speedBonus + state.noMissStreak * 60;
-    if (enemyKilled) {
+    if (formationCleared) {
       state.defeated += 1;
-      const expGain = (form.isBoss ? 95 : (state.enemyMaxHp >= 200 ? 65 : 40)) + (isPerfect ? 25 : 0);
+      const expGain = (form.isBoss ? 110 : (state.enemyMaxHp >= 250 ? 75 : 45)) + (isPerfect ? 25 : 0);
       gainExp(expGain);
     }
     state.logs.push({ q, ok: true });
 
     state.heroDash = 1.0;
-    state.enemyBlink = 1.1;
     state.slashProg = 0.01;
     state.slashUltimate = isPerfect;
+    state.slashTargets = target ? [target] : [];
     RetroAudio.attackHit();
     if (isPerfect) playHeroVoice(state.battleIdx % 2 === 0 ? 'perfect' : 'fperfect', 0);
     triggerFlash('white-flash');
     triggerDamagePopup(isPerfect ? `PERFECT! ${dmg}` : `HIT! ${dmg}`, isPerfect ? 'crit' : 'enemy');
-    form.enemies.forEach(e => {
-      spawnParticles(e.cx, e.gy - e.h * 0.45, isPerfect ? ['#fde047', '#ffffff', '#38bdf8'] : ['#7dd3fc', '#ffffff'], 20);
-    });
+    if (target) {
+      spawnParticles(target.cx, target.gy - target.h * 0.45, isPerfect ? ['#fde047', '#ffffff', '#38bdf8'] : ['#7dd3fc', '#ffffff'], 24);
+    }
 
-    if (enemyKilled) {
+    if (targetKilled && target) {
       const battleIdAtHit = state.battleIdx;
+      const killedRef = target;
       state.enemyDieTimer = setTimeout(() => {
-        if (state.battleIdx === battleIdAtHit && state.phase === 'feedback' && state.enemyHp <= 0) {
-          state.enemyDying = true;
+        if (state.battleIdx === battleIdAtHit && state.phase === 'feedback' && killedRef.hp <= 0) {
+          killedRef.dying = true;
         }
-      }, 380);
+      }, 360);
     }
 
     let streakNote = '';
-    if (isPerfect && state.noMissStreak === 2) streakNote = '（⚡必殺技が解放！）';
-    else if (isPerfect && state.noMissStreak >= 3) streakNote = '（🔥幻獣召喚が解放！）';
+    if (isPerfect && state.noMissStreak === 2) streakNote = '（⚡全体必殺技が解放！）';
+    else if (isPerfect && state.noMissStreak >= 3) streakNote = '（🔥全体幻獣召喚が解放！）';
 
     const dispWord = q.course === 'verb' ? q.answer : q.dict;
+    const remCount = getAliveEnemies().length;
     fbHeadline.className = 'fb-headline';
-    if (!enemyKilled) {
-      fbHeadline.textContent = `⚔️ 大ダメージ！「${dispWord}（${q.romaji}）」— 敵HP残り ${state.enemyHp}！追撃せよ！${streakNote}`;
+    if (!formationCleared) {
+      if (targetKilled && target) {
+        fbHeadline.textContent = `⚔️ ${target.name}を撃破！「${dispWord}（${q.romaji}）」— 残り${remCount}体！${streakNote}`;
+      } else if (target) {
+        fbHeadline.textContent = `⚔️ ${target.name}に大ダメージ！「${dispWord}（${q.romaji}）」— 残HP ${target.hp}！${streakNote}`;
+      }
     } else {
       fbHeadline.textContent = isPerfect
-        ? `⚔️ PERFECT!! 「${dispWord}（${q.romaji}）」 ノーミス撃破！${streakNote}`
+        ? `⚔️ PERFECT!! 「${dispWord}（${q.romaji}）」 敵部隊を殲滅！${streakNote}`
         : `⚔️ 撃破！ 「${dispWord}（${q.romaji}）」（ミス ${state.typosThisWord}回）`;
     }
     fbExample.textContent = `例文：${q.example}（${q.exampleEn}）`;
@@ -1282,8 +1622,8 @@
       clearAutoNext();
       playPhraseAudio(q.audio, getSpeakText(q));
     };
-    const isLast = enemyKilled && state.battleIdx >= TOTAL_BATTLES - 1;
-    btnNextBattle.textContent = !enemyKilled ? '追撃する ▶' : (isLast ? '勝利リザルト ▶' : 'つぎの敵へ ▶');
+    const isLast = formationCleared && state.battleIdx >= TOTAL_BATTLES - 1;
+    btnNextBattle.textContent = !formationCleared ? '次の敵へ追撃 ▶' : (isLast ? '勝利リザルト ▶' : 'つぎのステージ ▶');
     feedbackWin.classList.remove('hidden');
 
     // Smooth arcade auto-advance in Typing Mode (1.45s) so hands stay on keyboard!
@@ -1299,6 +1639,7 @@
   function setCourse(course) {
     state.course = course;
     courseButtons.forEach(b => b.classList.toggle('active', b.dataset.course === course));
+    renderRoadmaps();
   }
 
   function getSpeakText(q) {
@@ -1361,8 +1702,7 @@
     const source = pool.length >= TOTAL_BATTLES ? pool : state.allQuestions;
     state.runQuestions = pickLevelScaledRun(source);
     state.battleIdx = 0;
-    state.maxHp = getMaxHpForLv(state.lv);
-    state.hp = state.maxHp;
+    initPartyMembers();
     state.score = 0;
     state.noMissStreak = 0;
     state.defeated = 0;
@@ -1384,10 +1724,21 @@
     }
     const form = FORMATIONS[idx % FORMATIONS.length];
     if (!continueSameEnemy) {
-      state.enemyMaxHp = form.maxHp || 100;
-      state.enemyHp = state.enemyMaxHp;
+      state.enemies = form.enemies.map(e => ({
+        ...e,
+        hp: e.hp || 100,
+        maxHp: e.hp || 100,
+        blink: 0,
+        fade: 1,
+        dying: false
+      }));
       state.currentQ = state.runQuestions[idx];
     } else {
+      // Ensure already-dead enemies stay hidden on follow-up questions
+      state.enemies.forEach(e => {
+        if (e.hp <= 0) { e.dying = true; e.fade = 0; }
+        e.blink = 0;
+      });
       state.currentQ = pickExtraQuestion(state.currentQ ? state.currentQ.id : '');
     }
     const q = state.currentQ;
@@ -1408,21 +1759,22 @@
     state.heroHurt = 0;
     state.slashProg = 0;
     state.slashUltimate = false;
+    state.slashTargets = [];
     state.esperProg = 0;
 
     state.typedRomaji = '';
     state.activeTargetRomaji = q.romaji;
     state.typosThisWord = 0;
 
+    updateEnemyHpUI();
     if (!continueSameEnemy) {
       RetroAudio.startBgm(form.isBoss ? 'boss' : 'normal');
       if (form.isBoss) {
         showBanner('🔥 WARNING!! FINAL BOSS — ♪ BOSS BGM START!!');
-      } else if (state.enemyMaxHp >= 200) {
-        showBanner(`⚔️ 強敵出現！ HP ${state.enemyMaxHp} を削り切れ！`);
+      } else if (state.enemyMaxHp >= 250) {
+        showBanner(`⚔️ 強敵部隊出現！ 1体ずつ撃破（必殺技なら全体一掃！）`);
       }
     }
-    updateEnemyHpUI();
 
     qStageBadge.textContent = `BATTLE ${idx + 1} / ${TOTAL_BATTLES}`;
     qEnemyName.textContent = form.label;
@@ -1472,16 +1824,36 @@
 
   // --- Item Handlers ---
   function usePotion() {
-    if (state.phase !== 'choosing' || state.items.potion <= 0 || state.hp >= state.maxHp) return;
+    if (state.phase !== 'choosing' || state.items.potion <= 0) return;
+    // Prioritize reviving a fallen ally first; otherwise heal the most injured living ally!
+    const fallen = state.partyMembers.find(m => m.dead || m.hp <= 0);
+    let target = fallen;
+    if (!target) {
+      const injured = state.partyMembers
+        .filter(m => m.hp < m.maxHp)
+        .sort((a, b) => (a.hp / a.maxHp) - (b.hp / b.maxHp));
+      target = injured[0];
+    }
+    if (!target) return;
+
     state.items.potion -= 1;
-    const before = state.hp;
-    state.hp = Math.min(state.maxHp, state.hp + 50);
-    const healed = state.hp - before;
+    const hasPriest = getAliveParty().some(m => m.id === 'heroPriest');
+    const healAmt = hasPriest ? 75 : 55;
+    const wasDead = target.dead;
+    const before = Math.max(0, target.hp);
+    target.dead = false;
+    target.fade = 1;
+    target.hp = Math.min(target.maxHp, before + healAmt);
+    const healed = target.hp - before;
+    syncPartyHpSummary();
+
     RetroAudio.heal();
     playHeroVoice('fheal', 0);
     triggerDamagePopup(`+${healed}`, 'heal');
     spawnParticles(655, 250, ['#4ade80', '#bbf7d0', '#ffffff'], 24, -180);
-    showBanner('🧪 ポーション！ HPが回復した！');
+    showBanner(wasDead
+      ? `🧪 ポーション！ ${target.hero.name} が戦線復帰（HP +${healed}）！`
+      : `🧪 ポーション！ ${target.hero.name} のHPが ${healed} 回復！`);
     updateStatusAndTacticalUI();
   }
 
@@ -1545,14 +1917,21 @@
     });
 
     const hpDmg = kind === 'esper' ? 999 : 200;
-    state.enemyHp = Math.max(0, state.enemyHp - hpDmg);
-    const enemyKilled = state.enemyHp <= 0;
+    // AoE ALL-ENEMY SPECIAL ATTACK! Hits every alive enemy at once!
+    const aliveBefore = getAliveEnemies();
+    const killedThisHit = [];
+    aliveBefore.forEach(e => {
+      e.hp = Math.max(0, e.hp - hpDmg);
+      e.blink = kind === 'esper' ? 1.4 : 1.1;
+      if (e.hp <= 0) killedThisHit.push(e);
+    });
+    const formationCleared = getAliveEnemies().length === 0;
     updateEnemyHpUI();
 
     state.logs.push({ q, ok: true });
-    if (enemyKilled) {
+    if (formationCleared) {
       state.defeated += 1;
-      gainExp(form.isBoss ? 110 : 65);
+      gainExp(form.isBoss ? 120 : 70);
     }
 
     if (kind === 'esper') {
@@ -1560,47 +1939,48 @@
       state.score += 1200;
       state.mageCast = 1.4;
       state.esperProg = 0.01;
-      state.enemyBlink = 1.4;
       RetroAudio.esperSummon();
       playHeroVoice('esper', 0);
       triggerFlash('white-flash');
       triggerShake();
-      showBanner('🔥 幻獣召喚：フェニックス — 転生の炎!!');
+      showBanner('🔥 幻獣召喚：フェニックス — 転生の炎（全体攻撃）!!');
       setTimeout(() => {
         triggerDamagePopup('9999 ALL!', 'crit');
-        form.enemies.forEach(e => {
+        aliveBefore.forEach(e => {
           spawnParticles(e.cx, e.gy - e.h * 0.4, ['#fde047', '#fb923c', '#ef4444', '#ffffff'], 24);
         });
       }, 480);
 
       fbHeadline.className = 'fb-headline';
-      fbHeadline.textContent = `🔥 幻獣フェニックス発動！ 正解「${q.answer}」— 敵全体9999ダメージ！`;
+      fbHeadline.textContent = `🔥 幻獣フェニックス発動！ 正解「${q.answer}」— 敵全体9999ダメージで殲滅！`;
     } else {
       state.noMissStreak -= 2; // Consumes 2-streak Limit gauge
       state.score += 750;
       state.heroDash = 1.0;
-      state.enemyBlink = 1.1;
       state.slashProg = 0.01;
       state.slashUltimate = true;
+      state.slashTargets = aliveBefore.slice();
       RetroAudio.limitSlash();
       playHeroVoice('limit', 0);
       triggerFlash('white-flash');
       triggerShake();
-      showBanner('⚡ 必殺技：アルテマ斬り!!');
-      triggerDamagePopup('3999 CRIT!', 'crit');
-      form.enemies.forEach(e => {
+      showBanner('⚡ 必殺技：アルテマ斬り（全体攻撃）!!');
+      triggerDamagePopup('3999 ALL!', 'crit');
+      aliveBefore.forEach(e => {
         spawnParticles(e.cx, e.gy - e.h * 0.45, ['#7dd3fc', '#fde047', '#ffffff'], 22);
       });
 
       fbHeadline.className = 'fb-headline';
-      fbHeadline.textContent = `⚡ アルテマ斬り炸裂！ 正解「${q.answer}」— 敵部隊を一掃！`;
+      fbHeadline.textContent = formationCleared
+        ? `⚡ アルテマ斬り炸裂！ 正解「${q.answer}」— 敵全体をまとめて一掃！`
+        : `⚡ アルテマ斬り炸裂！ 正解「${q.answer}」— 敵全体に200ダメージ！`;
     }
 
-    if (enemyKilled) {
+    if (killedThisHit.length > 0) {
       const battleIdAtHit = state.battleIdx;
       state.enemyDieTimer = setTimeout(() => {
-        if (state.battleIdx === battleIdAtHit && state.phase === 'feedback' && state.enemyHp <= 0) {
-          state.enemyDying = true;
+        if (state.battleIdx === battleIdAtHit && state.phase === 'feedback') {
+          killedThisHit.forEach(e => { if (e.hp <= 0) e.dying = true; });
         }
       }, kind === 'esper' ? 780 : 420);
     }
@@ -1614,8 +1994,8 @@
       clearAutoNext();
       playPhraseAudio(q.audio, getSpeakText(q));
     };
-    const isLast = state.battleIdx >= TOTAL_BATTLES - 1;
-    btnNextBattle.textContent = isLast ? '勝利リザルト ▶' : 'つぎの敵へ ▶';
+    const isLast = formationCleared && state.battleIdx >= TOTAL_BATTLES - 1;
+    btnNextBattle.textContent = !formationCleared ? '追撃する ▶' : (isLast ? '勝利リザルト ▶' : 'つぎのステージ ▶');
     feedbackWin.classList.remove('hidden');
 
     // Smooth arcade auto-advance in Typing Mode (1.45s) so hands stay on keyboard!
@@ -1648,69 +2028,109 @@
     });
 
     state.logs.push({ q, ok: isCorrect });
-    let enemyKilled = false;
+    let formationCleared = false;
 
     if (isCorrect) {
       const speedBonus = Math.round(state.timeLeft * 50);
       const isCrit = state.timeLeft >= state.timeLimit * 0.65;
-      const dmg = isCrit ? 999 : 480 + Math.floor(Math.random() * 140);
-      const hpDmg = isCrit ? 120 : 100;
-      state.enemyHp = Math.max(0, state.enemyHp - hpDmg);
-      enemyKilled = state.enemyHp <= 0;
+      const atkFactor = getPartyAtkFactor();
+      const dmg = Math.round((isCrit ? 999 : 480 + Math.floor(Math.random() * 140)) * atkFactor);
+      const hpDmg = Math.max(100, Math.round((isCrit ? 120 : 100) * atkFactor));
+
+      // Single-target normal attack!
+      const target = getTargetEnemy();
+      let targetKilled = false;
+      if (target) {
+        target.hp = Math.max(0, target.hp - hpDmg);
+        target.blink = 1.0;
+        targetKilled = target.hp <= 0;
+      }
+      formationCleared = getAliveEnemies().length === 0;
       updateEnemyHpUI();
 
       state.noMissStreak += 1;
       state.score += 200 + speedBonus + state.noMissStreak * 60;
-      if (enemyKilled) {
+      if (formationCleared) {
         state.defeated += 1;
-        gainExp((form.isBoss ? 90 : 40) + (isCrit ? 20 : 0));
+        gainExp((form.isBoss ? 100 : 45) + (isCrit ? 20 : 0));
       }
 
       state.heroDash = 1.0;
-      state.enemyBlink = 1.0;
       state.slashProg = 0.01;
       state.slashUltimate = false;
+      state.slashTargets = target ? [target] : [];
       RetroAudio.attackHit();
       triggerFlash('white-flash');
       triggerDamagePopup(isCrit ? `CRIT! ${dmg}` : `${dmg}`, isCrit ? 'crit' : 'enemy');
-      form.enemies.forEach(e => {
-        spawnParticles(e.cx, e.gy - e.h * 0.45, isCrit ? ['#fde047', '#ffffff', '#38bdf8'] : ['#7dd3fc', '#ffffff'], 16);
-      });
+      if (target) {
+        spawnParticles(target.cx, target.gy - target.h * 0.45, isCrit ? ['#fde047', '#ffffff', '#38bdf8'] : ['#7dd3fc', '#ffffff'], 20);
+      }
 
-      if (enemyKilled) {
+      if (targetKilled && target) {
         const battleIdAtHit = state.battleIdx;
+        const killedRef = target;
         state.enemyDieTimer = setTimeout(() => {
-          if (state.battleIdx === battleIdAtHit && state.phase === 'feedback' && state.enemyHp <= 0) {
-            state.enemyDying = true;
+          if (state.battleIdx === battleIdAtHit && state.phase === 'feedback' && killedRef.hp <= 0) {
+            killedRef.dying = true;
           }
-        }, 380);
+        }, 360);
       }
 
       let streakNote = '';
-      if (state.noMissStreak === 2) streakNote = '（⚡必殺技が解放！）';
-      else if (state.noMissStreak >= 3) streakNote = '（🔥幻獣召喚が解放！）';
+      if (state.noMissStreak === 2) streakNote = '（⚡全体必殺技が解放！）';
+      else if (state.noMissStreak >= 3) streakNote = '（🔥全体幻獣召喚が解放！）';
 
+      const remCount = getAliveEnemies().length;
       fbHeadline.className = 'fb-headline';
-      fbHeadline.textContent = `⚔️ 正解！ 「${q.answer}」 — ${isCrit ? 'CRITICAL HIT!' : '撃破！'}${streakNote}`;
+      if (!formationCleared) {
+        fbHeadline.textContent = targetKilled && target
+          ? `⚔️ ${target.name}を撃破！「${q.answer}」— 残り${remCount}体！${streakNote}`
+          : `⚔️ 正解！「${q.answer}」— ${target ? target.name : '敵'}の残HP ${target ? target.hp : 0}！${streakNote}`;
+      } else {
+        fbHeadline.textContent = `⚔️ 正解！ 「${q.answer}」 — ${isCrit ? 'CRITICAL 殲滅!' : '部隊撃破！'}${streakNote}`;
+      }
       fbExample.textContent = `例文：${q.example}（${q.exampleEn}）`;
       fbTip.textContent = `💡 ${q.tip}`;
 
       setTimeout(() => playPhraseAudio(q.audio, getSpeakText(q)), 280);
     } else {
-      state.hp = Math.max(0, state.hp - DAMAGE_PER_MISS);
+      // Pick one living party member to take the hit (front-row slightly more likely!)
+      const alive = getAliveParty();
+      let victim = alive[0];
+      if (alive.length > 1) {
+        const weights = alive.map(m => (m.slot === 0 ? 2 : 1));
+        const totalW = weights.reduce((a, b) => a + b, 0);
+        let r = Math.random() * totalW;
+        for (let i = 0; i < alive.length; i++) {
+          r -= weights[i];
+          if (r <= 0) { victim = alive[i]; break; }
+        }
+      }
+      let koMsg = '';
+      if (victim) {
+        victim.hp = Math.max(0, victim.hp - DAMAGE_PER_MISS);
+        victim.hurt = 1.0;
+        if (victim.hp <= 0) {
+          victim.dead = true;
+          koMsg = ` 💀 ${victim.hero.name} は力尽きた！`;
+          showBanner(`💀 ${victim.hero.name} が倒れた！`);
+        }
+      }
+      syncPartyHpSummary();
+
       state.noMissStreak = 0; // Miss resets no-miss Esper gauge!
       state.heroHurt = 1.0;
       RetroAudio.heroHurt();
       playHeroVoice('hurt', 0);
       triggerFlash('red-flash');
       triggerShake();
-      triggerDamagePopup(`-${DAMAGE_PER_MISS}`, 'hero');
+      triggerDamagePopup(`${victim ? victim.hero.name : ''} -${DAMAGE_PER_MISS}`, 'hero');
       spawnParticles(655, 240, ['#f87171', '#fca5a5', '#ffffff'], 20);
 
       fbHeadline.className = 'fb-headline wrong';
       fbHeadline.textContent = isTimeout
-        ? `⏰ TIME UP! 正解は「${q.answer}（${q.romaji}）」（ノーミス継続リセット）`
-        : `💥 ミス！ 正解は「${q.answer}（${q.romaji}）」（ノーミス継続リセット）`;
+        ? `⏰ TIME UP! ${victim ? victim.hero.name + 'に' : ''}${DAMAGE_PER_MISS}ダメージ！正解「${q.answer}（${q.romaji}）」${koMsg}`
+        : `💥 ミス！ ${victim ? victim.hero.name + 'に' : ''}${DAMAGE_PER_MISS}ダメージ！正解「${q.answer}（${q.romaji}）」${koMsg}`;
       fbExample.textContent = `例文：${q.example}（${q.exampleEn}）`;
       fbTip.textContent = `💡 ${q.tip}`;
     }
@@ -1719,8 +2139,8 @@
     btnReplayAudio.onclick = () => playPhraseAudio(q.audio, getSpeakText(q));
 
     const isGameOver = state.hp <= 0;
-    const isLast = state.battleIdx >= TOTAL_BATTLES - 1;
-    btnNextBattle.textContent = isGameOver ? 'リザルトへ ▶' : (isLast ? '勝利リザルト ▶' : 'つぎの敵へ ▶');
+    const isLast = formationCleared && state.battleIdx >= TOTAL_BATTLES - 1;
+    btnNextBattle.textContent = isGameOver ? 'リザルトへ ▶' : (!formationCleared ? '次の敵へ追撃 ▶' : (isLast ? '勝利リザルト ▶' : 'つぎのステージ ▶'));
     feedbackWin.classList.remove('hidden');
   }
 
@@ -1752,7 +2172,36 @@
     if (victory && state.defeated === TOTAL_BATTLES && state.hp === state.maxHp) rank = 'S';
     else if (victory && state.defeated >= 8) rank = 'A';
     else if (victory && state.defeated >= 6) rank = 'B';
+
+    // Track newly unlocked heroes before updating courseProgress!
+    const unlockedBefore = new Set(getUnlockedHeroes().map(h => h.id));
+
+    // Update World Adventure Roadmap progress for the played course!
+    const cp = state.courseProgress[state.course] || { cleared: false, bestRank: '', bestStage: 0, clears: 0 };
+    const reachedStage = victory ? TOTAL_BATTLES : Math.min(TOTAL_BATTLES, state.defeated);
+    if (reachedStage > cp.bestStage) cp.bestStage = reachedStage;
+    if (victory) {
+      cp.cleared = true;
+      cp.clears = (cp.clears || 0) + 1;
+      if ((RANK_ORDER[rank] || 0) >= (RANK_ORDER[cp.bestRank] || 0)) {
+        cp.bestRank = rank;
+      }
+    }
+    state.courseProgress[state.course] = cp;
     saveProgress();
+    renderRoadmaps(victory ? state.course : null);
+    renderPartyPicker();
+
+    const newlyUnlocked = getUnlockedHeroes().filter(h => !unlockedBefore.has(h.id));
+    if (resUnlockBanner) {
+      if (newlyUnlocked.length > 0) {
+        const names = newlyUnlocked.map(h => h.name).join('・');
+        resUnlockBanner.textContent = `🎉 NEW HERO UNLOCKED!!「${names}」がパーティ編成で選べるようになった！`;
+        resUnlockBanner.classList.remove('hidden');
+      } else {
+        resUnlockBanner.classList.add('hidden');
+      }
+    }
 
     resRank.textContent = rank;
     resRank.className = rank === 'S' ? 'rank-s' : '';
@@ -1831,20 +2280,24 @@
     drawAmbientMotes(titleCtx, W, H, t, true);
 
     const bob = Math.sin(t * 3.2) * 4;
-    drawGroundedShadow(titleCtx, 165, 212, 72, 14);
-    drawFittedSprite(titleCtx, ASSETS.dragon, 165, 210 + bob, 165);
+    drawGroundedShadow(titleCtx, 155, 212, 72, 14);
+    drawFittedSprite(titleCtx, ASSETS.dragon, 155, 210 + bob, 162);
 
-    drawGroundedShadow(titleCtx, 285, 216, 36, 9);
-    drawFittedSprite(titleCtx, ASSETS.skeleton, 285, 214 - bob * 0.6, 102);
+    drawGroundedShadow(titleCtx, 286, 216, 44, 10);
+    drawFittedSprite(titleCtx, ASSETS.monFallenSeraph || ASSETS.skeleton, 286, 214 - bob * 0.6, 118);
 
-    drawGroundedShadow(titleCtx, 445, 206, 36, 9);
-    drawFittedSprite(titleCtx, ASSETS.heroSword, 445, 206 - bob * 0.5, 96);
-
-    drawGroundedShadow(titleCtx, 515, 222, 36, 9);
-    drawFittedSprite(titleCtx, ASSETS.heroMage, 515, 222 - bob * 0.4, 92);
+    const h0 = HERO_BY_ID[state.party[0]] || HERO_ROSTER[0];
+    const h1 = HERO_BY_ID[state.party[1]] || HERO_ROSTER[1];
+    const h2 = HERO_BY_ID[state.party[2]] || HERO_ROSTER[2];
 
     drawGroundedShadow(titleCtx, 575, 198, 34, 8);
-    drawFittedSprite(titleCtx, ASSETS.hero, 575, 198 - bob * 0.3, 94);
+    drawFittedSprite(titleCtx, ASSETS[h1.id], 575, 198 - bob * 0.3, 94 * (h1.scale || 1));
+
+    drawGroundedShadow(titleCtx, 445, 206, 36, 9);
+    drawFittedSprite(titleCtx, ASSETS[h0.id], 445, 206 - bob * 0.5, 98 * (h0.scale || 1));
+
+    drawGroundedShadow(titleCtx, 515, 222, 36, 9);
+    drawFittedSprite(titleCtx, ASSETS[h2.id], 515, 222 - bob * 0.4, 92 * (h2.scale || 1));
   }
 
   function renderBattleCanvas(t, dt) {
@@ -1874,68 +2327,134 @@
       if (state.esperProg > 1) state.esperProg = 0;
     }
 
-    // Draw ALL Enemies in Staggered FF6 Formation (Left side)
-    if (state.enemyFade > 0.01) {
-      const blinkSkip = state.enemyBlink > 0 && Math.floor(t * 28) % 2 === 0;
-      form.enemies.forEach((e, i) => {
-        const bob = Math.sin(t * 3.1 + i * 1.4) * 3.5;
-        const breathe = 1 + Math.sin(t * 3.1 + i * 1.4) * 0.025;
-        drawGroundedShadow(battleCtx, e.cx, e.gy + 4, e.h * 0.42, 13);
-        if (!blinkSkip) {
-          drawFittedSprite(battleCtx, ASSETS[e.id], e.cx, e.gy + bob, e.h, {
-            yOff: e.yOff,
-            scaleY: breathe,
-            alpha: state.enemyFade,
-            hitWhite: state.enemyBlink > 0.45
-          });
-        }
-      });
-    }
+    // Draw ALL Enemies Individually (each with its own HP, blink, fade & target arrow!)
+    const activeTarget = state.phase === 'choosing' ? getTargetEnemy() : null;
+    state.enemies.forEach((e, i) => {
+      if (e.blink > 0) e.blink = Math.max(0, e.blink - dt * 1.4);
+      if (e.dying && e.fade > 0) e.fade = Math.max(0, e.fade - dt * 2.3);
+      if (e.fade <= 0.01) return;
 
-    // Slash Effect across formation
+      const bob = Math.sin(t * 3.1 + i * 1.4) * 3.5;
+      const breathe = 1 + Math.sin(t * 3.1 + i * 1.4) * 0.025;
+      const blinkSkip = e.blink > 0 && Math.floor(t * 28) % 2 === 0;
+      drawGroundedShadow(battleCtx, e.cx, e.gy + 4, e.h * 0.42, 13);
+      if (!blinkSkip) {
+        drawFittedSprite(battleCtx, ASSETS[e.id], e.cx, e.gy + bob, e.h, {
+          yOff: e.yOff,
+          scaleY: breathe,
+          alpha: e.fade,
+          hitWhite: e.blink > 0.45
+        });
+      }
+
+      // Draw retro golden target arrow ▼ above the currently targeted enemy!
+      if (activeTarget === e && e.hp > 0) {
+        const ay = e.gy - e.h + (e.yOff || 0) - 10 + Math.sin(t * 7.5) * 5;
+        battleCtx.save();
+        battleCtx.fillStyle = '#fde047';
+        battleCtx.strokeStyle = '#0f172a';
+        battleCtx.lineWidth = 3;
+        battleCtx.shadowColor = '#f59e0b';
+        battleCtx.shadowBlur = 10;
+        battleCtx.beginPath();
+        battleCtx.moveTo(e.cx, ay + 12);
+        battleCtx.lineTo(e.cx - 10, ay);
+        battleCtx.lineTo(e.cx + 10, ay);
+        battleCtx.closePath();
+        battleCtx.stroke();
+        battleCtx.fill();
+        battleCtx.restore();
+      }
+
+      // Draw mini HP bar under damaged or multi-hit enemies
+      if (e.hp > 0 && (e.hp < e.maxHp || e.maxHp > 100)) {
+        const bw = 66, bh = 6;
+        const bx = e.cx - bw / 2, by = e.gy + 8;
+        battleCtx.save();
+        battleCtx.fillStyle = 'rgba(2, 6, 23, 0.85)';
+        battleCtx.fillRect(bx - 1, by - 1, bw + 2, bh + 2);
+        battleCtx.fillStyle = e.maxHp >= 200 ? '#f97316' : '#ef4444';
+        battleCtx.fillRect(bx, by, bw * Math.max(0, e.hp / e.maxHp), bh);
+        battleCtx.restore();
+      }
+    });
+
+    // Slash Effect on struck target(s) only (single enemy for normal, all alive for AoE!)
     if (state.slashProg > 0) {
-      const targets = state.slashUltimate ? form.enemies : [form.enemies[form.enemies.length - 1]];
+      const targets = state.slashTargets.length ? state.slashTargets : [getTargetEnemy()].filter(Boolean);
       targets.forEach(e => {
         drawSlashArc(battleCtx, e.cx, e.gy - e.h * 0.45, state.slashProg, state.slashUltimate);
       });
     }
 
-    // Classic FF6 3-Hero Staggered Party Formation (Right Side!)
+    // Classic FF6 3-Hero Staggered Party Formation (Right Side — individual HP/KO fade!)
     const dashOffset = Math.sin(state.heroDash * Math.PI) * 160;
     const mageStep = Math.sin(Math.min(1, state.mageCast) * Math.PI) * 75;
-    const hurtOffset = Math.sin(state.heroHurt * Math.PI * 3) * 14;
-    const hurtWhite = state.heroHurt > 0 && Math.floor(t * 24) % 2 === 0;
 
     const lunge0 = Math.sin(state.partyLunge[0] * Math.PI);
     const lunge1 = Math.sin(state.partyLunge[1] * Math.PI);
     const lunge2 = Math.sin(state.partyLunge[2] * Math.PI);
 
-    // 1. Back-Top: Mystic Knight (中衛) — switches to glowing rapier attack pose when lunging!
-    const knightAttacking = state.partyLunge[1] > 0.05 || (state.slashUltimate && state.heroDash > 0.05);
-    const knightCx = 742 - (state.slashUltimate ? dashOffset * 0.7 : 0) - lunge1 * 58 + hurtOffset;
-    drawGroundedShadow(battleCtx, knightCx, 274, 44, 10);
-    drawFittedSprite(battleCtx, knightAttacking ? (ASSETS.heroAtk || ASSETS.hero) : ASSETS.hero, knightCx, 272 - lunge1 * 6, knightAttacking ? 128 : 122, {
-      scaleY: 1 + Math.sin(t * 3.6 + 1) * 0.02,
-      hitWhite: hurtWhite
+    // Update per-member hurt flash & KO fade-out
+    state.partyMembers.forEach(m => {
+      if (m.hurt > 0) m.hurt = Math.max(0, m.hurt - dt * 2.2);
+      if (m.dead && m.fade > 0) m.fade = Math.max(0, m.fade - dt * 2.1);
     });
 
-    // 2. Front-Middle: Spiky-Haired Adventurer (主人公・前衛) — switches to sword-thrust pose when attacking!
-    const swordAttacking = state.partyLunge[0] > 0.05 || state.heroDash > 0.05;
-    const swordCx = 626 - dashOffset - lunge0 * 64 + hurtOffset;
-    drawGroundedShadow(battleCtx, swordCx, 306, 46, 11);
-    drawFittedSprite(battleCtx, swordAttacking ? (ASSETS.heroSwordAtk || ASSETS.heroSword) : ASSETS.heroSword, swordCx, 304 - lunge0 * 8, swordAttacking ? 132 : 128, {
-      scaleY: 1 + Math.sin(t * 4.2) * 0.022,
-      hitWhite: hurtWhite
-    });
+    const m0 = state.partyMembers[0] || { hero: HERO_BY_ID[state.party[0]] || HERO_ROSTER[0], hurt: 0, fade: 1, dead: false };
+    const m1 = state.partyMembers[1] || { hero: HERO_BY_ID[state.party[1]] || HERO_ROSTER[1], hurt: 0, fade: 1, dead: false };
+    const m2 = state.partyMembers[2] || { hero: HERO_BY_ID[state.party[2]] || HERO_ROSTER[2], hurt: 0, fade: 1, dead: false };
+    const h0 = m0.hero, h1 = m1.hero, h2 = m2.hero;
 
-    // 3. Back-Bottom: Mystic Heroine (魔導ヒロイン・後衛) — switches to glowing crystal staff pose when casting/attacking!
-    const mageAttacking = state.partyLunge[2] > 0.05 || state.mageCast > 0.05;
-    const mageCx = 718 - mageStep - lunge2 * 52 + hurtOffset;
-    drawGroundedShadow(battleCtx, mageCx, 336, 42, 10);
-    drawFittedSprite(battleCtx, mageAttacking ? (ASSETS.heroMageAtk || ASSETS.heroMage) : ASSETS.heroMage, mageCx, 334 - lunge2 * 6, mageAttacking ? 126 : 118, {
-      scaleY: 1 + Math.sin(t * 3.8 + 2) * 0.022,
-      hitWhite: hurtWhite
-    });
+    const getHeroImg = (h, attacking) => {
+      if (attacking && h.atkId && ASSETS[h.atkId]) return ASSETS[h.atkId];
+      return ASSETS[h.id];
+    };
+
+    // 1. Back-Top: Slot ② (中衛)
+    if (m1.fade > 0.01) {
+      const mHurtOff = Math.sin(m1.hurt * Math.PI * 3) * 14;
+      const mHurtWhite = m1.hurt > 0 && Math.floor(t * 24) % 2 === 0;
+      const midAttacking = !m1.dead && (state.partyLunge[1] > 0.05 || (state.slashUltimate && state.heroDash > 0.05));
+      const midCx = 742 - (state.slashUltimate ? dashOffset * 0.7 : 0) - lunge1 * 58 + mHurtOff;
+      drawGroundedShadow(battleCtx, midCx, 274, 44 * m1.fade, 10 * m1.fade);
+      drawFittedSprite(battleCtx, getHeroImg(h1, midAttacking), midCx, 272 - lunge1 * 6, (midAttacking ? 128 : 122) * (h1.scale || 1), {
+        scaleY: 1 + Math.sin(t * 3.6 + 1) * 0.02,
+        tilt: (midAttacking && !h1.atkId) ? -0.14 * Math.max(lunge1, 0.5) : 0,
+        alpha: m1.fade,
+        hitWhite: mHurtWhite
+      });
+    }
+
+    // 2. Front-Middle: Slot ① (前衛・リーダー)
+    if (m0.fade > 0.01) {
+      const mHurtOff = Math.sin(m0.hurt * Math.PI * 3) * 14;
+      const mHurtWhite = m0.hurt > 0 && Math.floor(t * 24) % 2 === 0;
+      const frontAttacking = !m0.dead && (state.partyLunge[0] > 0.05 || state.heroDash > 0.05);
+      const frontCx = 626 - (m0.dead ? 0 : dashOffset) - lunge0 * 64 + mHurtOff;
+      drawGroundedShadow(battleCtx, frontCx, 306, 46 * m0.fade, 11 * m0.fade);
+      drawFittedSprite(battleCtx, getHeroImg(h0, frontAttacking), frontCx, 304 - lunge0 * 8, (frontAttacking ? 132 : 128) * (h0.scale || 1), {
+        scaleY: 1 + Math.sin(t * 4.2) * 0.022,
+        tilt: (frontAttacking && !h0.atkId) ? -0.15 * Math.max(lunge0, Math.sin(state.heroDash * Math.PI)) : 0,
+        alpha: m0.fade,
+        hitWhite: mHurtWhite
+      });
+    }
+
+    // 3. Back-Bottom: Slot ③ (後衛)
+    if (m2.fade > 0.01) {
+      const mHurtOff = Math.sin(m2.hurt * Math.PI * 3) * 14;
+      const mHurtWhite = m2.hurt > 0 && Math.floor(t * 24) % 2 === 0;
+      const backAttacking = !m2.dead && (state.partyLunge[2] > 0.05 || state.mageCast > 0.05);
+      const backCx = 718 - (m2.dead ? 0 : mageStep) - lunge2 * 52 + mHurtOff;
+      drawGroundedShadow(battleCtx, backCx, 336, 42 * m2.fade, 10 * m2.fade);
+      drawFittedSprite(battleCtx, getHeroImg(h2, backAttacking), backCx, 334 - lunge2 * 6, (backAttacking ? 126 : 118) * (h2.scale || 1), {
+        scaleY: 1 + Math.sin(t * 3.8 + 2) * 0.022,
+        tilt: (backAttacking && !h2.atkId) ? -0.14 * Math.max(lunge2, 0.5) : 0,
+        alpha: m2.fade,
+        hitWhite: mHurtWhite
+      });
+    }
 
     // Esper Summon Cinematic Overlay!
     if (state.esperProg > 0) {
@@ -1996,6 +2515,23 @@
   });
   btnModeTyping.addEventListener('click', () => { RetroAudio.cursor(); setPlayMode('typing'); });
   btnModeChoice.addEventListener('click', () => { RetroAudio.cursor(); setPlayMode('choice'); });
+
+  partySlotTabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => {
+      RetroAudio.cursor();
+      state.activePartySlot = idx;
+      renderPartyPicker();
+    });
+  });
+
+  if (btnRandomParty) {
+    btnRandomParty.addEventListener('click', () => {
+      RetroAudio.cursor();
+      state.party = shuffle(getUnlockedHeroes()).slice(0, 3).map(h => h.id);
+      saveProgress();
+      renderPartyPicker();
+    });
+  }
   btnSwitchModeInBattle.addEventListener('click', () => {
     RetroAudio.cursor();
     setPlayMode(state.playMode === 'typing' ? 'choice' : 'typing');
@@ -2068,6 +2604,12 @@
     btnHudTitle.addEventListener('click', () => {
       clearAutoNext();
       if (state.enemyDieTimer) { clearTimeout(state.enemyDieTimer); state.enemyDieTimer = null; }
+      const cp = state.courseProgress[state.course];
+      if (cp && state.defeated > cp.bestStage) {
+        cp.bestStage = Math.min(TOTAL_BATTLES, state.defeated);
+        saveProgress();
+      }
+      renderRoadmaps();
       RetroAudio.cursor();
       switchScreen('title');
       RetroAudio.startBgm('title');
@@ -2160,6 +2702,7 @@
 
   async function init() {
     loadProgress();
+    renderPartyPicker();
     preloadAssets();
     try {
       const res = await fetch('data/questions.json');

@@ -9,7 +9,7 @@
   <meta property="og:site_name" content="OHAYO CENTER">
   <meta property="og:title" content="LEGEND OF NIHONGO — 日本語タイピングRPG | OHAYO CENTER">
   <meta property="og:description" content="レトロRPGのバトルでひらがな・カタカナ・動詞活用をマスター！オーケストラBGM＆幻獣召喚付き。">
-  <meta property="og:url" content="https://ohayocenter.com/games/ff6-verb/">
+  <meta property="og:url" content="https://ohayocenter.com/games/legendofnihongo/">
   <meta property="og:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="LEGEND OF NIHONGO — 日本語タイピングRPG | OHAYO CENTER">
@@ -49,6 +49,13 @@
 
       <div class="ff-window title-menu-win">
         <div class="title-save-badge" id="titleSaveBadge">LV 1 見習い剣士 ／ HIGH SCORE: 0</div>
+        <div class="roadmap-box" id="titleRoadmapBox" aria-label="冒険ロードマップ">
+          <div class="roadmap-head">
+            <span class="roadmap-title">🗺️ 冒険ロードマップ</span>
+            <span class="roadmap-summary" id="titleRoadmapSummary">0 / 4 CLEAR</span>
+          </div>
+          <div class="roadmap-track" id="titleRoadmapTrack"></div>
+        </div>
         <p class="title-desc">
           コースを選んで<strong>タイピング</strong>で敵部隊を撃破せよ！<br>
           <strong>ノーミス連続正解</strong>で「⚡ 必殺技」「🔥 幻獣召喚」が解放！
@@ -62,6 +69,18 @@
         <div class="mode-switch-row" role="radiogroup" aria-label="プレイモード選択">
           <button type="button" class="mode-pill active" id="btnModeTyping" data-mode="typing">⌨️ タイピング（おすすめ）</button>
           <button type="button" class="mode-pill" id="btnModeChoice" data-mode="choice">👆 4択（スマホ向け）</button>
+        </div>
+        <div class="party-picker-box" aria-label="勇者パーティ編成">
+          <div class="party-picker-head">
+            <span class="party-picker-title">⚔️ パーティ編成（3人選択）</span>
+            <div class="party-picker-slots" id="partySlotTabs" role="tablist" aria-label="編成スロット">
+              <button type="button" class="slot-tab active" data-slot="0">①前衛: <strong id="slotName0">冒険者</strong></button>
+              <button type="button" class="slot-tab" data-slot="1">②中衛: <strong id="slotName1">魔導騎士</strong></button>
+              <button type="button" class="slot-tab" data-slot="2">③後衛: <strong id="slotName2">魔導士</strong></button>
+            </div>
+            <button type="button" class="party-rand-btn" id="btnRandomParty" title="ランダムに3人編成">🎲 おまかせ</button>
+          </div>
+          <div class="hero-roster-grid" id="heroRosterGrid" aria-label="勇者一覧"></div>
         </div>
         <div class="title-actions">
           <button type="button" class="ff-cmd-btn title-start-btn selected" id="btnStart">
@@ -181,20 +200,12 @@
           </div>
         </div>
 
-        <div class="ff-window status-win" aria-label="ステータス">
+        <div class="ff-window status-win" aria-label="パーティステータス">
           <div class="st-row st-name-row">
-            <span class="st-hero">HERO <small class="st-job" id="stJob">見習い剣士</small></span>
+            <span class="st-hero">PARTY <small class="st-job" id="stJob">見習い剣士</small></span>
             <span class="st-lv">LV <strong id="stLv">1</strong></span>
           </div>
-          <div class="st-hp-block">
-            <div class="st-hp-head">
-              <span class="st-label">HP</span>
-              <span class="st-hp-val"><strong id="stHp">100</strong> / <span id="stMaxHp">100</span></span>
-            </div>
-            <div class="hp-track">
-              <div class="hp-fill" id="hpFill" style="width:100%;"></div>
-            </div>
-          </div>
+          <div class="party-hp-list" id="partyHpList" aria-label="味方3人のHP"></div>
           <div class="st-exp-block">
             <div class="st-hp-head">
               <span class="st-label">EXP</span>
@@ -232,6 +243,16 @@
           <div class="res-stat-box"><span>RANK</span><strong id="resRank" class="rank-s">S</strong></div>
           <div class="res-stat-box"><span>SCORE</span><strong id="resScore">0</strong></div>
           <div class="res-stat-box"><span id="resThirdLabel">DEFEATED</span><strong id="resDefeated">10 / 10</strong></div>
+        </div>
+
+        <div class="res-unlock-banner hidden" id="resUnlockBanner" aria-live="polite"></div>
+
+        <div class="roadmap-box res-roadmap-box" id="resRoadmapBox" aria-label="クリア進捗ロードマップ">
+          <div class="roadmap-head">
+            <span class="roadmap-title">🗺️ 冒険ロードマップ</span>
+            <span class="roadmap-summary" id="resRoadmapSummary">0 / 4 CLEAR</span>
+          </div>
+          <div class="roadmap-track" id="resRoadmapTrack"></div>
         </div>
 
         <div class="res-review-head">BATTLE LOG（クリックで音声再生）</div>
