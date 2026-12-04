@@ -244,7 +244,7 @@
 
         /* ====== レベル別ポータルデザイン ====== */
         /* PCで確実に4列にするため repeat(4, 1fr) に変更 */
-        .level-portal-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2rem; margin-bottom: 4rem; padding: 0; }
+        .level-portal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-bottom: 4rem; padding: 0; }
         
         /* 4列に収まるよう内側の余白をコンパクトに調整 */
         .level-card { background: #fff; border-radius: 20px; padding: 2rem 1rem; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.02); transition: transform 0.3s ease, box-shadow 0.3s ease; display: flex; flex-direction: column; text-decoration: none; color: var(--text); }
@@ -290,6 +290,24 @@
         .card-travel ul li i { color: #e67e22; }
         .card-travel .btn-bottom { border: 2px solid #e67e22; color: #e67e22; background: transparent; }
         .card-travel:hover .btn-bottom { background: #e67e22; color: #fff; }
+
+        /* 🎮 Games */
+        .card-games .icon-wrap { background: #fdeef6; color: #e84393; }
+        .card-games .jlpt-badge { background: #fdeef6; color: #e84393; }
+        .card-games ul li i { color: #e84393; }
+        .card-games .btn-bottom { border: 2px solid #e84393; color: #e84393; background: transparent; }
+        .card-games:hover .btn-bottom { background: #e84393; color: #fff; }
+        .badge-interactive.badge-pink { background: linear-gradient(135deg, #fd79a8, #e84393); box-shadow: 0 4px 12px rgba(232, 67, 147, 0.35); }
+        .badge-interactive.badge-soon { background: #95a5a6; box-shadow: none; }
+        .lv-pill { display: inline-block; font-size: 0.7rem; font-weight: bold; color: #e84393; background: #fdeef6; border-radius: 50px; padding: 2px 10px; margin-bottom: 0.6rem; }
+        /* Coming soon: same card, softly greyed, not clickable */
+        .unified-card.is-coming-soon { padding-top: 2.3rem; border: 2px dashed #f3b6d3; background: #fffafc; cursor: default; }
+        .unified-card.is-coming-soon:hover { transform: none; }
+        .unified-card.is-coming-soon .badge-interactive { top: -11px; left: 50%; right: auto; transform: translateX(-50%); white-space: nowrap; z-index: 2; }
+        .unified-card.is-coming-soon .main-icon, .unified-card.is-coming-soon h3 { opacity: 0.75; }
+        .unified-card.is-coming-soon .btn-bottom { color: #95a5a6 !important; border: 1px dashed #bdc3c7 !important; background: transparent !important; }
+        .games-link { display: block; width: fit-content; margin: -1rem auto 0; font-size: 0.85rem; font-weight: bold; color: #e84393; text-decoration: none; padding: 6px 14px; border-radius: 50px; background: #fdeef6; }
+        .games-link:hover { background: #e84393; color: #fff; }
 
         /* ====== 素材（Material）カード関連 ====== */
         .unified-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-bottom: 2.5rem; }
@@ -685,6 +703,9 @@
         }
         body.dark-mode .unified-card.is-hero-pick { background: linear-gradient(180deg, #1e293b 0%, #2b2620 100%); border-color: #d97706; }
         body.dark-mode .unified-card.is-done { background: linear-gradient(180deg, #1e293b 0%, #172d24 100%); border-color: #16a34a; }
+        body.dark-mode .unified-card.is-coming-soon { background: #1e293b; border-color: #9d3b6c; }
+        body.dark-mode .lv-pill, body.dark-mode .games-link { background: rgba(232, 67, 147, 0.18); color: #f9a8d4; }
+        body.dark-mode .card-games .icon-wrap, body.dark-mode .card-games .jlpt-badge { background: rgba(232, 67, 147, 0.18); }
         body.dark-mode .tab-btn, body.dark-mode .goal-btn, body.dark-mode .starter-rec-card,
         body.dark-mode .guide-step-card, body.dark-mode .guide-faq-box, body.dark-mode .cal-legend,
         body.dark-mode .daily-opt, body.dark-mode .daily-bonus-btn, body.dark-mode .sub-cat-prog,
@@ -933,6 +954,7 @@
                     <li><a href="#section-intermediate"><span class="lv-dot" style="background:#3498db"></span><span class="lv-name">Intermediate</span><span class="lv-sub">N4→N2</span></a></li>
                     <li><a href="#section-advanced"><span class="lv-dot" style="background:#e74c3c"></span><span class="lv-name">Advanced</span><span class="lv-sub">N1+</span></a></li>
                     <li><a href="#section-travel"><span class="lv-dot" style="background:#e67e22"></span><span class="lv-name">Travel</span><span class="lv-sub">Trip Japan</span></a></li>
+                    <li><a href="#section-games"><span class="lv-dot" style="background:#e84393"></span><span class="lv-name">Games</span><span class="lv-sub">Story &amp; typing RPG</span></a></li>
                     <li><a href="#section-culture"><span class="lv-dot" style="background:#ff9f43"></span><span class="lv-name">Culture & Fun</span><span class="lv-sub">Audio, idioms, anime</span></a></li>
                 </ul>
             </li>
@@ -964,7 +986,7 @@
             <a class="hero-level-card" href="#section-intermediate"><span class="lv-dot" style="background:#3498db"></span><span class="hl-body"><strong>Intermediate</strong><small>JLPT N4→N2 · Grammar RPG, N3 / N2</small></span><i class="fa-solid fa-chevron-right hl-go" aria-hidden="true"></i></a>
             <a class="hero-level-card" href="#section-advanced"><span class="lv-dot" style="background:#e74c3c"></span><span class="hl-body"><strong>Advanced</strong><small>JLPT N1+ · Kanji challenge, Dojo</small></span><i class="fa-solid fa-chevron-right hl-go" aria-hidden="true"></i></a>
         </div>
-        <p class="hero-levels-more"><a href="#section-travel">Travel</a><span aria-hidden="true">·</span><a href="#section-culture">Culture &amp; Fun</a></p>
+        <p class="hero-levels-more"><a href="#section-travel">Travel</a><span aria-hidden="true">·</span><a href="#section-games">Games</a><span aria-hidden="true">·</span><a href="#section-culture">Culture &amp; Fun</a></p>
     </div>
     <div>
         <a href="advanced.html" class="hero-jp-link">🇯🇵 日本語中上級者の方はこちら（N3〜N1・全日本語版） →</a>
@@ -1221,6 +1243,7 @@
 
         <nav class="level-tabs" id="levelTabs" aria-label="Jump to a level">
             <a href="#section-travel" data-target="section-travel"><span class="lv-dot" style="background:#e67e22"></span>Travel</a>
+            <a href="#section-games" data-target="section-games"><span class="lv-dot" style="background:#e84393"></span>Games</a>
             <a href="#section-culture" data-target="section-culture"><span class="lv-dot" style="background:#ff9f43"></span>Culture & Fun</a>
             <a href="#section-beginner" data-target="section-beginner"><span class="lv-dot" style="background:#2ecc71"></span>Beginner</a>
             <a href="#section-intermediate" data-target="section-intermediate"><span class="lv-dot" style="background:#3498db"></span>Intermediate</a>
@@ -1312,6 +1335,20 @@
                 <div class="btn-bottom" style="font-size: 0.9rem; padding: 10px;">EXPLORE NOW</div>
             </a>
 
+            <!-- 🎮 Games -->
+            <a href="#section-games" class="level-card card-games">
+                <div class="icon-wrap"><i class="fa-solid fa-gamepad"></i></div>
+                <h3>Games</h3>
+                <span class="jlpt-badge">Play &amp; Learn</span>
+                <ul>
+                    <li><i class="fa-solid fa-khanda"></i> LEGEND OF 「N」 Typing RPG</li>
+                    <li><i class="fa-solid fa-heart"></i> Tokimeki Story (Coming Soon)</li>
+                    <li><i class="fa-solid fa-leaf"></i> Kyoto Days (Coming Soon)</li>
+                </ul>
+                <div class="portal-prog" data-portal-prog="games">0 / 1 Done</div>
+                <div class="btn-bottom" style="font-size: 0.9rem; padding: 10px;">PLAY NOW</div>
+            </a>
+
             <!-- ⭐️ Culture & Fun -->
             <a href="#section-culture" class="level-card card-culture">
                 <div class="icon-wrap"><i class="fa-solid fa-star"></i></div>
@@ -1375,6 +1412,7 @@
                 <div class="update-preview"></div>
             </summary>
             <ul class="update-list">
+                <li><span class="update-date">2026.DEC.04</span><span class="update-badge" style="color: #e84393; background: #fdeef6;">NEW GAMES</span><span class="update-text">New <a href="#section-games">🎮 Games</a> category! Type your way through <a href="games/legendofnihongo/">LEGEND OF 「N」</a> (Kana → Kanji Typing RPG). Tokimeki story games are coming soon!</span></li>
                 <li><span class="update-date">2026.NOV.29</span><span class="update-badge" style="color: #3730a3; background: #eef2ff;">N3–N1 日本語版</span><span class="update-text">All-Japanese <a href="advanced.html">中上級・日本語道場 (JLPT N3–N1)</a> hub with 17 curated materials &amp; 24 N3–N1/Keigo daily challenges is now open!</span></li>
                 <li><span class="update-date">2026.NOV.29</span><span class="update-badge" style="color: #6d28d9; background: #f3e8ff;">QUEST N3 &amp; N2</span><span class="update-text"><a href="grammar-quest-n3.html">OHAYO Grammar Quest N3</a> &amp; <a href="grammar-quest-n2.html">Quest N2</a> (90 New Patterns · 810 Native Audio · Shared RPG Hero) are now available!</span></li>
                 <li><span class="update-date">2026.NOV.26</span><span class="update-badge" style="color: #d35400; background: #fff5eb;">GRAMMAR RPG</span><span class="update-text"><a href="grammar-quest.html">OHAYO Grammar Quest</a> (45 N4→N3 Patterns · 5 Languages · 405 Native Audio · Live Lesson Mode) is now available!</span></li>
@@ -1428,6 +1466,44 @@
                     <p>25 Real Travel Situations<br>Audio Answers &amp; Best Score</p>
                     <div class="btn-bottom" style="color:#e74c3c; border:1px solid #e74c3c;">PLAY QUIZ</div>
                 </a>
+            </div>
+            <a href="#section-games" class="games-link">🎮 Play &amp; Learn with Games →</a>
+        </div>
+
+        <!-- ================= 🎮 GAMES ================= -->
+        <div id="section-games" class="level-section" data-section-key="games">
+            <h2 class="section-title" style="color:#e84393;"><i class="fa-solid fa-gamepad"></i> Games</h2>
+
+            <div class="sub-cat-row">
+                <h4 class="sub-category-title" style="border-color: #e84393;">Play &amp; Learn Japanese</h4>
+                <span class="sub-cat-meta"><span class="swipe-hint">Swipe →</span><span class="sub-cat-prog" data-group-prog="games-main">0 / 1</span></span>
+            </div>
+            <div class="unified-grid horizontal-scroll-mobile" data-group="games-main">
+                <a href="games/legendofnihongo/" class="unified-card is-hero-pick" data-mat="games/legendofnihongo/" data-title="LEGEND OF 「N」">
+                    <span class="badge-interactive badge-pink">NEW✨ Typing RPG</span>
+                    <button type="button" class="done-stamp" aria-label="Mark as done"><i class="fa-solid fa-check"></i><span></span></button>
+                    <i class="fa-solid fa-khanda main-icon" style="color:#e84393;"></i>
+                    <h3>LEGEND OF 「N」</h3>
+                    <span class="lv-pill">Kana → Kanji · Verbs</span>
+                    <p>Type Japanese to defeat monsters<br>6 Courses · 220 Questions · Boss Battles</p>
+                    <div class="btn-bottom" style="color:#e84393; border:1px solid #e84393;">PLAY NOW</div>
+                </a>
+                <div class="unified-card is-coming-soon" aria-disabled="true">
+                    <span class="badge-interactive badge-soon">Coming Soon</span>
+                    <i class="fa-solid fa-heart main-icon" style="color:#e84393;"></i>
+                    <h3>Tokimeki 7 Days</h3>
+                    <span class="lv-pill">A1 · Travel</span>
+                    <p>A voiced 7-day trip story<br>Clear real Can-do missions in Japanese</p>
+                    <div class="btn-bottom">COMING SOON</div>
+                </div>
+                <div class="unified-card is-coming-soon" aria-disabled="true">
+                    <span class="badge-interactive badge-soon">Coming Soon</span>
+                    <i class="fa-solid fa-leaf main-icon" style="color:#e84393;"></i>
+                    <h3>Tokimeki 2 – Kyoto Days</h3>
+                    <span class="lv-pill">A2–B1 · Homestay</span>
+                    <p>The story continues in Kyoto<br>Live with a host family</p>
+                    <div class="btn-bottom">COMING SOON</div>
+                </div>
             </div>
         </div>
 
