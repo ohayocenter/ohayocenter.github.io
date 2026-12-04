@@ -2559,7 +2559,7 @@
   // 8. INPUT HANDLING (Keyboard + Mouse + Touch)
   // =========================================================================
   const isPhone = () => window.matchMedia('(max-width: 600px)').matches;
-  typingInput.addEventListener('focus', () => { if (isPhone()) { document.body.classList.add('kb-open'); setTimeout(() => window.scrollTo(0, 0), 60); } });
+  typingInput.addEventListener('focus', () => { if (isPhone()) document.body.classList.add('kb-open'); setTimeout(() => window.scrollTo(0, 0), 60); });
   typingInput.addEventListener('blur', () => document.body.classList.remove('kb-open'));
 
   btnBgm.addEventListener('click', () => {

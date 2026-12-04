@@ -128,6 +128,21 @@ html, body {
 .hud-lang-btn { min-width: 0; }
 .top-hud .hud-title { display: none; } /* the big logo is on the title screen; keeps room for the site links */
 
+/* --- Laptop / desktop battle: everything on one screen --- */
+@media (min-width: 601px) {
+  .game-shell:has(#screenBattle.active) { height: 100vh; height: 100dvh; min-height: 0; padding-bottom: 8px; overflow-y: auto; }
+  #screenBattle.active { flex: 1 1 auto; min-height: 0; gap: 8px; }
+  #screenBattle .question-win, #screenBattle .tactical-bar, #screenBattle .feedback-win, #screenBattle .bottom-windows { flex: 0 0 auto; }
+  /* the battle picture takes whatever height is left (never below 150px) */
+  #screenBattle .battle-stage { flex: 1 1 0; min-height: 150px; max-height: 362px; }
+  #screenBattle #battleCanvas { width: 100%; height: 100%; object-fit: cover; object-position: center 72%; }
+  /* compact party window so the answer area stays short */
+  #screenBattle .status-win { gap: 5px; font-size: 0.84rem; }
+  #screenBattle .party-hp-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  #screenBattle .pm-row { padding: 3px 5px; }
+  #screenBattle .pm-atk { display: none; }
+}
+
 /* --- Authentic retro RPGBeveled Metallic Blue Window --- */
 .rpg-window {
   background:
