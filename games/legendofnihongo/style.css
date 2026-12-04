@@ -1990,3 +1990,60 @@ html, body {
   #screenBattle.long-choices .rpg-cmd-btn { min-height: 40px; padding: 6px 10px; font-size: 0.9rem; }
   #screenBattle.long-choices .battle-stage { min-height: 120px; }
 }
+
+/* --- Phones: bigger battle picture, folded party window --- */
+@media (max-width: 600px) {
+  /* the battle fills exactly one screen; the picture takes the height that is left */
+  .game-shell:has(#screenBattle.active) { height: 100vh; height: 100dvh; min-height: 0; overflow-y: auto; padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+  #screenBattle.active { flex: 1 1 auto; min-height: 0; }
+  #screenBattle .question-win, #screenBattle .cmd-win, #screenBattle .tactical-bar, #screenBattle .status-win { flex: 0 0 auto; }
+  /* the picture keeps its wide shape (no heroes cut off at the sides); it only shrinks on short screens */
+  #screenBattle .battle-stage { flex: 0 1 44vw; min-height: 104px; max-height: 44vw; }
+  /* height that is left goes to bigger, easier-to-tap answer buttons */
+  #screenBattle .cmd-win:has(#cmdGrid:not(.hidden)) { flex: 1 1 auto; max-height: 200px; display: flex; flex-direction: column; }
+  #screenBattle .cmd-win > #cmdGrid { flex: 1 1 auto; align-content: stretch; }
+  #screenBattle .cmd-win > #cmdGrid .rpg-cmd-btn { height: auto; }
+  #screenBattle .cmd-win > .typing-panel { flex: 0 0 auto; }
+  #screenBattle #battleCanvas { width: 100%; height: 100% !important; object-fit: cover; object-position: center 72%; }
+  /* keyboard open: a thin strip that still shows enemies and heroes */
+  .kb-open #screenBattle .battle-stage { flex: 0 0 auto; min-height: 0; }
+  .kb-open #screenBattle #battleCanvas { height: 72px !important; object-position: center 82%; }
+  .kb-open #screenBattle.long-q #battleCanvas, .kb-open #screenBattle.long-ans #battleCanvas { height: 62px !important; }
+
+  /* party window folded to one line of HP bars + score; tap to open the details */
+  .status-win { position: relative; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; padding: 5px 22px 5px 7px; }
+  .status-win::after { content: '▼'; position: absolute; right: 7px; top: 50%; transform: translateY(-50%); font-size: 0.6rem; color: #93c5fd; }
+  .status-win.st-open::after { content: '▲'; top: 10px; transform: none; }
+  .status-win:not(.st-open) .st-name-row, .status-win:not(.st-open) .st-exp-block, .status-win:not(.st-open) .st-summon-block { display: none; }
+  .status-win:not(.st-open) .party-hp-list { grid-column: 1; }
+  .status-win:not(.st-open) .st-score-row { grid-column: 2; grid-row: 1; flex-direction: column; align-items: flex-end; justify-content: center; gap: 0; line-height: 1.1; }
+  .status-win:not(.st-open) .st-score-row .st-label { font-size: 0.56rem; }
+  .status-win:not(.st-open) .st-score-row strong { font-size: 0.8rem; }
+  .status-win:not(.st-open) .pm-row { padding: 2px 4px; }
+  .status-win.st-open { grid-template-columns: 1fr 1fr; }
+  .status-win.st-open .party-hp-list, .status-win.st-open .st-score-row, .status-win.st-open .st-name-row { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  /* item buttons: 3 equal columns that never run past the screen edge */
+  .tactical-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tac-btn { min-width: 0; overflow: hidden; }
+  .status-win.st-open .st-label { font-size: 0.66rem; letter-spacing: 0; white-space: nowrap; }
+}
+@media (max-width: 360px) {
+  .tac-btn { font-size: 0.6rem; padding: 3px 2px !important; gap: 2px; }
+  .tac-cnt { min-width: 13px; height: 13px; font-size: 0.58rem; }
+}
+@media (max-width: 360px) {
+  .status-win:not(.st-open) .st-score-row { display: none; }
+  .status-win:not(.st-open) { grid-template-columns: 1fr; }
+}
+@media (max-width: 360px) {
+  .party-hp-list { min-width: 0; }
+  .pm-row { min-width: 0; overflow: hidden; }
+  .pm-head { font-size: 0.6rem; gap: 2px; }
+  .pm-hp-txt { font-size: 0.56rem; }
+}
+@media (max-width: 600px) and (max-height: 700px) {
+  .kb-open #screenBattle #battleCanvas { height: 58px !important; }
+  .kb-open #screenBattle.long-q #battleCanvas, .kb-open #screenBattle.long-ans #battleCanvas { height: 52px !important; }
+}
