@@ -1,6 +1,6 @@
 /* ==========================================================================
-   VERB FANTASY VI — 16-Bit SNES Side-View Command Battle Engine
-   Multi-Enemy Formations + No-Miss Esper Summon & Limit Break + Items + 16-bit BGM
+   LEGEND OF N — 16-Bit SNES Side-View Command Battle Engine
+   Multi-Enemy Formations + No-Miss Summon Summon & Limit Break + Items + 16-bit BGM
    ========================================================================== */
 
 (() => {
@@ -12,7 +12,7 @@
   const TIME_LIMIT_CHOICE = 12.0;
   const TIME_LIMIT_TYPING = 16.0;
 
-  // 5-Stage Fast-Paced FF6 Campaign (Normal x3 [1-shot] + Mid-Boss [2 hits] + Final Boss [3 hits] = ~8 Qs / 1.5-2 min!)
+  // 5-Stage Fast-Paced retro RPGCampaign (Normal x3 [1-shot] + Mid-Boss [2 hits] + Final Boss [3 hits] = ~8 Qs / 1.5-2 min!)
   const FORMATIONS = [
     {
       label: 'FIRE IMP & POISON SHROOM（炎の小悪魔と毒キノコ）',
@@ -41,6 +41,8 @@
     {
       label: 'MID-BOSS: CHIMERA & SEA SERPENT（合成魔獣キメラ＆海竜）',
       bossTitle: '合成魔獣キメラ ＆ 海竜サーペント',
+      omen: 'この先に、強大な気配が……。',
+      bossLine: 'キメラ「グルル……ここから先へは、通さぬ！」',
       bg: 'bgBoss', tint: 'rgba(88, 28, 135, 0.24)', isMidBoss: true, isBoss: false, oneShot: false, maxHp: 200,
       enemies: [
         { id: 'monSeaSerpent', name: '海竜サーペント', hp: 100, cx: 162, gy: 312, h: 224, yOff: -4 },
@@ -50,6 +52,8 @@
     {
       label: 'FINAL BOSS: FALLEN SERAPH & RED DRAGON（堕天使セラフ＆紅蓮竜）',
       bossTitle: '終焉の紅蓮竜 ＆ 堕天使セラフ',
+      omen: '大地が震えている……。最後の敵が、待っている。',
+      bossLine: '紅蓮竜「よくぞここまで来た、小さき勇者たちよ……。だが、旅はここで終わりだ！」',
       bg: 'bgBoss', tint: 'rgba(127, 29, 29, 0.24)', isMidBoss: false, isBoss: true, oneShot: false, maxHp: 300,
       enemies: [
         { id: 'dragon',          name: '終焉の紅蓮竜', hp: 200, cx: 164, gy: 322, h: 262, yOff: -12 },
@@ -67,11 +71,11 @@
   };
   const HERO_ROSTER = [
     { id: 'heroSword',       atkId: 'heroSwordAtk', name: '冒険者',       gender: 'm', src: 'assets/hero-sword.webp',         scale: 1.0,  baseHp: 100, baseAtk: 100, unlock: null },
-    { id: 'hero',            atkId: 'heroAtk',      name: '魔導騎士',     gender: 'f', src: 'assets/hero.webp',               scale: 1.0,  baseHp: 110, baseAtk: 105, unlock: null },
-    { id: 'heroMage',        atkId: 'heroMageAtk',  name: '魔導士',       gender: 'f', src: 'assets/hero-mage.webp',          scale: 0.96, baseHp: 85,  baseAtk: 120, unlock: null },
+    { id: 'hero',            atkId: 'heroAtk',      name: '魔法騎士',     gender: 'f', src: 'assets/hero.webp',               scale: 1.0,  baseHp: 110, baseAtk: 105, unlock: null },
+    { id: 'heroMage',        atkId: 'heroMageAtk',  name: '魔法使い',       gender: 'f', src: 'assets/hero-mage.webp',          scale: 0.96, baseHp: 85,  baseAtk: 120, unlock: null },
     { id: 'heroArcher',      atkId: null,           name: '弓使い',       gender: 'm', src: 'assets/hero-archer.webp',        scale: 1.04, baseHp: 90,  baseAtk: 115, unlock: null },
     { id: 'heroMonk',        atkId: null,           name: 'モンク',       gender: 'm', src: 'assets/hero-monk.webp',          scale: 0.98, baseHp: 125, baseAtk: 105, unlock: null },
-    { id: 'heroPriest',      atkId: null,           name: '白魔道士',     gender: 'm', src: 'assets/hero-priest.webp',        scale: 0.94, baseHp: 95,  baseAtk: 90,  unlock: null },
+    { id: 'heroPriest',      atkId: null,           name: '僧侶',     gender: 'm', src: 'assets/hero-priest.webp',        scale: 0.94, baseHp: 95,  baseAtk: 90,  unlock: null },
     { id: 'heroSamurai',     atkId: null,           name: '侍',           gender: 'f', src: 'assets/hero-samurai.webp?v=2',   scale: 0.95, baseHp: 90,  baseAtk: 135, unlock: 'hiragana' },
     { id: 'heroNinja',       atkId: null,           name: '忍者',         gender: 'm', src: 'assets/hero-ninja.webp',         scale: 0.92, baseHp: 85,  baseAtk: 130, unlock: 'hiragana' },
     { id: 'heroBard',        atkId: null,           name: '吟遊詩人',     gender: 'm', src: 'assets/hero-bard.webp',          scale: 1.0,  baseHp: 100, baseAtk: 105, unlock: 'hiragana' },
@@ -86,7 +90,7 @@
   const DEFAULT_PARTY = ['heroSword', 'hero', 'heroMage'];
 
   // =========================================================================
-  // 1. ASSET LOADER (16-bit WebP Backgrounds, Monsters, Heroes & Phoenix Esper)
+  // 1. ASSET LOADER (16-bit WebP Backgrounds, Monsters, Heroes & Firebird Summon)
   // =========================================================================
   const ASSETS = {};
   const ASSET_MANIFEST = {
@@ -115,7 +119,7 @@
     skeleton:           'assets/skeleton.webp',
     orc:                'assets/orc.webp',
     dragon:             'assets/dragon.webp',
-    monBehemoth:        'assets/mon-behemoth.webp',
+    monBeastKing:        'assets/mon-beast-king.webp',
     monChaosDemon:      'assets/mon-chaos-demon.webp',
     monChimera:         'assets/mon-chimera.webp',
     monClockworkSpider: 'assets/mon-clockwork-spider.webp',
@@ -133,7 +137,7 @@
     monVampireLord:     'assets/mon-vampire-lord.webp',
     monVoidEye:         'assets/mon-void-eye.webp',
     monWraith:          'assets/mon-wraith.webp',
-    esper:              'assets/esper.webp'
+    summon:              'assets/summon.webp'
   };
 
   function preloadAssets() {
@@ -145,7 +149,7 @@
   }
 
   // =========================================================================
-  // 2. RETRO 16-BIT AUDIO ENGINE (SFX + FF6-Style Driving Battle BGM Sequencer)
+  // 2. RETRO 16-BIT AUDIO ENGINE (SFX + retro RPG Driving Battle BGM Sequencer)
   // =========================================================================
   const RetroAudio = (() => {
     let ctx = null;
@@ -209,80 +213,6 @@
     }
 
     // --- Original 16-bit SNES JRPG Battle BGM (D-minor driving 152 BPM) ---
-    // Frequencies in Hz (0 = rest)
-    const NORMAL_BASS = [
-      146.83, 146.83, 220.00, 146.83, 174.61, 146.83, 196.00, 146.83,
-      116.54, 116.54, 174.61, 116.54, 130.81, 130.81, 196.00, 130.81,
-      146.83, 146.83, 220.00, 146.83, 174.61, 196.00, 220.00, 174.61,
-      130.81, 130.81, 196.00, 130.81, 110.00, 110.00, 130.81, 138.59
-    ];
-    const NORMAL_LEAD = [
-      587.33, 0, 659.25, 698.46, 880.00, 0, 783.99, 698.46,
-      659.25, 0, 587.33, 523.25, 587.33, 0, 0, 440.00,
-      587.33, 0, 698.46, 880.00, 1046.50, 0, 932.33, 880.00,
-      783.99, 0, 698.46, 659.25, 587.33, 0, 659.25, 0
-    ];
-
-    // --- Boss Battle BGM (E-minor intense 164 BPM) ---
-    const BOSS_BASS = [
-      164.81, 164.81, 196.00, 164.81, 174.61, 164.81, 196.00, 220.00,
-      164.81, 164.81, 246.94, 220.00, 196.00, 174.61, 164.81, 146.83,
-      130.81, 130.81, 164.81, 196.00, 146.83, 146.83, 174.61, 220.00,
-      155.56, 155.56, 196.00, 233.08, 246.94, 0, 246.94, 246.94
-    ];
-    const BOSS_LEAD = [
-      659.25, 698.46, 659.25, 0, 783.99, 0, 698.46, 659.25,
-      987.77, 0, 880.00, 783.99, 698.46, 659.25, 587.33, 0,
-      523.25, 0, 659.25, 783.99, 587.33, 0, 698.46, 880.00,
-      932.33, 0, 880.00, 783.99, 987.77, 0, 1318.51, 0
-    ];
-
-    // --- Title Crystal Prelude Arpeggio (C major shimmering harp) ---
-    const PRELUDE_NOTES = [
-      261.63, 293.66, 329.63, 392.00, 523.25, 587.33, 659.25, 783.99,
-      1046.50, 783.99, 659.25, 587.33, 523.25, 392.00, 329.63, 293.66,
-      220.00, 246.94, 261.63, 329.63, 440.00, 493.88, 523.25, 659.25,
-      880.00, 659.25, 523.25, 493.88, 440.00, 329.63, 261.63, 246.94
-    ];
-
-    function startSynthBgmLoop(mode) {
-      if (bgmTimer) return;
-      bgmStep = 0;
-      if (mode === 'title') {
-        bgmTimer = setInterval(() => {
-          if (bgmMuted) return;
-          const f = PRELUDE_NOTES[bgmStep % PRELUDE_NOTES.length];
-          playTone(f, 0.36, 'triangle', 0.065, 0, null, true);
-          playTone(f * 2, 0.18, 'sine', 0.022, 0.02, null, true);
-          bgmStep++;
-        }, 165);
-        return;
-      }
-      const isBossLike = mode === 'boss' || mode === 'midboss';
-      const stepMs = mode === 'boss' ? 168 : (mode === 'midboss' ? 182 : 196);
-      const bass = isBossLike ? BOSS_BASS : NORMAL_BASS;
-      const lead = isBossLike ? BOSS_LEAD : NORMAL_LEAD;
-
-      bgmTimer = setInterval(() => {
-        if (bgmMuted) return;
-        const i = bgmStep % bass.length;
-        const bFreq = bass[i];
-        const lFreq = lead[i];
-
-        if (bFreq > 0) {
-          playTone(bFreq, 0.14, 'triangle', 0.075, 0, null, true);
-          playTone(bFreq * 0.5, 0.12, 'sawtooth', 0.025, 0, null, true);
-        }
-        if (lFreq > 0) {
-          playTone(lFreq, 0.16, 'square', 0.042, 0, null, true);
-        }
-        if (i % 4 === 2) playNoise(0.055, 0.045, 0, true);
-        else if (i % 2 === 1) playNoise(0.022, 0.018, 0, true);
-
-        bgmStep++;
-      }, stepMs);
-    }
-
     function startBgm(mode = 'normal') {
       if (currentBgmMode === mode && (bgmTimer || bgmAudioEl)) return;
       stopBgm();
@@ -296,12 +226,12 @@
         tag.classList.toggle('boss', isBossLike);
         tag.textContent = mode === 'boss'
           ? '🔥 FINAL BOSS BGM'
-          : (mode === 'midboss' ? '⚔️ MID-BOSS BGM' : (mode === 'title' ? '💎 CRYSTAL BGM' : '♪ BATTLE BGM'));
+          : (mode === 'midboss' ? '⚔️ MID-BOSS BGM' : (mode === 'title' ? '🎵 TITLE BGM' : '♪ BATTLE BGM'));
       }
 
       const mp3Path = isBossLike
         ? 'audio/battle-boss.mp3'
-        : (mode === 'title' ? 'audio/title-prelude.mp3' : 'audio/battle-normal.mp3');
+        : (mode === 'title' ? 'audio/title-theme.mp3' : 'audio/battle-normal.mp3');
       const el = new Audio(mp3Path);
       el.loop = true;
       el.volume = mode === 'boss' ? 0.56 : (mode === 'midboss' ? 0.48 : (mode === 'title' ? 0.42 : 0.44));
@@ -310,18 +240,18 @@
       }
       bgmAudioEl = el;
 
-      let fellBack = false;
-      const fallbackToSynth = () => {
-        if (fellBack || currentBgmMode !== mode) return;
-        fellBack = true;
-        if (bgmAudioEl === el) bgmAudioEl = null;
-        startSynthBgmLoop(mode);
+      // If the browser blocks autoplay, wait for the first tap/key and try the same MP3 again.
+      const retryOnGesture = () => {
+        const go = () => {
+          document.removeEventListener('pointerdown', go); document.removeEventListener('keydown', go);
+          if (bgmAudioEl === el && !bgmMuted) el.play().catch(() => {});
+        };
+        document.addEventListener('pointerdown', go); document.addEventListener('keydown', go);
       };
-
-      el.onerror = fallbackToSynth;
+      el.onerror = () => { if (bgmAudioEl === el) bgmAudioEl = null; };
       if (!bgmMuted) {
         const p = el.play();
-        if (p && typeof p.catch === 'function') p.catch(fallbackToSynth);
+        if (p && typeof p.catch === 'function') p.catch(retryOnGesture);
       }
     }
 
@@ -382,7 +312,7 @@
         playTone(880, 0.14, 'sawtooth', 0.15, 0.14, 180);
         playTone(1318.5, 0.22, 'square', 0.13, 0.28);
       },
-      esperSummon() {
+      summonGuardian() {
         // Shimmering cosmic summon chord + fiery blast
         const arps = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
         arps.forEach((f, idx) => playTone(f, 0.22, 'triangle', 0.12, idx * 0.07));
@@ -477,13 +407,13 @@
     fhit2:     'audio/voice-f-hit2.mp3',
     fhit3:     'audio/voice-f-hit3.mp3',
     fheal:     'audio/voice-f-heal.mp3',
-    flibra:    'audio/voice-f-libra.mp3',
+    finsight:    'audio/voice-f-insight.mp3',
     fstop:     'audio/voice-f-stop.mp3',
     fperfect:  'audio/voice-f-perfect.mp3',
     start:     'audio/voice-start.mp3',
     perfect:   'audio/voice-perfect.mp3',
     limit:     'audio/voice-limit.mp3',
-    esper:     'audio/voice-esper.mp3',
+    summon:    'audio/voice-summon.mp3',
     hurt:      'audio/voice-hurt.mp3?v=3',
     fhurt:     'audio/voice-f-hurt.mp3?v=2',
     levelup:   'audio/voice-levelup.mp3'
@@ -543,7 +473,7 @@
   }
 
   // =========================================================================
-  // 4. PARTICLE, RAPID SLASH COMBO (FF6乱れ打ち風), MINI DAMAGE & ESPER FX
+  // 4. PARTICLE, RAPID SLASH COMBO (rapid combo), MINI DAMAGE & SUMMON FX
   // =========================================================================
   const particles = [];
   const quickSlashes = [];
@@ -703,7 +633,7 @@
     ctx.restore();
   }
 
-  function drawEsperSummonOverlay(ctx, W, H, prog, t) {
+  function drawGuardianOverlay(ctx, W, H, prog, t) {
     // prog: 0 -> 1 over ~1.55s
     const fade = prog < 0.15 ? prog / 0.15 : (prog > 0.82 ? (1 - prog) / 0.18 : 1);
     ctx.save();
@@ -711,7 +641,7 @@
     ctx.fillStyle = `rgba(12, 4, 24, ${0.68 * fade})`;
     ctx.fillRect(0, 0, W, H);
 
-    // Glowing rotating magic circle behind Esper
+    // Glowing rotating magic circle behind Summon
     const cx = W * 0.42;
     const cy = H * 0.46;
     const r = 95 + Math.sin(prog * Math.PI) * 55;
@@ -740,8 +670,8 @@
     }
     ctx.restore();
 
-    // Soaring 16-bit Phoenix Esper sweeping across the battlefield!
-    if (ASSETS.esper) {
+    // Soaring 16-bit Firebird Summon sweeping across the battlefield!
+    if (ASSETS.summon) {
       const ex = W * 0.72 - prog * (W * 0.56);
       const ey = H * 0.62 - Math.sin(prog * Math.PI) * 75;
       const eh = 245 + Math.sin(prog * Math.PI) * 35;
@@ -749,7 +679,7 @@
       ctx.globalAlpha = fade;
       ctx.shadowColor = '#fb923c';
       ctx.shadowBlur = 28;
-      drawFittedSprite(ctx, ASSETS.esper, ex, ey + eh * 0.45, eh);
+      drawFittedSprite(ctx, ASSETS.summon, ex, ey + eh * 0.45, eh);
       ctx.restore();
     }
     ctx.restore();
@@ -816,12 +746,12 @@
   const btnNextBattle  = $('btnNextBattle');
 
   const btnLimit       = $('btnLimit');
-  const btnEsper       = $('btnEsper');
+  const btnSummon       = $('btnSummon');
   const btnPotion      = $('btnPotion');
-  const btnLibra       = $('btnLibra');
+  const btnInsight       = $('btnInsight');
   const btnStop        = $('btnStop');
   const cntPotion      = $('cntPotion');
-  const cntLibra       = $('cntLibra');
+  const cntInsight       = $('cntInsight');
   const cntStop        = $('cntStop');
 
   const titleCanvas  = $('titleCanvas');
@@ -831,15 +761,15 @@
 
   const battleStage  = $('battleStage');
   const flashOverlay = $('flashOverlay');
-  const esperBanner  = $('esperBanner');
+  const summonBanner  = $('summonBanner');
   const damagePopup  = $('damagePopup');
   const enemyHpHud   = $('enemyHpHud');
   const enemyHpLabel = $('enemyHpLabel');
   const enemyHpVal   = $('enemyHpVal');
   const enemyHpFill  = $('enemyHpFill');
-  const atbLabel     = $('atbLabel');
-  const atbFill      = $('atbFill');
-  const atbSec       = $('atbSec');
+  const tgaugeLabel     = $('tgaugeLabel');
+  const tgaugeFill      = $('tgaugeFill');
+  const tgaugeSec       = $('tgaugeSec');
 
   const qStageBadge  = $('qStageBadge');
   const qEnemyName   = $('qEnemyName');
@@ -853,7 +783,7 @@
   const fbHeadline   = $('fbHeadline');
   const fbExample    = $('fbExample');
   const fbTip        = $('fbTip');
-  const cmdButtons   = Array.from(document.querySelectorAll('#cmdGrid .ff-cmd-btn'));
+  const cmdButtons   = Array.from(document.querySelectorAll('#cmdGrid .rpg-cmd-btn'));
 
   const titleSaveBadge = $('titleSaveBadge');
   const titleRoadmapTrack   = $('titleRoadmapTrack');
@@ -870,8 +800,8 @@
   const stExpTxt     = $('stExpTxt');
   const expFill      = $('expFill');
   const stScore      = $('stScore');
-  const stEsperTxt   = $('stEsperTxt');
-  const esperPips    = Array.from(document.querySelectorAll('#esperPips .pip'));
+  const stSummonTxt   = $('stSummonTxt');
+  const summonPips    = Array.from(document.querySelectorAll('#summonPips .pip'));
 
   const resEyebrow      = $('resEyebrow');
   const resTitle        = $('resTitle');
@@ -882,12 +812,13 @@
   const resUnlockBanner = $('resUnlockBanner');
   const resReviewList   = $('resReviewList');
 
-  const SAVE_KEY = 'ohayo_ff6_verb_save_v1';
+  const SAVE_KEY = 'ohayo_legend_n_save_v1';
+  const OLD_SAVE_KEY = 'ohayo_' + 'ff6' + '_verb_save_v1'; // earlier name, read once to keep progress
 
   const ROADMAP_COURSES = [
     { id: 'hiragana',   step: 'AREA 1', icon: '🌱', name: 'ひらがな',   area: 'はじまりの草原' },
     { id: 'katakana',   step: 'AREA 2', icon: '⚡', name: 'カタカナ',   area: '雷鳴の遺跡' },
-    { id: 'verb',       step: 'AREA 3', icon: '⚔️', name: '動詞活用',   area: '魔導帝国城' },
+    { id: 'verb',       step: 'AREA 3', icon: '⚔️', name: '動詞活用',   area: '黒鉄の帝国城' },
     { id: 'kanji_read', step: 'AREA 4', icon: '🈶', name: '漢字よみ',   area: '漢字の神殿' },
     { id: 'kanji_pick', step: 'AREA 5', icon: '✍️', name: '漢字えらび', area: '筆の回廊' },
     { id: 'ultra',      step: 'FINAL',  icon: '💀', name: '超上級',     area: '終焉の塔' }
@@ -907,7 +838,7 @@
 
   function getJobTitle(lv) {
     if (lv >= 11) return '伝説の勇者';
-    if (lv >= 8)  return '幻獣召喚士';
+    if (lv >= 8)  return '召喚士';
     if (lv >= 5)  return '活用マスター';
     if (lv >= 3)  return '動詞ナイト';
     return '見習い剣士';
@@ -923,7 +854,7 @@
 
   function loadProgress() {
     try {
-      const raw = localStorage.getItem(SAVE_KEY);
+      const raw = (localStorage.getItem(SAVE_KEY) || localStorage.getItem(OLD_SAVE_KEY));
       if (raw) {
         const d = JSON.parse(raw);
         if (typeof d.lv === 'number' && d.lv >= 1) state.lv = d.lv;
@@ -1195,11 +1126,11 @@
     timeLimit: TIME_LIMIT_TYPING,
     timeLeft: TIME_LIMIT_TYPING,
     paused: false,
-    atbFrozen: false,
+    tgaugeFrozen: false,
     introFreeze: 0,
     bossIntroTimer: null,
-    libraUsedThisTurn: false,
-    items: { potion: 2, libra: 2, stop: 1 },
+    insightUsedThisTurn: false,
+    items: { potion: 2, insight: 2, stop: 1 },
     currentChoices: [],
     // Typing state
     typedRomaji: '',
@@ -1221,7 +1152,7 @@
     autoNextTimer: null,
     slashProg: 0,
     slashUltimate: false,
-    esperProg: 0
+    summonProg: 0
   };
 
   function shuffle(arr) {
@@ -1234,6 +1165,7 @@
   }
 
   function switchScreen(name) {
+    try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
     state.screen = name;
     state.paused = false;
     screenTitle.classList.toggle('active', name === 'title');
@@ -1247,10 +1179,10 @@
   }
 
   function showBanner(text) {
-    esperBanner.className = 'esper-banner';
-    esperBanner.textContent = text;
-    void esperBanner.offsetWidth;
-    esperBanner.classList.add('show');
+    summonBanner.className = 'summon-banner';
+    summonBanner.textContent = text;
+    void summonBanner.offsetWidth;
+    summonBanner.classList.add('show');
   }
 
   function getAliveEnemies() {
@@ -1328,30 +1260,30 @@
     stScore.textContent = state.score;
 
     const pipsVal = Math.min(3, state.noMissStreak);
-    stEsperTxt.textContent = `${pipsVal} / 3`;
-    esperPips.forEach((p, i) => p.classList.toggle('on', i < pipsVal));
+    stSummonTxt.textContent = `${pipsVal} / 3`;
+    summonPips.forEach((p, i) => p.classList.toggle('on', i < pipsVal));
 
     const choosing = state.phase === 'choosing';
     const limitReady = choosing && state.noMissStreak >= 2;
-    const esperReady = choosing && state.noMissStreak >= 3;
+    const summonReady = choosing && state.noMissStreak >= 3;
 
     btnLimit.disabled = !limitReady;
     btnLimit.classList.toggle('ready', limitReady);
-    btnEsper.disabled = !esperReady;
-    btnEsper.classList.toggle('ready', esperReady);
+    btnSummon.disabled = !summonReady;
+    btnSummon.classList.toggle('ready', summonReady);
     const limitReqEl = document.getElementById('limitReq');
-    const esperReqEl = document.getElementById('esperReq');
+    const summonReqEl = document.getElementById('summonReq');
     if (limitReqEl) limitReqEl.textContent = limitReady ? 'OK!' : '(2連)';
-    if (esperReqEl) esperReqEl.textContent = esperReady ? 'OK!' : '(3連)';
+    if (summonReqEl) summonReqEl.textContent = summonReady ? 'OK!' : '(3連)';
 
     cntPotion.textContent = state.items.potion;
-    cntLibra.textContent = state.items.libra;
+    cntInsight.textContent = state.items.insight;
     cntStop.textContent = state.items.stop;
 
     const anyNeedsHeal = state.partyMembers.some(m => m.dead || m.hp < m.maxHp);
     btnPotion.disabled = !choosing || state.items.potion <= 0 || !anyNeedsHeal;
-    btnLibra.disabled = !choosing || state.items.libra <= 0 || state.libraUsedThisTurn;
-    btnStop.disabled = !choosing || state.items.stop <= 0 || state.atbFrozen;
+    btnInsight.disabled = !choosing || state.items.insight <= 0 || state.insightUsedThisTurn;
+    btnStop.disabled = !choosing || state.items.stop <= 0 || state.tgaugeFrozen;
   }
 
   function setCursor(idx, playSfx = false) {
@@ -1454,7 +1386,7 @@
     if (!q) return;
     const target = state.activeTargetRomaji || q.romaji;
     const typed = state.typedRomaji;
-    const hintCount = state.libraUsedThisTurn ? Math.ceil(target.length * 0.55) : 0;
+    const hintCount = state.insightUsedThisTurn ? Math.ceil(target.length * 0.55) : 0;
 
     // Find word-break positions from spaced display answer (visual gaps only; no spacebar needed!)
     const spaceAfterIdx = new Set();
@@ -1520,7 +1452,7 @@
       const isFever = state.keyCombo >= 15;
       RetroAudio.keyHit(state.keyCombo);
 
-      // Direct FF6 rapid sword-slash combo focused on the current single target!
+      // Direct retro RPGrapid sword-slash combo focused on the current single target!
       const targetEnemy = getTargetEnemy() || form.enemies[form.enemies.length - 1];
       const aliveParty = getAliveParty();
       const attackerMember = aliveParty.length ? aliveParty[(state.keyCombo - 1) % aliveParty.length] : state.partyMembers[0];
@@ -1559,13 +1491,13 @@
         completeTypingVictory();
       }
     } else {
-      // Typo! Buzz + red shake + shave 0.8s off ATB (no backspace needed!)
+      // Typo! Buzz + red shake + shave 0.8s off Time gauge (no backspace needed!)
       state.typosThisWord += 1;
       state.totalKeysMiss += 1;
       state.keyCombo = 0;
-      if (!state.atbFrozen) {
+      if (!state.tgaugeFrozen) {
         state.timeLeft = Math.max(0.2, state.timeLeft - 0.8);
-        updateAtbUI();
+        updateTgaugeUI();
       }
       RetroAudio.typo();
       typingSlots.classList.remove('typo-shake');
@@ -1647,7 +1579,7 @@
 
     let streakNote = '';
     if (isPerfect && state.noMissStreak === 2) streakNote = '（⚡全体必殺技が解放！）';
-    else if (isPerfect && state.noMissStreak >= 3) streakNote = '（🔥全体幻獣召喚が解放！）';
+    else if (isPerfect && state.noMissStreak >= 3) streakNote = '（🔥全体守護獣召喚が解放！）';
 
     const dispWord = q.course === 'verb' ? q.answer : q.dict;
     const remCount = getAliveEnemies().length;
@@ -1760,7 +1692,7 @@
     state.keyCombo = 0;
     state.totalKeysHit = 0;
     state.totalKeysMiss = 0;
-    state.items = { potion: 2, libra: 2, stop: 1 };
+    state.items = { potion: 2, insight: 2, stop: 1 };
     state.logs = [];
     switchScreen('battle');
     setPlayMode(state.playMode);
@@ -1795,13 +1727,13 @@
     const q = state.currentQ;
     state.battleIdx = idx;
     state.phase = 'choosing';
-    // Scale ATB generously for long Tier 3 & Ultra typing phrases (14s..38s)
+    // Scale Time gauge generously for long Tier 3 & Ultra typing phrases (14s..38s)
     state.timeLimit = state.playMode === 'typing'
       ? Math.min(38.0, Math.max(14.0, 9.5 + q.romaji.length * 0.78))
       : TIME_LIMIT_CHOICE;
     state.timeLeft = state.timeLimit;
-    state.atbFrozen = false;
-    state.libraUsedThisTurn = false;
+    state.tgaugeFrozen = false;
+    state.insightUsedThisTurn = false;
     state.enemyDying = false;
     state.enemyFade = 1;
     state.enemyBlink = 0;
@@ -1811,7 +1743,7 @@
     state.slashProg = 0;
     state.slashUltimate = false;
     state.slashTargets = [];
-    state.esperProg = 0;
+    state.summonProg = 0;
 
     state.typedRomaji = '';
     state.activeTargetRomaji = q.romaji;
@@ -1835,26 +1767,35 @@
       const bgmMode = form.isBoss ? 'boss' : (form.isMidBoss ? 'midboss' : 'normal');
       RetroAudio.startBgm(bgmMode);
       if (form.isBoss || form.isMidBoss) {
-        state.introFreeze = 1.4;
-        RetroAudio.bossWarning(!!form.isBoss);
-        triggerFlash(form.isBoss ? 'red-flash' : 'white-flash');
-        triggerShake();
+        // 1) a dark "omen" line, 2) the WARNING banner, 3) the boss speaks — the timer waits for all of it
+        const OMEN_MS = 1500, WARN_MS = 1450;
+        state.introFreeze = (OMEN_MS + WARN_MS) / 1000 + 1.0;
+        typingInput.value = '';
         if (bossIntroEl) {
           const kicker = document.getElementById('bossIntroKicker');
           const nameEl = document.getElementById('bossIntroName');
           const subEl = document.getElementById('bossIntroSub');
-          bossIntroEl.className = 'boss-intro-overlay' + (form.isMidBoss ? ' midboss' : '');
-          if (kicker) kicker.textContent = form.isBoss ? '🔥 WARNING!! FINAL BOSS' : '⚠️ WARNING!! MID-BOSS';
-          if (nameEl) nameEl.textContent = form.bossTitle || form.label;
-          if (subEl) subEl.textContent = form.isBoss ? '♪ FINAL BOSS BGM — 3撃で撃破せよ！' : '♪ BOSS BGM START — 強敵出現！';
+          bossIntroEl.className = 'boss-intro-overlay omen';
+          if (kicker) kicker.textContent = '';
+          if (nameEl) nameEl.textContent = form.omen || '……';
+          if (subEl) subEl.textContent = '';
           void bossIntroEl.offsetWidth;
           state.bossIntroTimer = setTimeout(() => {
-            bossIntroEl.classList.add('hidden');
-          }, 1450);
+            RetroAudio.bossWarning(!!form.isBoss);
+            triggerFlash(form.isBoss ? 'red-flash' : 'white-flash');
+            triggerShake();
+            bossIntroEl.className = 'boss-intro-overlay' + (form.isMidBoss ? ' midboss' : '');
+            if (kicker) kicker.textContent = form.isBoss ? '🔥 WARNING!! FINAL BOSS' : '⚠️ WARNING!! MID-BOSS';
+            if (nameEl) nameEl.textContent = form.bossTitle || form.label;
+            if (subEl) subEl.textContent = form.isBoss ? '♪ FINAL BOSS BGM — 3撃で撃破せよ！' : '♪ BOSS BGM START — 強敵出現！';
+            void bossIntroEl.offsetWidth;
+            state.bossIntroTimer = setTimeout(() => {
+              bossIntroEl.classList.add('hidden');
+              if (form.bossLine) showBanner(form.bossLine);
+              state.bossIntroTimer = null;
+            }, WARN_MS);
+          }, OMEN_MS);
         }
-        showBanner(form.isBoss
-          ? '🔥 FINAL BOSS 降臨!! ♪ 決戦BGM START!!'
-          : '⚠️ MID-BOSS 出現!! ♪ ボスBGM START!!');
       }
     }
 
@@ -1884,8 +1825,8 @@
       qTarget.textContent = `【${VERB_FORM_LABELS[q.targetForm] || q.targetForm}】`;
     }
 
-    atbLabel.textContent = 'ATB';
-    esperBanner.className = 'esper-banner';
+    tgaugeLabel.textContent = 'TIME';
+    summonBanner.className = 'summon-banner';
     damagePopup.className = 'damage-popup';
     feedbackWin.classList.add('hidden');
     state.currentChoices = shuffle(q.choices);
@@ -1895,15 +1836,20 @@
     cmdButtons.forEach((btn, i) => {
       if (i < numChoices) {
         btn.disabled = false;
-        btn.className = 'ff-cmd-btn';
+        btn.className = 'rpg-cmd-btn';
         btn.querySelector('.cmd-text').textContent = state.currentChoices[i];
       } else {
         btn.disabled = true;
-        btn.className = 'ff-cmd-btn hidden';
+        btn.className = 'rpg-cmd-btn hidden';
         btn.querySelector('.cmd-text').textContent = '';
       }
     });
-    setCursor(-1, false);
+    setCursor(-1, false); // nothing selected until the player chooses
+    // long questions / long answers get a more compact layout on small screens
+    const longest = Math.max(...state.currentChoices.map(c => String(c).length));
+    screenBattle.classList.toggle('long-choices', longest >= 14);
+    screenBattle.classList.toggle('long-ans', (q.romaji || '').length >= 14);
+    screenBattle.classList.toggle('long-q', (q.dict + q.meaning).length >= 26);
 
     // Reset Typing Panel (always clear lingering typo-shake error border!)
     typingSlots.classList.remove('typo-shake');
@@ -1918,16 +1864,16 @@
       setTimeout(() => typingInput.focus(), 40);
     }
 
-    updateAtbUI();
+    updateTgaugeUI();
     updateStatusAndTacticalUI();
   }
 
-  function updateAtbUI() {
+  function updateTgaugeUI() {
     const pct = Math.max(0, (state.timeLeft / state.timeLimit) * 100);
-    atbFill.style.width = `${pct}%`;
-    atbFill.classList.toggle('warn', !state.atbFrozen && pct <= 45 && pct > 22);
-    atbFill.classList.toggle('danger', !state.atbFrozen && pct <= 22);
-    atbSec.textContent = state.atbFrozen ? 'STOP' : Math.max(0, state.timeLeft).toFixed(1);
+    tgaugeFill.style.width = `${pct}%`;
+    tgaugeFill.classList.toggle('warn', !state.tgaugeFrozen && pct <= 45 && pct > 22);
+    tgaugeFill.classList.toggle('danger', !state.tgaugeFrozen && pct <= 22);
+    tgaugeSec.textContent = state.tgaugeFrozen ? 'STOP' : Math.max(0, state.timeLeft).toFixed(1);
   }
 
   // --- Item Handlers ---
@@ -1965,19 +1911,19 @@
     updateStatusAndTacticalUI();
   }
 
-  function useLibra() {
-    if (state.phase !== 'choosing' || state.items.libra <= 0 || state.libraUsedThisTurn) return;
+  function useInsight() {
+    if (state.phase !== 'choosing' || state.items.insight <= 0 || state.insightUsedThisTurn) return;
     const q = getActiveQ();
-    state.items.libra -= 1;
-    state.libraUsedThisTurn = true;
+    state.items.insight -= 1;
+    state.insightUsedThisTurn = true;
     state.mageCast = 1.0;
     RetroAudio.itemUse();
-    playHeroVoice('flibra', 0);
+    playHeroVoice('finsight', 0);
     spawnParticles(710, 290, ['#38bdf8', '#fde047', '#ffffff'], 20, -140);
 
     if (state.playMode === 'typing') {
       renderTypingSlots();
-      showBanner('🔮 黒魔道士のライブラ！ ローマ字のヒントが出現！');
+      showBanner('🔮 魔法使いのひらめき！ ローマ字のヒントが出現！');
       typingInput.focus();
     } else {
       const wrongIndices = [];
@@ -1988,23 +1934,23 @@
         cmdButtons[i].classList.add('eliminated');
         cmdButtons[i].disabled = true;
       });
-      showBanner(`🔮 黒魔道士のライブラ！ 誤答を${elimCount}つ見抜いた！`);
+      showBanner(`🔮 魔法使いのひらめき！ 誤答を${elimCount}つ見抜いた！`);
       setCursor(-1, false);
     }
     updateStatusAndTacticalUI();
   }
 
   function useStopClock() {
-    if (state.phase !== 'choosing' || state.items.stop <= 0 || state.atbFrozen) return;
+    if (state.phase !== 'choosing' || state.items.stop <= 0 || state.tgaugeFrozen) return;
     state.items.stop -= 1;
-    state.atbFrozen = true;
+    state.tgaugeFrozen = true;
     state.mageCast = 1.0;
-    atbLabel.textContent = 'STOP ❄';
+    tgaugeLabel.textContent = 'STOP ❄';
     RetroAudio.itemUse();
     playHeroVoice('fstop', 0);
     spawnParticles(710, 290, ['#7dd3fc', '#e0f2fe', '#ffffff'], 20, -120);
-    showBanner('⏱️ 黒魔道士のストップ！ 時間の流れが止まった！');
-    updateAtbUI();
+    showBanner('⏱️ 魔法使いのストップ！ 時間の流れが止まった！');
+    updateTgaugeUI();
     updateStatusAndTacticalUI();
   }
 
@@ -2012,7 +1958,7 @@
   function unleashSpecial(kind) {
     if (state.phase !== 'choosing') return;
     if (kind === 'limit' && state.noMissStreak < 2) return;
-    if (kind === 'esper' && state.noMissStreak < 3) return;
+    if (kind === 'summon' && state.noMissStreak < 3) return;
 
     state.phase = 'feedback';
     typingInput.disabled = true;
@@ -2024,13 +1970,13 @@
       if (state.currentChoices[i] === q.answer) btn.classList.add('correct');
     });
 
-    const hpDmg = kind === 'esper' ? 999 : 200;
+    const hpDmg = kind === 'summon' ? 999 : 200;
     // AoE ALL-ENEMY SPECIAL ATTACK! Hits every alive enemy at once!
     const aliveBefore = getAliveEnemies();
     const killedThisHit = [];
     aliveBefore.forEach(e => {
       e.hp = Math.max(0, e.hp - hpDmg);
-      e.blink = kind === 'esper' ? 1.4 : 1.1;
+      e.blink = kind === 'summon' ? 1.4 : 1.1;
       if (e.hp <= 0) killedThisHit.push(e);
     });
     const formationCleared = getAliveEnemies().length === 0;
@@ -2042,16 +1988,16 @@
       gainExp(form.isBoss ? 120 : 70);
     }
 
-    if (kind === 'esper') {
-      state.noMissStreak = 0; // Consumes full 3-streak Esper gauge
+    if (kind === 'summon') {
+      state.noMissStreak = 0; // Consumes full 3-streak Summon gauge
       state.score += 1200;
       state.mageCast = 1.4;
-      state.esperProg = 0.01;
-      RetroAudio.esperSummon();
-      playHeroVoice('esper', 0);
+      state.summonProg = 0.01;
+      RetroAudio.summonGuardian();
+      playHeroVoice('summon', 0);
       triggerFlash('white-flash');
       triggerShake();
-      showBanner('🔥 幻獣召喚：フェニックス — 転生の炎（全体攻撃）!!');
+      showBanner('🔥 守護獣召喚：不死鳥 — 転生の炎（全体攻撃）!!');
       setTimeout(() => {
         triggerDamagePopup('9999 ALL!', 'crit');
         aliveBefore.forEach(e => {
@@ -2060,7 +2006,7 @@
       }, 480);
 
       fbHeadline.className = 'fb-headline';
-      fbHeadline.textContent = `🔥 幻獣フェニックス発動！ 正解「${q.answer}」— 敵全体9999ダメージで殲滅！`;
+      fbHeadline.textContent = `🔥 守護獣「不死鳥」発動！ 正解「${q.answer}」— 敵全体9999ダメージで殲滅！`;
     } else {
       state.noMissStreak -= 2; // Consumes 2-streak Limit gauge
       state.score += 750;
@@ -2072,7 +2018,7 @@
       playHeroVoice('limit', 0);
       triggerFlash('white-flash');
       triggerShake();
-      showBanner('⚡ 必殺技：アルテマ斬り（全体攻撃）!!');
+      showBanner('⚡ 必殺技：天穿斬り（全体攻撃）!!');
       triggerDamagePopup('3999 ALL!', 'crit');
       aliveBefore.forEach(e => {
         spawnParticles(e.cx, e.gy - e.h * 0.45, ['#7dd3fc', '#fde047', '#ffffff'], 22);
@@ -2080,8 +2026,8 @@
 
       fbHeadline.className = 'fb-headline';
       fbHeadline.textContent = formationCleared
-        ? `⚡ アルテマ斬り炸裂！ 正解「${q.answer}」— 敵全体をまとめて一掃！`
-        : `⚡ アルテマ斬り炸裂！ 正解「${q.answer}」— 敵全体に200ダメージ！`;
+        ? `⚡ 天穿斬り炸裂！ 正解「${q.answer}」— 敵全体をまとめて一掃！`
+        : `⚡ 天穿斬り炸裂！ 正解「${q.answer}」— 敵全体に200ダメージ！`;
     }
 
     if (killedThisHit.length > 0) {
@@ -2090,7 +2036,7 @@
         if (state.battleIdx === battleIdAtHit && state.phase === 'feedback') {
           killedThisHit.forEach(e => { if (e.hp <= 0) e.dying = true; });
         }
-      }, kind === 'esper' ? 780 : 420);
+      }, kind === 'summon' ? 780 : 420);
     }
 
     fbExample.textContent = `例文：${q.example}（${q.exampleEn}）`;
@@ -2118,6 +2064,7 @@
   // --- Standard Verb Command Attack ---
   function submitChoice(choiceIdx) {
     if (state.phase !== 'choosing') return;
+    if (state.introFreeze > 0 && choiceIdx >= 0) return;
     if (choiceIdx >= 0 && cmdButtons[choiceIdx].disabled) return;
     state.phase = 'feedback';
     typingInput.disabled = true;
@@ -2190,7 +2137,7 @@
 
       let streakNote = '';
       if (state.noMissStreak === 2) streakNote = '（⚡全体必殺技が解放！）';
-      else if (state.noMissStreak >= 3) streakNote = '（🔥全体幻獣召喚が解放！）';
+      else if (state.noMissStreak >= 3) streakNote = '（🔥全体守護獣召喚が解放！）';
 
       const remCount = getAliveEnemies().length;
       fbHeadline.className = 'fb-headline';
@@ -2228,7 +2175,7 @@
       }
       syncPartyHpSummary();
 
-      state.noMissStreak = 0; // Miss resets no-miss Esper gauge!
+      state.noMissStreak = 0; // Miss resets no-miss Summon gauge!
       state.heroHurt = 1.0;
       RetroAudio.heroHurt();
       playHeroVoice(victim && victim.hero.gender === 'f' ? 'fhurt' : 'hurt', 0);
@@ -2279,10 +2226,30 @@
       // Mid-Boss / Final Boss still standing! Launch follow-up question!
       loadBattle(state.battleIdx, true);
     } else if (state.battleIdx >= TOTAL_BATTLES - 1) {
-      showResult();
+      showFinale();
     } else {
       loadBattle(state.battleIdx + 1, false);
     }
+  }
+
+  function showFinale() {
+    state.phase = 'finale';
+    const el = document.getElementById('bossIntroOverlay');
+    if (state.bossIntroTimer) { clearTimeout(state.bossIntroTimer); state.bossIntroTimer = null; }
+    triggerFlash('white-flash');
+    triggerShake();
+    try { RetroAudio.levelUp(); } catch (e) { /* ignore */ }
+    if (el) {
+      el.className = 'boss-intro-overlay finale';
+      document.getElementById('bossIntroKicker').textContent = 'LEGEND OF 「N」';
+      document.getElementById('bossIntroName').textContent = 'CLEAR!!';
+      document.getElementById('bossIntroSub').textContent = '終焉の紅蓮竜を倒した！ 世界に光がもどった。';
+      void el.offsetWidth;
+    }
+    setTimeout(() => {
+      if (el) el.classList.add('hidden');
+      if (state.screen === 'battle') showResult();
+    }, 3200);
   }
 
   function showResult() {
@@ -2352,7 +2319,7 @@
           <span>(${q.targetForm}) →</span>
           <strong style="color:#fde047;">${q.answer}</strong>
         </div>
-        <button type="button" class="ff-mini-btn" aria-label="再生">🔊</button>
+        <button type="button" class="rpg-mini-btn" aria-label="再生">🔊</button>
       `;
       row.querySelector('button').onclick = () => playPhraseAudio(q.audio, getSpeakText(q));
       resReviewList.appendChild(row);
@@ -2447,9 +2414,9 @@
       state.slashProg += dt * 3.2;
       if (state.slashProg > 1) state.slashProg = 0;
     }
-    if (state.esperProg > 0) {
-      state.esperProg += dt * 0.65;
-      if (state.esperProg > 1) state.esperProg = 0;
+    if (state.summonProg > 0) {
+      state.summonProg += dt * 0.65;
+      if (state.summonProg > 1) state.summonProg = 0;
     }
 
     // Draw ALL Enemies Individually (each with its own HP, blink, fade & target arrow!)
@@ -2542,7 +2509,7 @@
       });
     }
 
-    // Classic FF6 3-Hero Staggered Party Formation (Right Side — individual HP/KO fade!)
+    // Classic retro RPG3-Hero Staggered Party Formation (Right Side — individual HP/KO fade!)
     const dashOffset = Math.sin(state.heroDash * Math.PI) * 160;
     const mageStep = Math.sin(Math.min(1, state.mageCast) * Math.PI) * 75;
 
@@ -2611,9 +2578,9 @@
       });
     }
 
-    // Esper Summon Cinematic Overlay!
-    if (state.esperProg > 0) {
-      drawEsperSummonOverlay(battleCtx, W, H, state.esperProg, t);
+    // Summon Summon Cinematic Overlay!
+    if (state.summonProg > 0) {
+      drawGuardianOverlay(battleCtx, W, H, state.summonProg, t);
     }
 
     updateAndDrawQuickSlashes(battleCtx, dt);
@@ -2631,12 +2598,12 @@
     } else if (state.screen === 'battle') {
       if (state.introFreeze > 0) {
         state.introFreeze = Math.max(0, state.introFreeze - dt);
-      } else if (state.phase === 'choosing' && !state.atbFrozen && !state.paused) {
+      } else if (state.phase === 'choosing' && !state.tgaugeFrozen && !state.paused) {
         state.timeLeft -= dt;
-        updateAtbUI();
+        updateTgaugeUI();
         if (state.timeLeft <= 0) {
           state.timeLeft = 0;
-          updateAtbUI();
+          updateTgaugeUI();
           submitChoice(-1);
         }
       }
@@ -2648,6 +2615,10 @@
   // =========================================================================
   // 8. INPUT HANDLING (Keyboard + Mouse + Touch)
   // =========================================================================
+  const isPhone = () => window.matchMedia('(max-width: 600px)').matches;
+  typingInput.addEventListener('focus', () => { if (isPhone()) document.body.classList.add('kb-open'); setTimeout(() => window.scrollTo(0, 0), 60); });
+  typingInput.addEventListener('blur', () => document.body.classList.remove('kb-open'));
+
   btnBgm.addEventListener('click', () => {
     const next = !RetroAudio.isBgmMuted();
     RetroAudio.setBgmMuted(next);
@@ -2697,6 +2668,7 @@
   // Real-time typing input (supports both direct Romaji with/without spaces & Japanese IME Kana!)
   typingInput.addEventListener('input', (e) => {
     if (state.phase !== 'choosing' || state.playMode !== 'typing') return;
+    if (state.introFreeze > 0) { typingInput.value = ''; return; }
     if (e.isComposing) return;
     const rawVal = typingInput.value;
     const q = getActiveQ();
@@ -2738,6 +2710,7 @@
 
   typingInput.addEventListener('keydown', (e) => {
     if (state.phase !== 'choosing' || state.playMode !== 'typing') return;
+    if (state.introFreeze > 0) { e.preventDefault(); return; }
     // Ignore Spacebar gracefully in Romaji typing mode (word gaps are visual)
     if (e.key === ' ' && !e.isComposing) {
       e.preventDefault();
@@ -2790,7 +2763,7 @@
       if (state.screen !== 'battle') return;
       state.paused = !state.paused;
       btnHudPause.textContent = state.paused ? '▶️ 再開' : '⏸️ 停止';
-      atbLabel.textContent = state.paused ? 'PAUSE' : (state.atbFrozen ? 'STOP ❄' : 'ATB');
+      tgaugeLabel.textContent = state.paused ? 'PAUSE' : (state.tgaugeFrozen ? 'STOP ❄' : 'TIME');
       RetroAudio.cursor();
       if (!state.paused && state.playMode === 'typing' && state.phase === 'choosing') {
         typingInput.focus();
@@ -2798,7 +2771,28 @@
     });
   }
 
-  // Start Title Crystal Prelude on first user click on the Title Screen (browser autoplay-safe)
+  // PRESS START: the first tap unlocks sound in the browser, so the title theme starts right away
+  const pressStart = document.getElementById('pressStart');
+  function closePressStart(withSound) {
+    if (!pressStart || pressStart.classList.contains('hidden')) return;
+    pressStart.classList.add('hidden');
+    if (!withSound) {
+      if (!RetroAudio.isBgmMuted()) btnBgm.click();
+      if (!RetroAudio.isSfxMuted()) btnMute.click();
+    } else {
+      RetroAudio.startBgm('title');
+      RetroAudio.confirm();
+    }
+  }
+  if (pressStart) {
+    document.getElementById('btnPressStart').addEventListener('click', () => closePressStart(true));
+    document.getElementById('btnPressSilent').addEventListener('click', () => closePressStart(false));
+    document.addEventListener('keydown', (e) => {
+      if (!pressStart.classList.contains('hidden') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); closePressStart(true); }
+    }, true);
+  }
+
+  // Start Title theme on first user click on the Title Screen (browser autoplay-safe)
   screenTitle.addEventListener('pointerdown', () => {
     if (state.screen === 'title') {
       RetroAudio.startBgm('title');
@@ -2814,9 +2808,9 @@
   });
 
   btnLimit.addEventListener('click', () => unleashSpecial('limit'));
-  btnEsper.addEventListener('click', () => unleashSpecial('esper'));
+  btnSummon.addEventListener('click', () => unleashSpecial('summon'));
   btnPotion.addEventListener('click', usePotion);
-  btnLibra.addEventListener('click', useLibra);
+  btnInsight.addEventListener('click', useInsight);
   btnStop.addEventListener('click', useStopClock);
 
   cmdButtons.forEach((btn, idx) => {
