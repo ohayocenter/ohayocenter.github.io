@@ -96,6 +96,29 @@ html, body {
   color: #cbd5e1;
 }
 
+/* --- OHAYO CENTER links, drawn in the game's own style --- */
+.top-hud { min-height: 70px; position: sticky; top: 0; z-index: 50; }
+.hud-home { display: inline-flex; align-items: center; gap: 6px; }
+.hud-logo { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fde68a; object-fit: cover; }
+.site-links { display: flex; gap: 12px; margin-right: auto; margin-left: 10px; }
+.site-links a {
+  color: #bae6fd; text-decoration: none; font-size: 0.74rem; letter-spacing: 1px; white-space: nowrap;
+  text-shadow: 1px 1px 0 #000; padding: 2px 0; border-bottom: 2px solid transparent;
+}
+.site-links a:hover, .site-links a.on { color: #fde68a; border-bottom-color: #fde68a; }
+.title-support { margin: 8px 0 0; font-size: 0.74rem; display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.title-support a { color: #fde68a; text-decoration: none; }
+.title-support a:hover { color: #fff; text-decoration: underline; }
+.title-support span { color: rgba(186, 230, 253, 0.5); }
+.lesson-quest { margin-top: 14px; text-align: center; padding: 14px 14px 12px; }
+.lq-eyebrow { margin: 0; font-size: 0.72rem; letter-spacing: 3px; color: var(--rpg-cyan); }
+.lq-title { margin: 6px 0 2px; font-size: 1.15rem; color: var(--rpg-gold); text-shadow: 2px 2px 0 #000; line-height: 1.9; }
+.lq-title rt, .lq-btn rt, .lq-bmc rt { font-size: 0.5em; color: #e0f2fe; }
+.lq-sub { margin: 0 0 10px; font-size: 0.78rem; color: #cbd5e1; font-family: 'Noto Sans JP', sans-serif; }
+.lq-btn { display: inline-flex !important; width: auto !important; text-decoration: none; justify-content: center; padding: 10px 22px !important; }
+.lq-bmc { display: inline-block; margin-top: 10px; font-size: 0.74rem; color: #bae6fd; text-decoration: none; opacity: 0.85; }
+.lq-bmc:hover { color: #fde68a; opacity: 1; }
+
 /* --- Authentic retro RPGBeveled Metallic Blue Window --- */
 .rpg-window {
   background:
@@ -1619,6 +1642,14 @@ html, body {
   .hud-home {
     font-size: 0.74rem;
   }
+  .top-hud { min-height: 52px; flex-wrap: wrap; row-gap: 2px; }
+  .hud-logo { width: 20px; height: 20px; }
+  .site-links { order: 3; width: 100%; justify-content: center; margin: 0; gap: 16px; }
+  .site-links a { font-size: 0.66rem; }
+  /* during battles, keep the bar to one compact row */
+  .game-shell:has(#screenBattle.active) .site-links { display: none; }
+  .lq-title { font-size: 1rem; }
+  .title-controls, .title-credit, .title-support { order: 20; }
   .hud-audio-group {
     gap: 4px;
   }
