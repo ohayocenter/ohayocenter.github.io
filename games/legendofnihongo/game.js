@@ -484,8 +484,8 @@
     perfect:   'audio/voice-perfect.mp3',
     limit:     'audio/voice-limit.mp3',
     esper:     'audio/voice-esper.mp3',
-    hurt:      'audio/voice-hurt.mp3?v=2',
-    fhurt:     'audio/voice-f-hurt.mp3',
+    hurt:      'audio/voice-hurt.mp3?v=3',
+    fhurt:     'audio/voice-f-hurt.mp3?v=2',
     levelup:   'audio/voice-levelup.mp3'
   };
 
@@ -497,7 +497,7 @@
     if (!src) return;
     lastHeroVoiceTime = now;
     const a = new Audio(src);
-    a.volume = 0.92;
+    a.volume = (key === 'hurt' || key === 'fhurt') ? 1.0 : 0.92;
     a.play().catch(() => {});
   }
 
@@ -1666,8 +1666,6 @@
     fbExample.textContent = `例文：${q.example}（${q.exampleEn}）`;
     fbTip.textContent = `💡 ${q.tip}`;
 
-    setTimeout(() => playPhraseAudio(q.audio, getSpeakText(q)), 260);
-
     updateStatusAndTacticalUI();
     btnReplayAudio.onclick = () => {
       clearAutoNext();
@@ -2097,7 +2095,6 @@
 
     fbExample.textContent = `例文：${q.example}（${q.exampleEn}）`;
     fbTip.textContent = `💡 ${q.tip}`;
-    setTimeout(() => playPhraseAudio(q.audio, getSpeakText(q)), kind === 'esper' ? 750 : 320);
 
     updateStatusAndTacticalUI();
     btnReplayAudio.onclick = () => {
@@ -2206,8 +2203,6 @@
       }
       fbExample.textContent = `例文：${q.example}（${q.exampleEn}）`;
       fbTip.textContent = `💡 ${q.tip}`;
-
-      setTimeout(() => playPhraseAudio(q.audio, getSpeakText(q)), 280);
     } else {
       // Pick one living party member to take the hit (front-row slightly more likely!)
       const alive = getAliveParty();
