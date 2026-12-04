@@ -1796,6 +1796,11 @@
       }
     });
     setCursor(-1, false); // nothing selected until the player chooses
+    // long questions / long answers get a more compact layout on small screens
+    const longest = Math.max(...state.currentChoices.map(c => String(c).length));
+    screenBattle.classList.toggle('long-choices', longest >= 14);
+    screenBattle.classList.toggle('long-ans', (q.romaji || '').length >= 14);
+    screenBattle.classList.toggle('long-q', (q.dict + q.meaning).length >= 26);
 
     // Reset Typing Panel
     typingInput.disabled = false;
