@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>LEGEND OF 「N」 | OHAYO CENTER</title>
-  <meta name="description" content="スーパーファミコンRPG風のコマンド＆タイピングバトルで、ひらがな・カタカナ・動詞活用を楽しくマスター！オーケストラBGM＆幻獣召喚付き日本語学習RPG。">
+  <meta name="description" content="16ビット風レトロRPGのコマンド＆タイピングバトルで、ひらがな・カタカナ・動詞活用を楽しくマスター！オリジナルBGM＆守護獣召喚付き日本語学習RPG。">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OHAYO CENTER">
   <meta property="og:title" content="LEGEND OF 「N」 — 日本語タイピングRPG | OHAYO CENTER">
-  <meta property="og:description" content="レトロRPGのバトルでひらがな・カタカナ・動詞活用をマスター！オーケストラBGM＆幻獣召喚付き。">
+  <meta property="og:description" content="レトロRPGのバトルでひらがな・カタカナ・動詞活用をマスター！オリジナルBGM＆守護獣召喚付き。">
   <meta property="og:url" content="https://ohayocenter.com/games/legendofnihongo/">
   <meta property="og:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -47,7 +47,7 @@
         <p class="title-sub">レジェンド・オブ・エヌ — 日本語バトルRPG</p>
       </div>
 
-      <div class="ff-window title-menu-win">
+      <div class="rpg-window title-menu-win">
         <div class="title-save-badge" id="titleSaveBadge">LV 1 見習い剣士 ／ HIGH SCORE: 0</div>
         <div class="roadmap-box" id="titleRoadmapBox" aria-label="冒険ロードマップ">
           <div class="roadmap-head">
@@ -58,7 +58,7 @@
         </div>
         <p class="title-desc">
           コースを選んで<strong>タイピング</strong>で敵部隊を撃破せよ！<br>
-          <strong>ノーミス連続正解</strong>で「⚡ 必殺技」「🔥 幻獣召喚」が解放！
+          <strong>ノーミス連続正解</strong>で「⚡ 必殺技」「🔥 守護獣召喚」が解放！
         </p>
         <div class="course-switch-row" role="radiogroup" aria-label="学習コース選択">
           <button type="button" class="course-pill active" data-course="hiragana">🌱 ひらがな</button>
@@ -77,15 +77,15 @@
             <span class="party-picker-title">⚔️ パーティ編成（3人選択）</span>
             <div class="party-picker-slots" id="partySlotTabs" role="tablist" aria-label="編成スロット">
               <button type="button" class="slot-tab active" data-slot="0">①前衛: <strong id="slotName0">冒険者</strong></button>
-              <button type="button" class="slot-tab" data-slot="1">②中衛: <strong id="slotName1">魔導騎士</strong></button>
-              <button type="button" class="slot-tab" data-slot="2">③後衛: <strong id="slotName2">魔導士</strong></button>
+              <button type="button" class="slot-tab" data-slot="1">②中衛: <strong id="slotName1">魔法騎士</strong></button>
+              <button type="button" class="slot-tab" data-slot="2">③後衛: <strong id="slotName2">魔法使い</strong></button>
             </div>
             <button type="button" class="party-rand-btn" id="btnRandomParty" title="ランダムに3人編成">🎲 おまかせ</button>
           </div>
           <div class="hero-roster-grid" id="heroRosterGrid" aria-label="勇者一覧"></div>
         </div>
         <div class="title-actions">
-          <button type="button" class="ff-cmd-btn title-start-btn selected" id="btnStart">
+          <button type="button" class="rpg-cmd-btn title-start-btn selected" id="btnStart">
             <span class="cursor-hand" aria-hidden="true">☞</span>
             <span>START BATTLE</span>
           </button>
@@ -98,7 +98,7 @@
     <!-- ============ 2. BATTLE SCREEN ============ -->
     <section class="screen" id="screenBattle" aria-label="バトル画面">
       <!-- Question Prompt Window -->
-      <div class="ff-window question-win" id="questionWin">
+      <div class="rpg-window question-win" id="questionWin">
         <div class="q-meta">
           <span class="q-stage-badge" id="qStageBadge">BATTLE 1 / 5</span>
           <span class="q-enemy-name" id="qEnemyName">SLIME ×2</span>
@@ -124,7 +124,7 @@
           <div class="boss-intro-sub" id="bossIntroSub">♪ BOSS BGM START</div>
           <div class="boss-intro-stripe"></div>
         </div>
-        <div class="esper-banner" id="esperBanner" aria-live="polite"></div>
+        <div class="summon-banner" id="summonBanner" aria-live="polite"></div>
         <div class="damage-popup" id="damagePopup" aria-live="polite"></div>
 
         <!-- Enemy HP Gauge Overlay (top-left of stage) -->
@@ -138,34 +138,34 @@
           </div>
         </div>
 
-        <!-- ATB Time Gauge Overlay -->
-        <div class="atb-hud" aria-label="制限時間ゲージ">
-          <span class="atb-label" id="atbLabel">ATB</span>
-          <div class="atb-track">
-            <div class="atb-fill" id="atbFill"></div>
+        <!-- Time gauge Time Gauge Overlay -->
+        <div class="tgauge-hud" aria-label="制限時間ゲージ">
+          <span class="tgauge-label" id="tgaugeLabel">TIME</span>
+          <div class="tgauge-track">
+            <div class="tgauge-fill" id="tgaugeFill"></div>
           </div>
-          <span class="atb-sec" id="atbSec">12.0</span>
+          <span class="tgauge-sec" id="tgaugeSec">12.0</span>
         </div>
       </div>
 
-      <!-- Special Skills (No-Miss Streak) & FF6 Items Strip -->
-      <div class="ff-window tactical-bar" aria-label="必殺技・幻獣召喚・アイテム">
+      <!-- Special Skills (No-Miss Streak) & retro RPGItems Strip -->
+      <div class="rpg-window tactical-bar" aria-label="必殺技・守護獣召喚・アイテム">
         <div class="tactical-group">
           <button type="button" class="tac-btn skill-btn" id="btnLimit" disabled title="ノーミス2連続正解で解放！敵部隊に大ダメージ">
             ⚡ 必殺技 <span class="tac-req" id="limitReq">(2連)</span>
           </button>
-          <button type="button" class="tac-btn esper-btn" id="btnEsper" disabled title="ノーミス3連続正解で解放！幻獣フェニックス召喚で敵全体9999ダメージ">
-            🔥 幻獣召喚 <span class="tac-req" id="esperReq">(3連)</span>
+          <button type="button" class="tac-btn summon-btn" id="btnSummon" disabled title="ノーミス3連続正解で解放！守護獣「不死鳥」召喚で敵全体9999ダメージ">
+            🔥 守護獣召喚 <span class="tac-req" id="summonReq">(3連)</span>
           </button>
         </div>
         <div class="tactical-group">
           <button type="button" class="tac-btn item-btn" id="btnPotion" title="HPを50回復">
             🧪 ポーション <span class="tac-cnt" id="cntPotion">2</span>
           </button>
-          <button type="button" class="tac-btn item-btn" id="btnLibra" title="ヒント表示 / 誤答2つ消去">
-            🔮 ライブラ <span class="tac-cnt" id="cntLibra">2</span>
+          <button type="button" class="tac-btn item-btn" id="btnInsight" title="ヒント表示 / 誤答2つ消去">
+            🔮 ひらめき <span class="tac-cnt" id="cntInsight">2</span>
           </button>
-          <button type="button" class="tac-btn item-btn" id="btnStop" title="この問題のATBタイマーを停止">
+          <button type="button" class="tac-btn item-btn" id="btnStop" title="この問題のタイマーを停止">
             ⏱️ ストップ <span class="tac-cnt" id="cntStop">1</span>
           </button>
           <button type="button" class="tac-btn" id="btnSwitchModeInBattle" title="タイピングと4択を切替">👆 4択へ</button>
@@ -173,21 +173,21 @@
       </div>
 
       <!-- Answer Feedback & Audio Bar -->
-      <div class="ff-window feedback-win hidden" id="feedbackWin" aria-live="polite">
+      <div class="rpg-window feedback-win hidden" id="feedbackWin" aria-live="polite">
         <div class="fb-left">
           <div class="fb-headline" id="fbHeadline"></div>
           <div class="fb-example" id="fbExample"></div>
           <div class="fb-tip" id="fbTip"></div>
         </div>
         <div class="fb-actions">
-          <button type="button" class="ff-mini-btn" id="btnReplayAudio">🔊 もう一度聞く</button>
-          <button type="button" class="ff-mini-btn primary" id="btnNextBattle">つぎへ ▶</button>
+          <button type="button" class="rpg-mini-btn" id="btnReplayAudio">🔊 もう一度聞く</button>
+          <button type="button" class="rpg-mini-btn primary" id="btnNextBattle">つぎへ ▶</button>
         </div>
       </div>
 
-      <!-- Bottom FF6 Windows: Command Menu + Party Status -->
+      <!-- Bottom retro RPGWindows: Command Menu + Party Status -->
       <div class="bottom-windows">
-        <div class="ff-window cmd-win" id="cmdWin" aria-label="動詞活用コマンド入力">
+        <div class="rpg-window cmd-win" id="cmdWin" aria-label="動詞活用コマンド入力">
           <!-- Typing Mode Panel (Default) -->
           <div class="typing-panel" id="typingPanel">
             <div class="typing-head">
@@ -202,14 +202,14 @@
 
           <!-- 4-Choice Mode Panel (Mobile / Alternative) -->
           <div class="cmd-grid hidden" id="cmdGrid" role="listbox">
-            <button type="button" class="ff-cmd-btn" data-idx="0"><span class="cursor-hand">☞</span><span class="cmd-text">---</span></button>
-            <button type="button" class="ff-cmd-btn" data-idx="1"><span class="cursor-hand">☞</span><span class="cmd-text">---</span></button>
-            <button type="button" class="ff-cmd-btn" data-idx="2"><span class="cursor-hand">☞</span><span class="cmd-text">---</span></button>
-            <button type="button" class="ff-cmd-btn" data-idx="3"><span class="cursor-hand">☞</span><span class="cmd-text">---</span></button>
+            <button type="button" class="rpg-cmd-btn" data-idx="0"><span class="cursor-hand">☞</span><span class="cmd-text">---</span></button>
+            <button type="button" class="rpg-cmd-btn" data-idx="1"><span class="cursor-hand">☞</span><span class="cmd-text">---</span></button>
+            <button type="button" class="rpg-cmd-btn" data-idx="2"><span class="cursor-hand">☞</span><span class="cmd-text">---</span></button>
+            <button type="button" class="rpg-cmd-btn" data-idx="3"><span class="cursor-hand">☞</span><span class="cmd-text">---</span></button>
           </div>
         </div>
 
-        <div class="ff-window status-win" aria-label="パーティステータス">
+        <div class="rpg-window status-win" aria-label="パーティステータス">
           <div class="st-row st-name-row">
             <span class="st-hero">PARTY <small class="st-job" id="stJob">見習い剣士</small></span>
             <span class="st-lv">LV <strong id="stLv">1</strong></span>
@@ -224,12 +224,12 @@
               <div class="exp-fill" id="expFill" style="width:0%;"></div>
             </div>
           </div>
-          <div class="st-esper-block">
+          <div class="st-summon-block">
             <div class="st-hp-head">
-              <span class="st-label">ESPER（ノーミス）</span>
-              <span class="st-esper-val" id="stEsperTxt">0 / 3</span>
+              <span class="st-label">SUMMON（ノーミス）</span>
+              <span class="st-summon-val" id="stSummonTxt">0 / 3</span>
             </div>
-            <div class="esper-pips" id="esperPips">
+            <div class="summon-pips" id="summonPips">
               <span class="pip"></span>
               <span class="pip"></span>
               <span class="pip"></span>
@@ -245,7 +245,7 @@
 
     <!-- ============ 3. RESULT SCREEN ============ -->
     <section class="screen" id="screenResult" aria-label="リザルト画面">
-      <div class="ff-window result-win">
+      <div class="rpg-window result-win">
         <p class="res-eyebrow" id="resEyebrow">VICTORY FANFARE</p>
         <h2 class="res-title" id="resTitle">STAGE CLEAR!</h2>
         <div class="res-stats">
@@ -268,11 +268,11 @@
         <div class="res-review-list" id="resReviewList"></div>
 
         <div class="res-actions">
-          <button type="button" class="ff-cmd-btn selected" id="btnRetry">
+          <button type="button" class="rpg-cmd-btn selected" id="btnRetry">
             <span class="cursor-hand" aria-hidden="true">☞</span>
             <span>もういちど挑戦する</span>
           </button>
-          <button type="button" class="ff-mini-btn" id="btnBackTitle">タイトルへ</button>
+          <button type="button" class="rpg-mini-btn" id="btnBackTitle">タイトルへ</button>
         </div>
       </div>
     </section>
