@@ -1280,7 +1280,7 @@
   }
 
   function setCursor(idx, playSfx = false) {
-    state.cursorIdx = (idx + 4) % 4;
+    state.cursorIdx = idx < 0 ? -1 : (idx + 4) % 4;
     cmdButtons.forEach((b, i) => b.classList.toggle('selected', i === state.cursorIdx));
     if (playSfx) RetroAudio.cursor();
   }
@@ -1795,7 +1795,7 @@
         btn.querySelector('.cmd-text').textContent = '';
       }
     });
-    setCursor(0, false);
+    setCursor(-1, false); // nothing selected until the player chooses
 
     // Reset Typing Panel
     typingInput.disabled = false;
@@ -2702,6 +2702,27 @@
     });
   }
 
+  // PRESS START: the first tap unlocks sound in the browser, so the title theme starts right away
+  const pressStart = document.getElementById('pressStart');
+  function closePressStart(withSound) {
+    if (!pressStart || pressStart.classList.contains('hidden')) return;
+    pressStart.classList.add('hidden');
+    if (!withSound) {
+      if (!RetroAudio.isBgmMuted()) btnBgm.click();
+      if (!RetroAudio.isSfxMuted()) btnMute.click();
+    } else {
+      RetroAudio.startBgm('title');
+      RetroAudio.confirm();
+    }
+  }
+  if (pressStart) {
+    document.getElementById('btnPressStart').addEventListener('click', () => closePressStart(true));
+    document.getElementById('btnPressSilent').addEventListener('click', () => closePressStart(false));
+    document.addEventListener('keydown', (e) => {
+      if (!pressStart.classList.contains('hidden') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); closePressStart(true); }
+    }, true);
+  }
+
   // Start Title theme on first user click on the Title Screen (browser autoplay-safe)
   screenTitle.addEventListener('pointerdown', () => {
     if (state.screen === 'title') {
@@ -2758,16 +2779,16 @@
         const n = Math.max(1, state.currentChoices.length);
         if (e.key === 'ArrowRight') {
           e.preventDefault();
-          setCursor((state.cursorIdx + 1) % n, true);
+          setCursor(state.cursorIdx < 0 ? 0 : (state.cursorIdx + 1) % n, true);
         } else if (e.key === 'ArrowLeft') {
           e.preventDefault();
-          setCursor((state.cursorIdx - 1 + n) % n, true);
+          setCursor(state.cursorIdx < 0 ? n - 1 : (state.cursorIdx - 1 + n) % n, true);
         } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
           e.preventDefault();
-          setCursor(n === 3 ? (state.cursorIdx + (e.key === 'ArrowDown' ? 1 : -1) + n) % n : (state.cursorIdx + 2) % n, true);
+          setCursor(state.cursorIdx < 0 ? 0 : (n === 3 ? (state.cursorIdx + (e.key === 'ArrowDown' ? 1 : -1) + n) % n : (state.cursorIdx + 2) % n), true);
         } else if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          submitChoice(state.cursorIdx);
+          if (state.cursorIdx >= 0) submitChoice(state.cursorIdx);
         }
       } else if (state.phase === 'feedback') {
         if (e.key === 'Enter' || e.key === ' ') {

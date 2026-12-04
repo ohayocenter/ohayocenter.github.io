@@ -128,6 +128,19 @@ html, body {
 .hud-lang-btn { min-width: 0; }
 .top-hud .hud-title { display: none; } /* the big logo is on the title screen; keeps room for the site links */
 
+/* --- PRESS START --- */
+.press-start {
+  position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: radial-gradient(ellipse at center, #13245e 0%, #050a1e 70%, #020308 100%); text-align: center; padding: 20px;
+}
+.ps-eyebrow { margin: 0; font-size: 0.78rem; letter-spacing: 3px; color: var(--rpg-cyan); }
+.ps-logo { margin: 0 0 10px; font-size: clamp(2.2rem, 9vw, 3.6rem); color: var(--rpg-gold); letter-spacing: 3px; text-shadow: 3px 3px 0 #000, 0 0 18px rgba(253, 224, 71, 0.5); font-weight: 400; }
+.ps-btn { display: inline-flex !important; width: auto !important; padding: 12px 30px !important; font-size: 1.15rem !important; animation: psBlink 1.2s steps(2, start) infinite; }
+@keyframes psBlink { 50% { filter: brightness(1.35); } }
+.ps-silent { background: none; border: none; color: #bae6fd; font-family: inherit; font-size: 0.84rem; cursor: pointer; text-decoration: underline; padding: 6px; }
+.ps-silent:hover { color: #fde68a; }
+.ps-note { margin: 0; font-size: 0.72rem; color: rgba(186, 230, 253, 0.6); }
+
 /* --- Laptop / desktop battle: everything on one screen --- */
 @media (min-width: 601px) {
   .game-shell:has(#screenBattle.active) { height: 100vh; height: 100dvh; min-height: 0; padding-bottom: 8px; overflow-y: auto; }
@@ -1699,10 +1712,18 @@ html, body {
   .game-shell:has(#screenBattle.active) .hud-home { font-size: 0; gap: 0; }
   .lang-en .q-main-line { font-size: 0.9rem; }
 
-  /* Typing with the on-screen keyboard: question + answer box only */
-  .kb-open .battle-stage, .kb-open .tactical-bar, .kb-open .status-win, .kb-open .site-links { display: none !important; }
+  /* Typing on phones: the answer box sits right under the battle picture, items below it */
+  .game-shell:has(#typingPanel:not(.hidden)) #screenBattle .bottom-windows { order: 3; }
+  .game-shell:has(#typingPanel:not(.hidden)) #screenBattle .tactical-bar { order: 4; }
+  .game-shell:has(#typingPanel:not(.hidden)) #screenBattle .feedback-win { order: 5; }
+  /* with the on-screen keyboard open: question + small battle picture + answer box */
+  .kb-open .tactical-bar, .kb-open .status-win, .kb-open .site-links { display: none !important; }
+  .kb-open #battleCanvas { height: 92px; object-fit: cover; object-position: center 72%; }
+  .kb-open .typing-head { font-size: 0.64rem; margin-bottom: 2px; }
+  .kb-open .cmd-win { padding: 5px 7px; }
+  .kb-open .typing-slots { min-height: 32px; }
   .kb-open .question-win { top: 0; }
-  .kb-open .top-hud { position: static; }
+  .kb-open .top-hud { display: none !important; }
   .hud-audio-group {
     gap: 4px;
   }

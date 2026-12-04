@@ -67,6 +67,7 @@
     'キメラ「グルル……ここから先へは、通さぬ！」': 'Chimera: “Grrr… You shall not pass!”',
     '紅蓮竜「よくぞここまで来た、小さき勇者たちよ……。だが、旅はここで終わりだ！」': 'Crimson Dragon: “So, little heroes, you made it this far… But your journey ends here!”',
     '終焉の紅蓮竜を倒した！ 世界に光がもどった。': 'The Crimson Dragon has fallen! Light returns to the world.',
+    '🔇 音なしではじめる': '🔇 Start without sound', '🔊 BGMとボイスつき': '🔊 With music and voices',
     '⚡クリア': '⚡ clear', '🌱クリア': '🌱 clear', '⚔️クリア': '⚔️ clear', '💀クリア': '💀 clear'
   };
   /* Messages with variables. */
