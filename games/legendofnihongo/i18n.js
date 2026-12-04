@@ -38,7 +38,7 @@
     'HPを50回復': 'Restore 50 HP', '🧪 ポーション': '🧪 Potion', 'ヒント表示 / 誤答2つ消去': 'Show a hint / remove 2 wrong answers',
     '🔮 ひらめき': '🔮 Insight', 'この問題のタイマーを停止': 'Stop the timer for this question', '⏱️ ストップ': '⏱️ Stop',
     'タイピングと4択を切替': 'Switch typing / choices', '👆 4択へ': '👆 Choices', '👆 選択へ': '👆 Choices', '⌨️ タイピングへ': '⌨️ Typing', '✍️ 3択専用': '✍️ 3 choices only',
-    '🔊 もう一度聞く': '🔊 Listen again', 'つぎへ ▶': 'Next ▶', '次の敵へ追撃 ▶': 'Next enemy ▶', '追撃する ▶': 'Attack ▶',
+    '🔊 もう一度聞く': '🔊 Listen again', '🔊 発音を聞く': '🔊 Hear pronunciation', 'つぎへ ▶': 'Next ▶', '次の敵へ追撃 ▶': 'Next enemy ▶', '追撃する ▶': 'Attack ▶',
     'つぎのステージ ▶': 'Next stage ▶', 'リザルトへ ▶': 'Results ▶', '勝利リザルト ▶': 'Victory results ▶',
     '動詞活用コマンド入力': 'Answer', '⌨️ ローマ字で打て！（ひらがな＋EnterもOK）': '⌨️ Type in romaji! (hiragana + Enter also OK)',
     'ローマ字で入力… (例: tabete)': 'Type in romaji… (e.g. tabete)', 'パーティステータス': 'Party status', '味方3人のHP': 'Party HP',
@@ -73,7 +73,7 @@
   /* Messages with variables. */
   const PAT = [
     [/^LV (\d+) (.+) ／ HIGH SCORE: (\d+)$/, (m, a, b, c) => `LV ${a} ${tr(b)} / HIGH SCORE: ${c}`],
-    [/^⌨️ ローマ字 (\d+)文字で打て！（ひらがな＋EnterもOK）$/, (m, n) => `⌨️ Type ${n} romaji letters! (hiragana + Enter also OK)`],
+    [/^⌨️ ローマ字 (\d+)文字で打て！（(スペース不要・)?ひらがな＋EnterもOK）$/, (m, n, sp) => `⌨️ Type ${n} romaji letters! (${sp ? "no spaces needed · " : ""}hiragana + Enter also OK)`],
     [/^(🎯 )?(.+)（残(\d+)体）$/, (m, i, a, n) => `${i || ''}${tr0(a)} (${n} left)`],
     [/^💥 ミス！ (?:(.+)に)?(\d+)ダメージ！正解「(.+)」(.*)$/, (m, who, d, ans, rest) => `💥 Miss! ${who ? tr(who) + ' takes ' : ''}${d} damage! Answer: “${ans}”${trKo(rest)}`],
     [/^⏰ TIME UP! (?:(.+)に)?(\d+)ダメージ！正解「(.+)」(.*)$/, (m, who, d, ans, rest) => `⏰ TIME UP! ${who ? tr(who) + ' takes ' : ''}${d} damage! Answer: “${ans}”${trKo(rest)}`],
@@ -117,6 +117,7 @@
   /* Study content keeps its Japanese. */
   const KEEP = '#qVerb, #qReading, .fb-example, .fb-tip, #cmdGrid, #typingSlots, .res-item-main, .title-logo, .hud-title, .title-credit, ruby, [data-noi18n]';
   const orig = new WeakMap();
+  const wrote = new WeakMap(); // text we wrote ourselves (observer runs later, so a flag is not enough)
   const ATTRS = ['title', 'placeholder', 'aria-label'];
   function doNode(n) {
     if (n.nodeType === 3) {
@@ -127,7 +128,7 @@
       if (!orig.has(n)) orig.set(n, raw);
       const lead = raw.match(/^\s*/)[0], tail = raw.match(/\s*$/)[0], core = raw.trim();
       const want = lang === 'en' ? lead + tr0(core) + tail : raw;
-      if (n.nodeValue !== want) { busy = true; n.nodeValue = want; busy = false; }
+      if (n.nodeValue !== want) { wrote.set(n, want); n.nodeValue = want; }
     } else if (n.nodeType === 1) {
       if (n.matches && n.matches('script,style')) return;
       if (n.hasAttribute && n.hasAttribute('data-en')) {
@@ -150,7 +151,10 @@
   const mo = new MutationObserver(list => {
     if (busy) return;
     list.forEach(r => {
-      if (r.type === 'characterData') { orig.delete(r.target); doNode(r.target); }
+      if (r.type === 'characterData') {
+        if (wrote.get(r.target) === r.target.nodeValue) return; // our own translation, keep the original Japanese
+        orig.delete(r.target); doNode(r.target);
+      }
       else r.addedNodes.forEach(n => { if (n.nodeType === 3) orig.delete(n); doNode(n); });
     });
   });
