@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRIP JAPAN: Tokimeki 7 Days 💓 | Travel Japanese Can-do Adventure | OHAYO CENTER</title>
+  <meta name="description" content="A heart-warming Japanese travel adventure game for beginners. Meet friendly people in Japan, choose the right Japanese, and clear real travel Can-dos: greetings, buses, trains, restaurants and more. Free, with furigana, romaji and audio.">
+
+  <!-- Favicon (OHAYO CENTER standard) -->
+  <link rel="icon" type="image/png" href="icon.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icon.png" sizes="192x192">
+
+  <!-- OGP / Twitter Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OHAYO CENTER">
+  <meta property="og:title" content="TRIP JAPAN: Tokimeki 7 Days 💓 | Travel Japanese Can-do Adventure">
+  <meta property="og:description" content="Meet friendly people on a 7-day trip in Japan. Choose the right Japanese, grow their 💓, and clear real travel Can-dos. Free for beginners!">
+  <meta property="og:url" content="https://ohayocenter.com/trip-tokimeki.html">
+  <meta property="og:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Sawarabi+Mincho&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      color-scheme: light;
+      --primary: #ff9f43;
+      --primary-dark: #ea580c;
+      --primary-light: #fff5eb;
+      --dark: #2c3e50;
+      --text: #444;
+      --pink: #ff6fa5;
+      --pink-light: #ffe3ee;
+      --cream: #fffaf3;
+      --nav-height: 70px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding-top: var(--nav-height);
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #fff6f0;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    button { font-family: inherit; }
+    .hidden { display: none !important; }
+
+    /* ===== Fixed 70px Site Navigation ===== */
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--nav-height);
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-bottom: 2px solid #f6dcc6; z-index: 1000;
+      display: flex; align-items: center; justify-content: center; padding: 0 16px;
+    }
+    .site-nav-inner { width: 100%; max-width: 1020px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .site-logo {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      font-family: 'Sawarabi Mincho', serif; font-weight: 700; font-size: 1.12rem; letter-spacing: 0.06em;
+      color: var(--dark); white-space: nowrap; flex-shrink: 0;
+    }
+    .site-logo img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); }
+    .site-nav-links { display: flex; align-items: center; gap: 20px; list-style: none; margin: 0; padding: 0; }
+    .site-nav-links a { text-decoration: none; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; color: #64748b; white-space: nowrap; }
+    .site-nav-links a:hover, .site-nav-links a.active { color: var(--primary-dark); }
+    @media (max-width: 600px) {
+      .site-nav { padding: 0 10px; }
+      .site-logo { font-size: 0.9rem; gap: 6px; letter-spacing: 0.03em; }
+      .site-logo img { width: 24px; height: 24px; }
+      .site-nav-links { gap: 10px; }
+      .site-nav-links a { font-size: 0.68rem; letter-spacing: 0.02em; }
+    }
+
+    /* ===== Page ===== */
+    .page { max-width: 1000px; margin: 0 auto; padding: 14px 16px 40px; }
+    .page-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 4px 2px 10px; }
+    .back-link { font-size: 0.8rem; font-weight: 700; color: #b45309; text-decoration: none; }
+    .back-link:hover { text-decoration: underline; }
+    .page-title { margin: 0; font-size: 1rem; font-weight: 900; color: var(--dark); letter-spacing: 0.02em; }
+    .page-title span { color: var(--pink); }
+    .level-chip { font-size: 0.72rem; font-weight: 800; color: #e67e22; background: #fdf3e7; border: 1.5px solid #f5cfa3; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+
+    /* ===== Stage ===== */
+    .stage {
+      position: relative; width: 100%; height: 620px; border-radius: 20px; overflow: hidden;
+      background: #f3d9c4; box-shadow: 0 10px 30px rgba(180, 90, 40, 0.18), 0 0 0 4px #fff, 0 0 0 7px #ffc7a0;
+      user-select: none; -webkit-user-select: none; isolation: isolate;
+    }
+    .bg { position: absolute; inset: 0; background-size: cover; background-position: center; transition: opacity 0.6s ease; }
+    .bg-b { opacity: 0; }
+    .sprites { position: absolute; inset: 0; pointer-events: none; }
+    .spr {
+      position: absolute; bottom: 0; left: 50%; height: 94%; max-width: none; transform: translateX(-50%);
+      filter: drop-shadow(0 8px 14px rgba(70, 30, 10, 0.22)); transition: opacity 0.35s ease, left 0.4s ease, height 0.4s ease;
+      opacity: 0;
+    }
+    .spr.on { opacity: 1; }
+    .spr.l { left: 29%; }
+    .spr.r { left: 71%; }
+    .sprites.duo .spr { height: 86%; }
+    .spr.bounce { animation: bounce 0.45s ease; }
+    @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 40% { transform: translateX(-50%) translateY(-14px); } }
+    .spr.shake { animation: shake 0.4s ease; }
+    @keyframes shake { 0%,100% { transform: translateX(-50%); } 25% { transform: translateX(calc(-50% - 8px)); } 75% { transform: translateX(calc(-50% + 8px)); } }
+
+    .cg { position: absolute; inset: 0; z-index: 5; background-size: cover; background-position: center; opacity: 0; transition: opacity 0.7s ease; pointer-events: none; }
+    .cg.on { opacity: 1; }
+    .c-board { padding: 12px 16px; }
+    .c-board .b-title { font-weight: 900; font-size: 1.15rem; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+    .c-board .b-title small { font-size: 0.7rem; font-weight: 700; opacity: 0.75; }
+    .c-board .b-row { display: flex; align-items: baseline; gap: 6px; font-size: 1.05rem; font-weight: 700; padding: 2px 0; }
+    .c-board .b-row .dots { flex: 1; border-bottom: 2px dotted currentColor; opacity: 0.35; transform: translateY(-4px); }
+    .c-board .b-row.three { display: grid; grid-template-columns: 1fr 1fr 0.8fr; gap: 6px; text-align: center; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .c-board .b-row.head { font-size: 0.8rem; opacity: 0.8; }
+    .c-board .b-badge { font-style: normal; background: #e53935; color: #fff; border-radius: 6px; padding: 0 6px; font-size: 0.8rem; transform: rotate(-6deg); display: inline-block; }
+    .c-board .b-banner { background: #ffeb3b; color: #c62828; font-weight: 900; text-align: center; border-radius: 8px; padding: 3px 8px; margin-bottom: 6px; font-size: 1.1rem; transform: rotate(-1deg); }
+    .c-board .b-plate { display: inline-block; background: #fff; color: #c62828; border: 3px solid #c62828; border-radius: 8px; padding: 2px 14px; font-weight: 900; font-size: 1.3rem; margin: 2px auto 8px; }
+    .c-board .b-note { margin-top: 6px; font-size: 0.85rem; font-weight: 700; opacity: 0.85; text-align: right; }
+    .b-konbini { background: #fff; color: #2b2b2b; border-top: 8px solid #ff9f43; box-shadow: 0 8px 22px rgba(0,0,0,0.22), inset 0 -6px 0 #2f9e6b; }
+    .b-konbini .b-title { color: #e67e22; }
+    .b-konbini rt { color: #b05f86; }
+    .b-shop { background: #5b3a22; color: #fbefd9; border: 4px solid #3b2414; text-align: center; }
+    .b-shop .b-title { justify-content: center; font-family: 'Sawarabi Mincho', serif; }
+    .b-shop rt { color: #ffd9a8; }
+    .b-onsen { background: #23395d; color: #fff; border: 3px solid #fff; }
+    .b-onsen .b-title::before { content: '♨️'; margin-right: 4px; }
+    .b-onsen rt { color: #ffd2e1; }
+    .b-depart { background: #141414; color: #ffc233; border: 3px solid #444; font-family: 'Noto Sans JP', monospace; }
+    .b-depart rt { color: #ffe08a; }
+    .album { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .alb { background: #fff; border: 2px solid #ffd2b3; border-radius: 14px; padding: 6px; text-align: center; font-size: 0.78rem; font-weight: 800; color: var(--dark); display: flex; flex-direction: column; gap: 4px; font-family: inherit; }
+    .alb img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; }
+    .alb.on { cursor: pointer; }
+    .alb.on:hover { border-color: var(--pink); }
+    .alb-lock { width: 100%; aspect-ratio: 16/9; border-radius: 10px; background: repeating-linear-gradient(45deg, #fbe7da, #fbe7da 8px, #fff3ea 8px, #fff3ea 16px); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; }
+    .alb small { font-weight: 500; color: #8a6d55; font-size: 0.7rem; }
+    .photo-big { display: block; width: 100%; border-radius: 16px; box-shadow: 0 8px 22px rgba(0,0,0,0.2); }
+    .end-card { background: #fff; border-radius: 24px; overflow: hidden; border: 3px solid #ffd2b3; box-shadow: 0 10px 24px rgba(180, 90, 40, 0.16); max-width: 640px; margin: 0 auto; }
+    .end-img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+    .end-body { padding: 14px 18px 18px; text-align: center; }
+    .end-desc { color: #5b4636; font-size: 0.92rem; line-height: 1.7; margin: 10px 0; }
+    .end-stats { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; font-weight: 800; color: #b45309; font-size: 0.92rem; }
+    .end-hint { font-size: 0.8rem; color: #8a6d55; background: var(--primary-light); border-radius: 12px; padding: 8px 12px; line-height: 1.6; }
+    .oni {
+      position: absolute; left: 10px; height: 150px; bottom: 190px; z-index: 6; opacity: 0; pointer-events: none;
+      transform: translateY(16px) scale(0.92); transition: opacity 0.3s ease, transform 0.3s ease;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.18));
+    }
+    .oni.on { opacity: 1; transform: translateY(0) scale(1); }
+
+    /* HUD */
+    .hud { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; z-index: 8; pointer-events: none; }
+    .hud > * { pointer-events: auto; }
+    .date-chip {
+      background: rgba(255, 255, 255, 0.92); border: 2px solid #ffc7a0; border-radius: 14px; padding: 4px 12px;
+      font-size: 0.82rem; font-weight: 800; color: var(--dark); box-shadow: 0 3px 10px rgba(0,0,0,0.08); line-height: 1.5;
+    }
+    .date-chip small { display: block; font-size: 0.66rem; font-weight: 700; color: #a0785a; }
+    .hud-btns { display: flex; gap: 6px; }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 12px; border: 2px solid #ffc7a0; background: rgba(255,255,255,0.92);
+      font-size: 1.05rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08); transition: transform 0.12s;
+    }
+    .icon-btn:hover { transform: translateY(-2px); border-color: var(--pink); }
+
+    /* Dock: card + choices + text box */
+    .dock {
+      position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 7; max-height: calc(100% - 62px);
+      overflow-y: auto; display: flex; flex-direction: column; gap: 8px; scrollbar-width: thin;
+    }
+    .dock > * { flex-shrink: 0; }
+    .tb {
+      position: relative; margin-top: 14px; min-height: 124px; cursor: pointer;
+      background: rgba(255, 253, 250, 0.95); border: 3px solid #ffb37a; border-radius: 18px;
+      padding: 18px 20px 14px; box-shadow: 0 0 0 3px rgba(255,255,255,0.9), 0 8px 24px rgba(120, 50, 20, 0.18);
+    }
+    .tb.ask { cursor: default; border-color: var(--pink); }
+    .nameplate {
+      position: absolute; top: -15px; left: 18px; padding: 3px 14px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--pink), var(--primary)); color: #fff; font-weight: 900; font-size: 0.86rem;
+      letter-spacing: 0.04em; box-shadow: 0 3px 8px rgba(255, 111, 165, 0.35); white-space: nowrap;
+    }
+    .nameplate small { font-weight: 700; opacity: 0.9; font-size: 0.72rem; margin-left: 4px; }
+    .nameplate.narr { background: linear-gradient(135deg, #8d7b6c, #b19a86); box-shadow: none; }
+    .nameplate.oni-np { background: linear-gradient(135deg, #a07c4b, #d6a25b); }
+    .nameplate.npc { background: linear-gradient(135deg, #5b7bb8, #7f9fd8); }
+    .l-jp { font-size: 1.28rem; font-weight: 700; color: var(--dark); line-height: 1.9; word-break: break-word; }
+    .l-jp ruby rt { font-size: 0.52em; font-weight: 500; color: #b05f86; }
+    .l-ro { font-size: 0.86rem; color: #9a7c63; font-style: italic; margin-top: 1px; }
+    .l-en { font-size: 0.92rem; color: #555; margin-top: 4px; line-height: 1.5; }
+    .l-narr { font-size: 1.02rem; color: #4a3f36; line-height: 1.65; font-weight: 500; }
+    .l-hint { margin-top: 8px; padding: 8px 12px; border-radius: 12px; background: #fff4d6; border: 1.5px dashed #f2b84b; font-size: 0.9rem; color: #6b4a12; line-height: 1.6; }
+    .l-hint ruby rt, .l-narr ruby rt, .chip-cd ruby rt { font-size: 0.55em; color: #b05f86; }
+    .blur { filter: blur(5px); }
+    .next-ind { position: absolute; right: 16px; bottom: 8px; color: var(--pink); font-size: 0.9rem; animation: blink 1s infinite; }
+    @keyframes blink { 50% { opacity: 0.2; transform: translateY(2px); } }
+    .spk {
+      position: absolute; top: 8px; right: 10px; width: 32px; height: 32px; border-radius: 50%; border: 2px solid #ffd2b3;
+      background: #fff; cursor: pointer; font-size: 0.95rem; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .spk:hover { border-color: var(--pink); }
+    .chip-cd {
+      display: inline-block; margin-bottom: 6px; padding: 3px 10px; border-radius: 999px; background: var(--primary-light);
+      border: 1.5px solid #ffc999; color: #b45309; font-size: 0.74rem; font-weight: 800; line-height: 1.5;
+    }
+    .ask-q { font-size: 1.02rem; font-weight: 700; color: var(--dark); line-height: 1.6; }
+
+    .choices { display: flex; flex-direction: column; gap: 7px; width: 100%; max-width: 680px; margin: 0 auto; }
+    .opt {
+      position: relative; text-align: left; width: 100%; cursor: pointer; padding: 9px 14px 9px 44px; border-radius: 14px;
+      background: rgba(255,255,255,0.97); border: 2.5px solid #ffc999; box-shadow: 0 4px 0 #f3b17f;
+      transition: transform 0.1s, border-color 0.15s, box-shadow 0.1s; color: var(--dark);
+    }
+    .opt:hover:not(:disabled) { border-color: var(--pink); transform: translateY(-1px); }
+    .opt:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #f3b17f; }
+    .opt .num {
+      position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--primary)); color: #fff; font-size: 0.78rem; font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .opt .o-jp { font-size: 1.08rem; font-weight: 700; line-height: 1.8; }
+    .opt .o-jp ruby rt { font-size: 0.55em; color: #b05f86; font-weight: 500; }
+    .opt .o-ro { font-size: 0.78rem; color: #9a7c63; font-style: italic; }
+    .opt .o-txt { font-size: 1rem; font-weight: 700; line-height: 1.5; }
+    .opt.good { border-color: #22a55a; background: #e9f9ef; box-shadow: 0 4px 0 #8fd6aa; }
+    .opt.good .num { background: #22a55a; }
+    .opt.bad { border-color: #e05a5a; background: #fdeeee; box-shadow: 0 4px 0 #f0a8a8; opacity: 0.75; }
+    .opt.bad .num { background: #e05a5a; }
+    .opt:disabled { cursor: default; }
+    ruby { ruby-align: center; }
+    .choices.row { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    .choices.row .opt { flex: 1 1 0; min-width: 84px; max-width: 220px; text-align: center; padding: 18px 8px 8px; }
+    .choices.row .opt .num { left: 6px; top: 6px; transform: none; width: 20px; height: 20px; font-size: 0.7rem; }
+    .choices.row .o-jp { white-space: nowrap; }
+    .choices.row .o-jp ruby rt { font-size: 0.45em; letter-spacing: -0.02em; }
+    @media (min-width: 761px) {
+      .stage.asking .sprites:not(.duo) .spr { left: 26%; }
+      .stage.asking .sprites.duo .spr.l { left: 15%; }
+      .stage.asking .sprites.duo .spr.r { left: 37%; }
+      .stage.asking .choices, .stage.asking .card-wrap { max-width: 56%; margin: 0 0 0 auto; }
+      .stage.asking .oni { left: auto; right: 58%; }
+    }
+    .tbc-wrap { min-height: 100%; display: flex; align-items: center; justify-content: flex-end; }
+    .tbc-wrap .intro-card { max-width: 460px; margin: 0; background: rgba(255,255,255,0.94); }
+
+    /* Reading cards */
+    .card-wrap { display: flex; justify-content: center; }
+    .rcard { max-width: 520px; width: 100%; border-radius: 14px; box-shadow: 0 8px 22px rgba(0,0,0,0.22); animation: pop 0.35s ease; }
+    @keyframes pop { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .rcard ruby rt { font-size: 0.5em; }
+    .c-bus { background: #1f3a68; color: #fff; padding: 12px 14px; border: 3px solid #f5f5f5; }
+    .c-bus .c-head { font-weight: 900; font-size: 1.05rem; border-bottom: 2px solid rgba(255,255,255,0.35); padding-bottom: 6px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: baseline; }
+    .c-bus .c-head small { font-weight: 700; font-size: 0.72rem; opacity: 0.8; }
+    .c-bus .row { display: flex; align-items: center; gap: 12px; padding: 5px 2px; font-size: 1.12rem; font-weight: 700; border-bottom: 1px dashed rgba(255,255,255,0.18); }
+    .c-bus .row:last-child { border-bottom: none; }
+    .c-bus .no { flex: 0 0 auto; min-width: 56px; text-align: center; background: #ffd400; color: #1f2937; border-radius: 8px; font-weight: 900; padding: 1px 6px; font-size: 0.95rem; }
+    .c-bus rt { color: #ffe08a; }
+    .c-signs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; background: transparent; box-shadow: none; }
+    .c-signs .plate {
+      flex: 1 1 140px; max-width: 170px; border-radius: 10px; padding: 10px 8px; text-align: center; font-weight: 900; font-size: 1.25rem;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25); border: 3px solid #fff;
+    }
+    .c-signs .plate .arr { display: block; font-size: 1.6rem; line-height: 1.1; margin-bottom: 2px; }
+    .c-signs .p0 { background: #ffd400; color: #1f1f1f; }
+    .c-signs .p1 { background: #2d3a4f; color: #fff; }
+    .c-signs .p2 { background: #2f7d4f; color: #fff; }
+    .c-signs rt { color: inherit; opacity: 0.8; }
+    .c-menu {
+      background: #fbf3e2; color: #3b2a1a; padding: 14px 18px; border: 4px double #8b5a2b;
+      background-image: radial-gradient(rgba(139,90,43,0.06) 1px, transparent 1px); background-size: 6px 6px;
+    }
+    .c-menu .m-title { text-align: center; font-family: 'Sawarabi Mincho', serif; font-size: 1.4rem; font-weight: 700; letter-spacing: 0.2em; }
+    .c-menu .m-sub { text-align: center; font-size: 0.7rem; color: #8b5a2b; margin-bottom: 6px; letter-spacing: 0.1em; }
+    .c-menu .m-row { display: flex; align-items: baseline; gap: 6px; font-size: 1.08rem; font-weight: 700; padding: 2px 0; }
+    .c-menu .m-row .dots { flex: 1; border-bottom: 2px dotted #c9a77c; transform: translateY(-4px); }
+    .c-menu .m-sec { margin-top: 6px; padding-top: 4px; border-top: 1.5px solid #d9bf98; font-size: 0.78rem; font-weight: 800; color: #8b5a2b; }
+    .c-menu rt { color: #a4572d; }
+    .c-listen { background: rgba(255,255,255,0.95); padding: 12px; text-align: center; border: 3px solid #ffd2b3; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .c-listen .row-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .play-btn {
+      border: none; cursor: pointer; border-radius: 999px; padding: 10px 22px; font-weight: 900; font-size: 1rem; color: #fff;
+      background: linear-gradient(135deg, var(--pink), var(--primary)); box-shadow: 0 4px 0 #d4567f;
+    }
+    .play-btn.sub { background: #fff; color: #b45309; border: 2px solid #ffc999; box-shadow: 0 3px 0 #f3b17f; font-size: 0.85rem; padding: 7px 14px; }
+    .play-btn:active { transform: translateY(3px); box-shadow: none; }
+    .script { font-size: 1.1rem; font-weight: 700; color: var(--dark); }
+    .script ruby rt { font-size: 0.5em; color: #b05f86; }
+    .no-voice { font-size: 0.78rem; color: #8a6d55; }
+
+    /* FX */
+    .fx { position: absolute; inset: 0; pointer-events: none; z-index: 20; overflow: hidden; }
+    .heart-pop {
+      position: absolute; font-weight: 900; color: #ff4f8b; font-size: 1.4rem; text-shadow: 0 2px 0 #fff, 0 0 10px rgba(255,255,255,0.9);
+      animation: floatUp 1.6s ease-out forwards; white-space: nowrap;
+    }
+    @keyframes floatUp { 0% { transform: translate(-50%, 0) scale(0.6); opacity: 0; } 15% { transform: translate(-50%, -10px) scale(1.15); opacity: 1; } 100% { transform: translate(-50%, -110px) scale(1); opacity: 0; } }
+    .toast {
+      position: absolute; top: 58px; left: 50%; transform: translateX(-50%); max-width: 92%;
+      background: rgba(34, 165, 90, 0.95); color: #fff; font-weight: 800; padding: 8px 16px; border-radius: 14px; font-size: 0.92rem;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2); animation: toastIn 2.6s ease forwards; text-align: center; line-height: 1.6;
+    }
+    .toast ruby rt { font-size: 0.55em; }
+    @keyframes toastIn { 0% { opacity: 0; transform: translate(-50%, -10px); } 10%, 82% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -6px); } }
+    .petal { position: absolute; top: -20px; width: 12px; height: 10px; background: #ffc2d6; border-radius: 12px 0 12px 0; opacity: 0.85; animation: fall linear forwards; }
+    @keyframes fall { to { transform: translate(var(--dx), 700px) rotate(540deg); opacity: 0.2; } }
+
+    /* Panels */
+    .panel {
+      position: absolute; inset: 0; z-index: 12; overflow-y: auto; padding: 20px;
+      background: linear-gradient(180deg, rgba(255, 248, 242, 0.86), rgba(255, 238, 230, 0.92));
+      backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+    }
+    .panel.clear { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .panel ruby rt { font-size: 0.5em; color: #b05f86; }
+    .p-inner { max-width: 760px; margin: 0 auto; }
+    .p-title { text-align: center; font-weight: 900; color: var(--dark); font-size: 1.5rem; margin: 6px 0 4px; }
+    .p-sub { text-align: center; color: #8a6d55; font-size: 0.88rem; margin: 0 0 14px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: none; cursor: pointer; text-decoration: none;
+      border-radius: 16px; padding: 12px 24px; font-weight: 900; font-size: 1rem; color: #fff;
+      background: linear-gradient(135deg, var(--pink), var(--primary)); box-shadow: 0 5px 0 #d4567f; transition: transform 0.1s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #d4567f; }
+    .btn.ghost { background: #fff; color: #b45309; border: 2.5px solid #ffc999; box-shadow: 0 4px 0 #f3b17f; }
+    .btn.small { padding: 8px 14px; font-size: 0.84rem; border-radius: 12px; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+
+    /* Title */
+    .title-wrap { position: relative; height: 100%; display: flex; align-items: center; }
+    .title-box { position: relative; z-index: 2; max-width: 520px; text-align: center; margin-left: 4%; padding: 22px 26px; border-radius: 24px; background: rgba(255, 255, 255, 0.78); box-shadow: 0 10px 30px rgba(180, 80, 60, 0.18); }
+    .t-small { font-weight: 900; letter-spacing: 0.25em; color: #e67e22; font-size: 0.85rem; }
+    .t-big {
+      margin: 2px 0 0; font-weight: 900; font-size: 3rem; line-height: 1.05; letter-spacing: 0.01em;
+      background: linear-gradient(135deg, #ff4f8b, #ff9f43); -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 3px 0 #fff) drop-shadow(0 4px 8px rgba(255, 79, 139, 0.25));
+    }
+    .t-jp { font-family: 'Sawarabi Mincho', serif; font-weight: 700; color: #b04f79; font-size: 1.1rem; margin-top: 6px; letter-spacing: 0.1em; }
+    .t-tag { margin: 10px 0 4px; color: #6b5546; font-size: 0.95rem; font-weight: 500; }
+    .t-meta { font-size: 0.74rem; color: #a0785a; font-weight: 700; }
+    .title-heroine { position: absolute; right: 2%; bottom: 0; height: 92%; z-index: 1; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.2)); animation: sway 5s ease-in-out infinite; }
+    @keyframes sway { 50% { transform: translateY(-6px); } }
+
+    /* Forms */
+    .form { background: #fff; border-radius: 20px; padding: 18px; border: 2.5px solid #ffd2b3; max-width: 460px; margin: 0 auto; box-shadow: 0 8px 20px rgba(180, 90, 40, 0.12); }
+    .form label { display: block; font-weight: 800; color: var(--dark); font-size: 0.9rem; margin: 10px 0 4px; }
+    .form input, .form select { width: 100%; font-size: 1rem; padding: 10px 12px; border-radius: 12px; border: 2px solid #ffd2b3; font-family: inherit; background: #fffdfb; color: var(--dark); color-scheme: light; }
+    .form select option { background: #fff; color: var(--dark); }
+    .form input:focus, .form select:focus { outline: none; border-color: var(--pink); }
+    .form .note { font-size: 0.76rem; color: #8a6d55; margin-top: 8px; }
+
+    /* Calendar */
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .stat-card { background: #fff; border-radius: 14px; padding: 8px 12px; border: 2px solid #ffe0cc; }
+    .stat-card .lbl { font-size: 0.76rem; font-weight: 800; color: #8a6d55; display: flex; justify-content: space-between; }
+    .bar { height: 8px; border-radius: 99px; background: #fbe7da; overflow: hidden; margin-top: 4px; }
+    .bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--primary), var(--pink)); }
+    .friends { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    .friend { background: #fff; border-radius: 16px; border: 2px solid #ffe0cc; padding: 6px; text-align: center; }
+    .friend .face { width: 100%; aspect-ratio: 1; border-radius: 12px; background: #fff0e6 center top / cover no-repeat; }
+    .friend.locked .face { filter: brightness(0) opacity(0.25); }
+    .friend .fn { font-weight: 900; font-size: 0.86rem; color: var(--dark); margin-top: 4px; }
+    .friend .fl { font-size: 0.68rem; color: #b04f79; font-weight: 800; }
+    .friend .hearts { font-size: 0.78rem; color: #ff4f8b; font-weight: 900; }
+    .days { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+    .day {
+      position: relative; text-align: left; background: #fff; border-radius: 16px; border: 2.5px solid #ffd2b3; padding: 10px 12px;
+      cursor: pointer; transition: transform 0.12s, border-color 0.12s; box-shadow: 0 4px 0 #f6c9a6; color: var(--dark); min-height: 112px;
+    }
+    .day:hover:not(:disabled) { transform: translateY(-3px); border-color: var(--pink); }
+    .day:disabled { cursor: default; opacity: 0.6; box-shadow: none; }
+    .day .dn { font-weight: 900; font-size: 0.76rem; color: #e67e22; letter-spacing: 0.08em; }
+    .day .dd { font-weight: 900; font-size: 1.05rem; line-height: 1.8; }
+    .day .dp { font-size: 0.82rem; font-weight: 700; color: #6b5546; }
+    .day .ds { margin-top: 4px; font-size: 0.8rem; font-weight: 800; color: #22a55a; }
+    .day .ds.play { color: var(--pink); }
+    .day .ds.lock { color: #a0a0a0; }
+    .day .di { position: absolute; top: 8px; right: 10px; font-size: 1.5rem; }
+    .day.cur { border-color: var(--pink); box-shadow: 0 4px 0 #ff9fc2; }
+
+    /* Day intro */
+    .intro-card { background: #fff; border-radius: 24px; border: 3px solid #ffd2b3; padding: 20px; text-align: center; max-width: 560px; margin: 10px auto; box-shadow: 0 10px 24px rgba(180, 90, 40, 0.14); }
+    .intro-day { font-weight: 900; letter-spacing: 0.2em; color: #e67e22; }
+    .intro-date { font-size: 2.1rem; font-weight: 900; color: var(--dark); line-height: 2; }
+    .intro-ro { color: #9a7c63; font-style: italic; font-size: 0.9rem; }
+    .intro-en { color: #6b5546; font-weight: 700; margin-top: 2px; }
+    .intro-place { margin-top: 8px; font-size: 1.2rem; font-weight: 900; color: #b04f79; line-height: 2; }
+    .cd-list { list-style: none; padding: 0; margin: 12px 0 0; text-align: left; }
+    .cd-list li { display: flex; gap: 8px; align-items: flex-start; padding: 7px 10px; border-radius: 12px; background: var(--primary-light); margin-bottom: 6px; font-size: 0.88rem; color: #5b4636; line-height: 1.5; }
+    .cd-list li .sk { flex: 0 0 auto; }
+    .cd-list li .cdjp { display: block; font-size: 0.76rem; color: #a0785a; margin-top: 2px; line-height: 1.9; }
+
+    /* Can-do check */
+    .check { background: #fff; border-radius: 18px; border: 2px solid #ffd2b3; padding: 12px; margin-bottom: 10px; }
+    .check h4 { margin: 0 0 6px; font-size: 0.95rem; color: var(--dark); }
+    .ck-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; padding: 8px 4px; border-bottom: 1px dashed #f1d5c0; }
+    .ck-row:last-child { border-bottom: none; }
+    .ck-text { font-size: 0.88rem; color: #4a3f36; line-height: 1.5; }
+    .ck-text .cdjp { display: block; font-size: 0.74rem; color: #a0785a; line-height: 1.9; }
+    .ck-auto { font-size: 0.74rem; color: #8a6d55; font-weight: 700; margin-top: 2px; }
+    .ck-auto b { color: #ffb400; letter-spacing: 1px; }
+    .self { display: flex; gap: 2px; }
+    .self button { border: none; background: none; cursor: pointer; font-size: 1.45rem; color: #f0c98a; padding: 0 1px; line-height: 1; }
+    .self button.on { color: #ffb400; text-shadow: 0 0 6px rgba(255, 180, 0, 0.4); }
+    .self button:disabled { cursor: default; opacity: 0.35; }
+    .legend { font-size: 0.74rem; color: #8a6d55; background: #fff; border-radius: 12px; padding: 8px 12px; margin-bottom: 10px; line-height: 1.7; border: 1.5px dashed #ffd2b3; }
+    .legend b { color: #ffb400; }
+    .soon-box { text-align: center; color: #a0785a; font-size: 0.86rem; padding: 10px; background: #fff; border-radius: 14px; border: 2px dashed #f1d5c0; }
+    .gain { text-align: center; font-weight: 800; color: #b04f79; margin: 6px 0 12px; font-size: 0.95rem; }
+
+    /* Settings */
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 4px; border-bottom: 1px dashed #f1d5c0; font-weight: 700; color: var(--dark); font-size: 0.92rem; }
+    .toggle-row small { display: block; font-weight: 500; color: #8a6d55; font-size: 0.74rem; }
+    .lang-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
+    .lang-btn { border: 2px solid #ffd2b3; background: #fff; color: var(--dark); border-radius: 999px; padding: 5px 11px; font-size: 0.8rem; font-weight: 800; cursor: pointer; font-family: inherit; }
+    .lang-btn.on { background: linear-gradient(135deg, var(--pink), var(--primary)); color: #fff; border-color: transparent; }
+    .sw { position: relative; width: 52px; height: 30px; border-radius: 99px; border: none; background: #e7d6c8; cursor: pointer; flex: 0 0 auto; transition: background 0.2s; }
+    .sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.2); transition: left 0.2s; }
+    .sw.on { background: linear-gradient(135deg, var(--pink), var(--primary)); }
+    .sw.on::after { left: 25px; }
+
+    /* ===== Info section ===== */
+    .info { margin-top: 26px; display: grid; gap: 14px; }
+    .info-card { background: #fff; border-radius: 22px; padding: 18px 20px; border: 2px solid #ffe0cc; box-shadow: 0 6px 18px rgba(180, 90, 40, 0.08); }
+    .info-card h2 { margin: 0 0 10px; font-size: 1.15rem; color: var(--dark); }
+    .info-card p, .info-card li { font-size: 0.92rem; line-height: 1.7; color: var(--text); }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    .step { background: var(--primary-light); border-radius: 16px; padding: 12px 14px; }
+    .step b { display: block; color: #b04f79; margin-bottom: 2px; }
+    .step p { margin: 0; font-size: 0.86rem; }
+    .info-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .info-day { background: #fffaf6; border-radius: 16px; padding: 10px 14px; border: 1.5px solid #ffe0cc; }
+    .info-day h3 { margin: 0 0 4px; font-size: 0.95rem; color: #e67e22; }
+    .info-day ul { margin: 0; padding-left: 18px; }
+    .info-day li { font-size: 0.84rem; line-height: 1.6; }
+    .info-day.soon { opacity: 0.65; }
+
+    /* ===== Bottom CTA: Trial lesson (main) -> Buy Me a Coffee (sub) ===== */
+    .cta-wrap { margin-top: 26px; display: flex; flex-direction: column; gap: 14px; }
+    .cta-hero {
+      border-radius: 24px; padding: 26px 20px; text-align: center; color: #fff;
+      background: linear-gradient(135deg, #ff9f43 0%, #ea580c 100%); border: 2.5px solid #c2570a; box-shadow: 0 5px 0 #9a3412;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .cta-eyebrow { font-size: 0.72rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.92; }
+    .cta-title { font-size: 1.3rem; font-weight: 900; margin: 0; }
+    .cta-sub { font-size: 0.9rem; opacity: 0.95; max-width: 560px; margin: 0; line-height: 1.6; }
+    .cta-btn {
+      margin-top: 6px; display: inline-block; background: #fff; color: #c2570a; text-decoration: none; font-weight: 900;
+      padding: 11px 24px; border-radius: 15px; border: 2px solid #fde68a; border-bottom: 4px solid #d97706; font-size: 0.95rem;
+    }
+    .cta-btn:hover { transform: translateY(-2px); }
+    .bmc-row { text-align: center; }
+    .bmc-link {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      text-decoration: none; background: #fff; border: 1.5px solid #f1d5c0; color: #8a6d55;
+    }
+    .bmc-link:hover { border-color: #ff9f43; color: #c2570a; }
+    .site-foot { text-align: center; font-size: 0.76rem; color: #8a6d55; margin-top: 4px; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) { .stage { height: 600px; } .t-big { font-size: 2.5rem; } }
+    @media (max-width: 600px) {
+      .page { padding: 8px 8px 30px; }
+      .page-title { font-size: 0.9rem; }
+      .page-head { flex-wrap: nowrap; margin: 2px 2px 8px; }
+      .level-chip { display: none; }
+      .back-link { font-size: 0.74rem; white-space: nowrap; }
+      .stage.asking .tb { order: -1; }
+      .stage.asking .spr { height: 50%; bottom: auto; top: 46px; }
+      .stage.asking .sprites.duo .spr { height: 44%; }
+      .stage.asking .oni { display: none; }
+      .rcard { font-size: 0.92rem; }
+      .c-bus .row { padding: 3px 2px; }
+      .c-menu { padding: 10px 14px; }
+      .c-menu .m-row { font-size: 0.98rem; padding: 0; }
+      .tbc-wrap { align-items: flex-end; justify-content: center; }
+      .choices.row .opt { min-width: 70px; padding: 16px 4px 6px; }
+      .choices.row .o-ro { font-size: 0.7rem; }
+      .toast { font-size: 0.8rem; padding: 6px 12px; top: 52px; }
+      .stage { height: calc(100svh - var(--nav-height) - 44px); min-height: 560px; max-height: 760px; border-radius: 16px; }
+      .spr { height: 76%; bottom: 8%; }
+      .spr.l { left: 27%; }
+      .spr.r { left: 73%; }
+      .sprites.duo .spr { height: 66%; }
+      .dock { left: 8px; right: 8px; bottom: 8px; }
+      .tb { padding: 18px 14px 12px; min-height: 112px; }
+      .l-jp { font-size: 1.12rem; }
+      .l-en, .ask-q { font-size: 0.88rem; }
+      .opt .o-jp { font-size: 1rem; }
+      .oni { height: 104px; bottom: auto; top: 54px; left: 4px; }
+      .title-wrap { flex-direction: column; justify-content: flex-start; }
+      .title-box { margin: 8px auto 0; padding: 16px 14px; }
+      .t-big { font-size: 2.1rem; }
+      .title-heroine { height: 52%; right: 50%; transform: translateX(50%); animation: none; }
+      .friends { grid-template-columns: repeat(4, 1fr); gap: 5px; }
+      .friend { padding: 4px; }
+      .friend .fn { font-size: 0.74rem; }
+      .days { grid-template-columns: 1fr 1fr; gap: 7px; }
+      .day { min-height: 100px; padding: 8px 10px; }
+      .day .dd { font-size: 0.95rem; }
+      .panel { padding: 14px 10px; }
+      .intro-date { font-size: 1.6rem; }
+      .c-bus .row { font-size: 1rem; }
+    }
+    /* Small phones (iPhone SE size): fit the whole game in one screen */
+    @media (max-width: 600px) { .choices.row .opt { min-width: 0; } }
+    @media (max-width: 600px) and (max-height: 760px) {
+      .page { padding: 4px 6px 24px; }
+      .page-head { margin: 0 2px 4px; gap: 6px; }
+      .page-title { font-size: 0.78rem; white-space: nowrap; }
+      .back-link { font-size: 0.68rem; }
+      .stage { height: calc(100svh - var(--nav-height) - 32px); min-height: 440px; }
+      .dock { left: 6px; right: 6px; bottom: 6px; gap: 5px; max-height: calc(100% - 52px); }
+      .tb { margin-top: 12px; min-height: 92px; padding: 14px 12px 10px; }
+      .l-jp { font-size: 1.02rem; line-height: 1.75; }
+      .l-en, .ask-q { font-size: 0.84rem; }
+      .l-narr { font-size: 0.92rem; line-height: 1.55; }
+      .chip-cd { font-size: 0.68rem; margin-bottom: 4px; }
+      .choices { gap: 5px; }
+      .opt { padding: 6px 10px 6px 38px; }
+      .opt .num { left: 8px; width: 22px; height: 22px; }
+      .opt .o-jp { font-size: 0.95rem; line-height: 1.7; }
+      .choices.row .opt { padding: 15px 3px 5px; }
+      .rcard { font-size: 0.84rem; }
+      .c-bus { padding: 8px 10px; }
+      .c-bus .row, .c-board .b-row { padding: 1px 2px; font-size: 0.95rem; }
+      .c-board { padding: 8px 12px; }
+      .c-board .b-title { font-size: 1rem; margin-bottom: 3px; }
+    }
+    /* Very short screens (iPhone SE): shrink signs and menus so the choices stay in view */
+    @media (max-width: 600px) and (max-height: 620px) {
+      .dock { max-height: calc(100% - 62px); }
+      .chip-cd { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .rcard { zoom: 0.72; }
+      .opt .o-jp { line-height: 1.55; }
+      .opt .o-ro { line-height: 1.2; font-size: 0.72rem; }
+      .tb { min-height: 84px; }
+      .hud { top: 6px; left: 6px; right: 6px; gap: 4px; }
+      .date-chip { font-size: 0.74rem; padding: 2px 8px; white-space: nowrap; line-height: 1.4; }
+      .date-chip small { font-size: 0.6rem; }
+      .hud-btns { gap: 4px; }
+      .icon-btn { width: 32px; height: 32px; border-radius: 10px; font-size: 0.9rem; }
+      .choices.row .o-ro { font-size: 0.6rem; }
+      .c-menu .m-row { padding: 0; line-height: 1.45; }
+      .c-menu .m-title { font-size: 1.2rem; }
+    }
+    /* Phone held sideways: suggest turning it upright */
+    .rotate-tip { display: none; }
+    @media (orientation: landscape) and (max-height: 500px) and (hover: none) {
+      body:not(.rt-off) .rotate-tip {
+        display: flex; position: fixed; inset: 0; z-index: 9999; flex-direction: column; align-items: center; justify-content: center;
+        gap: 10px; padding: 20px; text-align: center; background: rgba(255, 245, 235, 0.97); color: var(--dark);
+      }
+      .rotate-tip .rt-icon { font-size: 3rem; animation: rt-turn 1.6s ease-in-out infinite; }
+      @keyframes rt-turn { 0%, 30% { transform: rotate(90deg); } 60%, 100% { transform: rotate(0deg); } }
+      .rotate-tip p { margin: 0; font-weight: 800; font-size: 1.05rem; }
+      .rotate-tip small { color: #8a6d55; font-size: 0.85rem; }
+      .rotate-tip button { margin-top: 6px; border: 2px solid #ffc999; background: #fff; color: #b45309; font-weight: 800; border-radius: 999px; padding: 6px 18px; cursor: pointer; font-family: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <div class="rotate-tip" role="dialog" aria-label="Turn your phone">
+    <div class="rt-icon" aria-hidden="true">📱</div>
+    <p>Turn your phone upright to play!</p>
+    <small>スマホを たて に すると あそびやすいよ</small>
+    <button type="button" onclick="document.body.classList.add('rt-off')">Play sideways anyway</button>
+  </div>
+
+  <!-- OHAYO CENTER Fixed 70px Top Navigation -->
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a href="https://ohayocenter.com/" class="site-logo">
+        <img src="icon.png" alt="OHAYO CENTER">
+        <span>OHAYO CENTER</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="site-nav-links">
+          <li><a href="https://ohayocenter.com/#lessons">LESSONS</a></li>
+          <li><a href="https://ohayocenter.com/#profile">PROFILE</a></li>
+          <li><a href="https://ohayocenter.com/#resources" class="active">MATERIAL</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <a class="back-link" href="index.html#section-games">← Games</a>
+      <h1 class="page-title">TRIP JAPAN: Tokimeki <span>7</span> Days 💓</h1>
+      <span class="level-chip">✈️ TRAVEL · Beginner (A1)</span>
+    </div>
+
+    <!-- ===== GAME STAGE ===== -->
+    <section id="stage" class="stage" aria-label="Tokimeki 7 Days game">
+      <div id="bgA" class="bg"></div>
+      <div id="bgB" class="bg bg-b"></div>
+      <div id="sprites" class="sprites"></div>
+      <div id="cg" class="cg"></div>
+      <img id="oni" class="oni" alt="" src="tokimeki-img/onimaru_normal.webp">
+      <div id="hud" class="hud hidden">
+        <div id="dateChip" class="date-chip"></div>
+        <div class="hud-btns">
+          <button class="icon-btn" title="Can-do list" aria-label="Can-do list" onclick="openCando()">📋</button>
+          <button class="icon-btn" id="musicBtn" title="Music on/off" aria-label="Music on/off" onclick="toggleMusic()">🎵</button>
+          <button class="icon-btn" title="Settings" aria-label="Settings" onclick="openSettings()">⚙️</button>
+          <button class="icon-btn" title="Trip calendar" aria-label="Trip calendar" onclick="confirmLeave()">🗓️</button>
+        </div>
+      </div>
+      <div id="dock" class="dock hidden">
+        <div id="card" class="card-wrap"></div>
+        <div id="choices" class="choices"></div>
+        <div id="tb" class="tb" role="button" tabindex="0" aria-live="polite"></div>
+      </div>
+      <div id="panel" class="panel hidden"></div>
+      <div id="modal" class="panel hidden" style="z-index:15"></div>
+      <div id="fx" class="fx"></div>
+    </section>
+
+    <!-- ===== INFO ===== -->
+    <section class="info">
+      <div class="info-card">
+        <h2>💓 How to play</h2>
+        <div class="steps">
+          <div class="step"><b>1. Travel day by day</b><p>Spend 7 days in Japan. Each day has a new place and new friends.</p></div>
+          <div class="step"><b>2. Choose your Japanese</b><p>Pick the right thing to say, read signs and menus, and listen to announcements.</p></div>
+          <div class="step"><b>3. Grow your 💓</b><p>Good Japanese makes people happy. Their heart grows, and you may see special moments.</p></div>
+          <div class="step"><b>4. Clear Can-dos ⭐</b><p>At the end of each day, check what you can do now, and rate yourself from ★ to ★★★.</p></div>
+        </div>
+        <p style="margin:12px 0 0;font-size:0.82rem;color:#8a6d55;">🔊 Characters speak with natural Japanese voices (a few lines with your name use your browser’s voice). Turn furigana, romaji and English on or off in ⚙️ Settings. Your progress is saved automatically after every line, so you can stop anytime and continue later (in this browser only).</p>
+      </div>
+      <div class="info-card">
+        <h2>⭐ What you will be able to do</h2>
+        <div class="info-days" id="infoDays"></div>
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA: Trial Lesson (main) -> Buy Me a Coffee (sub) -->
+    <div class="cta-wrap">
+      <section class="cta-hero">
+        <div class="cta-eyebrow">Ready for your real trip?</div>
+        <h2 class="cta-title">Practice these travel conversations with a real teacher!</h2>
+        <p class="cta-sub">In a 1-on-1 trial lesson at OHAYO CENTER, you can role-play the airport, the station and the restaurant, and get ready to speak with confidence in Japan.</p>
+        <a href="https://ohayocenter.com/#lessons" class="cta-btn">🌸 Book a Trial Lesson →</a>
+      </section>
+      <div class="bmc-row">
+        <a href="https://www.buymeacoffee.com/ohayocenter" target="_blank" rel="noopener noreferrer" class="bmc-link">☕ Support OHAYO CENTER on Buy Me a Coffee</a>
+      </div>
+      <footer class="site-foot">© OHAYO CENTER · All characters, stories and music are original (music created with Google Lyria).</footer>
+    </div>
+  </main>
+
+<script>
+/* =====================================================================
+   TRIP JAPAN: Tokimeki 7 Days — original travel Japanese Can-do adventure
+   Text markup:  {漢字|かんじ} = furigana,  ^は / ^へ = particle (wa / e),
+                 half-width spaces = word breaks (hidden in Japanese, used for romaji)
+                 {P} = player name, {C} = country (Japanese), {CE} = country (English)
+   ===================================================================== */
+const IMG = 'tokimeki-img/';
+const BGS = { title: 'bg_title', airport: 'bg_airport', station: 'bg_station', restaurant: 'bg_restaurant', konbini: 'bg_konbini', town: 'bg_town', ryokan: 'bg_ryokan', airport_evening: 'bg_airport_evening' };
+const CG_POS = { ev_haruka: '24% center', ev_sota: '40% center', ev_minami: '62% center', ev_gen: '38% center' };
+const ALBUM = [
+  ['ev_sota', 'Sota’s route map', 'Day 2 · grow Sota’s 💓'],
+  ['ev_minami', 'Minami’s mini ramen', 'Day 3 · grow Minami’s 💓'],
+  ['ev_haruka', 'Night view with Haruka', 'Day 5 · grow Haruka’s 💓'],
+  ['ev_gen', 'Tea with Gen', 'Day 6 · grow Gen’s 💓'],
+  ['end_best', 'Ending: Best Trip', 'Make friends with everyone and clear Can-dos well'],
+  ['end_good', 'Ending: Good Trip', 'Clear many Can-dos or grow Haruka’s 💓'],
+  ['end_again', 'Ending: See You Again', 'Finish Day 7']
+];
+const CH = {
+  haruka: { jp: 'ハルカ', en: 'Haruka', ex: ['normal', 'happy', 'surprised', 'blush'], oops: 'surprised', yay: 'happy' },
+  sota:   { jp: 'ソウタ', en: 'Sota',   ex: ['normal', 'happy', 'troubled'], oops: 'troubled', yay: 'happy' },
+  minami: { jp: 'ミナミ', en: 'Minami', ex: ['normal', 'happy', 'surprised'], oops: 'surprised', yay: 'happy' },
+  gen:    { jp: 'ゲン',   en: 'Gen',    ex: ['normal', 'laugh', 'surprised'], oops: 'surprised', yay: 'laugh' },
+  oni:    { jp: 'おにまる', en: 'Onimaru', ex: ['normal', 'hint', 'cheer'] }
+};
+const FRIENDS = [
+  { c: 'haruka', role: 'Tour guide', day: 1 },
+  { c: 'sota', role: 'Station staff', day: 2 },
+  { c: 'minami', role: 'Restaurant', day: 3 },
+  { c: 'gen', role: 'Hot spring inn', day: 6 }
+];
+const COUNTRIES = [
+  ['USA', 'アメリカ'], ['UK', 'イギリス'], ['Canada', 'カナダ'], ['Australia', 'オーストラリア'], ['New Zealand', 'ニュージーランド'],
+  ['Brazil', 'ブラジル'], ['Mexico', 'メキシコ'], ['Spain', 'スペイン'], ['Portugal', 'ポルトガル'], ['Italy', 'イタリア'],
+  ['France', 'フランス'], ['Germany', 'ドイツ'], ['India', 'インド'], ['Philippines', 'フィリピン'], ['Indonesia', 'インドネシア'],
+  ['Malaysia', 'マレーシア'], ['Singapore', 'シンガポール'], ['Thailand', 'タイ'], ['Vietnam', 'ベトナム'],
+  ['China', '{中国|ちゅうごく}'], ['Hong Kong', '{香港|ホンコン}'], ['Taiwan', '{台湾|たいわん}'], ['Korea', '{韓国|かんこく}'],
+  ['another country', '{外国|がいこく}']
+];
+const SKILL = { speak: '🗣️', listen: '👂', read: '👀' };
+const SKILL_EN = { speak: 'Speaking', listen: 'Listening', read: 'Reading' };
+
+/* ---------- Can-do statements (original wording, A1 travel) ---------- */
+const CANDO = {
+  d1a: { s: 'speak', en: 'Can greet people and say thank you.', jp: 'あいさつ を したり、 おれい を いったり する こと が できる。' },
+  d1b: { s: 'speak', en: 'Can introduce yourself with your name and country.', jp: 'なまえ や くに を いって、 かんたん な じこしょうかい が できる。' },
+  d1c: { s: 'speak', en: 'Can ask someone to say it again when you don’t understand.', jp: 'わからない とき、 「もう いちど」 と ききかえす こと が できる。' },
+  d1d: { s: 'read',  en: 'Can find the right bus stop and check where the bus goes.', jp: 'バス の のりば を さがして、 いきさき を たしかめる こと が できる。' },
+  d2a: { s: 'read',  en: 'Can read common station signs (exit, tickets, toilets).', jp: 'えき の かんばん （でぐち・きっぷうりば など） を よんで わかる。' },
+  d2b: { s: 'speak', en: 'Can ask where something is (toilets, lockers).', jp: 'トイレ など が どこ に ある か きく こと が できる。' },
+  d2c: { s: 'listen', en: 'Can ask how to get to a place and understand the answer.', jp: 'いきかた を きいて、 こたえ が わかる。' },
+  d2d: { s: 'listen', en: 'Can catch the station name in a train announcement.', jp: 'でんしゃ の アナウンス で えき の なまえ が ききとれる。' },
+  d3a: { s: 'read',  en: 'Can read a simple menu and understand prices.', jp: 'メニュー を よんで、 ねだん が わかる。' },
+  d3b: { s: 'speak', en: 'Can say how many people and order food and drinks.', jp: 'なんにん か いって、 たべもの や のみもの を ちゅうもん できる。' },
+  d3c: { s: 'speak', en: 'Can say what you can’t eat.', jp: 'たべられない もの を いう こと が できる。' },
+  d3d: { s: 'speak', en: 'Can comment on the food, ask for the bill and understand the price.', jp: 'あじ の かんそう を いったり、 おかいけい を たのんだり できる。' },
+  d4a: { s: 'read',  en: 'Can read price tags and discount signs.', jp: 'ねだん や わりびき の ひょうじ を よんで わかる。' },
+  d4b: { s: 'listen', en: 'Can ask if a store has something and understand the total price.', jp: 'ほしい もの が ある か きいて、 ねだん を ききとる こと が できる。' },
+  d4c: { s: 'listen', en: 'Can understand and answer questions at the checkout.', jp: 'レジ で きかれた こと が わかって、 こたえる こと が できる。' },
+  d4d: { s: 'speak', en: 'Can say what you want and how many.', jp: 'ほしい もの と かず を いう こと が できる。' },
+  d5a: { s: 'listen', en: 'Can ask where something is in town and understand simple directions.', jp: 'まち で ばしょ を きいて、 かんたん な みちあんない が わかる。' },
+  d5b: { s: 'read',  en: 'Can read opening hours and “not open” signs.', jp: 'おみせ の えいぎょうじかん や やすみ の ひ を よんで わかる。' },
+  d5c: { s: 'speak', en: 'Can say how you feel about places and food.', jp: 'ばしょ や たべもの の かんそう を いう こと が できる。' },
+  d5d: { s: 'speak', en: 'Can invite someone and accept an invitation.', jp: 'ひと を さそったり、 さそい に こたえたり できる。' },
+  d6a: { s: 'read',  en: 'Can read a price list at a hot spring.', jp: 'おんせん の りょうきんひょう を よんで わかる。' },
+  d6b: { s: 'speak', en: 'Can say what you want to do and how it was.', jp: 'したい こと や、 どう だった か を いう こと が できる。' },
+  d6c: { s: 'listen', en: 'Can understand simple explanations of times and rules.', jp: 'じかん や ルール の かんたん な せつめい が わかる。' },
+  d6d: { s: 'speak', en: 'Can ask for permission politely.', jp: '「〜ても いいですか」 と きょか を もらう こと が できる。' },
+  d7a: { s: 'speak', en: 'Can talk about your trip and how it was.', jp: 'りょこう の こと や かんそう を はなす こと が できる。' },
+  d7b: { s: 'speak', en: 'Can say where you want to go next time.', jp: 'つぎ に いきたい ところ を いう こと が できる。' },
+  d7c: { s: 'speak', en: 'Can thank people and say goodbye warmly.', jp: 'おれい を いって、 わかれ の あいさつ が できる。' },
+  d7d: { s: 'read',  en: 'Can read a departure board and find your gate and time.', jp: 'しゅっぱつ の あんないばん を よんで、 ゲート と じかん が わかる。' }
+};
+
+/* ---------- Node helpers ---------- */
+const BG = v => ({ t: 'bg', v });
+const SH = (c, e, pos) => ({ t: 'show', c, e: e || 'normal', pos: pos || 'c' });
+const HD = c => ({ t: 'hide', c });
+const S = (c, e, jp, en) => ({ t: 'say', c, e, jp, en });
+const O = (e, jp, en) => ({ t: 'say', c: 'oni', e, jp, en });
+const N = en => ({ t: 'say', en });
+const NPC = (who, whoEn, jp, en, extra) => Object.assign({ t: 'say', who, whoEn, jp, en }, extra || {});
+const ASK = o => Object.assign({ t: 'ask' }, o);
+const READ = o => Object.assign({ t: 'read' }, o);
+const LISTEN = o => Object.assign({ t: 'listen' }, o);
+const IF = (c, min, then, els) => ({ t: 'if', c, min, then, els });
+const DRIVER = ['{運転手|うんてんしゅ}さん', 'Bus driver'];
+const CLERK = ['{店員|てんいん}さん', 'Store clerk'];
+const SHOP = ['お{店|みせ} の {人|ひと}', 'Shopkeeper'];
+const CG = (v) => ({ t: 'cg', v });
+const ANNOUNCE = ['アナウンス', 'Announcement'];
+
+/* ---------- Story ---------- */
+const DAYS = [
+  { n: 1, date: '{4月3日|しがつ みっか}', dow: '{金|きん}', dateEn: 'Friday, April 3', place: '{空港|くうこう}', placeEn: 'Airport', icon: '✈️', bg: 'airport',
+    candos: ['d1a', 'd1b', 'd1c', 'd1d'],
+    nodes: [
+      BG('airport'),
+      N('✈️ You just landed at an airport in Japan. Your 7-day trip starts now!'),
+      O('normal', 'ようこそ、 {日本|にほん} ^へ！ ぼく ^は おにまる！', 'Welcome to Japan! I’m Onimaru, your rice-ball travel buddy!'),
+      O('hint', '{日本語|にほんご} で はなそう！', 'Choose natural Japanese, and people’s 💓 will grow! You’ll clear ⭐ Can-dos, too. Let’s go!'),
+      SH('haruka', 'normal'),
+      S('haruka', 'normal', 'あの…、 {P}さん です か？', 'Um… are you {P}?'),
+      ASK({ cando: 'd1a', c: 'haruka', q: 'This is Haruka, your tour guide. It’s 2 p.m. Greet her!', opts: [
+        { jp: 'こんにち^は。', en: 'Hello. / Good afternoon.', ok: 1, r: [S('haruka', 'happy', 'こんにち^は！ ようこそ、 {日本|にほん} ^へ！', 'Hello! Welcome to Japan!')] },
+        { jp: 'おはよう ございます。', en: 'Good morning.', hint: 'おはようございます means “Good morning”. It’s 2 p.m. now, so say こんにちは.' },
+        { jp: 'こんばん^は。', en: 'Good evening.', hint: 'こんばんは means “Good evening”. At 2 p.m., say こんにちは.' }
+      ] }),
+      S('haruka', 'normal', 'わたし ^は ガイド の ハルカ です。 よろしく おねがいします。', 'I’m Haruka, your guide. Nice to meet you.'),
+      ASK({ cando: 'd1b', c: 'haruka', q: 'Introduce yourself to Haruka.', opts: [
+        { jp: 'はじめまして。 {P} です。 よろしく おねがいします。', en: 'Nice to meet you. I’m {P}.', ok: 1, r: [S('haruka', 'happy', '{P}さん です ね。 よろしく おねがいします！', '{P}, right? Nice to meet you!')] },
+        { jp: 'はじめまして。 {P}さん です。', en: 'Nice to meet you. I’m Mr./Ms. {P}.', hint: 'Don’t add 〜さん to your OWN name! Just say: はじめまして。{P}です。' },
+        { jp: 'はじめまして。 {P} です。 さようなら。', en: 'Nice to meet you. I’m {P}. Goodbye.', hint: 'さようなら means goodbye! When you meet someone, end with よろしく おねがいします.' }
+      ] }),
+      S('haruka', 'normal', '{P}さん ^は どこ から きました か？', 'Where are you from, {P}?'),
+      ASK({ cando: 'd1b', c: 'haruka', q: 'Tell Haruka which country you are from.', opts: [
+        { jp: '{C} から きました。', en: 'I’m from {CE}.', ok: 1, r: [S('haruka', 'happy', '{C} です か！ いい です ね！', '{CE}! How nice!')] },
+        { jp: '{C} ^へ いきます。', en: 'I will go to {CE}.', hint: '〜へ いきます means “I will go to ~”. To say where you are from, use 〜から きました.' },
+        { jp: '{C} ^へ きました。', en: 'I came to {CE}.', hint: '〜へ きました means “I came TO ~”. To say where you’re from, use 〜から きました.' }
+      ] }),
+      S('haruka', 'normal', 'ホテル ^は {東京駅|とうきょうえき} の ちかく です ね。 バス で いきましょう！', 'Your hotel is near Tokyo Station, right? Let’s go by bus!'),
+      S('haruka', 'surprised', 'あっ、 でんわ…。 すみません、 ちょっと まって ください！', 'Oh, a phone call… Sorry, please wait a moment!'),
+      HD('haruka'),
+      N('Haruka steps away for her call. Let’s find the bus to Tokyo Station by yourself!'),
+      O('hint', 'バス のりば を さがそう！', 'Read the bus sign. Look for とうきょうえき (Tokyo Station).'),
+      READ({ cando: 'd1d', q: 'Which stop has the bus to Tokyo Station (とうきょうえき)?', fixed: 1,
+        card: { type: 'bus', title: '{空港|くうこう}バス のりば', sub: 'Airport bus', rows: [['1', '{新宿|しんじゅく}・{渋谷|しぶや}'], ['2', '{横浜|よこはま}'], ['3', '{東京駅|とうきょうえき}'], ['4', '{浅草|あさくさ}・{上野|うえの}']] },
+        opts: [
+          { jp: '{1番|いちばん}', hint: 'Stop 1 goes to {新宿|しんじゅく} (Shinjuku) and {渋谷|しぶや} (Shibuya).' },
+          { jp: '{2番|にばん}', hint: 'Stop 2 goes to {横浜|よこはま} (Yokohama).' },
+          { jp: '{3番|さんばん}', ok: 1, en: 'Stop 3 → {東京駅|とうきょうえき} (Tokyo Station)' },
+          { jp: '{4番|よんばん}', hint: 'Stop 4 goes to {浅草|あさくさ} (Asakusa) and {上野|うえの} (Ueno).' }
+        ] }),
+      N('You go to Stop 3. A bus is waiting, and the driver is standing by the door.'),
+      ASK({ cando: 'd1d', who: DRIVER[0], whoEn: DRIVER[1], q: 'Check with the driver: does this bus go to Tokyo Station?', opts: [
+        { jp: 'すみません、 この バス ^は {東京駅|とうきょうえき} に いきます か？', en: 'Excuse me, does this bus go to Tokyo Station?', ok: 1 },
+        { jp: 'この バス ^は {東京駅|とうきょうえき} です。', en: 'This bus is Tokyo Station.', hint: 'That’s not a question. Ask: 〜に いきますか？ (Does it go to ~?)' },
+        { jp: '{東京駅|とうきょうえき} ^は どこ です か？', en: 'Where is Tokyo Station?', hint: 'That asks where the station is. Check where the BUS goes: 〜に いきますか？' }
+      ] }),
+      NPC(DRIVER[0], DRIVER[1], 'はい、 いきます よ。 {東京駅|とうきょうえき} まで {50分|ごじゅっぷん} ぐらい です。', '(He speaks super fast… you can’t catch it! 😵)', { fast: 1 }),
+      ASK({ cando: 'd1c', who: DRIVER[0], whoEn: DRIVER[1], q: 'He spoke too fast! Ask him to say it again.', opts: [
+        { jp: 'すみません、 もう いちど おねがいします。', en: 'Sorry, once more, please.', ok: 1 },
+        { jp: 'すみません、 おねがいします。', en: 'Sorry, please.', hint: 'Please… what? Add もう いちど (once more): もう いちど おねがいします.' },
+        { jp: 'だいじょうぶ です。', en: 'I’m fine. / It’s OK.', hint: 'だいじょうぶです means “I’m fine.” But you didn’t understand! Ask again.' }
+      ] }),
+      LISTEN({ cando: 'd1d', who: DRIVER[0], whoEn: DRIVER[1], voice: 'はい。 {東京駅|とうきょうえき} まで、 {50分|ごじゅっぷん} ぐらい です。', rate: 0.8,
+        q: 'Listen. How long does it take to Tokyo Station?', fixed: 1, opts: [
+          { txt: 'About 15 minutes', hint: 'Listen again: ごじゅっぷん = 50 minutes. 15 minutes would be じゅうごふん.' },
+          { txt: 'About 50 minutes', ok: 1, en: '{50分|ごじゅっぷん} ぐらい = about 50 minutes' },
+          { txt: 'About 5 minutes', hint: '5 minutes would be ごふん. Listen again!' }
+        ] }),
+      ASK({ cando: 'd1a', who: DRIVER[0], whoEn: DRIVER[1], q: 'He helped you. Say thank you!', opts: [
+        { jp: 'ありがとう ございます！', en: 'Thank you very much!', ok: 1, r: [NPC(DRIVER[0], DRIVER[1], 'はい、 どうぞ お{乗|の}り ください！', 'Sure, please get on!')] },
+        { jp: 'すみません、 わかりません。', en: 'Sorry, I don’t understand.', hint: 'But you DID understand this time! Say ありがとう ございます.' },
+        { jp: 'さようなら。', en: 'Goodbye.', hint: 'さようなら is goodbye. First, say thank you: ありがとう ございます.' }
+      ] }),
+      SH('haruka', 'surprised'),
+      S('haruka', 'surprised', '{P}さん！ ごめんなさい！ だいじょうぶ でした か？', '{P}! I’m so sorry! Were you OK?'),
+      ASK({ c: 'haruka', q: 'You found the bus all by yourself! Tell Haruka you’re fine.', opts: [
+        { jp: 'はい、 だいじょうぶ です！', en: 'Yes, I’m fine!', ok: 1, r: [S('haruka', 'happy', 'すごい！ {P}さん、 {日本語|にほんご} が じょうず です ね！', 'Amazing! Your Japanese is really good, {P}!')] },
+        { jp: 'いいえ、 けっこう です。', en: 'No, thank you.', hint: 'いいえ、けっこうです politely says no to an offer. Say はい、だいじょうぶです！' }
+      ] }),
+      S('haruka', 'blush', 'あした ^は でんしゃ で {浅草|あさくさ} ^へ いきましょう。 たのしみ です ね！', 'Tomorrow, let’s go to Asakusa by train. I can’t wait!'),
+      O('hint', 'もう いちど おねがいします。', '💡 Today’s tip: Didn’t catch something? Just say もう いちど おねがいします (Once more, please).'),
+      N('You ride the bus into Tokyo together. 🌸 Day 1 complete!')
+    ] },
+
+  { n: 2, date: '{4月4日|しがつ よっか}', dow: '{土|ど}', dateEn: 'Saturday, April 4', place: '{駅|えき}', placeEn: 'Train station', icon: '🚉', bg: 'station',
+    candos: ['d2a', 'd2b', 'd2c', 'd2d'],
+    nodes: [
+      BG('station'),
+      N('Day 2. Haruka sent you a message: “Let’s meet at Asakusa Station at 11:00!” Time to take the train by yourself. 🚃'),
+      O('hint', 'まず、 きっぷ を かおう！', 'First, let’s buy a ticket (or use an IC card). Read the signs!'),
+      READ({ cando: 'd2a', q: 'Where can you buy a ticket (きっぷ)?', fixed: 1,
+        card: { type: 'signs', items: [['⬅', '{出口|でぐち}'], ['⬆', 'きっぷうりば'], ['➡', 'トイレ']] },
+        opts: [
+          { txt: '⬅ Left', hint: '{出口|でぐち} means “exit”.' },
+          { txt: '⬆ Straight ahead', ok: 1, en: 'きっぷ (ticket) + うりば (selling place) = ticket counter' },
+          { txt: '➡ Right', hint: 'トイレ means “toilet”.' }
+        ] }),
+      READ({ cando: 'd2a', q: 'Later, you will want to leave the station. Which sign means “EXIT”?', opts: [
+        { jp: '{入口|いりぐち}', hint: '{入口|いりぐち} = entrance. 入 means “in”.' },
+        { jp: '{出口|でぐち}', ok: 1, en: '出 (out) + 口 (opening) = {出口|でぐち}, exit' },
+        { jp: 'のりば', hint: 'のりば = boarding area / platform.' }
+      ] }),
+      N('You walk to the ticket gates. A station staff member smiles at you.'),
+      SH('sota', 'normal'),
+      S('sota', 'normal', 'おはよう ございます。 どう しました か？', 'Good morning. Can I help you?'),
+      ASK({ cando: 'd2c', c: 'sota', q: 'Ask him how to get to Asakusa.', opts: [
+        { jp: 'すみません、 {浅草|あさくさ} まで どう やって いきます か？', en: 'Excuse me, how do I get to Asakusa?', ok: 1, r: [S('sota', 'happy', '{浅草|あさくさ} です ね。 ごあんない します ね。', 'Asakusa? Let me tell you the way.')] },
+        { jp: '{浅草|あさくさ} ^は なん です か？', en: 'What is Asakusa?', hint: 'なんですか means “What is it?” Ask the way: 〜まで どうやって いきますか？' },
+        { jp: '{浅草|あさくさ} が すき です。', en: 'I like Asakusa.', hint: 'That means “I like Asakusa.” Ask how to get there: どうやって いきますか？' }
+      ] }),
+      LISTEN({ cando: 'd2c', c: 'sota', voice: '{2番線|にばんせん} の でんしゃ に のって ください。 よっつ め の {駅|えき} です。',
+        q: 'Listen. Which platform, and how many stops?', fixed: 1, opts: [
+          { txt: 'Platform 2, the 4th stop', ok: 1, en: '{2番線|にばんせん} = platform 2, よっつめ = the 4th one' },
+          { txt: 'Platform 4, the 2nd stop', hint: 'にばんせん = platform 2. よっつめ = the 4th one.' },
+          { txt: 'Platform 2, the 2nd stop', hint: 'Platform 2 is right! But よっつめ = the 4th one.' }
+        ] }),
+      ASK({ cando: 'd2b', c: 'sota', q: 'Before the train, you need the toilet! Ask where it is.', opts: [
+        { jp: 'すみません、 トイレ ^は どこ です か？', en: 'Excuse me, where is the toilet?', ok: 1, r: [S('sota', 'normal', 'トイレ ^は あちら です。 {右|みぎ}がわ に あります よ。', 'The toilet is over there, on the right.')] },
+        { jp: 'トイレ を ください。', en: 'Please give me a toilet.', hint: 'ください = “Please give me…” 😄 To ask where something is: 〜は どこですか？' },
+        { jp: 'トイレ ^は いくら です か？', en: 'How much is the toilet?', hint: 'いくら = how much. Station toilets are free! Ask どこですか？ (where?)' }
+      ] }),
+      ASK({ cando: 'd2b', c: 'sota', q: 'You want to leave your big suitcase. Ask where the coin lockers are.', opts: [
+        { jp: 'コインロッカー ^は どこ です か？', en: 'Where are the coin lockers?', ok: 1, r: [S('sota', 'happy', '{出口|でぐち} の {左|ひだり} に あります よ。', 'They’re on the left of the exit.')] },
+        { jp: 'コインロッカー ^は だれ です か？', en: 'Who is the coin locker?', hint: 'だれ = who. Use どこ (where).' },
+        { jp: 'コインロッカー ^は いつ です か？', en: 'When is the coin locker?', hint: 'いつ = when. Use どこ (where).' }
+      ] }),
+      ASK({ c: 'sota', q: 'Thank him for his help.', opts: [
+        { jp: 'どうも ありがとう ございました！', en: 'Thank you very much!', ok: 1, r: [S('sota', 'happy', 'どう いたしまして。 お{気|き} を つけて、 いってらっしゃい！', 'You’re welcome. Take care, and have a nice trip!')] },
+        { jp: 'おかえり なさい。', en: 'Welcome home.', hint: 'おかえりなさい = “Welcome home.” Say ありがとうございました!' }
+      ] }),
+      IF('sota', 6, [
+        CG('ev_sota'),
+        N('Before you go, Sota points at the route map to show you the way once more. 🗺️'),
+        S('sota', 'happy', 'ここ が いま の {駅|えき}、 ここ が {浅草|あさくさ} です。', 'We’re here now, and this is Asakusa.'),
+        S('sota', 'happy', 'あの…、 {日本語|にほんご}、 とても じょうず です ね。 また {駅|えき} で あいましょう！', 'Um… your Japanese is really good. See you at the station again!'),
+        CG(null)
+      ], []),
+      HD('sota'),
+      N('You get on the train at Platform 2. Listen carefully to the announcements!'),
+      LISTEN({ cando: 'd2d', who: ANNOUNCE[0], whoEn: ANNOUNCE[1], voice: 'つぎ ^は {上野|うえの}、 {上野|うえの} です。',
+        q: 'What is the next station? Do you get off?', fixed: 1, opts: [
+          { txt: 'Next is Ueno. Not my stop yet.', ok: 1, en: 'つぎは うえの = Next is Ueno' },
+          { txt: 'Next is Asakusa. Get off!', hint: 'Listen again: つぎは うえの = “Next is Ueno.”' },
+          { txt: 'Next is Kanda. Not my stop yet.', hint: 'Listen again: つぎは うえの.' }
+        ] }),
+      N('…The train keeps going.'),
+      LISTEN({ cando: 'd2d', who: ANNOUNCE[0], whoEn: ANNOUNCE[1], voice: 'つぎ ^は {浅草|あさくさ}、 {浅草|あさくさ} です。 お{出口|でぐち} ^は {左側|ひだりがわ} です。',
+        q: 'What did the announcement say?', fixed: 1, opts: [
+          { txt: 'Next is Asakusa. Doors open on the left.', ok: 1, en: 'ひだりがわ = left side' },
+          { txt: 'Next is Asakusa. Doors open on the right.', hint: 'ひだりがわ = left side. Right side would be みぎがわ.' },
+          { txt: 'Next is Ueno. Doors open on the left.', hint: 'つぎは あさくさ = “Next is Asakusa.”' }
+        ] }),
+      N('You get off at Asakusa. Someone is waving at you!'),
+      SH('haruka', 'happy'),
+      S('haruka', 'happy', '{P}さん！ こっち、 こっち！ ひとり で きました か？', '{P}! Over here! Did you come all by yourself?'),
+      ASK({ c: 'haruka', q: 'Answer Haruka.', opts: [
+        { jp: 'はい！ ひとり で きました！', en: 'Yes! I came by myself!', ok: 1, r: [S('haruka', 'blush', 'すごい！ {P}さん、 かっこいい です ね。', 'Wow! That’s so cool, {P}.')] },
+        { jp: 'はい、 ふたり です。', en: 'Yes, two people.', hint: 'ふたり = two people. Say ひとりで きました (I came alone).' }
+      ] }),
+      S('haruka', 'happy', 'じゃ、 いきましょう！ あした ^は おいしい もの を たべましょう ね！', 'Let’s go! And tomorrow, let’s eat something delicious!'),
+      O('hint', 'トイレ ^は どこ です か？', '💡 Today’s tip: 〜は どこですか？ (Where is ~?) works for toilets, lockers, exits… anything!'),
+      N('You explore Asakusa together. 🏮 Day 2 complete!')
+    ] },
+
+  { n: 3, date: '{4月5日|しがつ いつか}', dow: '{日|にち}', dateEn: 'Sunday, April 5', place: '{食堂|しょくどう}', placeEn: 'Restaurant', icon: '🍜', bg: 'restaurant',
+    candos: ['d3a', 'd3b', 'd3c', 'd3d'],
+    nodes: [
+      BG('restaurant'),
+      N('Day 3. Lunch time! Haruka takes you to her favorite little restaurant.'),
+      SH('haruka', 'happy'),
+      S('haruka', 'happy', 'ここ ^は わたし の すき な お{店|みせ} です。', 'This is my favorite restaurant!'),
+      SH('haruka', 'normal', 'l'), SH('minami', 'normal', 'r'),
+      S('minami', 'normal', 'いらっしゃいませ！ {何名様|なんめいさま} です か？', 'Welcome! How many people?'),
+      ASK({ cando: 'd3b', c: 'minami', q: 'Tell her how many people: you and Haruka.', opts: [
+        { jp: 'ふたり です。', en: 'Two people.', ok: 1, r: [S('minami', 'happy', 'おふたり です ね。 こちら ^へ どうぞ！', 'Two of you! This way, please!')] },
+        { jp: 'ふたつ です。', en: 'Two (things).', hint: 'ふたつ counts things. For people, use ふたり.' },
+        { jp: 'に じ です。', en: 'It’s 2 o’clock.', hint: 'にじ = 2 o’clock. For two people, say ふたり です.' }
+      ] }),
+      S('minami', 'normal', 'こちら、 メニュー です。', 'Here’s the menu.'),
+      READ({ cando: 'd3a', q: 'How much is the curry rice (カレーライス)?', card: 'MENU', fixed: 1, opts: [
+        { jp: '{850円|はっぴゃくごじゅうえん}', ok: 1, en: 'カレーライス = 850円' },
+        { jp: '{900円|きゅうひゃくえん}', hint: '900円 is ラーメン (ramen).' },
+        { jp: '{1,000円|せんえん}', hint: '1,000円 is {天|てん}ぷらそば (tempura soba).' }
+      ] }),
+      READ({ cando: 'd3a', q: 'Haruka asks: “Which drink is free?”', card: 'MENU', opts: [
+        { jp: 'お{茶|ちゃ}', ok: 1, en: 'お{茶|ちゃ} (green tea) is {無料|むりょう}, free!' },
+        { jp: 'コーラ', hint: 'コーラ (cola) is 300円.' },
+        { jp: 'ビール', hint: 'ビール (beer) is 500円.' }
+      ] }),
+      S('minami', 'happy', 'きょう の おすすめ ^は {天|てん}ぷらそば です よ！ えび が おいしい です！', 'Today’s special is tempura soba! The shrimp is delicious!'),
+      ASK({ cando: 'd3c', c: 'minami', q: 'Oh no, you are allergic to shrimp (えび). Tell her politely.', opts: [
+        { jp: 'すみません、 えび ^は たべられません。', en: 'Sorry, I can’t eat shrimp.', ok: 1, r: [
+          S('minami', 'surprised', 'あ、 そう なん です ね！ わかりました。', 'Oh, I see! Got it.'),
+          S('minami', 'normal', 'では、 カレーライス ^は どう です か？ えび ^は はいって いません よ。', 'Then how about curry rice? It has no shrimp.')] },
+        { jp: 'えび が だいすき です！', en: 'I love shrimp!', hint: 'だいすき = love! To say you can’t eat it: 〜は たべられません.' },
+        { jp: 'えび ^は おいしい です ね。', en: 'Shrimp is delicious, isn’t it?', hint: 'That says shrimp is delicious! Use 〜は たべられません (I can’t eat ~).' }
+      ] }),
+      ASK({ cando: 'd3b', c: 'minami', q: 'Order the curry rice and a cola.', opts: [
+        { jp: 'カレーライス と コーラ を おねがいします。', en: 'Curry rice and a cola, please.', ok: 1, r: [S('minami', 'happy', 'カレーライス と コーラ です ね。 しょうしょう おまち ください！', 'Curry rice and a cola. Just a moment, please!')] },
+        { jp: 'カレーライス と コーラ ^は どこ です か？', en: 'Where are the curry rice and cola?', hint: 'どこですか = Where is it? To order: 〜を おねがいします.' },
+        { jp: 'カレーライス と コーラ が きらい です。', en: 'I hate curry rice and cola.', hint: 'きらい = dislike! To order: 〜を おねがいします.' }
+      ] }),
+      S('haruka', 'normal', 'わたし ^は {天|てん}ぷらそば に します。', 'I’ll have the tempura soba.'),
+      N('A little later… 🍛 The curry arrives. It’s spicy, but so good!'),
+      S('minami', 'normal', 'お{味|あじ} ^は どう です か？', 'How does it taste?'),
+      ASK({ cando: 'd3d', c: 'minami', q: 'Tell her: it’s a little spicy, but delicious!', opts: [
+        { jp: 'ちょっと からい です けど、 とても おいしい です！', en: 'It’s a little spicy, but very delicious!', ok: 1, r: [S('minami', 'happy', 'よかった！ ありがとう ございます！', 'I’m so glad! Thank you!')] },
+        { jp: 'からい です から、 たべません。', en: 'It’s spicy, so I won’t eat it.', hint: 'That sounds rude! Use けど (but): からいですけど、おいしいです.' },
+        { jp: 'とても あまい です！', en: 'It’s very sweet!', hint: 'あまい = sweet. Spicy is からい.' }
+      ] }),
+      IF('minami', 6, [
+        CG('ev_minami'),
+        S('minami', 'happy', 'じゃーん！ これ、 サービス です！ ミニ ラーメン、 どうぞ！', 'Ta-da! This is on the house! A mini ramen for you!'),
+        S('minami', 'happy', 'えび ^は はいって いません よ！', 'Don’t worry, there’s no shrimp in it!'),
+        ASK({ c: 'minami', q: '💓 Tokimeki moment! What do you say before eating?', opts: [
+          { jp: 'わあ、 ありがとう ございます！ いただきます！', en: 'Wow, thank you! (before eating)', ok: 1, r: [S('minami', 'happy', 'えへへ、 どうぞ！ ゆっくり たべて ください ね！', 'Hehe, here you go! Take your time and enjoy!')] },
+          { jp: 'ごちそうさま でした！', en: 'Thank you for the meal! (after eating)', hint: 'That is said AFTER eating. Before eating: いただきます！' }
+        ] }),
+        CG(null)
+      ], []),
+      HD('minami'), SH('haruka', 'normal', 'c'),
+      IF('haruka', 7, [
+        S('haruka', 'blush', '{P}さん と ごはん、 すごく たのしい です。', 'Having lunch with you is really fun, {P}.'),
+        S('haruka', 'blush', 'あの…、 あした も いっしょ に まわりません か？', 'Um… shall we go around together tomorrow, too?'),
+        ASK({ c: 'haruka', q: '💓 Tokimeki moment! How do you answer?', opts: [
+          { jp: 'はい、 ぜひ！', en: 'Yes, I’d love to!', ok: 1, h: 3, r: [S('haruka', 'happy', 'やった！ じゃ、 あした も よろしく ね！', 'Yay! See you tomorrow, then!')] },
+          { jp: 'うーん、 かんがえます。', en: 'Hmm, I’ll think about it.', ok: 1, h: 0, r: [S('haruka', 'surprised', 'あ…、 そう です か。', 'Oh… I see.'), S('haruka', 'normal', 'じゃ、 また れんらく します ね！', 'Then I’ll message you later!')] }
+        ] })
+      ], [
+        S('haruka', 'happy', '{P}さん、 {日本語|にほんご} が どんどん じょうず に なって います ね！', '{P}, your Japanese keeps getting better and better!')
+      ]),
+      SH('haruka', 'normal', 'l'), SH('minami', 'normal', 'r'),
+      ASK({ cando: 'd3d', c: 'minami', q: 'You’re finished. Ask for the bill.', opts: [
+        { jp: 'すみません、 おかいけい おねがいします。', en: 'Excuse me, the bill, please.', ok: 1, r: [S('minami', 'normal', 'はい、 ありがとう ございます！', 'Sure, thank you!')] },
+        { jp: 'おかわり おねがいします。', en: 'Another helping, please.', hint: 'おかわり = a second helping or refill! The bill is おかいけい.' },
+        { jp: 'いただきます。', en: '(said before eating)', hint: 'いただきます is said BEFORE eating. Ask for おかいけい.' }
+      ] }),
+      LISTEN({ cando: 'd3d', c: 'minami', voice: 'カレーライス と コーラ で、 {1,150円|せんひゃくごじゅうえん} です。',
+        q: 'Listen. How much do you pay?', fixed: 1, opts: [
+          { txt: '¥1,150', ok: 1, en: 'せんひゃくごじゅうえん = 1,150円 (850 + 300)' },
+          { txt: '¥1,050', hint: 'せんひゃくごじゅう = 1,150. (850 + 300)' },
+          { txt: '¥850', hint: 'That’s only the curry. The cola is 300円, too.' }
+        ] }),
+      ASK({ c: 'minami', q: 'You paid. Say the polite phrase for after a meal.', opts: [
+        { jp: 'ごちそうさま でした！', en: 'Thank you for the meal!', ok: 1, r: [S('minami', 'happy', 'ありがとう ございました！ また きて ください ね！', 'Thank you very much! Please come again!')] },
+        { jp: 'いただきます！', en: '(said before eating)', hint: 'いただきます is BEFORE eating. After eating: ごちそうさまでした.' }
+      ] }),
+      O('hint', 'えび ^は たべられません。', '💡 Today’s tip: Can’t eat something? Say 〜は たべられません (I can’t eat ~).'),
+      N('Your tummy is full and your heart is warm. 🍙 Day 3 complete!')
+    ] },
+
+  { n: 4, date: '{4月6日|しがつ むいか}', dow: '{月|げつ}', dateEn: 'Monday, April 6', place: 'コンビニ', placeEn: 'Convenience store', icon: '🏪', bg: 'konbini',
+    candos: ['d4a', 'd4b', 'd4c', 'd4d'],
+    nodes: [
+      BG('konbini'),
+      N('Day 4. Good morning! Before sightseeing, you stop by a convenience store (コンビニ) to buy breakfast.'),
+      O('normal', 'コンビニ ^は なんでも ある よ！ まず、 ねだん を みよう！', 'Japanese convenience stores have everything! Let’s check the prices first.'),
+      READ({ cando: 'd4a', q: 'The sign says “おにぎり 2こ で 250円”. What does it mean?', card: 'KONBINI', fixed: 1, opts: [
+        { txt: 'Two onigiri for 250 yen', ok: 1, en: '2こ = two (things), で = for → 2 for 250円' },
+        { txt: 'Each onigiri is 250 yen', hint: '2こ means “two pieces”. 2こで 250円 = two for 250 yen.' },
+        { txt: 'Onigiri are 2 yen each', hint: '2こ is a number of things, not a price. 2こで 250円 = two for 250 yen.' }
+      ] }),
+      READ({ cando: 'd4a', q: 'The sandwich has a red sticker: {半額|はんがく}. How much is it now?', card: 'KONBINI', fixed: 1, opts: [
+        { jp: '{140円|ひゃくよんじゅうえん}', ok: 1, en: '{半額|はんがく} = half price → 280円 ÷ 2' },
+        { jp: '{280円|にひゃくはちじゅうえん}', hint: '{半額|はんがく} means half price!' },
+        { jp: '{28円|にじゅうはちえん}', hint: 'Not that cheap 😄 {半額|はんがく} = half price.' }
+      ] }),
+      NPC(CLERK[0], CLERK[1], 'いらっしゃいませ！', 'Welcome!'),
+      ASK({ cando: 'd4b', who: CLERK[0], whoEn: CLERK[1], q: 'You can’t find any coffee. Ask the clerk if they have hot coffee.', opts: [
+        { jp: 'すみません、 ホットコーヒー ^は あります か？', en: 'Excuse me, do you have hot coffee?', ok: 1, r: [NPC(CLERK[0], CLERK[1], 'はい、 あります よ。 レジ で ご{注文|ちゅうもん} ください。', 'Yes, we do. Please order at the register.')] },
+        { jp: 'ホットコーヒー ^は だれ です か？', en: 'Who is hot coffee?', hint: 'だれ = who. To ask if they have it: 〜は ありますか？' },
+        { jp: 'ホットコーヒー が すき です。', en: 'I like hot coffee.', hint: 'That just says you like it. Ask: 〜は ありますか？ (Do you have ~?)' }
+      ] }),
+      ASK({ cando: 'd4d', who: CLERK[0], whoEn: CLERK[1], q: 'At the register. Order two salmon (さけ) onigiri and one hot coffee.', opts: [
+        { jp: 'さけ の おにぎり を ふたつ と、 ホットコーヒー を ひとつ おねがいします。', en: 'Two salmon onigiri and one hot coffee, please.', ok: 1 },
+        { jp: 'さけ の おにぎり を ふたり と、 ホットコーヒー を ひとり おねがいします。', en: 'Two (people) salmon onigiri and one (person) coffee…', hint: 'ふたり / ひとり count PEOPLE. For things, use ふたつ / ひとつ.' },
+        { jp: 'さけ の おにぎり を みっつ と、 ホットコーヒー を ふたつ おねがいします。', en: 'Three salmon onigiri and two hot coffees, please.', hint: 'みっつ = three, ふたつ = two. You want ふたつ (2) and ひとつ (1).' }
+      ] }),
+      LISTEN({ cando: 'd4b', who: CLERK[0], whoEn: CLERK[1], voice: 'ぜんぶ で {370円|さんびゃくななじゅうえん} です。', q: 'Listen. How much is it in total?', fixed: 1, opts: [
+        { txt: '¥370', ok: 1, en: 'さんびゃくななじゅうえん = 370円 (250 + 120)' },
+        { txt: '¥730', hint: '730 would be ななひゃくさんじゅう. Listen again: さんびゃく ななじゅう.' },
+        { txt: '¥317', hint: 'Listen again: さんびゃく ななじゅう = 370.' }
+      ] }),
+      LISTEN({ cando: 'd4c', who: CLERK[0], whoEn: CLERK[1], voice: 'おにぎり ^は あたためます か？', q: 'What is the clerk asking?', fixed: 1, opts: [
+        { txt: 'Shall I heat up the onigiri?', ok: 1, en: 'あたためますか？ = Shall I heat it up?' },
+        { txt: 'Do you need a bag?', hint: 'Listen again: あたためますか = “Shall I warm it up?”' },
+        { txt: 'Do you need chopsticks?', hint: 'Listen again: あたためますか = “Shall I warm it up?”' }
+      ] }),
+      ASK({ cando: 'd4c', who: CLERK[0], whoEn: CLERK[1], q: 'You don’t want warm onigiri. Politely say no.', opts: [
+        { jp: 'いいえ、 けっこう です。', en: 'No, thank you.', ok: 1 },
+        { jp: 'はい、 おねがいします。', en: 'Yes, please.', hint: 'That means “Yes, please”. Your onigiri will be hot! Say いいえ、けっこうです.' },
+        { jp: 'あたたかい です ね。', en: 'It’s warm, isn’t it?', hint: 'That talks about the temperature. Say いいえ、けっこうです.' }
+      ] }),
+      LISTEN({ cando: 'd4c', who: CLERK[0], whoEn: CLERK[1], voice: 'ふくろ ^は ごりよう です か？', q: 'And now? What is the clerk asking?', fixed: 1, opts: [
+        { txt: 'Shall I heat it up?', hint: 'Listen again: ふくろ = bag, ごりようですか = will you use it?' },
+        { txt: 'Will you need a bag?', ok: 1, en: 'ふくろ = bag' },
+        { txt: 'Do you have a point card?', hint: 'Listen again: ふくろ = bag.' }
+      ] }),
+      ASK({ cando: 'd4c', who: CLERK[0], whoEn: CLERK[1], q: 'Yes, you need a bag. Answer the clerk.', opts: [
+        { jp: 'はい、 おねがいします。', en: 'Yes, please.', ok: 1, r: [NPC(CLERK[0], CLERK[1], 'ありがとう ございました！', 'Thank you very much!')] },
+        { jp: 'いいえ、 けっこう です。', en: 'No, thank you.', hint: 'That means “No, thank you”. You DO need a bag: はい、おねがいします.' },
+        { jp: 'ふくろ ^は どこ です か？', en: 'Where is the bag?', hint: 'Just answer: はい、おねがいします (Yes, please).' }
+      ] }),
+      N('As you leave the store, someone calls your name.'),
+      SH('minami', 'surprised'),
+      S('minami', 'surprised', 'あれっ？ {P}さん！', 'Huh? {P}!'),
+      ASK({ c: 'minami', q: 'It’s Minami from the restaurant! It’s morning. Greet her.', opts: [
+        { jp: 'あ、 ミナミさん！ おはよう ございます！', en: 'Oh, Minami! Good morning!', ok: 1, r: [S('minami', 'happy', 'おはよう ございます！ あさごはん です か？', 'Good morning! Is that your breakfast?')] },
+        { jp: 'あ、 ミナミさん！ こんばん^は！', en: 'Oh, Minami! Good evening!', hint: 'こんばんは is for the evening. In the morning: おはようございます.' },
+        { jp: 'あ、 ミナミさん！ おやすみ なさい！', en: 'Oh, Minami! Good night!', hint: 'おやすみなさい = good night. In the morning: おはようございます.' }
+      ] }),
+      ASK({ c: 'minami', q: 'Tell her: “Yes. Onigiri and coffee.”', opts: [
+        { jp: 'はい。 おにぎり と コーヒー です。', en: 'Yes. Onigiri and coffee.', ok: 1, r: [S('minami', 'happy', 'いい です ね！ また お{店|みせ} に も きて ください ね！', 'Nice! Please come to the restaurant again, too!')] },
+        { jp: 'いいえ。 おにぎり ^は きらい です。', en: 'No. I hate onigiri.', hint: 'Oops, that means “I hate onigiri”! Say: はい。おにぎりと コーヒーです.' }
+      ] }),
+      O('hint', 'いいえ、 けっこう です。', '💡 Today’s tip: いいえ、けっこうです is a polite “No, thank you”. Very useful at the checkout!'),
+      N('Breakfast in hand, you enjoy a relaxing day around the city. 🍙 Day 4 complete!')
+    ] },
+
+  { n: 5, date: '{4月7日|しがつ なのか}', dow: '{火|か}', dateEn: 'Tuesday, April 7', place: 'まち', placeEn: 'Town walk', icon: '🗺️', bg: 'town', bgm: 'town',
+    candos: ['d5a', 'd5b', 'd5c', 'd5d'],
+    nodes: [
+      BG('town'),
+      N('Day 5. Haruka shows you around an old shopping street that leads to a shrine. 🏮'),
+      SH('haruka', 'happy'),
+      S('haruka', 'happy', 'ここ ^は ふるい しょうてんがい です。 おく に じんじゃ も あります よ。', 'This is an old shopping street. There’s a shrine at the end, too.'),
+      ASK({ cando: 'd5c', c: 'haruka', q: 'Look at the lanterns and the red shrine gate! Tell her how you feel.', opts: [
+        { jp: 'わあ、 きれい です ね！', en: 'Wow, it’s beautiful!', ok: 1, r: [S('haruka', 'happy', 'でしょう？ わたし も ここ が だいすき です。', 'Right? I love this place, too.')] },
+        { jp: 'わあ、 からい です ね！', en: 'Wow, it’s spicy!', hint: 'からい = spicy 🌶️ For a pretty place, say きれいですね！' },
+        { jp: 'わあ、 ねむい です ね！', en: 'Wow, I’m sleepy!', hint: 'ねむい = sleepy 😴 Try きれいですね (It’s beautiful).' }
+      ] }),
+      S('haruka', 'normal', 'あ、 {P}さん、 げんきん ^は あります か？ この あたり の お{店|みせ} ^は、 げんきん だけ です よ。', 'Oh, {P}, do you have cash? The shops around here take cash only.'),
+      N('You need cash! Haruka waits while you go and ask a shopkeeper.'),
+      HD('haruka'),
+      ASK({ cando: 'd5a', who: SHOP[0], whoEn: SHOP[1], q: 'Ask the shopkeeper where the ATM is.', opts: [
+        { jp: 'すみません、 ATM ^は どこ です か？', en: 'Excuse me, where is the ATM?', ok: 1 },
+        { jp: 'すみません、 ATM ^は いくら です か？', en: 'Excuse me, how much is the ATM?', hint: 'いくら = how much. To ask the place: どこですか？' },
+        { jp: 'すみません、 ATM を ください。', en: 'Excuse me, please give me an ATM.', hint: 'ください = please give me 😄 Ask: ATMは どこですか？' }
+      ] }),
+      LISTEN({ cando: 'd5a', who: SHOP[0], whoEn: SHOP[1], voice: 'ATM ^は、 あの コンビニ の なか です よ。 まっすぐ いって、 {右|みぎ} です。', q: 'Listen. Where is the ATM?', fixed: 1, opts: [
+        { txt: 'In the convenience store: go straight, then right', ok: 1, en: 'まっすぐ = straight, {右|みぎ} = right' },
+        { txt: 'In the convenience store: go straight, then left', hint: 'みぎ = right. Left would be ひだり.' },
+        { txt: 'Next to the shrine: turn right', hint: 'Listen again: コンビニの なか = inside the convenience store.' }
+      ] }),
+      ASK({ who: SHOP[0], whoEn: SHOP[1], q: 'Thank the shopkeeper.', opts: [
+        { jp: 'ありがとう ございます！', en: 'Thank you!', ok: 1, r: [NPC(SHOP[0], SHOP[1], 'いいえ、 どう いたしまして。', 'You’re welcome.')] },
+        { jp: 'すみません、 わかりません。', en: 'Sorry, I don’t understand.', hint: 'You understood! Say ありがとうございます.' }
+      ] }),
+      N('You got some cash. Now Haruka wants to take you to a famous dango (sweet rice dumpling) shop…'),
+      SH('haruka', 'surprised'),
+      S('haruka', 'surprised', 'あれ？ まだ あいて いません ね…。', 'Huh? It’s not open yet…'),
+      READ({ cando: 'd5b', q: 'It’s 10:30 a.m. The sign says {準備中|じゅんびちゅう}. What does it mean?', card: 'SHOPSIGN', fixed: 1, opts: [
+        { txt: 'Not open yet (getting ready)', ok: 1, en: '{準備中|じゅんびちゅう} = getting ready, not open yet' },
+        { txt: 'Closed today (holiday)', hint: 'A regular holiday is {定休日|ていきゅうび}. {準備中|じゅんびちゅう} = getting ready.' },
+        { txt: 'Open now', hint: '“Open” is {営業中|えいぎょうちゅう}. {準備中|じゅんびちゅう} = getting ready.' }
+      ] }),
+      READ({ cando: 'd5b', q: 'What time does the shop open?', card: 'SHOPSIGN', fixed: 1, opts: [
+        { txt: '10:30', hint: 'That’s the time now. Look at {営業時間|えいぎょうじかん} (opening hours).' },
+        { txt: '11:00', ok: 1, en: '{営業時間|えいぎょうじかん} 11:00〜18:00' },
+        { txt: '18:00', hint: '18:00 is the closing time.' }
+      ] }),
+      READ({ cando: 'd5b', q: 'Which day of the week is the shop always closed?', card: 'SHOPSIGN', fixed: 1, opts: [
+        { jp: '{月曜日|げつようび}', hint: 'Look at {定休日|ていきゅうび} (regular day off).' },
+        { jp: '{水曜日|すいようび}', ok: 1, en: '{定休日|ていきゅうび} = regular day off → Wednesday' },
+        { jp: '{金曜日|きんようび}', hint: 'Look at {定休日|ていきゅうび} (regular day off).' }
+      ] }),
+      SH('haruka', 'normal'),
+      S('haruka', 'normal', '{11時|じゅういちじ} まで、 まだ {30分|さんじゅっぷん} あります ね。', 'We still have 30 minutes until 11.'),
+      ASK({ cando: 'd5d', c: 'haruka', q: 'Invite Haruka: “Shall we go to the shrine together?”', opts: [
+        { jp: 'いっしょ に じんじゃ ^へ いきません か？', en: 'Shall we go to the shrine together?', ok: 1, r: [S('haruka', 'happy', 'いい です ね！ いきましょう！', 'Sounds good! Let’s go!')] },
+        { jp: 'ひとり で じんじゃ ^へ いきます。', en: 'I’ll go to the shrine alone.', hint: 'That means you’ll go alone! Invite with 〜ませんか？' },
+        { jp: 'じんじゃ ^は どこ です か？', en: 'Where is the shrine?', hint: 'You can see the shrine gate! Invite: いっしょに 〜ませんか？' }
+      ] }),
+      N('You visit the shrine together. At 11:00, you finally get the famous dango! 🍡'),
+      S('haruka', 'happy', 'だんご、 どう です か？', 'How’s the dango?'),
+      ASK({ cando: 'd5c', c: 'haruka', q: 'Tell her: it’s sweet and delicious!', opts: [
+        { jp: 'あまくて おいしい です！', en: 'It’s sweet and delicious!', ok: 1, r: [S('haruka', 'happy', 'よかった！ ここ の だんご ^は さいこう です よ ね。', 'I’m glad! The dango here is the best.')] },
+        { jp: 'からくて おいしい です！', en: 'It’s spicy and delicious!', hint: 'からい = spicy. Dango are sweet: あまい → あまくて' },
+        { jp: 'あまくない です。', en: 'It’s not sweet.', hint: 'That means “not sweet”. Say あまくて おいしいです！' }
+      ] }),
+      S('haruka', 'normal', '{P}さん、 こんや、 じかん あります か？ やけい が きれい な ところ が あります。', '{P}, are you free tonight? I know a place with a beautiful night view.'),
+      ASK({ cando: 'd5d', c: 'haruka', q: 'Accept her invitation!', opts: [
+        { jp: 'はい、 ぜひ！ いきたい です！', en: 'Yes, I’d love to! I want to go!', ok: 1, r: [S('haruka', 'blush', 'よかった…！ じゃ、 {7時|しちじ} に {駅|えき} で あいましょう！', 'Great…! Let’s meet at the station at 7, then!')] },
+        { jp: 'いいえ、 いきたい です。', en: 'No, I want to go.', hint: 'いいえ = no. To accept: はい、ぜひ！' },
+        { jp: 'はい、 いきません。', en: 'Yes, I won’t go.', hint: 'いきません means “won’t go”! To accept, say はい、ぜひ！ いきたいです！' }
+      ] }),
+      IF('haruka', 14, [
+        CG('ev_haruka'),
+        N('That night, you go up to an observation deck with Haruka. The city lights sparkle below. 🌃'),
+        S('haruka', 'blush', '{P}さん と みる やけい、 とくべつ です。', 'Seeing the night view with you… it’s special.'),
+        ASK({ c: 'haruka', q: '💓 Tokimeki moment! What do you say?', opts: [
+          { jp: 'ほんとう に きれい です ね。 ハルカさん と いっしょ で、 うれしい です。', en: 'It’s really beautiful. I’m happy to be here with you, Haruka.', ok: 1, h: 3, r: [S('haruka', 'blush', '…わたし も です。', '…Me too.')] },
+          { jp: 'おなか が すきました。', en: 'I’m hungry.', ok: 1, h: 0, r: [S('haruka', 'happy', 'ふふっ、 じゃ、 なにか たべに いきましょう！', 'Hehe, then let’s go and eat something!')] }
+        ] }),
+        CG(null)
+      ], [N('That night, you see the city lights from a tall building with Haruka. 🌃')]),
+      SH('haruka', 'happy'),
+      S('haruka', 'happy', 'あした ^は {温泉|おんせん} です よ。 ゲンさん の りょかん、 さいこう です！', 'Tomorrow, we’re going to a hot spring. Gen’s inn is the best!'),
+      O('hint', 'いっしょ に いきません か？', '💡 Today’s tip: Invite someone with 〜ませんか？ (Shall we ~? / Won’t you ~?)'),
+      N('🏮 Day 5 complete!')
+    ] },
+
+  { n: 6, date: '{4月8日|しがつ ようか}', dow: '{水|すい}', dateEn: 'Wednesday, April 8', place: '{温泉|おんせん}', placeEn: 'Hot spring inn', icon: '♨️', bg: 'ryokan', bgm: 'town',
+    candos: ['d6a', 'd6b', 'd6c', 'd6d'],
+    nodes: [
+      BG('ryokan'),
+      N('Day 6. You and Haruka take a train to the countryside. Tonight you’ll stay at a traditional inn (りょかん) with a hot spring! ♨️'),
+      SH('haruka', 'happy', 'l'),
+      S('haruka', 'happy', 'ここ が ゲンさん の りょかん です。 すてき でしょう？', 'This is Gen’s inn. Isn’t it lovely?'),
+      SH('gen', 'normal', 'r'),
+      S('gen', 'laugh', 'いらっしゃい！ りょかん 「ゆけむり」 ^へ ようこそ！ わし ^は {主人|しゅじん} の ゲン だよ。', 'Welcome to the Yukemuri Inn! I’m Gen, the owner.'),
+      ASK({ c: 'gen', q: 'It’s evening. Greet Gen politely.', opts: [
+        { jp: 'こんばん^は。 よろしく おねがいします。', en: 'Good evening. Nice to meet you.', ok: 1, r: [S('gen', 'laugh', 'はっはっは！ げんき な おきゃくさん だ！', 'Ha ha ha! What a cheerful guest!')] },
+        { jp: 'おはよう ございます。', en: 'Good morning.', hint: 'おはようございます is for the morning. In the evening: こんばんは.' },
+        { jp: 'さようなら。', en: 'Goodbye.', hint: 'You just arrived! Say こんばんは。よろしくおねがいします.' }
+      ] }),
+      HD('haruka'), SH('gen', 'normal', 'c'),
+      S('gen', 'normal', 'じゃ、 かんたん に せつめい します ね。', 'Now, let me explain a few things.'),
+      LISTEN({ cando: 'd6c', c: 'gen', voice: 'ゆうごはん ^は {7時|しちじ} です。 おふろ ^は {夜|よる} {11時|じゅういちじ} まで です。', q: 'When is dinner, and until when is the bath open?', fixed: 1, opts: [
+        { txt: 'Dinner at 7:00 p.m. / Bath until 11:00 p.m.', ok: 1, en: 'しちじ = 7:00, じゅういちじ まで = until 11:00' },
+        { txt: 'Dinner at 1:00 p.m. / Bath until 7:00 p.m.', hint: 'しちじ = 7 o’clock. 1 o’clock would be いちじ.' },
+        { txt: 'Dinner at 11:00 p.m. / Bath until 7:00 p.m.', hint: 'Listen again: ゆうごはんは しちじ (dinner at 7).' }
+      ] }),
+      LISTEN({ cando: 'd6c', c: 'gen', voice: 'りょかん の なか ^は、 くつ を ぬいで ください。', q: 'What does Gen ask you to do inside the inn?', fixed: 1, opts: [
+        { txt: 'Take off your shoes', ok: 1, en: 'くつ を ぬいで ください = Please take off your shoes' },
+        { txt: 'Open the window', hint: 'くつ = shoes, ぬいで = take off.' },
+        { txt: 'Don’t eat inside', hint: 'くつ = shoes, ぬいで = take off.' }
+      ] }),
+      ASK({ cando: 'd6d', c: 'gen', q: 'You want to take a photo of the garden. Ask if it’s OK.', opts: [
+        { jp: 'にわ の しゃしん を とって も いい です か？', en: 'May I take a photo of the garden?', ok: 1, r: [S('gen', 'laugh', 'もちろん！ どうぞ、 どうぞ！', 'Of course! Go ahead!')] },
+        { jp: 'にわ の しゃしん を とって ください。', en: 'Please take a photo of the garden.', hint: 'That asks Gen to take the photo. To ask permission: 〜ても いいですか？' },
+        { jp: 'にわ の しゃしん ^は どこ です か？', en: 'Where is the photo of the garden?', hint: 'To ask permission: とっても いいですか？ (May I take…?)' }
+      ] }),
+      ASK({ cando: 'd6d', c: 'gen', q: 'You’d like to wear a yukata (cotton robe). Ask if you may.', opts: [
+        { jp: 'ゆかた を きて も いい です か？', en: 'May I wear a yukata?', ok: 1, r: [S('gen', 'normal', 'はい、 いい です よ。 へや に あります。', 'Sure! There’s one in your room.')] },
+        { jp: 'ゆかた を きて ください。', en: 'Please wear a yukata.', hint: '〜てください is a request (“Please…”). To ask permission: きても いいですか？ (May I wear…?)' },
+        { jp: 'ゆかた ^は いくら です か？', en: 'How much is a yukata?', hint: 'That asks the price. Ask permission: きても いいですか？' }
+      ] }),
+      N('Next to the inn, there is a public hot spring, too. Let’s read the price board.'),
+      READ({ cando: 'd6a', q: 'How much is it for one adult who needs a towel?', card: 'ONSEN', fixed: 1, opts: [
+        { txt: '¥800', hint: 'Don’t forget the towel: タオル 200円.' },
+        { txt: '¥1,000', ok: 1, en: 'おとな 800円 + タオル 200円 = 1,000円' },
+        { txt: '¥600', hint: 'こども = child. おとな = adult.' }
+      ] }),
+      READ({ cando: 'd6a', q: 'Which word means “adult” on the board?', card: 'ONSEN', opts: [
+        { jp: 'おとな', ok: 1, en: 'おとな = adult' },
+        { jp: 'こども', hint: 'こども = child.' },
+        { jp: 'タオル', hint: 'タオル = towel.' }
+      ] }),
+      S('gen', 'normal', '{P}さん、 いま なに を したい です か？', '{P}, what would you like to do now?'),
+      ASK({ cando: 'd6b', c: 'gen', q: 'Tell him you want to take a hot spring bath!', opts: [
+        { jp: '{温泉|おんせん} に はいりたい です！', en: 'I want to take a hot spring bath!', ok: 1, r: [S('gen', 'laugh', 'いい ねえ！ ゆっくり あたたまって ね！', 'Great! Warm yourself up nicely!')] },
+        { jp: '{温泉|おんせん} に はいりました！', en: 'I got in the hot spring!', hint: 'はいりました = past tense (“I got in”). For “want to”, use はいりたいです！' },
+        { jp: '{温泉|おんせん} ^は いりません。', en: 'I don’t need the hot spring.', hint: 'いりません = I don’t need it. Say: おんせんに はいりたいです！' }
+      ] }),
+      N('You relax in the hot spring under the evening sky… ♨️ Ahh, wonderful.'),
+      S('gen', 'normal', '{温泉|おんせん}、 どう でした か？', 'How was the hot spring?'),
+      ASK({ cando: 'd6b', c: 'gen', q: 'Tell him it felt really good.', opts: [
+        { jp: 'とても きもち よかった です！', en: 'It felt really good!', ok: 1, r: [S('gen', 'laugh', 'そう だろう！ はっはっは！', 'I knew it! Ha ha ha!')] },
+        { jp: 'とても きもち いい でした！', en: '(wrong past form)', hint: 'The past of いい is よかった: きもち よかったです.' },
+        { jp: 'とても さむかった です。', en: 'It was very cold.', hint: 'さむかった = it was cold! Say きもち よかったです.' }
+      ] }),
+      IF('gen', 8, [
+        CG('ev_gen'),
+        N('After the bath, Gen brings hot green tea to the veranda. 🍵'),
+        S('gen', 'laugh', 'おちゃ、 どうぞ。 この にわ ^は わし の じまん なんだ。', 'Here’s some tea. This garden is my pride and joy.'),
+        ASK({ c: 'gen', q: '💓 Tokimeki moment! Say something nice.', opts: [
+          { jp: 'いただきます。 ほんとう に すてき な にわ です ね！', en: 'Thank you. It’s a truly lovely garden!', ok: 1, r: [S('gen', 'laugh', 'うれしい ねえ！ また いつでも おいで！', 'That makes me happy! Come back anytime!')] },
+          { jp: 'ごちそうさま でした。', en: 'Thank you for the meal.', hint: 'That is said AFTER eating or drinking. Before: いただきます.' }
+        ] }),
+        CG(null)
+      ], [S('gen', 'normal', 'ゆっくり やすんで ください ね。', 'Have a good rest.')]),
+      HD('gen'), SH('haruka', 'blush'),
+      S('haruka', 'blush', '{P}さん…、 あした ^は もう さいご の {日|ひ} です ね。', '{P}… tomorrow is already your last day, isn’t it?'),
+      O('hint', 'しゃしん を とって も いい です か？', '💡 Today’s tip: Ask permission with 〜ても いいですか？ (May I ~?)'),
+      N('The night is quiet. You can hear the stream in the garden. ♨️ Day 6 complete!')
+    ] },
+
+  { n: 7, date: '{4月9日|しがつ ここのか}', dow: '{木|もく}', dateEn: 'Thursday, April 9', place: 'さようなら', placeEn: 'Farewell', icon: '🎌', bg: 'airport_evening',
+    candos: ['d7a', 'd7b', 'd7c', 'd7d'],
+    nodes: [
+      BG('airport_evening'),
+      N('Day 7. The last day. You are back at the airport. 🧳'),
+      O('hint', 'ゲート を さがそう！', 'First, check the departure board. Your flight is OC123.'),
+      READ({ cando: 'd7d', q: 'Your flight is OC123. Which gate?', card: 'DEPART', fixed: 1, opts: [
+        { txt: 'Gate 8', hint: 'Gate 8 is for SK202. Find OC123.' },
+        { txt: 'Gate 12', ok: 1, en: 'OC123 → ゲート 12' },
+        { txt: 'Gate 3', hint: 'Gate 3 is for FJ77. Find OC123.' }
+      ] }),
+      READ({ cando: 'd7d', q: 'What time does your flight (OC123) leave?', card: 'DEPART', fixed: 1, opts: [
+        { txt: '18:10', hint: 'Look at the {時刻|じこく} (time) on the OC123 line.' },
+        { txt: '18:30', ok: 1, en: '{時刻|じこく} = departure time → 18:30' },
+        { txt: '18:45', hint: 'Look at the {時刻|じこく} (time) on the OC123 line.' }
+      ] }),
+      N('Then… you hear someone calling your name!'),
+      SH('haruka', 'happy'),
+      S('haruka', 'happy', '{P}さん！ よかった、 まにあった！', '{P}! Thank goodness, I made it in time!'),
+      S('haruka', 'normal', '{日本|にほん} の りょこう、 どう でした か？', 'How was your trip to Japan?'),
+      ASK({ cando: 'd7a', c: 'haruka', q: 'Tell her the trip was a lot of fun.', opts: [
+        { jp: 'とても たのしかった です！', en: 'It was a lot of fun!', ok: 1, r: [S('haruka', 'happy', 'よかった！', 'I’m so glad!')] },
+        { jp: 'とても たのしい でした！', en: '(wrong past form)', hint: 'Past of い-adjectives: たのしい → たのしかった です (not たのしいでした).' },
+        { jp: 'ぜんぜん たのしく なかった です。', en: 'It wasn’t fun at all.', hint: 'That means “not fun”! Say たのしかったです.' }
+      ] }),
+      S('haruka', 'normal', 'なに が いちばん よかった です か？', 'What was the best part?'),
+      ASK({ cando: 'd7a', c: 'haruka', q: 'Tell her the hot spring was the best.', opts: [
+        { jp: '{温泉|おんせん} が いちばん よかった です。', en: 'The hot spring was the best.', ok: 1, r: [S('haruka', 'happy', 'わかります！ ゲンさん の {温泉|おんせん}、 さいこう です よ ね！', 'I know! Gen’s hot spring is the best!')] },
+        { jp: '{温泉|おんせん} が いちばん いい でした。', en: '(wrong past form)', hint: 'The past of いい is よかった: いちばん よかったです.' },
+        { jp: '{温泉|おんせん} に いきたい です。', en: 'I want to go to a hot spring.', hint: 'That’s about the future. Use the past: いちばん よかったです.' }
+      ] }),
+      S('haruka', 'normal', 'つぎ ^は どこ ^へ いきたい です か？', 'Where do you want to go next time?'),
+      ASK({ cando: 'd7b', c: 'haruka', q: 'Tell her you want to go to Kyoto next time.', opts: [
+        { jp: 'つぎ ^は {京都|きょうと} ^へ いきたい です！', en: 'Next time, I want to go to Kyoto!', ok: 1, r: [S('haruka', 'happy', '{京都|きょうと}！ いい です ね！ その とき ^は、 また わたし が ガイド します ね。', 'Kyoto! Great choice! I’ll be your guide again then.')] },
+        { jp: 'つぎ ^は {京都|きょうと} ^へ いきました。', en: 'Next time, I went to Kyoto.', hint: 'いきました = went (past). For “want to go”: いきたいです.' },
+        { jp: 'つぎ ^は {京都|きょうと} が きらい です。', en: 'Next time, I hate Kyoto.', hint: 'きらい = dislike! Say: きょうとへ いきたいです.' }
+      ] }),
+      IF(['sota', 'minami', 'gen'], 6, [
+        N('Wait… more people are running toward you!'),
+        HD('haruka'),
+        SH('sota', 'happy'),
+        S('sota', 'happy', '{P}さん！ おみおくり に きました！', '{P}! We came to see you off!'),
+        HD('sota'), SH('minami', 'happy'),
+        S('minami', 'happy', 'これ、 おみやげ です！ ひこうき で たべて ください ね！', 'Here’s a little gift! Eat it on the plane!'),
+        HD('minami'), SH('gen', 'laugh'),
+        S('gen', 'laugh', 'はっはっは！ また おいで！ まって いる よ！', 'Ha ha ha! Come back again! We’ll be waiting!'),
+        HD('gen'),
+        O('cheer', 'みんな きて くれた よ！', 'Everyone came for you! Thank them all!'),
+        ASK({ cando: 'd7c', q: 'Thank everyone together.', opts: [
+          { jp: 'みなさん、 ほんとう に ありがとう ございました！', en: 'Everyone, thank you so much!', ok: 1 },
+          { jp: 'みなさん、 よろしく おねがいします！', en: 'Everyone, please treat me well!', hint: 'よろしく おねがいします is for meeting someone or asking a favor. When saying goodbye, say ありがとうございました！' },
+          { jp: 'みなさん、 はじめまして！', en: 'Everyone, nice to meet you!', hint: 'You already know them! Say ありがとうございました！' }
+        ] }),
+        SH('haruka', 'happy')
+      ], [
+        N('Your phone buzzes with messages. 📱'),
+        NPC('メッセージ', 'Messages', 'ソウタ：「{気|き} を つけて！」 ミナミ：「また きて ね！」 ゲン：「また おいで！」', 'Sota: “Take care!” Minami: “Come again!” Gen: “Come back anytime!”')
+      ]),
+      S('haruka', 'blush', '{P}さん、 いろいろ ありがとう ございました。', '{P}, thank you for everything.'),
+      ASK({ cando: 'd7c', c: 'haruka', q: 'Thank Haruka and say goodbye.', opts: [
+        { jp: 'こちら こそ、 ほんとう に ありがとう ございました。 また あいましょう！', en: 'No, thank YOU so much. Let’s meet again!', ok: 1 },
+        { jp: 'おかえり なさい。', en: 'Welcome home.', hint: 'おかえりなさい = welcome home. Say こちらこそ、ありがとうございました.' },
+        { jp: 'おやすみ なさい。', en: 'Good night.', hint: 'Say こちらこそ、ありがとうございました。また あいましょう！' }
+      ] }),
+      IF('haruka', 24, [
+        S('haruka', 'blush', '…{P}さん。 また、 ぜったい あいに きて ください ね。 まって います から。', '…{P}. Please come back to see me, okay? I’ll be waiting.'),
+        ASK({ c: 'haruka', q: '💓 The final tokimeki moment! How do you answer?', opts: [
+          { jp: 'はい、 ぜったい また きます！ やくそく です！', en: 'Yes, I’ll definitely come back! It’s a promise!', ok: 1, h: 3, r: [S('haruka', 'happy', '…はい！ やくそく です！', '…Okay! It’s a promise!')] },
+          { jp: 'たぶん…。', en: 'Maybe…', ok: 1, h: 0, r: [S('haruka', 'surprised', 'あ…、 そう です か…。', 'Oh… I see…')] }
+        ] })
+      ], [S('haruka', 'happy', 'また {日本|にほん} に きて ください ね！', 'Please come back to Japan again!')]),
+      O('hint', 'とても たのしかった です！', '💡 Today’s tip: For how something was, use the past: たのしい → たのしかったです. You did it! 🎉'),
+      N('It’s time to board. You wave goodbye one last time… ✈️')
+    ] }
+];
+const KONBINI = { type: 'board', style: 'konbini', title: 'オハヨー マート', banner: 'おにぎり 2こ で 250円！',
+  rows: [['おにぎり （さけ）', '150円'], ['おにぎり （うめ）', '130円'], ['サンドイッチ', '280円'], ['お{茶|ちゃ}', '160円'], ['ホットコーヒー', '120円']], badges: { 2: '{半額|はんがく}' } };
+const SHOPSIGN = { type: 'board', style: 'shop', title: 'だんご の お{店|みせ} 「さくら」', plate: '{準備中|じゅんびちゅう}',
+  rows: [['{営業時間|えいぎょうじかん}', '11:00〜18:00'], ['{定休日|ていきゅうび}', '{水曜日|すいようび}']] };
+const ONSEN = { type: 'board', style: 'onsen', title: '{入浴料|にゅうよくりょう}', sub: 'Hot spring prices',
+  rows: [['おとな', '800円'], ['こども', '400円'], ['タオル', '200円']], note: '{営業|えいぎょう} 10:00〜22:00' };
+const DEPART = { type: 'board', style: 'depart', title: '{出発|しゅっぱつ}', sub: 'Departures', cols: 3,
+  head: ['{時刻|じこく}', '{便名|びんめい}', 'ゲート'], rows: [['18:10', 'SK202', '8'], ['18:30', 'OC123', '12'], ['18:45', 'FJ77', '3']] };
+const CARDS = { KONBINI, SHOPSIGN, ONSEN, DEPART };
+const MENU = { type: 'menu', title: 'おしながき', sub: 'MENU', items: [['ラーメン', '900円'], ['とんこつラーメン', '950円'], ['カレーライス', '850円'], ['{天|てん}ぷらそば', '1,000円'], ['ぎょうざ', '450円']],
+  drinks: [['コーラ', '300円'], ['ビール', '500円'], ['お{茶|ちゃ}', '{無料|むりょう}']] };
+
+/* =====================================================================
+   SAVE DATA
+   ===================================================================== */
+const SAVE_KEY = 'ohayo_tokimeki7_v1';
+function defState() {
+  return { name: '', country: null, settings: { furi: true, romaji: true, en: true, sfx: true, voice: true, answerVoice: true, bgm: true, bgmVol: 0.5 }, dayRes: {}, self: {}, album: {}, last: 0 };
+}
+let SV = defState();
+function load() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (raw) { const o = JSON.parse(raw); SV = Object.assign(defState(), o); SV.settings = Object.assign(defState().settings, o.settings || {}); }
+  } catch (e) { /* storage unavailable */ }
+}
+function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(SV)); } catch (e) { /* ignore */ } }
+
+/* =====================================================================
+   TEXT: furigana / romaji / plain
+   ===================================================================== */
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function pname() { return (SV.name || 'Alex').replace(/ /g, '\u00a0'); }
+function subst(s) {
+  const c = SV.country || COUNTRIES[COUNTRIES.length - 1];
+  return String(s).replace(/\{P\}/g, pname()).replace(/\{CE\}/g, c[0]).replace(/\{C\}/g, c[1]);
+}
+function parse(s) {
+  s = subst(s);
+  const out = []; const re = /\{([^{}|]+)\|([^{}]+)\}/g; let m, last = 0;
+  while ((m = re.exec(s))) { if (m.index > last) out.push({ t: s.slice(last, m.index) }); out.push({ k: m[1], r: m[2] }); last = re.lastIndex; }
+  if (last < s.length) out.push({ t: s.slice(last) });
+  return out;
+}
+function rubyHTML(k, r, furi) { return furi ? '<ruby>' + esc(k) + '<rt>' + esc(r.replace(/ /g, '')) + '</rt></ruby>' : esc(k); }
+/* Japanese line: word spaces removed */
+function jp(s, forceFuri) {
+  const f = forceFuri === undefined ? SV.settings.furi : forceFuri;
+  return parse(s).map(x => x.k !== undefined ? rubyHTML(x.k, x.r, f) : esc(x.t.replace(/\^/g, '').replace(/ /g, ''))).join('');
+}
+/* Mixed English text with Japanese markup: spaces kept */
+function mix(s) {
+  return parse(s).map(x => x.k !== undefined ? rubyHTML(x.k, x.r, SV.settings.furi) : esc(x.t.replace(/\^/g, ''))).join('');
+}
+function plain(s) { return parse(s).map(x => x.k !== undefined ? x.k : x.t.replace(/\^/g, '').replace(/ /g, '')).join(''); }
+function reading(s) { return parse(s).map(x => x.k !== undefined ? x.r : x.t).join(''); }
+
+const KANA = { 'あ':'a','い':'i','う':'u','え':'e','お':'o','か':'ka','き':'ki','く':'ku','け':'ke','こ':'ko','さ':'sa','し':'shi','す':'su','せ':'se','そ':'so',
+  'た':'ta','ち':'chi','つ':'tsu','て':'te','と':'to','な':'na','に':'ni','ぬ':'nu','ね':'ne','の':'no','は':'ha','ひ':'hi','ふ':'fu','へ':'he','ほ':'ho',
+  'ま':'ma','み':'mi','む':'mu','め':'me','も':'mo','や':'ya','ゆ':'yu','よ':'yo','ら':'ra','り':'ri','る':'ru','れ':'re','ろ':'ro','わ':'wa','を':'o',
+  'が':'ga','ぎ':'gi','ぐ':'gu','げ':'ge','ご':'go','ざ':'za','じ':'ji','ず':'zu','ぜ':'ze','ぞ':'zo','だ':'da','ぢ':'ji','づ':'zu','で':'de','ど':'do',
+  'ば':'ba','び':'bi','ぶ':'bu','べ':'be','ぼ':'bo','ぱ':'pa','ぴ':'pi','ぷ':'pu','ぺ':'pe','ぽ':'po','ぁ':'a','ぃ':'i','ぅ':'u','ぇ':'e','ぉ':'o','ゔ':'vu' };
+const PUNCT = { '：': ': ', '、': ', ', '。': '. ', '？': '? ', '！': '! ', '「': ' "', '」': '" ', '・': ' ', '〜': '~', '…': '... ', '　': ' ', '（': ' (', '）': ') ' };
+function syl(ch, i) {
+  const c = ch[i]; if (!c) return null;
+  const base = KANA[c]; if (base === undefined) return null;
+  const n = ch[i + 1];
+  if (n && 'ゃゅょ'.includes(n)) {
+    const v = { 'ゃ': 'a', 'ゅ': 'u', 'ょ': 'o' }[n];
+    if (/^(sh|ch|j)i$/.test(base)) return { s: base.slice(0, -1) + v, len: 2 };
+    if (base.endsWith('i')) return { s: base.slice(0, -1) + 'y' + v, len: 2 };
+  }
+  if (n && 'ぁぃぅぇぉ'.includes(n) && !'ぁぃぅぇぉ'.includes(c)) {
+    const v = KANA[n];
+    if (base === 'fu') return { s: 'f' + v, len: 2 };
+    if (base === 'te' || base === 'de') return { s: base[0] + v, len: 2 };
+    if (/^(sh|ch|j)i$/.test(base)) return { s: base.slice(0, -1) + v, len: 2 };
+    if (base === 'u') return { s: 'w' + v, len: 2 };
+    return { s: base.slice(0, -1) + v, len: 2 };
+  }
+  return { s: base, len: 1 };
+}
+function romaji(src) {
+  let s = reading(src).replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+  s = s.replace(/\^は/g, '\u0001').replace(/\^へ/g, '\u0002').replace(/\^/g, '');
+  const ch = [...s]; let out = '';
+  for (let i = 0; i < ch.length; i++) {
+    const c = ch[i];
+    if (c === '\u0001') { out += 'wa'; continue; }
+    if (c === '\u0002') { out += 'e'; continue; }
+    if (c === 'っ') { const r = syl(ch, i + 1); if (r) out += r.s.startsWith('ch') ? 't' : r.s[0]; continue; }
+    if (c === 'ー') { const m = out.match(/[aeiou](?=[^aeiou]*$)/); if (m) out += m[0]; continue; }
+    if (c === 'ん') { const r = syl(ch, i + 1); out += (r && /^[aeiouy]/.test(r.s)) ? "n'" : 'n'; continue; }
+    const r = syl(ch, i);
+    if (r) { out += r.s; i += r.len - 1; continue; }
+    out += PUNCT[c] !== undefined ? PUNCT[c] : c;
+  }
+  out = out.replace(/\s+/g, ' ').replace(/ ([,.?!])/g, '$1').trim();
+  return out.charAt(0).toUpperCase() + out.slice(1);
+}
+
+/* =====================================================================
+   AUDIO: Japanese speech (browser voice) + small sound effects
+   ===================================================================== */
+let jaVoice = null;
+function pickVoice() {
+  if (!('speechSynthesis' in window)) return;
+  const vs = speechSynthesis.getVoices().filter(v => /^ja(-|_|$)/i.test(v.lang));
+  jaVoice = vs.find(v => /google|natural|neural|kyoko|nanami|o-ren/i.test(v.name)) || vs[0] || null;
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function canSpeak() { return 'speechSynthesis' in window && !!jaVoice; }
+function speak(s, rate) {
+  if (!('speechSynthesis' in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(plain(s));
+    u.lang = 'ja-JP'; if (jaVoice) u.voice = jaVoice; u.rate = rate || 0.95;
+    bgmDuck(true); u.onend = u.onerror = () => bgmDuck(false);
+    speechSynthesis.speak(u);
+  } catch (e) { /* ignore */ }
+}
+/* ----- Recorded natural voices (tokimeki-audio/*.mp3), browser voice as fallback ----- */
+const AUDIO_DIR = 'tokimeki-audio/';
+/*AUDIO_MAP_START*/const AUDIO_MAP = {"oni|ようこそ、 {日本|にほん} ^へ！ ぼく ^は おにまる！":"oni-eb02a1f7.mp3","oni|{日本語|にほんご} で はなそう！":"oni-9497de90.mp3","player|こんにち^は。":"player-de6d0bc6.mp3","haruka|こんにち^は！ ようこそ、 {日本|にほん} ^へ！":"haruka-e1b837aa.mp3","haruka|わたし ^は ガイド の ハルカ です。 よろしく おねがいします。":"haruka-d6a6d58c.mp3","haruka|ホテル ^は {東京駅|とうきょうえき} の ちかく です ね。 バス で いきましょう！":"haruka-2957b98a.mp3","haruka|あっ、 でんわ…。 すみません、 ちょっと まって ください！":"haruka-2e52fa3d.mp3","oni|バス のりば を さがそう！":"oni-7d3d3ea1.mp3","player|{3番|さんばん}":"player-3a540635.mp3","player|すみません、 この バス ^は {東京駅|とうきょうえき} に いきます か？":"player-64c14ccc.mp3","{運転手|うんてんしゅ}さん|はい、 いきます よ。 {東京駅|とうきょうえき} まで {50分|ごじゅっぷん} ぐらい です。":"driver-1b4b44fd.mp3","player|すみません、 もう いちど おねがいします。":"player-29e92137.mp3","{運転手|うんてんしゅ}さん|はい。 {東京駅|とうきょうえき} まで、 {50分|ごじゅっぷん} ぐらい です。":"driver-ec696521.mp3","player|ありがとう ございます！":"player-6f37ff2e.mp3","{運転手|うんてんしゅ}さん|はい、 どうぞ お{乗|の}り ください！":"driver-7897fa77.mp3","haruka|{P}さん！ ごめんなさい！ だいじょうぶ でした か？":"haruka-f478014f.mp3","player|はい、 だいじょうぶ です！":"player-eaae3c27.mp3","haruka|すごい！ {P}さん、 {日本語|にほんご} が じょうず です ね！":"haruka-9544f792.mp3","haruka|あした ^は でんしゃ で {浅草|あさくさ} ^へ いきましょう。 たのしみ です ね！":"haruka-7d9a7fdf.mp3","oni|もう いちど おねがいします。":"oni-749f08ff.mp3","oni|まず、 きっぷ を かおう！":"oni-d9a7c204.mp3","player|{出口|でぐち}":"player-50adccdf.mp3","sota|おはよう ございます。 どう しました か？":"sota-f6850959.mp3","player|すみません、 {浅草|あさくさ} まで どう やって いきます か？":"player-d0d552f4.mp3","sota|{浅草|あさくさ} です ね。 ごあんない します ね。":"sota-35d3e650.mp3","sota|{2番線|にばんせん} の でんしゃ に のって ください。 よっつ め の {駅|えき} です。":"sota-90b9153f.mp3","player|すみません、 トイレ ^は どこ です か？":"player-896dc07e.mp3","sota|トイレ ^は あちら です。 {右|みぎ}がわ に あります よ。":"sota-b0265bca.mp3","player|コインロッカー ^は どこ です か？":"player-282b1996.mp3","sota|{出口|でぐち} の {左|ひだり} に あります よ。":"sota-78e616c7.mp3","player|どうも ありがとう ございました！":"player-5cfcc524.mp3","sota|どう いたしまして。 お{気|き} を つけて、 いってらっしゃい！":"sota-804db07f.mp3","sota|ここ が いま の {駅|えき}、 ここ が {浅草|あさくさ} です。":"sota-efab0b79.mp3","sota|あの…、 {日本語|にほんご}、 とても じょうず です ね。 また {駅|えき} で あいましょう！":"sota-be26428e.mp3","アナウンス|つぎ ^は {上野|うえの}、 {上野|うえの} です。":"announce-dad82402.mp3","アナウンス|つぎ ^は {浅草|あさくさ}、 {浅草|あさくさ} です。 お{出口|でぐち} ^は {左側|ひだりがわ} です。":"announce-a395d807.mp3","haruka|{P}さん！ こっち、 こっち！ ひとり で きました か？":"haruka-f9ac333a.mp3","player|はい！ ひとり で きました！":"player-d59ecff0.mp3","haruka|すごい！ {P}さん、 かっこいい です ね。":"haruka-143e6816.mp3","haruka|じゃ、 いきましょう！ あした ^は おいしい もの を たべましょう ね！":"haruka-f70416f5.mp3","oni|トイレ ^は どこ です か？":"oni-17bccc9a.mp3","haruka|ここ ^は わたし の すき な お{店|みせ} です。":"haruka-d38b7f2a.mp3","minami|いらっしゃいませ！ {何名様|なんめいさま} です か？":"minami-d11ae91e.mp3","player|ふたり です。":"player-32881da7.mp3","minami|おふたり です ね。 こちら ^へ どうぞ！":"minami-35675bcb.mp3","minami|こちら、 メニュー です。":"minami-e85c8b53.mp3","player|{850円|はっぴゃくごじゅうえん}":"player-37f573c0.mp3","player|お{茶|ちゃ}":"player-17cf0f92.mp3","minami|きょう の おすすめ ^は {天|てん}ぷらそば です よ！ えび が おいしい です！":"minami-88bc216d.mp3","player|すみません、 えび ^は たべられません。":"player-ad202735.mp3","minami|あ、 そう なん です ね！ わかりました。":"minami-d8a23a28.mp3","minami|では、 カレーライス ^は どう です か？ えび ^は はいって いません よ。":"minami-5bcbe5a4.mp3","player|カレーライス と コーラ を おねがいします。":"player-85d58507.mp3","minami|カレーライス と コーラ です ね。 しょうしょう おまち ください！":"minami-5c5d2ddd.mp3","haruka|わたし ^は {天|てん}ぷらそば に します。":"haruka-fbfa4c90.mp3","minami|お{味|あじ} ^は どう です か？":"minami-e48fa69b.mp3","player|ちょっと からい です けど、 とても おいしい です！":"player-a618e9ab.mp3","minami|よかった！ ありがとう ございます！":"minami-48058ff3.mp3","minami|じゃーん！ これ、 サービス です！ ミニ ラーメン、 どうぞ！":"minami-e4bb06ec.mp3","minami|えび ^は はいって いません よ！":"minami-4e45e4b7.mp3","player|わあ、 ありがとう ございます！ いただきます！":"player-de8ac5f4.mp3","minami|えへへ、 どうぞ！ ゆっくり たべて ください ね！":"minami-412b2500.mp3","haruka|あの…、 あした も いっしょ に まわりません か？":"haruka-5ec01365.mp3","player|はい、 ぜひ！":"player-6222dafd.mp3","haruka|やった！ じゃ、 あした も よろしく ね！":"haruka-30de2f9a.mp3","player|うーん、 かんがえます。":"player-22cdc554.mp3","haruka|あ…、 そう です か。":"haruka-cdcf3c4f.mp3","haruka|じゃ、 また れんらく します ね！":"haruka-3fdb1f7e.mp3","haruka|{P}さん、 {日本語|にほんご} が どんどん じょうず に なって います ね！":"haruka-1f5c9132.mp3","player|すみません、 おかいけい おねがいします。":"player-fcfb1dd2.mp3","minami|はい、 ありがとう ございます！":"minami-6c4f12e9.mp3","minami|カレーライス と コーラ で、 {1,150円|せんひゃくごじゅうえん} です。":"minami-9fb4dac5.mp3","player|ごちそうさま でした！":"player-e24ea335.mp3","minami|ありがとう ございました！ また きて ください ね！":"minami-d5523ff6.mp3","oni|えび ^は たべられません。":"oni-3adca0c9.mp3","oni|コンビニ ^は なんでも ある よ！ まず、 ねだん を みよう！":"oni-5225d86c.mp3","player|{140円|ひゃくよんじゅうえん}":"player-e24170e8.mp3","{店員|てんいん}さん|いらっしゃいませ！":"clerk-617a0aad.mp3","player|すみません、 ホットコーヒー ^は あります か？":"player-72de2de2.mp3","{店員|てんいん}さん|はい、 あります よ。 レジ で ご{注文|ちゅうもん} ください。":"clerk-fd056930.mp3","player|さけ の おにぎり を ふたつ と、 ホットコーヒー を ひとつ おねがいします。":"player-5994a22b.mp3","{店員|てんいん}さん|ぜんぶ で {370円|さんびゃくななじゅうえん} です。":"clerk-8174498c.mp3","{店員|てんいん}さん|おにぎり ^は あたためます か？":"clerk-de9061e1.mp3","player|いいえ、 けっこう です。":"player-e38950f1.mp3","{店員|てんいん}さん|ふくろ ^は ごりよう です か？":"clerk-e6e01801.mp3","player|はい、 おねがいします。":"player-a082891c.mp3","{店員|てんいん}さん|ありがとう ございました！":"clerk-e8e8cd9c.mp3","minami|あれっ？ {P}さん！":"minami-1fd3d46f.mp3","player|あ、 ミナミさん！ おはよう ございます！":"player-bd686c1e.mp3","minami|おはよう ございます！ あさごはん です か？":"minami-432b70f3.mp3","player|はい。 おにぎり と コーヒー です。":"player-845c6868.mp3","minami|いい です ね！ また お{店|みせ} に も きて ください ね！":"minami-1faca96f.mp3","oni|いいえ、 けっこう です。":"oni-b075de66.mp3","haruka|ここ ^は ふるい しょうてんがい です。 おく に じんじゃ も あります よ。":"haruka-18189bf2.mp3","player|わあ、 きれい です ね！":"player-d0326ceb.mp3","haruka|でしょう？ わたし も ここ が だいすき です。":"haruka-8cf48efe.mp3","haruka|あ、 {P}さん、 げんきん ^は あります か？ この あたり の お{店|みせ} ^は、 げんきん だけ です よ。":"haruka-98e91a31.mp3","player|すみません、 ATM ^は どこ です か？":"player-eb3527b8.mp3","お{店|みせ} の {人|ひと}|ATM ^は、 あの コンビニ の なか です よ。 まっすぐ いって、 {右|みぎ} です。":"shop-1477b034.mp3","お{店|みせ} の {人|ひと}|いいえ、 どう いたしまして。":"shop-37f38331.mp3","haruka|あれ？ まだ あいて いません ね…。":"haruka-7a4c1879.mp3","player|{水曜日|すいようび}":"player-ebc8e012.mp3","haruka|{11時|じゅういちじ} まで、 まだ {30分|さんじゅっぷん} あります ね。":"haruka-1f8b1794.mp3","player|いっしょ に じんじゃ ^へ いきません か？":"player-50e93563.mp3","haruka|いい です ね！ いきましょう！":"haruka-15b143bd.mp3","haruka|だんご、 どう です か？":"haruka-8a292ebc.mp3","player|あまくて おいしい です！":"player-3016f878.mp3","haruka|よかった！ ここ の だんご ^は さいこう です よ ね。":"haruka-51339c02.mp3","haruka|{P}さん、 こんや、 じかん あります か？ やけい が きれい な ところ が あります。":"haruka-37f9517d.mp3","player|はい、 ぜひ！ いきたい です！":"player-41c1bdee.mp3","haruka|よかった…！ じゃ、 {7時|しちじ} に {駅|えき} で あいましょう！":"haruka-9c122ef2.mp3","player|ほんとう に きれい です ね。 ハルカさん と いっしょ で、 うれしい です。":"player-14c28ca7.mp3","haruka|…わたし も です。":"haruka-9e4cf288.mp3","player|おなか が すきました。":"player-848e7d2d.mp3","haruka|ふふっ、 じゃ、 なにか たべに いきましょう！":"haruka-15562e28.mp3","haruka|あした ^は {温泉|おんせん} です よ。 ゲンさん の りょかん、 さいこう です！":"haruka-cae4542e.mp3","oni|いっしょ に いきません か？":"oni-5ab53bc1.mp3","haruka|ここ が ゲンさん の りょかん です。 すてき でしょう？":"haruka-502e1988.mp3","gen|いらっしゃい！ りょかん 「ゆけむり」 ^へ ようこそ！ わし ^は {主人|しゅじん} の ゲン だよ。":"gen-b441d20e.mp3","player|こんばん^は。 よろしく おねがいします。":"player-fc55ce6c.mp3","gen|はっはっは！ げんき な おきゃくさん だ！":"gen-11b9d9f0.mp3","gen|じゃ、 かんたん に せつめい します ね。":"gen-8a7e0986.mp3","gen|ゆうごはん ^は {7時|しちじ} です。 おふろ ^は {夜|よる} {11時|じゅういちじ} まで です。":"gen-e544a59a.mp3","gen|りょかん の なか ^は、 くつ を ぬいで ください。":"gen-42857da4.mp3","player|にわ の しゃしん を とって も いい です か？":"player-bfcd64b4.mp3","gen|もちろん！ どうぞ、 どうぞ！":"gen-ed6a0135.mp3","player|ゆかた を きて も いい です か？":"player-22e2b56d.mp3","gen|はい、 いい です よ。 へや に あります。":"gen-b8358960.mp3","player|おとな":"player-08ec30da.mp3","gen|{P}さん、 いま なに を したい です か？":"gen-cbc6495f.mp3","player|{温泉|おんせん} に はいりたい です！":"player-87e86cf4.mp3","gen|いい ねえ！ ゆっくり あたたまって ね！":"gen-e13b43af.mp3","gen|{温泉|おんせん}、 どう でした か？":"gen-2717dd05.mp3","player|とても きもち よかった です！":"player-b9b1ebd6.mp3","gen|そう だろう！ はっはっは！":"gen-ad9d3d40.mp3","gen|おちゃ、 どうぞ。 この にわ ^は わし の じまん なんだ。":"gen-8e1d969f.mp3","player|いただきます。 ほんとう に すてき な にわ です ね！":"player-f0d9fa1a.mp3","gen|うれしい ねえ！ また いつでも おいで！":"gen-0990f36f.mp3","gen|ゆっくり やすんで ください ね。":"gen-e5ffc2e7.mp3","haruka|{P}さん…、 あした ^は もう さいご の {日|ひ} です ね。":"haruka-bd81a49d.mp3","oni|しゃしん を とって も いい です か？":"oni-015cdfbc.mp3","oni|ゲート を さがそう！":"oni-767f481e.mp3","haruka|{P}さん！ よかった、 まにあった！":"haruka-7f5da2a5.mp3","haruka|{日本|にほん} の りょこう、 どう でした か？":"haruka-7b41a76b.mp3","player|とても たのしかった です！":"player-a6e9873d.mp3","haruka|よかった！":"haruka-9de50aeb.mp3","haruka|なに が いちばん よかった です か？":"haruka-aa50275d.mp3","player|{温泉|おんせん} が いちばん よかった です。":"player-97db5a5e.mp3","haruka|わかります！ ゲンさん の {温泉|おんせん}、 さいこう です よ ね！":"haruka-1257b954.mp3","haruka|つぎ ^は どこ ^へ いきたい です か？":"haruka-84134fe0.mp3","player|つぎ ^は {京都|きょうと} ^へ いきたい です！":"player-f53c12ee.mp3","haruka|{京都|きょうと}！ いい です ね！ その とき ^は、 また わたし が ガイド します ね。":"haruka-556ff350.mp3","sota|{P}さん！ おみおくり に きました！":"sota-75caa341.mp3","minami|これ、 おみやげ です！ ひこうき で たべて ください ね！":"minami-c838fbf6.mp3","gen|はっはっは！ また おいで！ まって いる よ！":"gen-86cacfcb.mp3","oni|みんな きて くれた よ！":"oni-cc62b9ef.mp3","player|みなさん、 ほんとう に ありがとう ございました！":"player-69d3b586.mp3","haruka|{P}さん、 いろいろ ありがとう ございました。":"haruka-bc494015.mp3","player|こちら こそ、 ほんとう に ありがとう ございました。 また あいましょう！":"player-bcc1e89e.mp3","haruka|…{P}さん。 また、 ぜったい あいに きて ください ね。 まって います から。":"haruka-427e28a4.mp3","player|はい、 ぜったい また きます！ やくそく です！":"player-ae7d5b3b.mp3","haruka|…はい！ やくそく です！":"haruka-ee477521.mp3","player|たぶん…。":"player-c45e5eb9.mp3","haruka|あ…、 そう です か…。":"haruka-169ddbe4.mp3","haruka|また {日本|にほん} に きて ください ね！":"haruka-50117c81.mp3","oni|とても たのしかった です！":"oni-e040ab8c.mp3"};/*AUDIO_MAP_END*/
+let curAudio = null;
+function spkKey(n) { return n.c || n.who || 'player'; }
+function hasLine(spk, s) { return !!AUDIO_MAP[spk + '|' + s]; }
+function stopVoice() {
+  if (curAudio) { try { curAudio.pause(); } catch (e) { /* ignore */ } curAudio = null; }
+  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+}
+/* Plays a line; resolves when it ends (or after a safety timeout). */
+/* auto = true: only play a recorded file, never the robotic browser voice. */
+function playLine(spk, s, rate, auto) {
+  stopVoice();
+  const file = AUDIO_MAP[spk + '|' + s];
+  if (!file) { if (!auto) speak(s, rate); return Promise.resolve(false); }
+  bgmDuck(true);
+  return new Promise(resolve => {
+    const a = new Audio(AUDIO_DIR + file);
+    a.playbackRate = rate >= 1.3 ? 1.5 : (rate && rate < 0.8 ? 0.75 : 1);
+    curAudio = a;
+    const done = () => { if (curAudio === a || !curAudio) bgmDuck(false); resolve(true); };
+    a.onended = done;
+    a.onerror = () => { if (curAudio === a && !auto) speak(s, rate); done(); };
+    setTimeout(done, 8000);
+    a.play().catch(() => done());
+  });
+}
+/* ----- Explanation language (English / Japanese / other languages) ----- */
+const LANGS = [['en', '🇺🇸 English'], ['ja', '🇯🇵 日本語'], ['pt', '🇧🇷 Português'], ['es', '🇪🇸 Español'], ['it', '🇮🇹 Italiano'], ['hk', '🇭🇰 粵語']];
+const I18N_DIR = 'tokimeki-i18n/';
+const I18N = {};
+function lang() { return SV.settings.lang || 'en'; }
+function L(s) { if (!s || lang() === 'en') return s; const d = I18N[lang()]; return (d && d[s]) || s; }
+function loadLang(lg, cb) {
+  if (lg === 'en' || I18N[lg]) { if (cb) cb(); return; }
+  fetch(I18N_DIR + lg + '.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => { I18N[lg] = d || {}; if (cb) cb(); });
+}
+function setLang(lg) {
+  SV.settings.lang = lg; save();
+  loadLang(lg, () => {
+    document.documentElement.lang = lg === 'hk' ? 'zh-HK' : lg;
+    renderInfo();
+    const m = $('modal');
+    if (!m.classList.contains('hidden') && m.dataset.kind === 'settings') openSettings();
+    refreshLine();
+  });
+}
+function langRow() {
+  return '<div class="lang-row" role="group" aria-label="Language">' + LANGS.map(([k, t]) =>
+    '<button class="lang-btn' + (lang() === k ? ' on' : '') + '" onclick="setLang(\'' + k + '\')">' + t + '</button>').join('') + '</div>';
+}
+/* In Japanese mode, translations of Japanese lines are not needed. */
+function placeTxt(d, sep) { return lang() === 'ja' ? '' : (sep || '') + mix(L(d.placeEn)); }
+function cdTxt(id) { const c = CANDO[id]; return lang() === 'ja' ? jp(c.jp) : mix(L(c.en)) + '<span class="cdjp">' + jp(c.jp) + '</span>'; }
+function showTr(n) { return !(lang() === 'ja' && n.jp && n.c !== 'oni' && !n.fast); }
+/* ----- Background music: one track per scene, quieter while someone speaks ----- */
+const BGM_DIR = 'tokimeki-bgm/';
+const BGM = { el: null, name: null, duck: false, want: null, unlocked: false };
+function bgmTarget() { return SV.settings.bgm ? (SV.settings.bgmVol == null ? 0.5 : SV.settings.bgmVol) * (BGM.duck ? 0.35 : 1) : 0; }
+function fadeTo(el, vol, ms, done) {
+  if (!el) { if (done) done(); return; }
+  clearInterval(el._f);
+  const from = el.volume, steps = Math.max(1, Math.round(ms / 40)); let k = 0;
+  el._f = setInterval(() => { k++; el.volume = Math.max(0, Math.min(1, from + (vol - from) * k / steps)); if (k >= steps) { clearInterval(el._f); if (done) done(); } }, 40);
+}
+function bgm(name) {
+  BGM.want = name;
+  if (!SV.settings.bgm || !name) { if (BGM.el) { const old = BGM.el; fadeTo(old, 0, 600, () => old.pause()); } BGM.el = null; BGM.name = null; return; }
+  if (BGM.name === name && BGM.el) { BGM.el.play().catch(() => {}); fadeTo(BGM.el, bgmTarget(), 400); return; }
+  const old = BGM.el;
+  if (old) fadeTo(old, 0, 800, () => old.pause());
+  const el = new Audio(BGM_DIR + 'bgm_' + name + '.mp3');
+  el.loop = true; el.volume = 0; el.preload = 'auto';
+  BGM.el = el; BGM.name = name;
+  el.play().then(() => { BGM.unlocked = true; fadeTo(el, bgmTarget(), 1200); }).catch(() => {});
+}
+function bgmDuck(on) { BGM.duck = on; if (BGM.el) fadeTo(BGM.el, bgmTarget(), on ? 250 : 900); }
+function bgmApply() { if (SV.settings.bgm) { const w = BGM.want; BGM.name = null; bgm(w); } else { const w = BGM.want; bgm(null); BGM.want = w; } }
+function dayTrack() { const d = RUN && dayDef(RUN.day); return (d && d.bgm) || 'daily'; }
+/* Browsers only allow sound after the first tap or key press. */
+['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => {
+  if (BGM.el && BGM.el.paused && SV.settings.bgm) BGM.el.play().then(() => fadeTo(BGM.el, bgmTarget(), 1000)).catch(() => {});
+}, { passive: true }));
+document.addEventListener('visibilitychange', () => {
+  if (!BGM.el) return;
+  if (document.hidden) BGM.el.pause(); else if (SV.settings.bgm) BGM.el.play().catch(() => {});
+});
+let actx = null;
+function sfx(kind) {
+  if (!SV.settings.sfx) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const seq = { good: [[784, 0], [988, 0.08], [1319, 0.16]], bad: [[247, 0], [196, 0.12]], clear: [[523, 0], [659, 0.1], [784, 0.2], [1047, 0.32]], tap: [[660, 0]] }[kind];
+    const type = kind === 'bad' ? 'triangle' : 'sine';
+    seq.forEach(([f, d]) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + d;
+      o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(kind === 'tap' ? 0.04 : 0.13, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.35);
+    });
+  } catch (e) { /* ignore */ }
+}
+
+/* =====================================================================
+   STAGE HELPERS
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+let bgFront = 'bgA';
+let CURBG = null, CURCG = null;
+function setBg(key) {
+  CURBG = key;
+  const url = 'url(' + IMG + BGS[key] + '.webp)';
+  const front = $(bgFront), back = $(bgFront === 'bgA' ? 'bgB' : 'bgA');
+  if (front.style.backgroundImage === url) return;
+  back.style.backgroundImage = url; back.style.opacity = 1; front.style.opacity = 0;
+  bgFront = back.id;
+}
+function setCG(v) {
+  const was = CURCG;
+  CURCG = v || null;
+  const el = $('cg');
+  if (!v) { el.classList.remove('on'); if (was && RUN) bgm(dayTrack()); return; }
+  bgm('tokimeki');
+  el.style.backgroundImage = 'url(' + IMG + v + '.webp)';
+  el.style.backgroundPosition = CG_POS[v] || 'center';
+  el.classList.add('on');
+  if (!SV.album[v]) { SV.album[v] = true; save(); }
+}
+function sprSrc(c, e) { return IMG + (c === 'oni' ? 'onimaru' : c) + '_' + e + '.webp'; }
+function showSprite(c, e, pos) {
+  let el = document.querySelector('.spr[data-c="' + c + '"]');
+  if (!el) {
+    el = document.createElement('img'); el.className = 'spr'; el.dataset.c = c; el.alt = CH[c].en;
+    $('sprites').appendChild(el);
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
+  }
+  el.src = sprSrc(c, e);
+  el.classList.remove('l', 'r', 'c'); el.classList.add(pos || 'c');
+  updateDuo();
+}
+function setExpr(c, e, anim) {
+  const el = document.querySelector('.spr[data-c="' + c + '"]');
+  if (!el || !e) return;
+  el.src = sprSrc(c, e);
+  if (anim) { el.classList.remove('bounce', 'shake'); void el.offsetWidth; el.classList.add(anim); }
+}
+function hideSprite(c) {
+  const els = c ? document.querySelectorAll('.spr[data-c="' + c + '"]') : document.querySelectorAll('.spr');
+  els.forEach(el => { el.classList.remove('on'); el.dataset.c = '_gone'; setTimeout(() => el.remove(), 380); });
+  setTimeout(updateDuo, 10);
+}
+function updateDuo() { $('sprites').classList.toggle('duo', document.querySelectorAll('.spr[data-c]:not([data-c="_gone"])').length > 1); }
+function oni(e) {
+  const el = $('oni');
+  if (!e) { el.classList.remove('on'); return; }
+  el.src = sprSrc('oni', e); el.classList.add('on');
+}
+function heartPop(c, n) {
+  if (!n) return;
+  const el = document.querySelector('.spr[data-c="' + c + '"]');
+  const st = $('stage').getBoundingClientRect();
+  let x = st.width / 2, y = st.height * 0.32;
+  if (el) { const r = el.getBoundingClientRect(); x = r.left - st.left + r.width / 2; y = Math.max(40, r.top - st.top + r.height * 0.12); }
+  const p = document.createElement('div'); p.className = 'heart-pop';
+  p.style.left = x + 'px'; p.style.top = y + 'px';
+  p.textContent = '💓 +' + n;
+  $('fx').appendChild(p); setTimeout(() => p.remove(), 1700);
+}
+function toast(html) {
+  const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = html;
+  $('fx').appendChild(t); setTimeout(() => t.remove(), 2700);
+}
+function petals(n) {
+  const fx = $('fx'), w = $('stage').clientWidth;
+  for (let i = 0; i < (n || 26); i++) {
+    const p = document.createElement('div'); p.className = 'petal';
+    p.style.left = Math.random() * w + 'px'; p.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px');
+    p.style.animationDuration = (2.8 + Math.random() * 2.5) + 's'; p.style.animationDelay = (Math.random() * 1.2) + 's';
+    fx.appendChild(p); setTimeout(() => p.remove(), 6000);
+  }
+}
+
+/* =====================================================================
+   GAME ENGINE
+   ===================================================================== */
+let RUN = null;
+function dayDef(n) { return DAYS.find(d => d.n === n); }
+function sumRes(key, sub, exceptDay) {
+  let t = 0;
+  for (const d in SV.dayRes) { if (+d === exceptDay) continue; t += ((SV.dayRes[d][key] || {})[sub]) || 0; }
+  return t;
+}
+function heartOf(c) { return sumRes('hearts', c, RUN ? RUN.day : null) + (RUN ? (RUN.hearts[c] || 0) : 0); }
+function statOf(s) { return sumRes('stats', s, RUN ? RUN.day : null) + (RUN ? (RUN.stats[s] || 0) : 0); }
+function playable(n) { const d = dayDef(n); return d && !d.soon && (n === 1 || !!SV.dayRes[n - 1]); }
+
+function startDay(n) {
+  const d = dayDef(n);
+  RUN = { day: n, q: d.nodes.slice(), i: -1, hearts: {}, stats: { speak: 0, listen: 0, read: 0 }, miss: {}, done: {}, nodeMiss: 0, busy: false };
+  SV.last = n; SV.mid = null; save();
+  dayScreen(d);
+  setBg(d.bg);
+  next();
+}
+function dayScreen(d) {
+  hideSprite(); oni(null); closePanel(); setCG(null);
+  bgm(d.bgm || 'daily');
+  $('hud').classList.remove('hidden'); $('dock').classList.remove('hidden');
+  $('dateChip').innerHTML = 'Day ' + d.n + ' · ' + jp(d.date) + '（' + jp(d.dow) + '）<small>' + (lang() === 'ja' ? jp(d.place) : mix(L(d.placeEn))) + '</small>';
+}
+/* ----- Mid-day save: every line is saved, so you can stop anytime and continue later ----- */
+function snapshot() {
+  if (!RUN) return;
+  const spr = [...document.querySelectorAll('.spr[data-c]')].filter(e => e.dataset.c !== '_gone').map(e => ({
+    c: e.dataset.c, e: ((e.getAttribute('src') || '').match(/_([a-z]+)\.webp$/) || [])[1] || 'normal',
+    pos: e.classList.contains('l') ? 'l' : e.classList.contains('r') ? 'r' : 'c' }));
+  SV.mid = { day: RUN.day, q: RUN.q, i: RUN.i, hearts: RUN.hearts, stats: RUN.stats, miss: RUN.miss, done: RUN.done, bg: CURBG, cg: CURCG, spr };
+  save();
+}
+function resumeDay() {
+  const m = SV.mid;
+  if (!m || !dayDef(m.day)) return renderCalendar();
+  const d = dayDef(m.day);
+  RUN = { day: m.day, q: m.q, i: m.i - 1, hearts: m.hearts || {}, stats: m.stats || { speak: 0, listen: 0, read: 0 }, miss: m.miss || {}, done: m.done || {}, nodeMiss: 0, busy: false };
+  dayScreen(d);
+  setBg(m.bg || d.bg);
+  setTimeout(() => {
+    (m.spr || []).forEach(x => showSprite(x.c, x.e, x.pos));
+    if (m.cg) setCG(m.cg);
+    next();
+  }, 400);
+}
+function next() {
+  if (!RUN) return;
+  RUN.i++;
+  const n = RUN.q[RUN.i];
+  clearDock();
+  if (!n) return endDay();
+  switch (n.t) {
+    case 'bg': setBg(n.v); return next();
+    case 'show': showSprite(n.c, n.e, n.pos); return next();
+    case 'hide': hideSprite(n.c); return next();
+    case 'if': RUN.q.splice(RUN.i + 1, 0, ...([].concat(n.c).every(c => heartOf(c) >= n.min) ? n.then : n.els)); return next();
+    case 'cg': setCG(n.v); return next();
+    case 'say': return say(n);
+    default: return ask(n);
+  }
+}
+function clearDock() { $('card').innerHTML = ''; $('choices').innerHTML = ''; $('choices').className = 'choices'; $('stage').classList.remove('asking'); }
+
+function namePlate(n) {
+  if (n.c === 'oni') return '<div class="nameplate oni-np">' + esc(CH.oni.jp) + '<small>' + esc(CH.oni.en) + '</small></div>';
+  if (n.c && CH[n.c]) return '<div class="nameplate">' + esc(CH[n.c].jp) + '<small>' + esc(CH[n.c].en) + '</small></div>';
+  if (n.who) return '<div class="nameplate npc">' + jp(n.who) + '<small>' + esc(n.whoEn || '') + '</small></div>';
+  return '';
+}
+function lineHTML(n) {
+  let h = '';
+  if (n.jp) {
+    h += '<div class="l-jp' + (n.fast ? ' blur' : '') + '">' + jp(n.jp) + '</div>';
+    if (SV.settings.romaji && !n.fast) h += '<div class="l-ro">' + esc(romaji(n.jp)) + '</div>';
+    if (n.en && (SV.settings.en || n.fast || n.c === 'oni') && showTr(n)) h += '<div class="l-en">' + mix(L(n.en)) + '</div>';
+  } else if (n.en) {
+    h += '<div class="l-narr">' + mix(L(n.en)) + '</div>';
+  }
+  return h;
+}
+function say(n) {
+  snapshot();
+  if (n.c === 'oni') oni(n.e || 'normal'); else oni(null);
+  if (n.c && CH[n.c] && n.e && n.c !== 'oni') setExpr(n.c, n.e);
+  const tb = $('tb');
+  tb.className = 'tb';
+  tb.innerHTML = (n.jp || n.en ? namePlate(n) : '') + (n.jp || n.c ? '' : '<div class="nameplate narr">✿</div>') + lineHTML(n) +
+    (n.jp && 'speechSynthesis' in window ? '<button class="spk" title="Listen" aria-label="Listen">🔊</button>' : '') + '<span class="next-ind">▼</span>';
+  const spk = tb.querySelector('.spk');
+  if (spk) spk.onclick = ev => { ev.stopPropagation(); playLine(spkKey(n), n.jp, n.fast ? 1.6 : 0.95); };
+  if (n.jp && (n.fast || SV.settings.voice)) playLine(spkKey(n), n.jp, n.fast ? 1.6 : 0.95, !n.fast); else stopVoice();
+  RUN.wait = true;
+  tb.onclick = () => { if (!RUN || !RUN.wait) return; RUN.wait = false; sfx('tap'); next(); };
+}
+function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+
+function boardHTML(c) {
+  let h = '<div class="rcard c-board b-' + c.style + '"><div class="b-title">' + jp(c.title) + (c.sub ? '<small>' + esc(c.sub) + '</small>' : '') + '</div>';
+  if (c.plate) h += '<div class="b-plate">' + jp(c.plate) + '</div>';
+  if (c.banner) h += '<div class="b-banner">' + jp(c.banner) + '</div>';
+  if (c.cols === 3) {
+    if (c.head) h += '<div class="b-row three head">' + c.head.map(x => '<span>' + jp(x) + '</span>').join('') + '</div>';
+    h += c.rows.map(r => '<div class="b-row three">' + r.map(x => '<span>' + jp(x) + '</span>').join('') + '</div>').join('');
+  } else {
+    h += c.rows.map((r, i) => '<div class="b-row"><span>' + jp(r[0]) + '</span>' + (c.badges && c.badges[i] ? '<em class="b-badge">' + jp(c.badges[i]) + '</em>' : '') +
+      '<span class="dots"></span><span>' + jp(r[1]) + '</span></div>').join('');
+  }
+  if (c.note) h += '<div class="b-note">' + jp(c.note) + '</div>';
+  return h + '</div>';
+}
+function cardHTML(card) {
+  if (typeof card === 'string') card = card === 'MENU' ? MENU : CARDS[card];
+  if (card.type === 'board') return boardHTML(card);
+  if (card.type === 'bus') {
+    return '<div class="rcard c-bus"><div class="c-head"><span>🚌 ' + jp(card.title) + '</span><small>' + esc(card.sub) + '</small></div>' +
+      card.rows.map(r => '<div class="row"><span class="no">' + esc(r[0]) + ' ' + jp('{番|ばん}') + '</span><span>' + jp(r[1]) + '</span></div>').join('') + '</div>';
+  }
+  if (card.type === 'signs') {
+    return '<div class="rcard c-signs">' + card.items.map((it, i) => '<div class="plate p' + i + '"><span class="arr">' + it[0] + '</span>' + jp(it[1]) + '</div>').join('') + '</div>';
+  }
+  if (card.type === 'menu') {
+    const row = r => '<div class="m-row"><span>' + jp(r[0]) + '</span><span class="dots"></span><span>' + jp(r[1]) + '</span></div>';
+    return '<div class="rcard c-menu"><div class="m-title">' + jp(card.title) + '</div><div class="m-sub">' + esc(card.sub) + '</div>' +
+      card.items.map(row).join('') + '<div class="m-sec">のみもの · Drinks</div>' + card.drinks.map(row).join('') + '</div>';
+  }
+  return '';
+}
+function ask(n) {
+  snapshot();
+  RUN.wait = false; RUN.nodeMiss = 0; RUN.busy = false;
+  oni(null);
+  const tb = $('tb');
+  tb.className = 'tb ask'; tb.onclick = null;
+  const cd = n.cando ? CANDO[n.cando] : null;
+  const skill = n.t === 'ask' ? 'speak' : n.t;
+  const plate = '<div class="nameplate">🎯 ' + mix(L('Your turn')) + '</div>';
+  tb.innerHTML = plate +
+    (cd ? '<div class="chip-cd">' + SKILL[skill] + ' Can-do: ' + (lang() === 'ja' ? jp(cd.jp) : mix(L(cd.en))) + '</div>' : '<div class="chip-cd">💓 ' + SKILL[skill] + ' ' + mix(L(SKILL_EN[skill])) + '</div>') +
+    '<div class="ask-q">' + mix(L(n.q)) + '</div><div id="hintBox"></div>';
+
+  if (n.card) $('card').innerHTML = cardHTML(n.card);
+  if (n.t === 'listen') {
+    const has = canSpeak() || hasLine(spkKey(n), n.voice);
+    $('card').innerHTML = '<div class="rcard c-listen"><div class="row-btns">' +
+      '<button class="play-btn" id="playBtn">🔊 ' + mix(L('Listen')) + '</button><button class="play-btn sub" id="slowBtn">🐢 ' + mix(L('Slow')) + '</button>' +
+      '<button class="play-btn sub" id="scriptBtn">📝 ' + mix(L('Script')) + '</button></div>' +
+      (has ? '' : '<div class="no-voice">' + mix(L('No Japanese voice found in this browser. Tap 📝 Script to read it.')) + '</div>') +
+      '<div id="scriptBox" class="script hidden">' + jp(n.voice) + '</div></div>';
+    $('playBtn').onclick = () => playLine(spkKey(n), n.voice, n.rate || 0.95);
+    $('slowBtn').onclick = () => playLine(spkKey(n), n.voice, 0.65);
+    $('scriptBtn').onclick = () => $('scriptBox').classList.toggle('hidden');
+    setTimeout(() => playLine(spkKey(n), n.voice, n.rate || 0.95), 350);
+  }
+  const opts = n.fixed ? n.opts.slice() : shuffle(n.opts);
+  RUN.order = opts;
+  const box = $('choices');
+  $('stage').classList.add('asking');
+  box.classList.toggle('row', opts.every(o => o.jp ? plain(o.jp).length <= 7 : false));
+  opts.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = '<span class="num">' + (i + 1) + '</span>' + (o.jp
+      ? '<div class="o-jp">' + jp(o.jp) + '</div>' + (SV.settings.romaji ? '<div class="o-ro">' + esc(romaji(o.jp)) + '</div>' : '')
+      : '<div class="o-txt">' + mix(L(o.txt)) + '</div>');
+    b.onclick = () => choose(n, o, b, skill);
+    box.appendChild(b);
+  });
+  $('dock').scrollTop = 0;
+}
+function choose(n, o, btn, skill) {
+  if (!RUN || RUN.busy) return;
+  if (!o.ok) {
+    btn.classList.add('bad'); btn.disabled = true; btn.querySelector('.num').textContent = '✗';
+    RUN.nodeMiss++;
+    if (n.cando) RUN.miss[n.cando] = (RUN.miss[n.cando] || 0) + 1;
+    sfx('bad');
+    if (n.c && CH[n.c] && CH[n.c].oops) setExpr(n.c, CH[n.c].oops, 'shake');
+    oni('hint');
+    $('hintBox').innerHTML = '<div class="l-hint">🍙 ' + (o.en && !(lang() === 'ja' && o.jp) ? '<b>' + mix(L(o.en)) + '</b><br>' : '') + mix(L(o.hint || 'Try again!')) + '</div>';
+    return;
+  }
+  RUN.busy = true;
+  btn.classList.add('good'); btn.querySelector('.num').textContent = '✓';
+  $('choices').querySelectorAll('.opt').forEach(b => b.disabled = true);
+  oni('cheer'); sfx('good');
+  const first = RUN.nodeMiss === 0;
+  const gain = o.h !== undefined ? o.h : (first ? 2 : 1);
+  if (n.c && CH[n.c] && n.c !== 'oni') {
+    RUN.hearts[n.c] = (RUN.hearts[n.c] || 0) + gain;
+    if (CH[n.c].yay) setExpr(n.c, CH[n.c].yay, 'bounce');
+    heartPop(n.c, gain);
+  }
+  RUN.stats[skill] = (RUN.stats[skill] || 0) + (first ? 2 : 1);
+  if (n.cando) RUN.done[n.cando] = true;
+  const meaning = o.jp ? jp(o.jp) + (o.en && lang() !== 'ja' ? ' = ' + mix(L(o.en)) : '') : (o.en ? mix(L(o.en)) : mix(L(o.txt)));
+  toast('⭕ ' + mix(L(first ? 'Great!' : 'Good!')) + ' ' + meaning);
+  if (n.t === 'listen') $('scriptBox') && $('scriptBox').classList.remove('hidden');
+  const follow = (o.r || n.r || []).slice();
+  if (n.t === 'listen') follow.unshift(Object.assign({ t: 'say', jp: n.voice, en: '' }, n.c ? { c: n.c } : { who: n.who, whoEn: n.whoEn }));
+  RUN.q.splice(RUN.i + 1, 0, ...follow);
+  const minWait = new Promise(r => setTimeout(r, n.t === 'listen' ? 1300 : 1000));
+  const said = (o.jp && SV.settings.answerVoice && hasLine('player', o.jp)) ? new Promise(r => setTimeout(r, 350)).then(() => playLine('player', o.jp, 0.95, true)) : Promise.resolve();
+  Promise.all([minWait, said]).then(() => { if (RUN && RUN.busy) next(); });
+}
+function endDay() {
+  const d = dayDef(RUN.day);
+  const stars = {};
+  d.candos.forEach(id => { const m = RUN.miss[id] || 0; stars[id] = RUN.done[id] ? (m === 0 ? 3 : m === 1 ? 2 : 1) : 0; });
+  const res = { hearts: RUN.hearts, stats: RUN.stats, stars };
+  SV.dayRes[RUN.day] = res;
+  SV.mid = null;
+  d.candos.forEach(id => { if (!SV.self[id]) SV.self[id] = stars[id]; });
+  save();
+  const day = RUN.day;
+  RUN = null;
+  sfx('clear'); petals(30); oni(null);
+  $('dock').classList.add('hidden');
+  renderDayEnd(day, res);
+}
+
+/* =====================================================================
+   PANELS
+   ===================================================================== */
+let LAST_PANEL = null;
+function openPanel(html, cls) {
+  bgm('title'); const p = $('panel'); p.className = 'panel' + (cls ? ' ' + cls : ''); p.innerHTML = html; p.scrollTop = 0; }
+function closePanel() { $('panel').classList.add('hidden'); }
+function hudOff() { $('hud').classList.add('hidden'); $('dock').classList.add('hidden'); $('stage').classList.remove('asking'); setCG(null); }
+
+function renderTitle() {
+  LAST_PANEL = renderTitle;
+  RUN = null; hudOff(); hideSprite(); oni(null); setBg('title');
+  const has = !!SV.name;
+  openPanel('<div class="title-wrap"><div class="title-box">' +
+    '<div class="t-small">✈️ TRIP JAPAN</div>' +
+    '<h2 class="t-big">Tokimeki<br>7 Days 💓</h2>' +
+    '<div class="t-jp">' + jp('ときめき {7日間|なのかかん} の たび', true) + '</div>' +
+    '<p class="t-tag">Fall in love with Japan, one Can-do at a time.</p>' +
+    '<div class="btn-row">' +
+    (has ? (SV.mid ? '<button class="btn" onclick="resumeDay()">▶ Continue Day ' + SV.mid.day + '</button>' : '<button class="btn" onclick="renderCalendar()">▶ Continue</button>') + '<button class="btn ghost" onclick="renderName()">✿ New Game</button>'
+         : '<button class="btn" onclick="renderName()">▶ Start</button>') +
+    '</div>' + langRow() + '<div style="margin-top:8px"><button class="lang-btn music-ico" onclick="toggleMusic()" aria-label="Music on/off">' + (SV.settings.bgm ? '🎵' : '🔇') + '</button></div><div class="t-meta" style="margin-top:12px">Beginner (A1) · Furigana · Romaji · Audio · Free</div></div>' +
+    '<img class="title-heroine" src="' + IMG + 'haruka_normal.webp" alt="Haruka"></div>', 'clear');
+}
+function renderName() {
+  hudOff(); setBg('title');
+  const opts = COUNTRIES.map((c, i) => '<option value="' + i + '"' + (SV.country && SV.country[0] === c[0] ? ' selected' : '') + '>' + esc(c[0]) + ' · ' + esc(plain(c[1])) + '</option>').join('');
+  openPanel('<div class="p-inner"><div class="p-title">✈️ Your passport</div><p class="p-sub">Your name and country appear in the story.</p>' +
+    '<div class="form"><label for="nmIn">Your name</label><input id="nmIn" maxlength="14" placeholder="Alex" value="' + esc(SV.name) + '" autocomplete="off">' +
+    '<label for="ctIn">Your country</label><select id="ctIn">' + opts + '</select>' +
+    '<div class="note">Saved only in this browser. Starting a new game resets your trip progress.</div>' +
+    '<div class="btn-row"><button class="btn" onclick="submitName()">Start my trip ▶</button><button class="btn ghost small" onclick="renderTitle()">Back</button></div></div></div>');
+  setTimeout(() => $('nmIn') && $('nmIn').focus(), 50);
+}
+function submitName() {
+  const nm = ($('nmIn').value || '').replace(/[{}|^<>&"\\]/g, '').trim().slice(0, 14) || 'Alex';
+  const ct = COUNTRIES[+$('ctIn').value] || COUNTRIES[0];
+  const keep = SV.settings;
+  const album = SV.album || {};
+  SV = defState(); SV.settings = keep; SV.album = album; SV.name = nm; SV.country = ct; save();
+  renderDayIntro(1);
+}
+function levelName(h) { return h >= 10 ? 'なかよし 💕 Close' : h >= 5 ? 'ともだち · Friends' : h > 0 ? 'はじめまして · New' : '— not met yet —'; }
+function renderCalendar() {
+  LAST_PANEL = renderCalendar;
+  RUN = null; hudOff(); hideSprite(); oni(null); setBg('title');
+  const totalCd = Object.keys(CANDO).length;
+  let cleared = 0, starSum = 0;
+  Object.values(SV.dayRes).forEach(r => Object.values(r.stars || {}).forEach(s => { if (s) { cleared++; starSum += s; } }));
+  const lastDone = Math.max(0, ...Object.keys(SV.dayRes).map(Number));
+  const friends = FRIENDS.map(f => {
+    const h = heartOf(f.c), met = lastDone >= f.day;
+    return '<div class="friend' + (met ? '' : ' locked') + '"><div class="face" style="background-image:url(' + sprSrc(f.c, f.c === 'gen' ? 'normal' : 'normal') + ')"></div>' +
+      '<div class="fn">' + (met ? esc(CH[f.c].en) : '???') + '</div><div class="hearts">💓 ' + (met ? h : '?') + '</div><div class="fl">' + (met ? esc(levelName(h)) : mix(L(f.role))) + '</div></div>';
+  }).join('');
+  const stat = s => { const v = statOf(s); return '<div class="stat-card"><div class="lbl"><span>' + SKILL[s] + ' ' + SKILL_EN[s] + '</span><span>' + v + '</span></div><div class="bar"><i style="width:' + Math.min(100, v) + '%"></i></div></div>'; };
+  const days = DAYS.map(d => {
+    const res = SV.dayRes[d.n], ok = playable(d.n);
+    const st = d.soon ? '<div class="ds lock">🔒 Coming soon</div>'
+      : (SV.mid && SV.mid.day === d.n) ? '<div class="ds play">⏸ Saved · Continue</div>'
+      : res ? '<div class="ds">✅ ★ ' + Object.values(res.stars).reduce((a, b) => a + b, 0) + ' / ' + d.candos.length * 3 + ' · Replay</div>'
+      : ok ? '<div class="ds play">▶ Play</div>' : '<div class="ds lock">🔒 Locked</div>';
+    const cur = ok && !res && !d.soon;
+    return '<button class="day' + (cur ? ' cur' : '') + '"' + (ok ? ' onclick="renderDayIntro(' + d.n + ')"' : ' disabled') + '>' +
+      '<span class="di">' + d.icon + '</span><div class="dn">DAY ' + d.n + '</div><div class="dd">' + jp(d.date) + '（' + jp(d.dow) + '）</div>' +
+      '<div class="dp">' + jp(d.place) + placeTxt(d, ' · ') + '</div>' + st + '</button>';
+  }).join('');
+  openPanel('<div class="p-inner"><div class="p-title">🗓️ ' + esc(SV.name || 'Your') + '’s trip</div>' +
+    '<p class="p-sub">⭐ Can-dos cleared: <b>' + cleared + ' / ' + totalCd + '</b> · Stars: ' + starSum + '</p>' +
+    '<div class="friends">' + friends + '</div>' +
+    '<div class="stats-row">' + stat('speak') + stat('listen') + stat('read') + '</div>' +
+    '<div class="days">' + days + '</div>' +
+    '<div class="btn-row">' + (SV.dayRes[7] ? '<button class="btn small" onclick="renderEnding()">🎬 Ending</button>' : '') +
+    '<button class="btn ghost small" onclick="openCando()">📋 Can-do list</button><button class="btn ghost small" onclick="openAlbum()">📷 Album</button><button class="btn ghost small" onclick="openSettings()">⚙️ Settings</button><button class="btn ghost small" onclick="renderTitle()">⌂ Title</button></div></div>');
+}
+function renderDayIntro(n) {
+  LAST_PANEL = () => renderDayIntro(n);
+  preloadFor(n);
+  RUN = null; hudOff(); hideSprite(); oni(null);
+  const d = dayDef(n); setBg(d.bg);
+  const cds = d.candos.map(id => '<li><span class="sk">' + SKILL[CANDO[id].s] + '</span><span>' + cdTxt(id) + '</span></li>').join('');
+  openPanel('<div class="p-inner"><div class="intro-card">' +
+    '<div class="intro-day">DAY ' + n + ' / 7</div>' +
+    '<div class="intro-date">' + jp(d.date, true) + '（' + jp(d.dow, true) + '）</div>' +
+    '<div class="intro-ro">' + esc(romaji(d.date)) + ' (' + esc(romaji(d.dow + 'ようび').toLowerCase()) + ')</div>' +
+    (lang() === 'ja' ? '' : '<div class="intro-en">' + mix(L(d.dateEn)) + '</div>') +
+    '<div class="intro-place">' + d.icon + ' ' + jp(d.place, true) + placeTxt(d, ' · ') + '</div>' +
+    '<ul class="cd-list">' + cds + '</ul>' +
+    '<div class="btn-row">' + ((SV.mid && SV.mid.day === n) ? '<button class="btn" onclick="resumeDay()">⏸ Continue where you stopped ▶</button><button class="btn ghost small" onclick="startDay(' + n + ')">↺ Start over</button>' : '<button class="btn" onclick="startDay(' + n + ')">Start Day ' + n + ' ▶</button>') + '<button class="btn ghost small" onclick="renderCalendar()">🗓️ Calendar</button></div>' +
+    '</div></div>');
+}
+function starsTxt(n) { return '★'.repeat(n) + '☆'.repeat(3 - n); }
+function selfRow(id, auto) {
+  const v = SV.self[id] || 0, dis = auto ? '' : ' disabled';
+  return '<div class="self" role="group" aria-label="Self check">' + [1, 2, 3].map(k =>
+    '<button class="' + (k <= v ? 'on' : '') + '"' + dis + ' onclick="setSelf(\'' + id + '\',' + k + ',this)" aria-label="' + k + ' star">★</button>').join('') + '</div>';
+}
+function setSelf(id, k, el) {
+  SV.self[id] = k; save();
+  const wrap = el.parentNode; [...wrap.children].forEach((b, i) => b.classList.toggle('on', i < k));
+}
+function legend() { return '<div class="legend"><b>★☆☆</b> まだ むずかしかった · ' + mix(L('I did it, but could do it better')) + ' &nbsp; <b>★★☆</b> できた · ' + mix(L('I did it')) + ' &nbsp; <b>★★★</b> よく できた · ' + mix(L('I did it well')) + '<br>' + mix(L('The game gives you stars. Tap the stars on the right to rate yourself, too!')) + '</div>'; }
+function checkRows(d) {
+  const res = SV.dayRes[d.n];
+  return d.candos.map(id => {
+    const a = res ? res.stars[id] : 0;
+    return '<div class="ck-row"><div class="ck-text">' + SKILL[CANDO[id].s] + ' ' + cdTxt(id) +
+      '<div class="ck-auto">Game: <b>' + (a ? starsTxt(a) : '—') + '</b> · Me:</div></div>' + selfRow(id, a) + '</div>';
+  }).join('');
+}
+function renderDayEnd(n, res) {
+  LAST_PANEL = () => renderDayEnd(n, res);
+  const d = dayDef(n);
+  setBg(d.bg);
+  const gains = Object.keys(res.hearts).filter(c => res.hearts[c] > 0).map(c => esc(CH[c].en) + ' 💓+' + res.hearts[c]).join(' · ');
+  const nextDay = dayDef(n + 1);
+  const nextBtn = nextDay ? '<button class="btn" onclick="renderDayIntro(' + (n + 1) + ')">Next: Day ' + (n + 1) + ' ▶</button>'
+    : '<button class="btn" onclick="renderEnding()">See your ending 💓</button>';
+  openPanel('<div class="p-inner"><div class="p-title">🎉 Day ' + n + ' Clear!</div>' +
+    '<p class="p-sub">Can-do check · ' + jp(d.date) + '（' + jp(d.dow) + '）' + placeTxt(d, ' · ') + '</p>' +
+    (gains ? '<div class="gain">' + gains + '</div>' : '') + legend() +
+    '<div class="check">' + checkRows(d) + '</div>' +
+    '<div class="btn-row">' + nextBtn + '<button class="btn ghost small" onclick="renderCalendar()">🗓️ Calendar</button><button class="btn ghost small" onclick="startDay(' + n + ')">↻ Replay</button></div></div>');
+}
+const ENDINGS = {
+  best: { img: 'end_best', label: 'BEST TRIP', title: '💐 さいこう の たび · The Best Trip', jp: 'みんな、 ほんとう に ありがとう！ また かならず きます！', en: 'Thank you so much, everyone! I’ll definitely come back!',
+    desc: 'Everyone came to see you off. In just 7 days, you made real friends in Japan, all in Japanese!' },
+  good: { img: 'end_good', label: 'GOOD TRIP', title: '😊 たのしい たび · A Good Trip', jp: '{P}さん、 また {日本|にほん} で あいましょう ね！', en: 'Let’s meet again in Japan, {P}!',
+    desc: 'Haruka waves goodbye at the gate. Your Japanese grew a lot this week, and so did your memories.' },
+  again: { img: 'end_again', label: 'SEE YOU AGAIN', title: '🌱 また きて ね · See You Again', jp: 'つぎ の たび ^は、 もっと {日本語|にほんご} で はなしたい！', en: 'On my next trip, I want to speak more Japanese!',
+    desc: 'Back home, you look through your photos and smile. Try again to make more friends and clear more Can-dos!' }
+};
+function starTotals() {
+  let st = 0, cleared = 0;
+  Object.values(SV.dayRes).forEach(r => Object.values(r.stars || {}).forEach(v => { st += v; if (v) cleared++; }));
+  return { st, cleared, max: Object.keys(CANDO).length * 3, total: Object.keys(CANDO).length };
+}
+function endingType() {
+  const t = starTotals(), rate = t.st / t.max;
+  if (['sota', 'minami', 'gen'].every(c => heartOf(c) >= 6) && rate >= 0.7) return 'best';
+  if (heartOf('haruka') >= 20 || rate >= 0.5) return 'good';
+  return 'again';
+}
+function renderEnding() {
+  LAST_PANEL = renderEnding;
+  RUN = null; hudOff(); hideSprite(); oni(null); setBg('airport_evening');
+  const type = endingType(), E = ENDINGS[type], t = starTotals();
+  if (!SV.album[E.img]) { SV.album[E.img] = true; }
+  SV.ending = type; save();
+  setTimeout(() => bgm('ending'), 0);
+  const hearts = FRIENDS.map(f => esc(CH[f.c].en) + ' 💓' + heartOf(f.c)).join(' · ');
+  const other = type === 'best' ? 'You found the best ending! Can you also see every 💓 event in the album?'
+    : 'Hint: make friends with everyone (Sota, Minami and Gen) and clear Can-dos with lots of ★ to see the Best ending!';
+  openPanel('<div class="p-inner"><div class="end-card">' +
+    '<img class="end-img" src="' + IMG + E.img + '.webp" alt="' + esc(E.label) + '">' +
+    '<div class="end-body"><div class="intro-day">THE END · ' + esc(E.label) + '</div>' +
+    '<div class="p-title">' + esc(E.title) + '</div>' +
+    '<div class="l-jp" style="text-align:center">' + jp(E.jp) + '</div>' +
+    (SV.settings.romaji ? '<div class="l-ro" style="text-align:center">' + esc(romaji(E.jp)) + '</div>' : '') +
+    (lang() !== 'ja' ? '<div class="l-en" style="text-align:center">' + mix(L(E.en)) + '</div>' : '') +
+    '<p class="end-desc">' + mix(L(E.desc)) + '</p>' +
+    '<div class="end-stats"><span>⭐ Can-dos: <b>' + t.cleared + ' / ' + t.total + '</b></span><span>★ ' + t.st + ' / ' + t.max + '</span></div>' +
+    '<div class="gain">' + hearts + '</div>' +
+    '<p class="end-hint">' + mix(L(other)) + '</p>' +
+    '<div class="btn-row"><button class="btn" onclick="openAlbum()">📷 Album</button><button class="btn ghost small" onclick="openCando()">📋 Can-do list</button>' +
+    '<button class="btn ghost small" onclick="renderCalendar()">🗓️ Calendar</button><button class="btn ghost small" onclick="renderName()">✿ New trip</button></div>' +
+    '</div></div></div>');
+  sfx('clear'); petals(40);
+}
+
+/* ----- Modals ----- */
+function openModal(html) { const m = $('modal'); m.dataset.kind = ''; m.innerHTML = '<div class="p-inner">' + html + '</div>'; m.classList.remove('hidden'); m.scrollTop = 0; }
+function closeModal() { $('modal').classList.add('hidden'); }
+function openCando() {
+  const blocks = DAYS.map(d => {
+    if (d.soon) return '<div class="check"><h4>' + d.icon + ' Day ' + d.n + ' · ' + esc(d.placeEn) + '</h4><div class="soon-box">🔒 Coming soon: ' + d.soonCan.map(esc).join(' / ') + '</div></div>';
+    return '<div class="check"><h4>' + d.icon + ' Day ' + d.n + ' · ' + jp(d.place) + placeTxt(d, ' ') + '</h4>' + checkRows(d) + '</div>';
+  }).join('');
+  openModal('<div class="p-title">📋 Can-do check</div><p class="p-sub">' + mix(L('What can you do in Japanese now?')) + '</p>' + legend() + blocks +
+    '<div class="btn-row"><button class="btn" onclick="closeModal()">Close</button></div>');
+}
+function openAlbum() {
+  const items = ALBUM.map(([id, name, how]) => SV.album[id]
+    ? '<button class="alb on" onclick="viewPhoto(\'' + id + '\')"><img src="' + IMG + id + '.webp" alt="' + esc(name) + '" loading="lazy"><span>' + mix(L(name)) + '</span></button>'
+    : '<div class="alb"><div class="alb-lock">🔒</div><span>???</span><small>' + mix(L(how)) + '</small></div>').join('');
+  const got = ALBUM.filter(a => SV.album[a[0]]).length;
+  openModal('<div class="p-title">📷 Memories</div><p class="p-sub">' + got + ' / ' + ALBUM.length + ' photos · Grow everyone’s 💓 to unlock special moments!</p>' +
+    '<div class="album">' + items + '</div><div class="btn-row"><button class="btn" onclick="closeModal()">Close</button></div>');
+}
+function viewPhoto(id) {
+  const a = ALBUM.find(x => x[0] === id);
+  openModal('<div class="p-title">' + mix(L(a[1])) + '</div><img class="photo-big" src="' + IMG + id + '.webp" alt="' + esc(a[1]) + '">' +
+    '<div class="btn-row"><button class="btn" onclick="openAlbum()">← Album</button><button class="btn ghost small" onclick="closeModal()">Close</button></div>');
+}
+function openSettings() {
+  const row = (k, t, s) => '<div class="toggle-row"><div>' + t + '<small>' + s + '</small></div><button class="sw' + (SV.settings[k] ? ' on' : '') + '" aria-pressed="' + !!SV.settings[k] + '" onclick="toggleSet(\'' + k + '\',this)" aria-label="' + esc(t) + '"></button></div>';
+  openModal('<div class="p-title">⚙️ Settings</div><div class="form" style="max-width:520px">' +
+    '<div class="toggle-row" style="display:block"><div>🌐 ' + mix(L('Explanation language')) + '<small>' + mix(L('Hints, instructions and story translations')) + '</small></div>' + langRow() + '</div>' +
+    row('furi', 'あ Furigana', 'Show readings above kanji') +
+    row('romaji', 'Aa Romaji', 'Show Japanese in Latin letters') +
+    row('en', '🌐 ' + L('Translations'), L('Show translations of the story')) +
+    row('voice', '🔊 Read every line aloud', 'Plays recorded voices automatically. Tap 🔊 on any line to hear it.') +
+    row('answerVoice', '🗣️ Say the right answer aloud', 'Hear a model pronunciation after you answer') +
+    row('bgm', '🎵 ' + L('Music'), L('Background music for each scene')) +
+    '<div class="toggle-row"><div>🔉 ' + L('Music volume') + '</div><input type="range" min="0" max="100" value="' + Math.round((SV.settings.bgmVol == null ? 0.5 : SV.settings.bgmVol) * 100) + '" oninput="setBgmVol(this.value)" aria-label="Music volume" style="width:140px;accent-color:#ff6fa5"></div>' +
+    row('sfx', '🔔 Sound effects', 'Small sounds for right and wrong answers') +
+    '<div class="btn-row"><button class="btn" onclick="closeModal(); refreshLine()">' + mix(L('Done')) + '</button><button class="btn ghost small" onclick="resetAll()">↺ Reset all data</button></div></div>');
+  $('modal').dataset.kind = 'settings';
+}
+function toggleSet(k, el) { SV.settings[k] = !SV.settings[k]; save(); el.classList.toggle('on', SV.settings[k]); el.setAttribute('aria-pressed', SV.settings[k]); if (k === 'bgm') bgmApply(); }
+function toggleMusic() {
+  SV.settings.bgm = !SV.settings.bgm; save(); bgmApply(); musicIcon();
+}
+function musicIcon() { document.querySelectorAll('.music-ico').forEach(b => { b.textContent = SV.settings.bgm ? '🎵' : '🔇'; }); const m = $('musicBtn'); if (m) m.textContent = SV.settings.bgm ? '🎵' : '🔇'; }
+function setBgmVol(v) { SV.settings.bgmVol = Math.max(0, Math.min(1, v / 100)); save(); if (BGM.el) BGM.el.volume = bgmTarget(); }
+function refreshLine() {
+  if (RUN) {
+    const n = RUN.q[RUN.i];
+    if (n && n.t === 'say') say(n);
+    else if (n && !RUN.busy) { RUN.i--; next(); }
+  } else if (LAST_PANEL && !$('panel').classList.contains('hidden')) {
+    LAST_PANEL();
+  }
+}
+function resetAll() {
+  if (!confirm('Reset all progress for Tokimeki 7 Days?')) return;
+  SV = defState(); save(); closeModal(); renderTitle();
+}
+function confirmLeave() {
+  if (RUN) { snapshot(); RUN = null; }
+  stopVoice();
+  renderCalendar();
+}
+
+/* ----- Keyboard ----- */
+document.addEventListener('keydown', e => {
+  if (!RUN || !$('modal').classList.contains('hidden')) return;
+  if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  if ((e.key === 'Enter' || e.key === ' ') && RUN.wait) { e.preventDefault(); $('tb').click(); }
+  else if (/^[1-4]$/.test(e.key)) { const b = $('choices').querySelectorAll('.opt')[+e.key - 1]; if (b && !b.disabled) b.click(); }
+});
+
+/* ----- Info section (Can-do overview) ----- */
+function renderInfo() {
+  $('infoDays').innerHTML = DAYS.map(d => '<div class="info-day' + (d.soon ? ' soon' : '') + '"><h3>' + d.icon + ' Day ' + d.n + ' · ' + (lang() === 'ja' ? jp(d.place) : mix(L(d.placeEn))) + (d.soon ? ' (coming soon)' : '') + '</h3><ul>' +
+    (d.soon ? d.soonCan.map(s => '<li>' + esc(s) + '</li>').join('') : d.candos.map(id => '<li>' + (lang() === 'ja' ? jp(CANDO[id].jp) : mix(L(CANDO[id].en))) + '</li>').join('')) + '</ul></div>').join('');
+}
+
+/* ----- Boot ----- */
+const PRE = new Set();
+function pre(src) { if (PRE.has(src)) return; PRE.add(src); const i = new Image(); i.src = src; }
+/* Load only what the next scenes need, so phones don't download every image at once. */
+function preloadFor(n) {
+  [n, n + 1].forEach(k => { const d = dayDef(k); if (d) pre(IMG + BGS[d.bg] + '.webp'); });
+  ['haruka', 'oni'].concat(FRIENDS.filter(f => f.day <= n + 1).map(f => f.c)).forEach(c => CH[c].ex.forEach(e => pre(sprSrc(c, e))));
+  const cg = { 2: 'ev_sota', 3: 'ev_minami', 5: 'ev_haruka', 6: 'ev_gen' }[n];
+  if (cg) pre(IMG + cg + '.webp');
+  if (n === 7) ['end_best', 'end_good', 'end_again'].forEach(x => pre(IMG + x + '.webp'));
+}
+load(); renderInfo(); renderTitle(); preloadFor(1); musicIcon();
+if (lang() !== 'en') loadLang(lang(), () => { renderInfo(); if (LAST_PANEL) LAST_PANEL(); });
+window.TK = { DAYS, CANDO, get run() { return RUN; }, get save() { return SV; }, romaji };
+</script>
+</body>
+</html>
