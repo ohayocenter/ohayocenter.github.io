@@ -1338,6 +1338,10 @@
     btnLimit.classList.toggle('ready', limitReady);
     btnEsper.disabled = !esperReady;
     btnEsper.classList.toggle('ready', esperReady);
+    const limitReqEl = document.getElementById('limitReq');
+    const esperReqEl = document.getElementById('esperReq');
+    if (limitReqEl) limitReqEl.textContent = limitReady ? 'OK!' : '(2連)';
+    if (esperReqEl) esperReqEl.textContent = esperReady ? 'OK!' : '(3連)';
 
     cntPotion.textContent = state.items.potion;
     cntLibra.textContent = state.items.libra;
@@ -1350,7 +1354,13 @@
   }
 
   function setCursor(idx, playSfx = false) {
-    state.cursorIdx = (idx + 4) % 4;
+    if (idx < 0) {
+      state.cursorIdx = -1;
+      cmdButtons.forEach(b => b.classList.remove('selected'));
+      return;
+    }
+    const n = Math.max(1, state.currentChoices.length || 4);
+    state.cursorIdx = ((idx % n) + n) % n;
     cmdButtons.forEach((b, i) => b.classList.toggle('selected', i === state.cursorIdx));
     if (playSfx) RetroAudio.cursor();
   }
@@ -1865,8 +1875,14 @@
       qReading.textContent = `（${q.meaning}）`;
       qTarget.textContent = '【漢字】';
     } else {
+      const VERB_FORM_LABELS = {
+        'て形': 'て形 / Te-form',
+        'ない形': 'ない形 / Not (Nai)',
+        'た形': 'た形 / Past (Ta)',
+        '可能形': '可能形 / Can'
+      };
       qReading.textContent = `（${q.reading} / ${q.meaning}）`;
-      qTarget.textContent = `【${q.targetForm}】`;
+      qTarget.textContent = `【${VERB_FORM_LABELS[q.targetForm] || q.targetForm}】`;
     }
 
     atbLabel.textContent = 'ATB';
@@ -1888,7 +1904,7 @@
         btn.querySelector('.cmd-text').textContent = '';
       }
     });
-    setCursor(0, false);
+    setCursor(-1, false);
 
     // Reset Typing Panel (always clear lingering typo-shake error border!)
     typingSlots.classList.remove('typo-shake');
@@ -1974,8 +1990,7 @@
         cmdButtons[i].disabled = true;
       });
       showBanner(`🔮 黒魔道士のライブラ！ 誤答を${elimCount}つ見抜いた！`);
-      const firstValid = cmdButtons.findIndex(b => !b.disabled);
-      if (firstValid >= 0) setCursor(firstValid, false);
+      setCursor(-1, false);
     }
     updateStatusAndTacticalUI();
   }
@@ -2810,11 +2825,19 @@
 
   cmdButtons.forEach((btn, idx) => {
     btn.addEventListener('mouseenter', () => {
-      if (state.phase === 'choosing' && !btn.disabled && state.cursorIdx !== idx) setCursor(idx, true);
+      const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (canHover && state.phase === 'choosing' && !btn.disabled && state.cursorIdx !== idx) {
+        setCursor(idx, true);
+      }
+    });
+    btn.addEventListener('mouseleave', () => {
+      if (state.phase === 'choosing' && state.cursorIdx === idx) {
+        setCursor(-1, false);
+      }
     });
     btn.addEventListener('click', () => {
       if (state.phase === 'choosing' && !btn.disabled) {
-        setCursor(idx, false);
+        setCursor(-1, false);
         submitChoice(idx);
       }
     });
@@ -2843,16 +2866,18 @@
         const n = Math.max(1, state.currentChoices.length);
         if (e.key === 'ArrowRight') {
           e.preventDefault();
-          setCursor((state.cursorIdx + 1) % n, true);
+          setCursor(state.cursorIdx < 0 ? 0 : (state.cursorIdx + 1) % n, true);
         } else if (e.key === 'ArrowLeft') {
           e.preventDefault();
-          setCursor((state.cursorIdx - 1 + n) % n, true);
+          setCursor(state.cursorIdx < 0 ? 0 : (state.cursorIdx - 1 + n) % n, true);
         } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
           e.preventDefault();
-          setCursor(n === 3 ? (state.cursorIdx + (e.key === 'ArrowDown' ? 1 : -1) + n) % n : (state.cursorIdx + 2) % n, true);
+          setCursor(state.cursorIdx < 0 ? 0 : (n === 3 ? (state.cursorIdx + (e.key === 'ArrowDown' ? 1 : -1) + n) % n : (state.cursorIdx + 2) % n), true);
         } else if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          submitChoice(state.cursorIdx);
+          if (state.cursorIdx >= 0) {
+            e.preventDefault();
+            submitChoice(state.cursorIdx);
+          }
         }
       } else if (state.phase === 'feedback') {
         if (e.key === 'Enter' || e.key === ' ') {
