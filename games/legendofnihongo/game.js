@@ -9,8 +9,13 @@
   const TOTAL_BATTLES = 5;
   const MAX_HP = 100;
   const DAMAGE_PER_MISS = 25;
-  // bosses hit back harder (mid-boss 35, final boss 45)
-  const missDamageFor = form => (form && form.isBoss ? 45 : (form && form.isMidBoss ? 35 : DAMAGE_PER_MISS));
+  // bosses hit back harder; HARD mode hits even harder (normal 40, mid-boss 55, final boss 70)
+  const missDamageFor = form => {
+    const isHard = state.difficulty === 'hard';
+    if (form && form.isBoss) return isHard ? 70 : 45;
+    if (form && form.isMidBoss) return isHard ? 55 : 35;
+    return isHard ? 40 : DAMAGE_PER_MISS;
+  };
   const TIME_LIMIT_CHOICE = 12.0;
   const TIME_LIMIT_TYPING = 16.0;
 
@@ -63,6 +68,61 @@
       ]
     }
   ];
+
+  // HARD Mode: High-Level 5-Stage Gauntlet (No 1-shot sweeps, elite monsters, faster ATB, 2x rewards!)
+  const HARD_FORMATIONS = [
+    {
+      label: 'HARD 1: LAVA GOLEM & DARK ELF（溶岩巨人＆闇エルフ）',
+      bg: 'bgBoss', tint: 'rgba(127, 29, 29, 0.16)', isBoss: false, oneShot: false,
+      enemies: [
+        { id: 'monLavaGolem', name: '溶岩ゴーレム', hp: 100, cx: 168, gy: 306, h: 184, yOff: 2 },
+        { id: 'monDarkElf',   name: 'ダークエルフ', hp: 100, cx: 314, gy: 322, h: 138, yOff: 4 }
+      ]
+    },
+    {
+      label: 'HARD 2: WRAITH & VOID EYE（死霊レイス＆虚無の魔眼）',
+      bg: 'bgBoss', tint: 'rgba(49, 46, 129, 0.28)', isBoss: false, oneShot: false,
+      enemies: [
+        { id: 'monVoidEye', name: 'ヴォイドアイ', hp: 100, cx: 162, gy: 278, h: 142, yOff: -10 },
+        { id: 'monWraith',  name: '死霊レイス',   hp: 100, cx: 302, gy: 312, h: 152, yOff: -4 }
+      ]
+    },
+    {
+      label: 'HARD 3: VAMPIRE LORD & CLOCKWORK SPIDER（吸血鬼卿＆機巧蜘蛛）',
+      bg: 'bgBoss', tint: 'rgba(88, 28, 135, 0.28)', isBoss: false, oneShot: false,
+      enemies: [
+        { id: 'monVampireLord',     name: '吸血鬼卿', hp: 120, cx: 168, gy: 304, h: 164, yOff: 0 },
+        { id: 'monClockworkSpider', name: '機巧蜘蛛', hp: 100, cx: 314, gy: 322, h: 138, yOff: 6 }
+      ]
+    },
+    {
+      label: 'HARD MID-BOSS: BEAST KING & CHAOS DEMON（魔獣王＆混沌魔人）',
+      bossTitle: '魔獣王ガルボロス ＆ 混沌魔人',
+      omen: 'この先に、強大な気配が……。',
+      bossLine: '魔獣王「グオオオ……覚悟なき者は、ここで砕け散れ！」',
+      bg: 'bgBoss', tint: 'rgba(127, 29, 29, 0.22)', isMidBoss: true, isBoss: false, oneShot: false, maxHp: 440,
+      enemies: [
+        { id: 'monBeastKing',  name: '魔獣王ガルボロス', hp: 220, cx: 166, gy: 312, h: 204, yOff: 0 },
+        { id: 'monChaosDemon', name: 'カオスデーモン',   hp: 220, cx: 322, gy: 326, h: 206, yOff: -2 }
+      ]
+    },
+    {
+      label: 'HARD FINAL: TRUE RED DRAGON & FALLEN SERAPH（真・紅蓮竜＆堕天使）',
+      bossTitle: '真・終焉の紅蓮竜 ＆ 堕天使セラフ',
+      omen: '大地が震えている……。最後の敵が、待っている。',
+      bossLine: '真・紅蓮竜「よくぞ修羅の道を選んだ……全力で迎え撃ってやろう！」',
+      bg: 'bgBoss', tint: 'rgba(153, 27, 27, 0.30)', isMidBoss: false, isBoss: true, oneShot: false, maxHp: 640,
+      enemies: [
+        { id: 'dragon',          name: '終焉の紅蓮竜', hp: 420, cx: 164, gy: 322, h: 266, yOff: -12 },
+        { id: 'monFallenSeraph', name: '堕天使セラフ', hp: 220, cx: 332, gy: 322, h: 218, yOff: -10 }
+      ]
+    }
+  ];
+
+  function getActiveFormation(idx) {
+    const list = state.difficulty === 'hard' ? HARD_FORMATIONS : FORMATIONS;
+    return list[idx % list.length];
+  }
 
   // 15 Playable Heroes (Unique base HP / ATK stats + Course-Clear Unlocks!)
   const UNLOCK_LABELS = {
@@ -228,12 +288,14 @@
         tag.classList.toggle('boss', isBossLike);
         tag.textContent = mode === 'boss'
           ? '🔥 FINAL BOSS BGM'
-          : (mode === 'midboss' ? '⚔️ MID-BOSS BGM' : (mode === 'title' ? '🎵 TITLE BGM' : '♪ BATTLE BGM'));
+          : (mode === 'midboss' ? '⚔️ MID-BOSS BGM' : (mode === 'hard' ? '🔥 HARD BGM' : (mode === 'title' ? '🎵 TITLE BGM' : '♪ BATTLE BGM')));
       }
 
       const mp3Path = isBossLike
         ? 'audio/battle-boss.mp3'
-        : (mode === 'title' ? 'audio/title-theme.mp3' : 'audio/battle-normal.mp3');
+        : (mode === 'title'
+          ? 'audio/title-theme.mp3'
+          : (mode === 'hard' ? 'audio/battle-hard.mp3' : 'audio/battle-normal.mp3'));
       const el = new Audio(mp3Path);
       el.loop = true;
       el.volume = mode === 'boss' ? 0.56 : (mode === 'midboss' ? 0.48 : (mode === 'title' ? 0.42 : 0.44));
@@ -250,7 +312,12 @@
         };
         document.addEventListener('pointerdown', go); document.addEventListener('keydown', go);
       };
-      el.onerror = () => { if (bgmAudioEl === el) bgmAudioEl = null; };
+      el.onerror = () => {
+        if (bgmAudioEl === el) {
+          bgmAudioEl = null;
+          if (mode === 'hard') startBgm('normal');
+        }
+      };
       if (!bgmMuted) {
         const p = el.play();
         if (p && typeof p.catch === 'function') p.catch(retryOnGesture);
@@ -735,6 +802,8 @@
   const courseButtons  = Array.from(document.querySelectorAll('.course-pill'));
   const btnModeTyping  = $('btnModeTyping');
   const btnModeChoice  = $('btnModeChoice');
+  const btnDiffNormal  = $('btnDiffNormal');
+  const btnDiffHard    = $('btnDiffHard');
   const btnSwitchModeInBattle = $('btnSwitchModeInBattle');
   const typingPanel    = $('typingPanel');
   const typingHintTxt  = $('typingHintTxt');
@@ -788,8 +857,10 @@
   const cmdButtons   = Array.from(document.querySelectorAll('#cmdGrid .rpg-cmd-btn'));
 
   const titleSaveBadge = $('titleSaveBadge');
+  const titleRoadmapTabs    = $('titleRoadmapTabs');
   const titleRoadmapTrack   = $('titleRoadmapTrack');
   const titleRoadmapSummary = $('titleRoadmapSummary');
+  const resRoadmapTabs      = $('resRoadmapTabs');
   const resRoadmapTrack     = $('resRoadmapTrack');
   const resRoadmapSummary   = $('resRoadmapSummary');
   const heroRosterGrid = $('heroRosterGrid');
@@ -816,6 +887,56 @@
 
   const SAVE_KEY = 'ohayo_legend_n_save_v1';
   const OLD_SAVE_KEY = 'ohayo_' + 'ff6' + '_verb_save_v1'; // earlier name, read once to keep progress
+
+  const ROADMAP_WORLDS = [
+    {
+      id: 'hiragana', icon: '🌱', name: 'ひらがな',
+      steps: [
+        { id: 'hira_1',    step: 'STEP 1', icon: '🌱', name: '基礎単語',     area: '基本の道',   course: 'hiragana', tier: 1,    diff: 'normal' },
+        { id: 'hira_2',    step: 'STEP 2', icon: '🌿', name: '日常単語',     area: '実践の道',   course: 'hiragana', tier: 2,    diff: 'normal' },
+        { id: 'hira_3',    step: 'STEP 3', icon: '🌳', name: 'フレーズ',     area: '応用の道',   course: 'hiragana', tier: 3,    diff: 'normal' },
+        { id: 'hira_hard', step: 'FINAL',  icon: '🔥', name: 'ひらがなHARD', area: '修羅の道',   course: 'hiragana', tier: null, diff: 'hard' }
+      ]
+    },
+    {
+      id: 'katakana', icon: '⚡', name: 'カタカナ',
+      steps: [
+        { id: 'kata_1',    step: 'STEP 1', icon: '⚡', name: '基本外来語',   area: '基本の道',   course: 'katakana', tier: 1,    diff: 'normal' },
+        { id: 'kata_2',    step: 'STEP 2', icon: '⚡', name: '日常カタカナ', area: '実践の道',   course: 'katakana', tier: 2,    diff: 'normal' },
+        { id: 'kata_3',    step: 'STEP 3', icon: '🌩️', name: '長めカタカナ', area: '応用の道',   course: 'katakana', tier: 3,    diff: 'normal' },
+        { id: 'kata_hard', step: 'FINAL',  icon: '🔥', name: 'カタカナHARD', area: '修羅の道',   course: 'katakana', tier: null, diff: 'hard' }
+      ]
+    },
+    {
+      id: 'verb', icon: '⚔️', name: '動詞活用',
+      steps: [
+        { id: 'verb_te',   step: 'STEP 1', icon: '⚔️', name: 'て形',         area: '基本の道',   course: 'verb', targetForm: 'て形',               diff: 'normal' },
+        { id: 'verb_nai',  step: 'STEP 2', icon: '🛡️', name: 'ない形',       area: '実践の道',   course: 'verb', targetForm: 'ない形',             diff: 'normal' },
+        { id: 'verb_ta',   step: 'STEP 3', icon: '🗡️', name: 'た形・可能形', area: '応用の道',   course: 'verb', targetForms: ['た形', '可能形'],   diff: 'normal' },
+        { id: 'verb_hard', step: 'FINAL',  icon: '🔥', name: '動詞総合HARD', area: '修羅の道',   course: 'verb', tier: null,                       diff: 'hard' }
+      ]
+    },
+    {
+      id: 'kanji', icon: '🈶', name: '漢字',
+      steps: [
+        { id: 'kanji_r1',   step: 'STEP 1', icon: '🈶', name: '基本よみ',   area: '基本の道',   course: 'kanji_read', tier: 1,      diff: 'normal' },
+        { id: 'kanji_r2',   step: 'STEP 2', icon: '🈶', name: '上級よみ',   area: '実践の道',   course: 'kanji_read', tiers: [2, 3], diff: 'normal' },
+        { id: 'kanji_pick', step: 'STEP 3', icon: '✍️', name: '漢字えらび', area: '応用の道',   course: 'kanji_pick', tier: null,   diff: 'normal' },
+        { id: 'kanji_hard', step: 'FINAL',  icon: '🔥', name: '漢字HARD(N3+)', area: '修羅の道', course: 'kanji_hard', tier: null, diff: 'hard' }
+      ]
+    },
+    {
+      id: 'typing', icon: '⌨️', name: 'タイピング',
+      steps: [
+        { id: 'type_1',     step: 'STEP 1', icon: '⌨️', name: '短文スピード',   area: 'スピード特訓', course: 'hiragana', courses: ['hiragana', 'katakana'],         tier: 1,    diff: 'normal', forceTyping: true },
+        { id: 'type_2',     step: 'STEP 2', icon: '⚡', name: '日常タイピング', area: '日常文',       course: 'hiragana', courses: ['hiragana', 'katakana', 'verb'], tier: 2,    diff: 'normal', forceTyping: true },
+        { id: 'type_ultra', step: 'STEP 3', icon: '💀', name: '超上級長文',     area: '長文バトル',   course: 'ultra',    tier: null, diff: 'normal', forceTyping: true },
+        { id: 'type_hard',  step: 'FINAL',  icon: '🔥', name: '超上級HARD',     area: '修羅の道',     course: 'ultra',    tier: null, diff: 'hard',   forceTyping: true }
+      ]
+    }
+  ];
+  const ROADMAP_ALL_STEPS = ROADMAP_WORLDS.flatMap(w => w.steps.map(s => ({ ...s, worldId: w.id })));
+  const ROADMAP_STEP_BY_ID = Object.fromEntries(ROADMAP_ALL_STEPS.map(s => [s.id, s]));
 
   const ROADMAP_COURSES = [
     { id: 'hiragana',   step: 'AREA 1', icon: '🌱', name: 'ひらがな',   area: 'はじまりの草原' },
@@ -873,7 +994,22 @@
                 cleared: !!p.cleared,
                 bestRank: typeof p.bestRank === 'string' ? p.bestRank : '',
                 bestStage: typeof p.bestStage === 'number' ? p.bestStage : 0,
-                clears: typeof p.clears === 'number' ? p.clears : 0
+                clears: typeof p.clears === 'number' ? p.clears : 0,
+                hardCleared: !!p.hardCleared,
+                hardBestRank: typeof p.hardBestRank === 'string' ? p.hardBestRank : ''
+              };
+            }
+          });
+        }
+        if (d.roadmapProgress && typeof d.roadmapProgress === 'object') {
+          state.roadmapProgress = {};
+          ROADMAP_ALL_STEPS.forEach(s => {
+            const rp = d.roadmapProgress[s.id];
+            if (rp && typeof rp === 'object') {
+              state.roadmapProgress[s.id] = {
+                cleared: !!rp.cleared,
+                bestRank: typeof rp.bestRank === 'string' ? rp.bestRank : '',
+                bestStage: typeof rp.bestStage === 'number' ? rp.bestStage : 0
               };
             }
           });
@@ -893,40 +1029,84 @@
         exp: state.exp,
         highScore: state.highScore,
         party: state.party,
-        courseProgress: state.courseProgress
+        courseProgress: state.courseProgress,
+        roadmapProgress: state.roadmapProgress
       }));
     } catch (_) {}
     updateTitleSaveBadge();
   }
 
-  function renderRoadmaps(justClearedCourseId = null) {
-    const clearedCount = ROADMAP_COURSES.filter(c => state.courseProgress[c.id]?.cleared).length;
-    const allDone = clearedCount === ROADMAP_COURSES.length;
-    const summaryText = allDone ? '🏆 ALL CLEAR! 全制覇' : `${clearedCount} / ${ROADMAP_COURSES.length} CLEAR`;
+  function selectRoadmapStep(stepId, startImmediately = false) {
+    const s = ROADMAP_STEP_BY_ID[stepId];
+    if (!s) return;
+    state.activeRoadmapWorld = s.worldId;
+    state.activeRoadmapStep = s.id;
+    state.course = s.course;
+    courseButtons.forEach(b => b.classList.toggle('active', b.dataset.course === s.course));
+    setDifficulty(s.diff || 'normal');
+    if (s.course === 'kanji_pick') {
+      setPlayMode('choice', false);
+    } else if (s.forceTyping) {
+      setPlayMode('typing', false);
+    } else {
+      setPlayMode(state.preferredPlayMode, false);
+    }
+    renderRoadmaps();
+    if (startImmediately) startNewGame();
+  }
+
+  function renderRoadmaps(justClearedStepId = null) {
+    const clearedTotal = ROADMAP_ALL_STEPS.filter(s => state.roadmapProgress[s.id]?.cleared).length;
+    const allDone = clearedTotal === ROADMAP_ALL_STEPS.length;
+    const summaryText = allDone ? '🏆 ALL CLEAR! 全制覇' : `${clearedTotal} / ${ROADMAP_ALL_STEPS.length} CLEAR`;
+
+    const activeWorld = ROADMAP_WORLDS.find(w => w.id === state.activeRoadmapWorld) || ROADMAP_WORLDS[0];
 
     const targets = [
-      { track: titleRoadmapTrack, summary: titleRoadmapSummary, isResult: false },
-      { track: resRoadmapTrack,   summary: resRoadmapSummary,   isResult: true }
+      { tabs: titleRoadmapTabs, track: titleRoadmapTrack, summary: titleRoadmapSummary, isResult: false },
+      { tabs: resRoadmapTabs,   track: resRoadmapTrack,   summary: resRoadmapSummary,   isResult: true }
     ];
 
-    targets.forEach(({ track, summary, isResult }) => {
+    targets.forEach(({ tabs, track, summary, isResult }) => {
       if (summary) {
         summary.textContent = summaryText;
         summary.classList.toggle('complete', allDone);
       }
+      if (tabs) {
+        tabs.innerHTML = '';
+        ROADMAP_WORLDS.forEach(w => {
+          const wCleared = w.steps.filter(s => state.roadmapProgress[s.id]?.cleared).length;
+          const tBtn = document.createElement('button');
+          tBtn.type = 'button';
+          tBtn.className = 'rm-tab'
+            + (w.id === activeWorld.id ? ' active' : '')
+            + (wCleared === w.steps.length ? ' done' : '');
+          tBtn.setAttribute('role', 'tab');
+          tBtn.setAttribute('aria-selected', w.id === activeWorld.id ? 'true' : 'false');
+          tBtn.innerHTML = `<span>${w.icon} ${w.name}</span><span class="rm-tab-prog">${wCleared}/${w.steps.length}</span>`;
+          tBtn.addEventListener('click', () => {
+            RetroAudio.cursor();
+            state.activeRoadmapWorld = w.id;
+            // Select first uncleared step (or first step) in this world automatically
+            const nextStep = w.steps.find(s => !state.roadmapProgress[s.id]?.cleared) || w.steps[0];
+            selectRoadmapStep(nextStep.id, false);
+          });
+          tabs.appendChild(tBtn);
+        });
+      }
       if (!track) return;
       track.innerHTML = '';
-      ROADMAP_COURSES.forEach(c => {
-        const p = state.courseProgress[c.id] || { cleared: false, bestRank: '', bestStage: 0, clears: 0 };
-        const isSel = state.course === c.id;
+      activeWorld.steps.forEach(s => {
+        const p = state.roadmapProgress[s.id] || { cleared: false, bestRank: '', bestStage: 0 };
+        const isSel = state.activeRoadmapStep === s.id;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'rm-node'
           + (p.cleared ? ' cleared' : '')
           + (isSel ? ' selected' : '')
-          + (isResult && justClearedCourseId === c.id ? ' just-cleared' : '');
-        btn.dataset.course = c.id;
-        btn.title = `${c.name}（${c.area}）を選択`;
+          + (isResult && justClearedStepId === s.id ? ' just-cleared' : '');
+        btn.dataset.step = s.id;
+        btn.title = `${s.name}（${s.area}）を選択`;
 
         const statusTxt = p.cleared
           ? `CLEAR ★${p.bestRank || 'C'}`
@@ -934,18 +1114,16 @@
 
         btn.innerHTML = `
           ${p.cleared ? '<span class="rm-crown" aria-hidden="true">👑</span>' : ''}
-          <span class="rm-step">${c.step}</span>
-          <span class="rm-icon" aria-hidden="true">${c.icon}</span>
-          <span class="rm-name">${c.name}</span>
-          <span class="rm-area">${c.area}</span>
+          <span class="rm-step">${s.step}</span>
+          <span class="rm-icon" aria-hidden="true">${s.icon}</span>
+          <span class="rm-name">${s.name}</span>
+          <span class="rm-area">${s.area}</span>
           <span class="rm-status">${statusTxt}</span>
+          ${s.diff === 'hard' && p.cleared ? `<span class="rm-hard-badge">🔥 HARD ★${p.bestRank || 'C'}</span>` : ''}
         `;
         btn.addEventListener('click', () => {
           RetroAudio.cursor();
-          setCourse(c.id);
-          if (isResult) {
-            startNewGame();
-          }
+          selectRoadmapStep(s.id, isResult);
         });
         track.appendChild(btn);
       });
@@ -1073,7 +1251,12 @@
     titleSaveBadge.textContent = `LV ${state.lv} ${getJobTitle(state.lv)} ／ HIGH SCORE: ${state.highScore}`;
   }
 
+  function addScore(pts) {
+    state.score += state.difficulty === 'hard' ? pts * 2 : pts;
+  }
+
   function gainExp(amount) {
+    if (state.difficulty === 'hard') amount *= 2;
     state.exp += amount;
     let leveledUp = false;
     while (state.exp >= getExpNeeded(state.lv)) {
@@ -1103,10 +1286,14 @@
     course: 'hiragana', // 'hiragana' | 'katakana' | 'verb' | 'kanji_read' | 'kanji_pick' | 'ultra'
     playMode: 'typing', // 'typing' | 'choice'
     preferredPlayMode: 'typing',
+    difficulty: 'normal', // 'normal' | 'hard'
     party: DEFAULT_PARTY.slice(), // [front, mid, back]
     partyMembers: [],             // Battle runtime instances [{ slot, id, hero, hp, maxHp, atk, hurt, fade, dead }]
     activePartySlot: 0,
     courseProgress: makeEmptyCourseProgress(),
+    roadmapProgress: {},
+    activeRoadmapWorld: 'hiragana',
+    activeRoadmapStep: 'hira_1',
     allQuestions: [],
     runQuestions: [],
     battleIdx: 0,
@@ -1200,7 +1387,7 @@
   }
 
   function updateEnemyHpUI() {
-    const form = FORMATIONS[state.battleIdx % FORMATIONS.length];
+    const form = getActiveFormation(state.battleIdx);
     const alive = getAliveEnemies();
     const totalHp = state.enemies.reduce((s, e) => s + Math.max(0, e.hp), 0);
     const totalMax = state.enemies.reduce((s, e) => s + e.maxHp, 0) || 100;
@@ -1225,8 +1412,35 @@
     }
   }
 
+  function getStepQuestionPool() {
+    const step = state.activeRoadmapStep ? ROADMAP_STEP_BY_ID[state.activeRoadmapStep] : null;
+    if (step) {
+      let pool = state.allQuestions.filter(q => {
+        const c = q.course || 'verb';
+        if (Array.isArray(step.courses)) return step.courses.includes(c);
+        return c === step.course;
+      });
+      if (step.targetForm) {
+        const sub = pool.filter(q => q.targetForm === step.targetForm);
+        if (sub.length >= TOTAL_BATTLES) pool = sub;
+      } else if (Array.isArray(step.targetForms)) {
+        const sub = pool.filter(q => step.targetForms.includes(q.targetForm));
+        if (sub.length >= TOTAL_BATTLES) pool = sub;
+      } else if (typeof step.tier === 'number') {
+        const sub = pool.filter(q => getQuestionTier(q) === step.tier);
+        if (sub.length >= TOTAL_BATTLES) pool = sub;
+      } else if (Array.isArray(step.tiers)) {
+        const sub = pool.filter(q => step.tiers.includes(getQuestionTier(q)));
+        if (sub.length >= TOTAL_BATTLES) pool = sub;
+      }
+      if (pool.length >= TOTAL_BATTLES) return pool;
+    }
+    const fallback = state.allQuestions.filter(q => (q.course || 'verb') === state.course);
+    return fallback.length >= TOTAL_BATTLES ? fallback : state.allQuestions;
+  }
+
   function pickExtraQuestion(excludeId) {
-    const pool = state.allQuestions.filter(q => (q.course || 'verb') === state.course && q.id !== excludeId);
+    const pool = getStepQuestionPool().filter(q => q.id !== excludeId);
     const list = pool.length ? pool : state.allQuestions;
     return list[Math.floor(Math.random() * list.length)];
   }
@@ -1440,7 +1654,7 @@
   function handleTypingChar(ch) {
     if (state.phase !== 'choosing' || state.playMode !== 'typing') return;
     const q = getActiveQ();
-    const form = FORMATIONS[state.battleIdx % FORMATIONS.length];
+    const form = getActiveFormation(state.battleIdx);
     const nextStr = state.typedRomaji + ch.toLowerCase();
     const cands = getRomajiCandidates(q);
     const matchedCand = cands.find(c => c.startsWith(nextStr));
@@ -1472,7 +1686,7 @@
         );
         targetEnemy.blink = Math.max(targetEnemy.blink || 0, 0.25);
       }
-      state.score += isFever ? 24 : 10;
+      addScore(isFever ? 24 : 10);
       stScore.textContent = state.score;
 
       // Party shouts every 3rd hit matched to the living attacker's gender!
@@ -1522,7 +1736,7 @@
     state.phase = 'feedback';
 
     const q = getActiveQ();
-    const form = FORMATIONS[state.battleIdx % FORMATIONS.length];
+    const form = getActiveFormation(state.battleIdx);
     // Ensure the final typed letter is visibly rendered in golden slots & input!
     state.typedRomaji = state.activeTargetRomaji || q.romaji;
     typingInput.value = state.typedRomaji;
@@ -1550,7 +1764,7 @@
     updateEnemyHpUI();
 
     if (isPerfect) state.noMissStreak += 1;
-    state.score += (isPerfect ? 320 : 180) + speedBonus + state.noMissStreak * 60;
+    addScore((isPerfect ? 320 : 180) + speedBonus + state.noMissStreak * 60);
     if (formationCleared) {
       state.defeated += 1;
       const expGain = (form.isBoss ? 120 : (state.enemyMaxHp >= 200 ? 80 : 55)) + (isPerfect ? 25 : 0);
@@ -1619,8 +1833,17 @@
     }, 1450);
   }
 
+  function setDifficulty(diff) {
+    state.difficulty = diff === 'hard' ? 'hard' : 'normal';
+    if (btnDiffNormal) btnDiffNormal.classList.toggle('active', state.difficulty === 'normal');
+    if (btnDiffHard) btnDiffHard.classList.toggle('active', state.difficulty === 'hard');
+  }
+
   function setCourse(course) {
     state.course = course;
+    state.activeRoadmapStep = null;
+    const worldMap = { hiragana: 'hiragana', katakana: 'katakana', verb: 'verb', kanji_read: 'kanji', kanji_pick: 'kanji', kanji_hard: 'kanji', ultra: 'typing' };
+    if (worldMap[course]) state.activeRoadmapWorld = worldMap[course];
     courseButtons.forEach(b => b.classList.toggle('active', b.dataset.course === course));
     if (course === 'kanji_pick') {
       setPlayMode('choice', false);
@@ -1656,9 +1879,13 @@
       return null;
     };
 
-    // Scale 5-battle difficulty smoothly with player LV (escalating toward Mid-Boss 4 & Final Boss 5!)
+    // Scale 5-battle difficulty smoothly with player LV (HARD mode prioritizes Tier 3 & Tier 2!)
     let plan;
-    if (state.lv <= 1) {
+    if (state.difficulty === 'hard') {
+      plan = [
+        [t2,t3,t1],[t3,t2,t1],[t3,t2,t1],[t3,t2,t1],[t3,t2,t1]
+      ];
+    } else if (state.lv <= 1) {
       plan = [
         [t1,t2,t3],[t1,t2,t3],[t2,t1,t3],[t2,t3,t1],[t3,t2,t1]
       ];
@@ -1683,8 +1910,7 @@
     if (!state.allQuestions.length) return;
     RetroAudio.confirm();
     playHeroVoice('start', 0);
-    const pool = state.allQuestions.filter(q => (q.course || 'verb') === state.course);
-    const source = pool.length >= TOTAL_BATTLES ? pool : state.allQuestions;
+    const source = getStepQuestionPool();
     state.runQuestions = pickLevelScaledRun(source);
     state.battleIdx = 0;
     initPartyMembers();
@@ -1694,7 +1920,9 @@
     state.keyCombo = 0;
     state.totalKeysHit = 0;
     state.totalKeysMiss = 0;
-    state.items = { potion: 2, insight: 2, stop: 1 };
+    state.items = state.difficulty === 'hard'
+      ? { potion: 1, insight: 1, stop: 0 }
+      : { potion: 2, insight: 2, stop: 1 };
     state.logs = [];
     switchScreen('battle');
     setPlayMode(state.playMode);
@@ -1707,7 +1935,7 @@
       clearTimeout(state.enemyDieTimer);
       state.enemyDieTimer = null;
     }
-    const form = FORMATIONS[idx % FORMATIONS.length];
+    const form = getActiveFormation(idx);
     if (!continueSameEnemy) {
       state.enemies = form.enemies.map(e => ({
         ...e,
@@ -1729,10 +1957,13 @@
     const q = state.currentQ;
     state.battleIdx = idx;
     state.phase = 'choosing';
-    // Scale Time gauge generously for long Tier 3 & Ultra typing phrases (14s..38s)
-    state.timeLimit = state.playMode === 'typing'
+    // Scale Time gauge generously for long Tier 3 & Ultra typing phrases (HARD mode: 0.72x faster!)
+    const baseTimeLimit = state.playMode === 'typing'
       ? Math.min(38.0, Math.max(14.0, 9.5 + q.romaji.length * 0.78))
       : TIME_LIMIT_CHOICE;
+    state.timeLimit = state.difficulty === 'hard'
+      ? Math.max(state.playMode === 'typing' ? 10.5 : 8.5, +(baseTimeLimit * 0.72).toFixed(1))
+      : baseTimeLimit;
     state.timeLeft = state.timeLimit;
     state.tgaugeFrozen = false;
     state.insightUsedThisTurn = false;
@@ -1766,7 +1997,7 @@
     state.introFreeze = 0;
 
     if (!continueSameEnemy) {
-      const bgmMode = form.isBoss ? 'boss' : (form.isMidBoss ? 'midboss' : 'normal');
+      const bgmMode = form.isBoss ? 'boss' : (form.isMidBoss ? 'midboss' : (state.difficulty === 'hard' ? 'hard' : 'normal'));
       RetroAudio.startBgm(bgmMode);
       if (form.isBoss || form.isMidBoss) {
         // 1) a dark "omen" line, 2) the WARNING banner, 3) the boss speaks — the timer waits for all of it
@@ -1801,16 +2032,20 @@
       }
     }
 
+    const diffTag = state.difficulty === 'hard' ? '🔥 HARD ' : '';
     qStageBadge.textContent = form.isBoss
-      ? `🔥 FINAL ${idx + 1} / ${TOTAL_BATTLES}`
-      : (form.isMidBoss ? `⚠️ MID-BOSS ${idx + 1} / ${TOTAL_BATTLES}` : `BATTLE ${idx + 1} / ${TOTAL_BATTLES}`);
+      ? `🔥 ${diffTag}FINAL ${idx + 1} / ${TOTAL_BATTLES}`
+      : (form.isMidBoss ? `⚠️ ${diffTag}MID-BOSS ${idx + 1} / ${TOTAL_BATTLES}` : `${diffTag}BATTLE ${idx + 1} / ${TOTAL_BATTLES}`);
+    if (!continueSameEnemy && idx === 0 && state.difficulty === 'hard') {
+      showBanner('🔥 HARD MODE START!! 強敵部隊＆報酬×2！');
+    }
     qEnemyName.textContent = form.label;
     qGroupBadge.textContent = q.group;
     qVerb.textContent = q.dict;
     if (q.course === 'hiragana' || q.course === 'katakana' || q.course === 'ultra') {
       qReading.textContent = `（${q.meaning}）`;
       qTarget.textContent = q.course === 'ultra' ? '【超上級ローマ字】' : '【ローマ字】';
-    } else if (q.course === 'kanji_read') {
+    } else if (q.course === 'kanji_read' || q.course === 'kanji_hard') {
       qReading.textContent = `（${q.meaning}）`;
       qTarget.textContent = '【ひらがな】';
     } else if (q.course === 'kanji_pick') {
@@ -1965,7 +2200,7 @@
     state.phase = 'feedback';
     typingInput.disabled = true;
     const q = getActiveQ();
-    const form = FORMATIONS[state.battleIdx % FORMATIONS.length];
+    const form = getActiveFormation(state.battleIdx);
 
     cmdButtons.forEach((btn, i) => {
       btn.disabled = true;
@@ -1992,7 +2227,7 @@
 
     if (kind === 'summon') {
       state.noMissStreak = 0; // Consumes full 3-streak Summon gauge
-      state.score += 1200;
+      addScore(1200);
       state.mageCast = 1.4;
       state.summonProg = 0.01;
       RetroAudio.summonGuardian();
@@ -2011,7 +2246,7 @@
       fbHeadline.textContent = `🔥 守護獣「不死鳥」発動！ 正解「${q.answer}」— 敵全体9999ダメージで殲滅！`;
     } else {
       state.noMissStreak -= 2; // Consumes 2-streak Limit gauge
-      state.score += 750;
+      addScore(750);
       state.heroDash = 1.0;
       state.slashProg = 0.01;
       state.slashUltimate = true;
@@ -2074,7 +2309,7 @@
     typingSlots.classList.remove('typo-shake');
 
     const q = getActiveQ();
-    const form = FORMATIONS[state.battleIdx % FORMATIONS.length];
+    const form = getActiveFormation(state.battleIdx);
     const chosen = choiceIdx >= 0 ? state.currentChoices[choiceIdx] : null;
     const isCorrect = chosen === q.answer;
     const isTimeout = choiceIdx < 0;
@@ -2111,7 +2346,7 @@
       updateEnemyHpUI();
 
       state.noMissStreak += 1;
-      state.score += 200 + speedBonus + state.noMissStreak * 60;
+      addScore(200 + speedBonus + state.noMissStreak * 60);
       if (formationCleared) {
         state.defeated += 1;
         gainExp((form.isBoss ? 120 : 60) + (isCrit ? 20 : 0));
@@ -2281,10 +2516,31 @@
       if ((RANK_ORDER[rank] || 0) >= (RANK_ORDER[cp.bestRank] || 0)) {
         cp.bestRank = rank;
       }
+      if (state.difficulty === 'hard') {
+        cp.hardCleared = true;
+        if ((RANK_ORDER[rank] || 0) >= (RANK_ORDER[cp.hardBestRank] || 0)) {
+          cp.hardBestRank = rank;
+        }
+      }
     }
     state.courseProgress[state.course] = cp;
+
+    // Also record progress on the active Roadmap step (if selected)
+    const stepId = state.activeRoadmapStep;
+    if (stepId && ROADMAP_STEP_BY_ID[stepId]) {
+      const rp = state.roadmapProgress[stepId] || { cleared: false, bestRank: '', bestStage: 0 };
+      if (reachedStage > rp.bestStage) rp.bestStage = reachedStage;
+      if (victory) {
+        rp.cleared = true;
+        if ((RANK_ORDER[rank] || 0) >= (RANK_ORDER[rp.bestRank] || 0)) {
+          rp.bestRank = rank;
+        }
+      }
+      state.roadmapProgress[stepId] = rp;
+    }
+
     saveProgress();
-    renderRoadmaps(victory ? state.course : null);
+    renderRoadmaps(victory ? stepId : null);
     renderPartyPicker();
 
     const newlyUnlocked = getUnlockedHeroes().filter(h => !unlockedBefore.has(h.id));
@@ -2398,7 +2654,7 @@
   function renderBattleCanvas(t, dt) {
     const W = battleCanvas.width;
     const H = battleCanvas.height;
-    const form = FORMATIONS[state.battleIdx % FORMATIONS.length];
+    const form = getActiveFormation(state.battleIdx);
 
     drawCoverBg(battleCtx, ASSETS[form.bg], W, H, form.tint);
     drawAmbientMotes(battleCtx, W, H, t, form.isBoss);
@@ -2654,6 +2910,8 @@
   });
   btnModeTyping.addEventListener('click', () => { RetroAudio.cursor(); setPlayMode('typing', true); });
   btnModeChoice.addEventListener('click', () => { RetroAudio.cursor(); setPlayMode('choice', true); });
+  if (btnDiffNormal) btnDiffNormal.addEventListener('click', () => { RetroAudio.cursor(); setDifficulty('normal'); });
+  if (btnDiffHard) btnDiffHard.addEventListener('click', () => { RetroAudio.cursor(); setDifficulty('hard'); });
 
   partySlotTabs.forEach((tab, idx) => {
     tab.addEventListener('click', () => {
@@ -2760,8 +3018,15 @@
       const cp = state.courseProgress[state.course];
       if (cp && state.defeated > cp.bestStage) {
         cp.bestStage = Math.min(TOTAL_BATTLES, state.defeated);
-        saveProgress();
       }
+      if (state.activeRoadmapStep && ROADMAP_STEP_BY_ID[state.activeRoadmapStep]) {
+        const rp = state.roadmapProgress[state.activeRoadmapStep] || { cleared: false, bestRank: '', bestStage: 0 };
+        if (state.defeated > rp.bestStage) {
+          rp.bestStage = Math.min(TOTAL_BATTLES, state.defeated);
+          state.roadmapProgress[state.activeRoadmapStep] = rp;
+        }
+      }
+      saveProgress();
       renderRoadmaps();
       RetroAudio.cursor();
       switchScreen('title');
