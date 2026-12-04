@@ -1158,6 +1158,7 @@
   }
 
   function switchScreen(name) {
+    try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
     state.screen = name;
     state.paused = false;
     screenTitle.classList.toggle('active', name === 'title');
@@ -1878,7 +1879,7 @@
     RetroAudio.itemUse();
     playHeroVoice('fstop', 0);
     spawnParticles(710, 290, ['#7dd3fc', '#e0f2fe', '#ffffff'], 20, -120);
-    showBanner('⏱️ 黒魔道士のストップ！ 時間の流れが止まった！');
+    showBanner('⏱️ 魔法使いのストップ！ 時間の流れが止まった！');
     updateTgaugeUI();
     updateStatusAndTacticalUI();
   }
@@ -1947,7 +1948,7 @@
       playHeroVoice('limit', 0);
       triggerFlash('white-flash');
       triggerShake();
-      showBanner('⚡ 必殺技：アルテマ斬り（全体攻撃）!!');
+      showBanner('⚡ 必殺技：天穿斬り（全体攻撃）!!');
       triggerDamagePopup('3999 ALL!', 'crit');
       aliveBefore.forEach(e => {
         spawnParticles(e.cx, e.gy - e.h * 0.45, ['#7dd3fc', '#fde047', '#ffffff'], 22);
@@ -1955,8 +1956,8 @@
 
       fbHeadline.className = 'fb-headline';
       fbHeadline.textContent = formationCleared
-        ? `⚡ アルテマ斬り炸裂！ 正解「${q.answer}」— 敵全体をまとめて一掃！`
-        : `⚡ アルテマ斬り炸裂！ 正解「${q.answer}」— 敵全体に200ダメージ！`;
+        ? `⚡ 天穿斬り炸裂！ 正解「${q.answer}」— 敵全体をまとめて一掃！`
+        : `⚡ 天穿斬り炸裂！ 正解「${q.answer}」— 敵全体に200ダメージ！`;
     }
 
     if (killedThisHit.length > 0) {
@@ -2523,6 +2524,10 @@
   // =========================================================================
   // 8. INPUT HANDLING (Keyboard + Mouse + Touch)
   // =========================================================================
+  const isPhone = () => window.matchMedia('(max-width: 600px)').matches;
+  typingInput.addEventListener('focus', () => { if (isPhone()) { document.body.classList.add('kb-open'); setTimeout(() => window.scrollTo(0, 0), 60); } });
+  typingInput.addEventListener('blur', () => document.body.classList.remove('kb-open'));
+
   btnBgm.addEventListener('click', () => {
     const next = !RetroAudio.isBgmMuted();
     RetroAudio.setBgmMuted(next);
