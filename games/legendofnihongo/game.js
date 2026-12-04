@@ -2616,6 +2616,14 @@
   // 8. INPUT HANDLING (Keyboard + Mouse + Touch)
   // =========================================================================
   const isPhone = () => window.matchMedia('(max-width: 600px)').matches;
+  // phones: the party window is folded to one line; tap to show EXP / summon / score details
+  const statusWin = document.querySelector('.status-win');
+  if (statusWin) {
+    statusWin.setAttribute('role', 'button'); statusWin.setAttribute('tabindex', '0'); statusWin.setAttribute('aria-expanded', 'false');
+    const toggleStatus = () => { const open = statusWin.classList.toggle('st-open'); statusWin.setAttribute('aria-expanded', String(open)); };
+    statusWin.addEventListener('click', toggleStatus);
+    statusWin.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toggleStatus(); } });
+  }
   typingInput.addEventListener('focus', () => { if (isPhone()) document.body.classList.add('kb-open'); setTimeout(() => window.scrollTo(0, 0), 60); });
   typingInput.addEventListener('blur', () => document.body.classList.remove('kb-open'));
 
