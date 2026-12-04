@@ -41,6 +41,8 @@
     {
       label: 'MID-BOSS: CHIMERA & SEA SERPENT（合成魔獣キメラ＆海竜）',
       bossTitle: '合成魔獣キメラ ＆ 海竜サーペント',
+      omen: 'この先に、強大な気配が……。',
+      bossLine: 'キメラ「グルル……ここから先へは、通さぬ！」',
       bg: 'bgBoss', tint: 'rgba(88, 28, 135, 0.24)', isMidBoss: true, isBoss: false, oneShot: false, maxHp: 200,
       enemies: [
         { id: 'monSeaSerpent', name: '海竜サーペント', hp: 100, cx: 162, gy: 312, h: 224, yOff: -4 },
@@ -50,6 +52,8 @@
     {
       label: 'FINAL BOSS: FALLEN SERAPH & RED DRAGON（堕天使セラフ＆紅蓮竜）',
       bossTitle: '終焉の紅蓮竜 ＆ 堕天使セラフ',
+      omen: '大地が震えている……。最後の敵が、待っている。',
+      bossLine: '紅蓮竜「よくぞここまで来た、小さき勇者たちよ……。だが、旅はここで終わりだ！」',
       bg: 'bgBoss', tint: 'rgba(127, 29, 29, 0.24)', isMidBoss: false, isBoss: true, oneShot: false, maxHp: 300,
       enemies: [
         { id: 'dragon',          name: '終焉の紅蓮竜', hp: 200, cx: 164, gy: 322, h: 262, yOff: -12 },
@@ -1720,26 +1724,35 @@
       const bgmMode = form.isBoss ? 'boss' : (form.isMidBoss ? 'midboss' : 'normal');
       RetroAudio.startBgm(bgmMode);
       if (form.isBoss || form.isMidBoss) {
-        state.introFreeze = 1.4;
-        RetroAudio.bossWarning(!!form.isBoss);
-        triggerFlash(form.isBoss ? 'red-flash' : 'white-flash');
-        triggerShake();
+        // 1) a dark "omen" line, 2) the WARNING banner, 3) the boss speaks — the timer waits for all of it
+        const OMEN_MS = 1500, WARN_MS = 1450;
+        state.introFreeze = (OMEN_MS + WARN_MS) / 1000 + 1.0;
+        typingInput.value = '';
         if (bossIntroEl) {
           const kicker = document.getElementById('bossIntroKicker');
           const nameEl = document.getElementById('bossIntroName');
           const subEl = document.getElementById('bossIntroSub');
-          bossIntroEl.className = 'boss-intro-overlay' + (form.isMidBoss ? ' midboss' : '');
-          if (kicker) kicker.textContent = form.isBoss ? '🔥 WARNING!! FINAL BOSS' : '⚠️ WARNING!! MID-BOSS';
-          if (nameEl) nameEl.textContent = form.bossTitle || form.label;
-          if (subEl) subEl.textContent = form.isBoss ? '♪ FINAL BOSS BGM — 3撃で撃破せよ！' : '♪ BOSS BGM START — 強敵出現！';
+          bossIntroEl.className = 'boss-intro-overlay omen';
+          if (kicker) kicker.textContent = '';
+          if (nameEl) nameEl.textContent = form.omen || '……';
+          if (subEl) subEl.textContent = '';
           void bossIntroEl.offsetWidth;
           state.bossIntroTimer = setTimeout(() => {
-            bossIntroEl.classList.add('hidden');
-          }, 1450);
+            RetroAudio.bossWarning(!!form.isBoss);
+            triggerFlash(form.isBoss ? 'red-flash' : 'white-flash');
+            triggerShake();
+            bossIntroEl.className = 'boss-intro-overlay' + (form.isMidBoss ? ' midboss' : '');
+            if (kicker) kicker.textContent = form.isBoss ? '🔥 WARNING!! FINAL BOSS' : '⚠️ WARNING!! MID-BOSS';
+            if (nameEl) nameEl.textContent = form.bossTitle || form.label;
+            if (subEl) subEl.textContent = form.isBoss ? '♪ FINAL BOSS BGM — 3撃で撃破せよ！' : '♪ BOSS BGM START — 強敵出現！';
+            void bossIntroEl.offsetWidth;
+            state.bossIntroTimer = setTimeout(() => {
+              bossIntroEl.classList.add('hidden');
+              if (form.bossLine) showBanner(form.bossLine);
+              state.bossIntroTimer = null;
+            }, WARN_MS);
+          }, OMEN_MS);
         }
-        showBanner(form.isBoss
-          ? '🔥 FINAL BOSS 降臨!! ♪ 決戦BGM START!!'
-          : '⚠️ MID-BOSS 出現!! ♪ ボスBGM START!!');
       }
     }
 
@@ -1995,6 +2008,7 @@
   // --- Standard Verb Command Attack ---
   function submitChoice(choiceIdx) {
     if (state.phase !== 'choosing') return;
+    if (state.introFreeze > 0 && choiceIdx >= 0) return;
     if (choiceIdx >= 0 && cmdButtons[choiceIdx].disabled) return;
     state.phase = 'feedback';
 
@@ -2155,10 +2169,30 @@
       // Mid-Boss / Final Boss still standing! Launch follow-up question!
       loadBattle(state.battleIdx, true);
     } else if (state.battleIdx >= TOTAL_BATTLES - 1) {
-      showResult();
+      showFinale();
     } else {
       loadBattle(state.battleIdx + 1, false);
     }
+  }
+
+  function showFinale() {
+    state.phase = 'finale';
+    const el = document.getElementById('bossIntroOverlay');
+    if (state.bossIntroTimer) { clearTimeout(state.bossIntroTimer); state.bossIntroTimer = null; }
+    triggerFlash('white-flash');
+    triggerShake();
+    try { RetroAudio.levelUp(); } catch (e) { /* ignore */ }
+    if (el) {
+      el.className = 'boss-intro-overlay finale';
+      document.getElementById('bossIntroKicker').textContent = 'LEGEND OF 「N」';
+      document.getElementById('bossIntroName').textContent = 'CLEAR!!';
+      document.getElementById('bossIntroSub').textContent = '終焉の紅蓮竜を倒した！ 世界に光がもどった。';
+      void el.offsetWidth;
+    }
+    setTimeout(() => {
+      if (el) el.classList.add('hidden');
+      if (state.screen === 'battle') showResult();
+    }, 3200);
   }
 
   function showResult() {
@@ -2577,6 +2611,7 @@
   // Real-time typing input (supports both direct Romaji & Japanese IME Kana!)
   typingInput.addEventListener('input', (e) => {
     if (state.phase !== 'choosing' || state.playMode !== 'typing') return;
+    if (state.introFreeze > 0) { typingInput.value = ''; return; }
     if (e.isComposing) return;
     const val = typingInput.value;
     const q = getActiveQ();
@@ -2612,6 +2647,7 @@
 
   typingInput.addEventListener('keydown', (e) => {
     if (state.phase !== 'choosing' || state.playMode !== 'typing') return;
+    if (state.introFreeze > 0) { e.preventDefault(); return; }
     if (e.key === 'Enter' && !e.isComposing) {
       e.preventDefault();
       const val = typingInput.value.trim();

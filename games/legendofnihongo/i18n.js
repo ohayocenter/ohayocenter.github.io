@@ -62,6 +62,11 @@
     '暗黒騎士': 'Dark Knight', '魔獣王ガルボロス': 'Beast King Garboros', 'カオスデーモン': 'Chaos Demon', '終焉の紅蓮竜': 'Crimson Dragon of the End',
     '堕天使セラフ': 'Fallen Seraph', '合成魔獣キメラ ＆ 海竜サーペント': 'Chimera & Sea Serpent', '終焉の紅蓮竜 ＆ 堕天使セラフ': 'Crimson Dragon & Fallen Seraph',
     '・': '・',
+    'この先に、強大な気配が……。': 'Something powerful waits ahead…',
+    '大地が震えている……。最後の敵が、待っている。': 'The ground is shaking… The final enemy awaits.',
+    'キメラ「グルル……ここから先へは、通さぬ！」': 'Chimera: “Grrr… You shall not pass!”',
+    '紅蓮竜「よくぞここまで来た、小さき勇者たちよ……。だが、旅はここで終わりだ！」': 'Crimson Dragon: “So, little heroes, you made it this far… But your journey ends here!”',
+    '終焉の紅蓮竜を倒した！ 世界に光がもどった。': 'The Crimson Dragon has fallen! Light returns to the world.',
     '⚡クリア': '⚡ clear', '🌱クリア': '🌱 clear', '⚔️クリア': '⚔️ clear', '💀クリア': '💀 clear'
   };
   /* Messages with variables. */
