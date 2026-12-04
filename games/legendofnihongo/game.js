@@ -9,6 +9,8 @@
   const TOTAL_BATTLES = 5;
   const MAX_HP = 100;
   const DAMAGE_PER_MISS = 25;
+  // bosses hit back harder (mid-boss 35, final boss 45)
+  const missDamageFor = form => (form && form.isBoss ? 45 : (form && form.isMidBoss ? 35 : DAMAGE_PER_MISS));
   const TIME_LIMIT_CHOICE = 12.0;
   const TIME_LIMIT_TYPING = 16.0;
 
@@ -43,10 +45,10 @@
       bossTitle: '合成魔獣キメラ ＆ 海竜サーペント',
       omen: 'この先に、強大な気配が……。',
       bossLine: 'キメラ「グルル……ここから先へは、通さぬ！」',
-      bg: 'bgBoss', tint: 'rgba(88, 28, 135, 0.24)', isMidBoss: true, isBoss: false, oneShot: false, maxHp: 200,
+      bg: 'bgBoss', tint: 'rgba(88, 28, 135, 0.24)', isMidBoss: true, isBoss: false, oneShot: false, maxHp: 300,
       enemies: [
-        { id: 'monSeaSerpent', name: '海竜サーペント', hp: 100, cx: 162, gy: 312, h: 224, yOff: -4 },
-        { id: 'monChimera',    name: 'キメラ',         hp: 100, cx: 320, gy: 328, h: 184, yOff: 0 }
+        { id: 'monSeaSerpent', name: '海竜サーペント', hp: 150, cx: 162, gy: 312, h: 224, yOff: -4 },
+        { id: 'monChimera',    name: 'キメラ',         hp: 150, cx: 320, gy: 328, h: 184, yOff: 0 }
       ]
     },
     {
@@ -54,10 +56,10 @@
       bossTitle: '終焉の紅蓮竜 ＆ 堕天使セラフ',
       omen: '大地が震えている……。最後の敵が、待っている。',
       bossLine: '紅蓮竜「よくぞここまで来た、小さき勇者たちよ……。だが、旅はここで終わりだ！」',
-      bg: 'bgBoss', tint: 'rgba(127, 29, 29, 0.24)', isMidBoss: false, isBoss: true, oneShot: false, maxHp: 300,
+      bg: 'bgBoss', tint: 'rgba(127, 29, 29, 0.24)', isMidBoss: false, isBoss: true, oneShot: false, maxHp: 450,
       enemies: [
-        { id: 'dragon',          name: '終焉の紅蓮竜', hp: 200, cx: 164, gy: 322, h: 262, yOff: -12 },
-        { id: 'monFallenSeraph', name: '堕天使セラフ', hp: 100, cx: 332, gy: 322, h: 212, yOff: -10 }
+        { id: 'dragon',          name: '終焉の紅蓮竜', hp: 300, cx: 164, gy: 322, h: 262, yOff: -12 },
+        { id: 'monFallenSeraph', name: '堕天使セラフ', hp: 150, cx: 332, gy: 322, h: 212, yOff: -10 }
       ]
     }
   ];
@@ -1787,7 +1789,7 @@
             bossIntroEl.className = 'boss-intro-overlay' + (form.isMidBoss ? ' midboss' : '');
             if (kicker) kicker.textContent = form.isBoss ? '🔥 WARNING!! FINAL BOSS' : '⚠️ WARNING!! MID-BOSS';
             if (nameEl) nameEl.textContent = form.bossTitle || form.label;
-            if (subEl) subEl.textContent = form.isBoss ? '♪ FINAL BOSS BGM — 3撃で撃破せよ！' : '♪ BOSS BGM START — 強敵出現！';
+            if (subEl) subEl.textContent = form.isBoss ? '♪ FINAL BOSS BGM — 最後の決戦！ 連続正解で撃破せよ！' : '♪ BOSS BGM START — 強敵出現！';
             void bossIntroEl.offsetWidth;
             state.bossIntroTimer = setTimeout(() => {
               bossIntroEl.classList.add('hidden');
@@ -2164,8 +2166,9 @@
         }
       }
       let koMsg = '';
+      const missDmg = missDamageFor(form);
       if (victim) {
-        victim.hp = Math.max(0, victim.hp - DAMAGE_PER_MISS);
+        victim.hp = Math.max(0, victim.hp - missDmg);
         victim.hurt = 1.0;
         if (victim.hp <= 0) {
           victim.dead = true;
@@ -2181,13 +2184,13 @@
       playHeroVoice(victim && victim.hero.gender === 'f' ? 'fhurt' : 'hurt', 0);
       triggerFlash('red-flash');
       triggerShake();
-      triggerDamagePopup(`${victim ? victim.hero.name : ''} -${DAMAGE_PER_MISS}`, 'hero');
+      triggerDamagePopup(`${victim ? victim.hero.name : ''} -${missDmg}`, 'hero');
       spawnParticles(655, 240, ['#f87171', '#fca5a5', '#ffffff'], 20);
 
       fbHeadline.className = 'fb-headline wrong';
       fbHeadline.textContent = isTimeout
-        ? `⏰ TIME UP! ${victim ? victim.hero.name + 'に' : ''}${DAMAGE_PER_MISS}ダメージ！正解「${q.answer}（${q.romaji}）」${koMsg}`
-        : `💥 ミス！ ${victim ? victim.hero.name + 'に' : ''}${DAMAGE_PER_MISS}ダメージ！正解「${q.answer}（${q.romaji}）」${koMsg}`;
+        ? `⏰ TIME UP! ${victim ? victim.hero.name + 'に' : ''}${missDmg}ダメージ！正解「${q.answer}（${q.romaji}）」${koMsg}`
+        : `💥 ミス！ ${victim ? victim.hero.name + 'に' : ''}${missDmg}ダメージ！正解「${q.answer}（${q.romaji}）」${koMsg}`;
       fbExample.textContent = `例文：${q.example}（${q.exampleEn}）`;
       fbTip.textContent = `💡 ${q.tip}`;
     }

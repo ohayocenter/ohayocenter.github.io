@@ -49,7 +49,7 @@
     '⏱️ 魔法使いのストップ！ 時間の流れが止まった！': '⏱️ The mage’s Stop! Time stands still!',
     '🔮 魔法使いのひらめき！ ローマ字のヒントが出現！': '🔮 The mage’s Insight! A romaji hint appears!',
     '⚠️ MID-BOSS 出現!! ♪ ボスBGM START!!': '⚠️ A MID-BOSS appears!!', '🔥 FINAL BOSS 降臨!! ♪ 決戦BGM START!!': '🔥 The FINAL BOSS descends!!',
-    '♪ FINAL BOSS BGM — 3撃で撃破せよ！': '♪ FINAL BOSS — defeat it in 3 hits!', '♪ BOSS BGM START — 強敵出現！': '♪ A strong enemy appears!',
+    '♪ FINAL BOSS BGM — 最後の決戦！ 連続正解で撃破せよ！': '♪ FINAL BATTLE — answer in a row to win!', '♪ BOSS BGM START — 強敵出現！': '♪ A strong enemy appears!',
     '見習い剣士': 'Apprentice', '動詞ナイト': 'Verb Knight', '活用マスター': 'Conjugation Master', '召喚士': 'Summoner', '伝説の勇者': 'Legendary Hero',
     '冒険者': 'Adventurer', '魔法騎士': 'Spellblade', '魔法使い': 'Mage', '弓使い': 'Archer', 'モンク': 'Monk', '僧侶': 'Priest', '侍': 'Samurai',
     '忍者': 'Ninja', '吟遊詩人': 'Bard', 'パラディン': 'Paladin', '錬金術師': 'Alchemist', '竜騎士': 'Dragon Knight', 'ガンナー': 'Gunner',
