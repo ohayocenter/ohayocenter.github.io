@@ -1,0 +1,2836 @@
+/* ==========================================================================
+   VERB FANTASY VI — 16-Bit SNES Side-View Command Battle Engine
+   Multi-Enemy Formations + No-Miss Esper Summon & Limit Break + Items + 16-bit BGM
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const TOTAL_BATTLES = 5;
+  const MAX_HP = 100;
+  const DAMAGE_PER_MISS = 25;
+  const TIME_LIMIT_CHOICE = 12.0;
+  const TIME_LIMIT_TYPING = 16.0;
+
+  // 5-Stage Fast-Paced FF6 Campaign (Normal x3 [1-shot] + Mid-Boss [2 hits] + Final Boss [3 hits] = ~8 Qs / 1.5-2 min!)
+  const FORMATIONS = [
+    {
+      label: 'FIRE IMP & POISON SHROOM（炎の小悪魔と毒キノコ）',
+      bg: 'bgPlains', tint: 'rgba(14, 165, 233, 0.06)', isBoss: false, oneShot: true,
+      enemies: [
+        { id: 'monFireImp',      name: 'ファイアインプ',     hp: 50, cx: 162, gy: 288, h: 128, yOff: 4 },
+        { id: 'monPoisonShroom', name: 'ポイズンシュルーム', hp: 50, cx: 298, gy: 322, h: 118, yOff: 6 }
+      ]
+    },
+    {
+      label: 'ICE WOLF & HARPY（氷狼と蒼翼のハーピー）',
+      bg: 'bgPlains', tint: 'rgba(15, 23, 42, 0.20)', isBoss: false, oneShot: true,
+      enemies: [
+        { id: 'monHarpy',   name: 'ハーピー',     hp: 50, cx: 164, gy: 274, h: 138, yOff: -8 },
+        { id: 'monIceWolf', name: 'アイスウルフ', hp: 50, cx: 296, gy: 322, h: 148, yOff: 4 }
+      ]
+    },
+    {
+      label: 'MINOTAUR & GRIFFIN（牛頭鬼と聖獣グリフォン）',
+      bg: 'bgPlains', tint: 'rgba(49, 46, 129, 0.28)', isBoss: false, oneShot: true,
+      enemies: [
+        { id: 'monGriffin',  name: 'グリフォン',   hp: 50, cx: 164, gy: 280, h: 148, yOff: -4 },
+        { id: 'monMinotaur', name: 'ミノタウロス', hp: 50, cx: 302, gy: 322, h: 168, yOff: 2 }
+      ]
+    },
+    {
+      label: 'MID-BOSS: CHIMERA & SEA SERPENT（合成魔獣キメラ＆海竜）',
+      bossTitle: '合成魔獣キメラ ＆ 海竜サーペント',
+      bg: 'bgBoss', tint: 'rgba(88, 28, 135, 0.24)', isMidBoss: true, isBoss: false, oneShot: false, maxHp: 200,
+      enemies: [
+        { id: 'monSeaSerpent', name: '海竜サーペント', hp: 100, cx: 162, gy: 312, h: 224, yOff: -4 },
+        { id: 'monChimera',    name: 'キメラ',         hp: 100, cx: 320, gy: 328, h: 184, yOff: 0 }
+      ]
+    },
+    {
+      label: 'FINAL BOSS: FALLEN SERAPH & RED DRAGON（堕天使セラフ＆紅蓮竜）',
+      bossTitle: '終焉の紅蓮竜 ＆ 堕天使セラフ',
+      bg: 'bgBoss', tint: 'rgba(127, 29, 29, 0.24)', isMidBoss: false, isBoss: true, oneShot: false, maxHp: 300,
+      enemies: [
+        { id: 'dragon',          name: '終焉の紅蓮竜', hp: 200, cx: 164, gy: 322, h: 262, yOff: -12 },
+        { id: 'monFallenSeraph', name: '堕天使セラフ', hp: 100, cx: 332, gy: 322, h: 212, yOff: -10 }
+      ]
+    }
+  ];
+
+  // 15 Playable Heroes (Unique base HP / ATK stats + Course-Clear Unlocks!)
+  const UNLOCK_LABELS = {
+    hiragana: '🌱クリア',
+    katakana: '⚡クリア',
+    verb:     '⚔️クリア',
+    ultra:    '💀クリア'
+  };
+  const HERO_ROSTER = [
+    { id: 'heroSword',       atkId: 'heroSwordAtk', name: '冒険者',       gender: 'm', src: 'assets/hero-sword.webp',         scale: 1.0,  baseHp: 100, baseAtk: 100, unlock: null },
+    { id: 'hero',            atkId: 'heroAtk',      name: '魔導騎士',     gender: 'f', src: 'assets/hero.webp',               scale: 1.0,  baseHp: 110, baseAtk: 105, unlock: null },
+    { id: 'heroMage',        atkId: 'heroMageAtk',  name: '魔導士',       gender: 'f', src: 'assets/hero-mage.webp',          scale: 0.96, baseHp: 85,  baseAtk: 120, unlock: null },
+    { id: 'heroArcher',      atkId: null,           name: '弓使い',       gender: 'm', src: 'assets/hero-archer.webp',        scale: 1.04, baseHp: 90,  baseAtk: 115, unlock: null },
+    { id: 'heroMonk',        atkId: null,           name: 'モンク',       gender: 'm', src: 'assets/hero-monk.webp',          scale: 0.98, baseHp: 125, baseAtk: 105, unlock: null },
+    { id: 'heroPriest',      atkId: null,           name: '白魔道士',     gender: 'm', src: 'assets/hero-priest.webp',        scale: 0.94, baseHp: 95,  baseAtk: 90,  unlock: null },
+    { id: 'heroSamurai',     atkId: null,           name: '侍',           gender: 'f', src: 'assets/hero-samurai.webp?v=2',   scale: 0.95, baseHp: 90,  baseAtk: 135, unlock: 'hiragana' },
+    { id: 'heroNinja',       atkId: null,           name: '忍者',         gender: 'm', src: 'assets/hero-ninja.webp',         scale: 0.92, baseHp: 85,  baseAtk: 130, unlock: 'hiragana' },
+    { id: 'heroBard',        atkId: null,           name: '吟遊詩人',     gender: 'm', src: 'assets/hero-bard.webp',          scale: 1.0,  baseHp: 100, baseAtk: 105, unlock: 'hiragana' },
+    { id: 'heroPaladin',     atkId: null,           name: 'パラディン',   gender: 'm', src: 'assets/hero-paladin.webp',       scale: 1.06, baseHp: 145, baseAtk: 90,  unlock: 'katakana' },
+    { id: 'heroAlchemist',   atkId: null,           name: '錬金術師',     gender: 'm', src: 'assets/hero-alchemist.webp',     scale: 0.9,  baseHp: 105, baseAtk: 115, unlock: 'katakana' },
+    { id: 'heroDragoon',     atkId: null,           name: '竜騎士',       gender: 'f', src: 'assets/hero-dragoon.webp',       scale: 0.94, baseHp: 115, baseAtk: 135, unlock: 'verb' },
+    { id: 'heroGunner',      atkId: null,           name: 'ガンナー',     gender: 'm', src: 'assets/hero-gunner.webp',        scale: 0.96, baseHp: 95,  baseAtk: 130, unlock: 'verb' },
+    { id: 'heroNecromancer', atkId: null,           name: 'ネクロ',       gender: 'f', src: 'assets/hero-necromancer.webp',   scale: 0.96, baseHp: 95,  baseAtk: 150, unlock: 'ultra' },
+    { id: 'heroTamer',       atkId: null,           name: 'テイマー',     gender: 'm', src: 'assets/hero-tamer.webp',         scale: 1.0,  baseHp: 135, baseAtk: 125, unlock: 'ultra' }
+  ];
+  const HERO_BY_ID = Object.fromEntries(HERO_ROSTER.map(h => [h.id, h]));
+  const DEFAULT_PARTY = ['heroSword', 'hero', 'heroMage'];
+
+  // =========================================================================
+  // 1. ASSET LOADER (16-bit WebP Backgrounds, Monsters, Heroes & Phoenix Esper)
+  // =========================================================================
+  const ASSETS = {};
+  const ASSET_MANIFEST = {
+    bgPlains:           'assets/bg-plains.webp',
+    bgBoss:             'assets/bg-boss.webp',
+    heroSword:          'assets/hero-sword.webp',
+    heroSwordAtk:       'assets/hero-sword-atk.webp',
+    hero:               'assets/hero.webp',
+    heroAtk:            'assets/hero-atk.webp',
+    heroMage:           'assets/hero-mage.webp',
+    heroMageAtk:        'assets/hero-mage-atk.webp',
+    heroAlchemist:      'assets/hero-alchemist.webp',
+    heroArcher:         'assets/hero-archer.webp',
+    heroBard:           'assets/hero-bard.webp',
+    heroDragoon:        'assets/hero-dragoon.webp',
+    heroGunner:         'assets/hero-gunner.webp',
+    heroMonk:           'assets/hero-monk.webp',
+    heroNecromancer:    'assets/hero-necromancer.webp',
+    heroNinja:          'assets/hero-ninja.webp',
+    heroPaladin:        'assets/hero-paladin.webp',
+    heroPriest:         'assets/hero-priest.webp',
+    heroSamurai:        'assets/hero-samurai.webp?v=2',
+    heroTamer:          'assets/hero-tamer.webp',
+    slime:              'assets/slime.webp',
+    goblin:             'assets/goblin.webp',
+    skeleton:           'assets/skeleton.webp',
+    orc:                'assets/orc.webp',
+    dragon:             'assets/dragon.webp',
+    monBehemoth:        'assets/mon-behemoth.webp',
+    monChaosDemon:      'assets/mon-chaos-demon.webp',
+    monChimera:         'assets/mon-chimera.webp',
+    monClockworkSpider: 'assets/mon-clockwork-spider.webp',
+    monDarkElf:         'assets/mon-dark-elf.webp',
+    monFallenSeraph:    'assets/mon-fallen-seraph.webp',
+    monFireImp:         'assets/mon-fire-imp.webp',
+    monGriffin:         'assets/mon-griffin.webp',
+    monHarpy:           'assets/mon-harpy.webp',
+    monIceWolf:         'assets/mon-ice-wolf.webp',
+    monLavaGolem:       'assets/mon-lava-golem.webp',
+    monMinotaur:        'assets/mon-minotaur.webp',
+    monPoisonShroom:    'assets/mon-poison-shroom.webp',
+    monSandWorm:        'assets/mon-sand-worm.webp',
+    monSeaSerpent:      'assets/mon-sea-serpent.webp',
+    monVampireLord:     'assets/mon-vampire-lord.webp',
+    monVoidEye:         'assets/mon-void-eye.webp',
+    monWraith:          'assets/mon-wraith.webp',
+    esper:              'assets/esper.webp'
+  };
+
+  function preloadAssets() {
+    Object.entries(ASSET_MANIFEST).forEach(([key, src]) => {
+      const img = new Image();
+      img.onload = () => { ASSETS[key] = img; };
+      img.src = src;
+    });
+  }
+
+  // =========================================================================
+  // 2. RETRO 16-BIT AUDIO ENGINE (SFX + FF6-Style Driving Battle BGM Sequencer)
+  // =========================================================================
+  const RetroAudio = (() => {
+    let ctx = null;
+    let sfxMuted = false;
+    let bgmMuted = false;
+    let bgmTimer = null;
+    let bgmStep = 0;
+    let currentBgmMode = null; // 'normal' | 'boss' | null
+    let bgmAudioEl = null;     // External Lyria MP3 if present in audio/
+
+    function ensureCtx() {
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ctx = new AC();
+      }
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      return ctx;
+    }
+
+    function playTone(freq, dur, type = 'square', gainVal = 0.10, delay = 0, slideTo = null, isBgm = false) {
+      if (isBgm && bgmMuted) return;
+      if (!isBgm && sfxMuted) return;
+      const ac = ensureCtx();
+      if (!ac) return;
+      const t0 = ac.currentTime + delay;
+      const osc = ac.createOscillator();
+      const g = ac.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(gainVal, t0 + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g);
+      g.connect(ac.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    }
+
+    function playNoise(dur = 0.12, gainVal = 0.15, delay = 0, isBgm = false) {
+      if (isBgm && bgmMuted) return;
+      if (!isBgm && sfxMuted) return;
+      const ac = ensureCtx();
+      if (!ac) return;
+      const t0 = ac.currentTime + delay;
+      const bufSize = Math.floor(ac.sampleRate * dur);
+      const buf = ac.createBuffer(1, bufSize, ac.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * (1 - i / bufSize);
+      }
+      const src = ac.createBufferSource();
+      src.buffer = buf;
+      const g = ac.createGain();
+      g.gain.setValueAtTime(gainVal, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(g);
+      g.connect(ac.destination);
+      src.start(t0);
+    }
+
+    // --- Original 16-bit SNES JRPG Battle BGM (D-minor driving 152 BPM) ---
+    // Frequencies in Hz (0 = rest)
+    const NORMAL_BASS = [
+      146.83, 146.83, 220.00, 146.83, 174.61, 146.83, 196.00, 146.83,
+      116.54, 116.54, 174.61, 116.54, 130.81, 130.81, 196.00, 130.81,
+      146.83, 146.83, 220.00, 146.83, 174.61, 196.00, 220.00, 174.61,
+      130.81, 130.81, 196.00, 130.81, 110.00, 110.00, 130.81, 138.59
+    ];
+    const NORMAL_LEAD = [
+      587.33, 0, 659.25, 698.46, 880.00, 0, 783.99, 698.46,
+      659.25, 0, 587.33, 523.25, 587.33, 0, 0, 440.00,
+      587.33, 0, 698.46, 880.00, 1046.50, 0, 932.33, 880.00,
+      783.99, 0, 698.46, 659.25, 587.33, 0, 659.25, 0
+    ];
+
+    // --- Boss Battle BGM (E-minor intense 164 BPM) ---
+    const BOSS_BASS = [
+      164.81, 164.81, 196.00, 164.81, 174.61, 164.81, 196.00, 220.00,
+      164.81, 164.81, 246.94, 220.00, 196.00, 174.61, 164.81, 146.83,
+      130.81, 130.81, 164.81, 196.00, 146.83, 146.83, 174.61, 220.00,
+      155.56, 155.56, 196.00, 233.08, 246.94, 0, 246.94, 246.94
+    ];
+    const BOSS_LEAD = [
+      659.25, 698.46, 659.25, 0, 783.99, 0, 698.46, 659.25,
+      987.77, 0, 880.00, 783.99, 698.46, 659.25, 587.33, 0,
+      523.25, 0, 659.25, 783.99, 587.33, 0, 698.46, 880.00,
+      932.33, 0, 880.00, 783.99, 987.77, 0, 1318.51, 0
+    ];
+
+    // --- Title Crystal Prelude Arpeggio (C major shimmering harp) ---
+    const PRELUDE_NOTES = [
+      261.63, 293.66, 329.63, 392.00, 523.25, 587.33, 659.25, 783.99,
+      1046.50, 783.99, 659.25, 587.33, 523.25, 392.00, 329.63, 293.66,
+      220.00, 246.94, 261.63, 329.63, 440.00, 493.88, 523.25, 659.25,
+      880.00, 659.25, 523.25, 493.88, 440.00, 329.63, 261.63, 246.94
+    ];
+
+    function startSynthBgmLoop(mode) {
+      if (bgmTimer) return;
+      bgmStep = 0;
+      if (mode === 'title') {
+        bgmTimer = setInterval(() => {
+          if (bgmMuted) return;
+          const f = PRELUDE_NOTES[bgmStep % PRELUDE_NOTES.length];
+          playTone(f, 0.36, 'triangle', 0.065, 0, null, true);
+          playTone(f * 2, 0.18, 'sine', 0.022, 0.02, null, true);
+          bgmStep++;
+        }, 165);
+        return;
+      }
+      const isBossLike = mode === 'boss' || mode === 'midboss';
+      const stepMs = mode === 'boss' ? 168 : (mode === 'midboss' ? 182 : 196);
+      const bass = isBossLike ? BOSS_BASS : NORMAL_BASS;
+      const lead = isBossLike ? BOSS_LEAD : NORMAL_LEAD;
+
+      bgmTimer = setInterval(() => {
+        if (bgmMuted) return;
+        const i = bgmStep % bass.length;
+        const bFreq = bass[i];
+        const lFreq = lead[i];
+
+        if (bFreq > 0) {
+          playTone(bFreq, 0.14, 'triangle', 0.075, 0, null, true);
+          playTone(bFreq * 0.5, 0.12, 'sawtooth', 0.025, 0, null, true);
+        }
+        if (lFreq > 0) {
+          playTone(lFreq, 0.16, 'square', 0.042, 0, null, true);
+        }
+        if (i % 4 === 2) playNoise(0.055, 0.045, 0, true);
+        else if (i % 2 === 1) playNoise(0.022, 0.018, 0, true);
+
+        bgmStep++;
+      }, stepMs);
+    }
+
+    function startBgm(mode = 'normal') {
+      if (currentBgmMode === mode && (bgmTimer || bgmAudioEl)) return;
+      stopBgm();
+      currentBgmMode = mode;
+
+      // Update visible HUD BGM tag so player always knows which track is playing!
+      const isBossLike = mode === 'boss' || mode === 'midboss';
+      const tag = document.getElementById('hudBgmTag');
+      if (tag) {
+        tag.classList.remove('hidden');
+        tag.classList.toggle('boss', isBossLike);
+        tag.textContent = mode === 'boss'
+          ? '🔥 FINAL BOSS BGM'
+          : (mode === 'midboss' ? '⚔️ MID-BOSS BGM' : (mode === 'title' ? '💎 CRYSTAL BGM' : '♪ BATTLE BGM'));
+      }
+
+      const mp3Path = isBossLike
+        ? 'audio/battle-boss.mp3'
+        : (mode === 'title' ? 'audio/title-prelude.mp3' : 'audio/battle-normal.mp3');
+      const el = new Audio(mp3Path);
+      el.loop = true;
+      el.volume = mode === 'boss' ? 0.56 : (mode === 'midboss' ? 0.48 : (mode === 'title' ? 0.42 : 0.44));
+      if (mode === 'boss') {
+        try { el.playbackRate = 1.07; } catch (e) {}
+      }
+      bgmAudioEl = el;
+
+      let fellBack = false;
+      const fallbackToSynth = () => {
+        if (fellBack || currentBgmMode !== mode) return;
+        fellBack = true;
+        if (bgmAudioEl === el) bgmAudioEl = null;
+        startSynthBgmLoop(mode);
+      };
+
+      el.onerror = fallbackToSynth;
+      if (!bgmMuted) {
+        const p = el.play();
+        if (p && typeof p.catch === 'function') p.catch(fallbackToSynth);
+      }
+    }
+
+    function stopBgm() {
+      if (bgmAudioEl) {
+        bgmAudioEl.pause();
+        bgmAudioEl.currentTime = 0;
+        bgmAudioEl = null;
+      }
+      if (bgmTimer) {
+        clearInterval(bgmTimer);
+        bgmTimer = null;
+      }
+      currentBgmMode = null;
+      const tag = document.getElementById('hudBgmTag');
+      if (tag) tag.classList.add('hidden');
+    }
+
+    return {
+      isSfxMuted: () => sfxMuted,
+      isBgmMuted: () => bgmMuted,
+      setSfxMuted(v) { sfxMuted = !!v; },
+      setBgmMuted(v) {
+        bgmMuted = !!v;
+        if (bgmAudioEl) {
+          if (bgmMuted) bgmAudioEl.pause();
+          else bgmAudioEl.play().catch(() => {});
+        }
+      },
+      startBgm,
+      stopBgm,
+      cursor() {
+        playTone(987.77, 0.045, 'square', 0.08, 0);
+        playTone(1318.5, 0.04, 'square', 0.06, 0.02);
+      },
+      keyHit(combo = 1) {
+        const pitch = Math.min(1480, 620 + combo * 48);
+        playTone(pitch, 0.05, 'square', 0.08, 0);
+        playTone(pitch * 1.25, 0.04, 'triangle', 0.06, 0.015);
+      },
+      typo() {
+        playTone(170, 0.08, 'sawtooth', 0.11, 0, 110);
+      },
+      confirm() {
+        playTone(880, 0.055, 'square', 0.10, 0);
+        playTone(1318.5, 0.09, 'square', 0.11, 0.05);
+      },
+      attackHit() {
+        playNoise(0.12, 0.20, 0);
+        playTone(560, 0.12, 'sawtooth', 0.13, 0.02, 130);
+        playTone(784, 0.07, 'square', 0.10, 0.11);
+        playTone(1046.5, 0.13, 'square', 0.11, 0.17);
+      },
+      limitSlash() {
+        playNoise(0.16, 0.22, 0);
+        playTone(660, 0.12, 'sawtooth', 0.14, 0.0, 220);
+        playNoise(0.16, 0.22, 0.14);
+        playTone(880, 0.14, 'sawtooth', 0.15, 0.14, 180);
+        playTone(1318.5, 0.22, 'square', 0.13, 0.28);
+      },
+      esperSummon() {
+        // Shimmering cosmic summon chord + fiery blast
+        const arps = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
+        arps.forEach((f, idx) => playTone(f, 0.22, 'triangle', 0.12, idx * 0.07));
+        playNoise(0.45, 0.24, 0.48);
+        playTone(320, 0.45, 'sawtooth', 0.15, 0.48, 70);
+        playTone(1046.5, 0.35, 'square', 0.12, 0.62);
+      },
+      heal() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+          playTone(f, 0.14, 'triangle', 0.12, idx * 0.06);
+        });
+      },
+      levelUp() {
+        const seq = [
+          [523.25, 0.09, 0.00], [659.25, 0.09, 0.08], [783.99, 0.09, 0.16],
+          [1046.5, 0.12, 0.24], [880.00, 0.10, 0.36], [1046.5, 0.42, 0.46]
+        ];
+        seq.forEach(([f, d, t]) => {
+          playTone(f, d, 'square', 0.12, t);
+          playTone(f * 0.5, d, 'triangle', 0.10, t);
+        });
+      },
+      itemUse() {
+        playTone(698.46, 0.08, 'square', 0.09, 0);
+        playTone(1046.5, 0.14, 'square', 0.10, 0.07);
+      },
+      heroHurt() {
+        playNoise(0.18, 0.17, 0);
+        playTone(210, 0.16, 'sawtooth', 0.14, 0, 82);
+        playTone(155, 0.22, 'square', 0.12, 0.12, 68);
+      },
+      bossWarning(isFinal = false) {
+        // Dramatic JRPG boss alarm siren + thunder rumble!
+        const pulses = isFinal ? [0, 0.28, 0.56] : [0, 0.30];
+        pulses.forEach(d => {
+          playTone(isFinal ? 622.25 : 523.25, 0.20, 'sawtooth', 0.13, d, isFinal ? 311.13 : 349.23);
+          playTone(isFinal ? 155.56 : 130.81, 0.22, 'square', 0.10, d);
+        });
+        const boomAt = isFinal ? 0.84 : 0.60;
+        playNoise(isFinal ? 0.48 : 0.32, isFinal ? 0.24 : 0.18, boomAt);
+        playTone(isFinal ? 110 : 130.81, isFinal ? 0.52 : 0.36, 'sawtooth', 0.16, boomAt, 55);
+      },
+      victoryFanfare() {
+        stopBgm();
+        const el = new Audio('audio/victory.mp3');
+        el.loop = true;
+        el.volume = 0.5;
+        bgmAudioEl = el;
+        let fellBack = false;
+        const fallbackSynth = () => {
+          if (fellBack) return;
+          fellBack = true;
+          if (bgmAudioEl === el) bgmAudioEl = null;
+          const notes = [
+            [523.25, 0.11, 0.00], [523.25, 0.11, 0.13], [523.25, 0.11, 0.26],
+            [523.25, 0.30, 0.39], [415.30, 0.30, 0.72], [466.16, 0.30, 1.05],
+            [523.25, 0.18, 1.38], [466.16, 0.12, 1.58], [523.25, 0.58, 1.72]
+          ];
+          notes.forEach(([f, d, t]) => {
+            playTone(f, d, 'square', 0.11, t);
+            playTone(f * 0.5, d, 'triangle', 0.10, t);
+          });
+        };
+        el.onerror = fallbackSynth;
+        if (!bgmMuted) {
+          const p = el.play();
+          if (p && typeof p.catch === 'function') p.catch(fallbackSynth);
+        }
+      },
+      gameOver() {
+        stopBgm();
+        const notes = [
+          [392.00, 0.26, 0.00], [349.23, 0.26, 0.28],
+          [311.13, 0.26, 0.56], [261.63, 0.65, 0.84]
+        ];
+        notes.forEach(([f, d, t]) => playTone(f, d, 'triangle', 0.13, t));
+      }
+    };
+  })();
+
+  // =========================================================================
+  // 3. PHRASE AUDIO & MALE RPG HERO BATTLE VOICES (VOICEVOX: 青山龍星)
+  // =========================================================================
+  let currentVoiceAudio = null;
+  let lastHeroVoiceTime = 0;
+
+  const HERO_VOICE_FILES = {
+    hit1:      'audio/voice-hit1.mp3',
+    hit2:      'audio/voice-hit2.mp3',
+    hit3:      'audio/voice-hit3.mp3',
+    fhit1:     'audio/voice-f-hit1.mp3',
+    fhit2:     'audio/voice-f-hit2.mp3',
+    fhit3:     'audio/voice-f-hit3.mp3',
+    fheal:     'audio/voice-f-heal.mp3',
+    flibra:    'audio/voice-f-libra.mp3',
+    fstop:     'audio/voice-f-stop.mp3',
+    fperfect:  'audio/voice-f-perfect.mp3',
+    start:     'audio/voice-start.mp3',
+    perfect:   'audio/voice-perfect.mp3',
+    limit:     'audio/voice-limit.mp3',
+    esper:     'audio/voice-esper.mp3',
+    hurt:      'audio/voice-hurt.mp3',
+    levelup:   'audio/voice-levelup.mp3'
+  };
+
+  function playHeroVoice(key, minGapMs = 160) {
+    if (RetroAudio.isSfxMuted()) return;
+    const now = performance.now();
+    if (now - lastHeroVoiceTime < minGapMs) return;
+    const src = HERO_VOICE_FILES[key];
+    if (!src) return;
+    lastHeroVoiceTime = now;
+    const a = new Audio(src);
+    a.volume = 0.92;
+    a.play().catch(() => {});
+  }
+
+  function playPhraseAudio(audioPath, fallbackText) {
+    if (RetroAudio.isSfxMuted()) return;
+    if (currentVoiceAudio) {
+      currentVoiceAudio.pause();
+      currentVoiceAudio = null;
+    }
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
+
+    const speakFallback = () => {
+      if (!('speechSynthesis' in window) || !fallbackText) return;
+      try {
+        const u = new SpeechSynthesisUtterance(fallbackText);
+        u.lang = 'ja-JP';
+        u.rate = 0.95;
+        const voices = window.speechSynthesis.getVoices();
+        const jpVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
+        if (jpVoice) u.voice = jpVoice;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    };
+
+    if (!audioPath) {
+      speakFallback();
+      return;
+    }
+    const audio = new Audio(audioPath);
+    currentVoiceAudio = audio;
+    let fellBack = false;
+    const triggerFallback = () => {
+      if (fellBack) return;
+      fellBack = true;
+      if (currentVoiceAudio === audio) currentVoiceAudio = null;
+      speakFallback();
+    };
+    audio.onerror = triggerFallback;
+    const p = audio.play();
+    if (p && typeof p.catch === 'function') p.catch(triggerFallback);
+  }
+
+  // =========================================================================
+  // 4. PARTICLE, RAPID SLASH COMBO (FF6乱れ打ち風), MINI DAMAGE & ESPER FX
+  // =========================================================================
+  const particles = [];
+  const quickSlashes = [];
+  const floatingNums = [];
+
+  function spawnQuickSlash(toX, toY, isFever, hitDmg, angleSeed) {
+    const angles = [-0.75, 0.75, -0.35, 0.35, -1.15];
+    quickSlashes.push({
+      x: toX + (Math.random() - 0.5) * 34,
+      y: toY + (Math.random() - 0.5) * 24,
+      angle: angles[angleSeed % angles.length],
+      prog: 0,
+      isFever,
+      color: isFever ? '#fde047' : (angleSeed % 2 === 0 ? '#7dd3fc' : '#f8fafc')
+    });
+    spawnParticles(toX, toY, isFever ? ['#fde047', '#fb923c', '#ffffff', '#38bdf8'] : ['#7dd3fc', '#fde047', '#ffffff'], isFever ? 14 : 9, 260);
+    floatingNums.push({
+      x: toX + (Math.random() - 0.5) * 44,
+      y: toY - 12 + (Math.random() - 0.5) * 18,
+      text: `${hitDmg}`,
+      life: 0.65,
+      maxLife: 0.65,
+      color: isFever ? '#fde047' : '#ffffff',
+      size: isFever ? 28 : 22
+    });
+  }
+
+  function updateAndDrawQuickSlashes(ctx, dt) {
+    for (let i = quickSlashes.length - 1; i >= 0; i--) {
+      const s = quickSlashes[i];
+      s.prog += dt * 6.5; // Crisp 150ms sword flash
+      if (s.prog >= 1) {
+        quickSlashes.splice(i, 1);
+        continue;
+      }
+      const alpha = Math.sin(s.prog * Math.PI);
+      const len = (s.isFever ? 115 : 86) * Math.min(1, s.prog * 1.6);
+      ctx.save();
+      ctx.translate(s.x, s.y);
+      ctx.rotate(s.angle);
+      ctx.globalAlpha = alpha;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = s.color;
+      ctx.lineWidth = s.isFever ? 11 : 7;
+      ctx.shadowColor = s.color;
+      ctx.shadowBlur = s.isFever ? 22 : 14;
+      ctx.beginPath();
+      ctx.moveTo(-len * 0.5, 0);
+      ctx.lineTo(len * 0.5, 0);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = s.isFever ? 4 : 3;
+      ctx.beginPath();
+      ctx.moveTo(-len * 0.42, 0);
+      ctx.lineTo(len * 0.42, 0);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function updateAndDrawFloatingNums(ctx, dt) {
+    for (let i = floatingNums.length - 1; i >= 0; i--) {
+      const f = floatingNums[i];
+      f.life -= dt;
+      if (f.life <= 0) {
+        floatingNums.splice(i, 1);
+        continue;
+      }
+      f.y -= 58 * dt;
+      const alpha = Math.min(1, (f.life / f.maxLife) * 1.5);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.font = `900 ${f.size}px "DotGothic16", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#000000';
+      ctx.strokeText(f.text, f.x, f.y);
+      ctx.fillStyle = f.color;
+      ctx.fillText(f.text, f.x, f.y);
+      ctx.restore();
+    }
+  }
+
+  function spawnParticles(cx, cy, colors, count = 28, gravity = 360) {
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+      const spd = 90 + Math.random() * 260;
+      particles.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 50,
+        size: 3 + Math.random() * 6,
+        life: 0.45 + Math.random() * 0.45,
+        maxLife: 0.9,
+        gravity,
+        color: colors[i % colors.length]
+      });
+    }
+  }
+
+  function updateAndDrawParticles(ctx, dt) {
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.life -= dt;
+      if (p.life <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy += p.gravity * dt;
+      const alpha = Math.max(0, p.life / p.maxLife);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = p.color;
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = 10;
+      ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+      ctx.restore();
+    }
+  }
+
+  function drawSlashArc(ctx, cx, cy, prog, isUltimate = false) {
+    ctx.save();
+    ctx.globalAlpha = Math.sin(prog * Math.PI);
+    const scale = isUltimate ? 1.55 : 1.0;
+    ctx.strokeStyle = isUltimate ? '#fde047' : '#7dd3fc';
+    ctx.lineWidth = isUltimate ? 18 : 13;
+    ctx.lineCap = 'round';
+    ctx.shadowColor = isUltimate ? '#f59e0b' : '#38bdf8';
+    ctx.shadowBlur = 26;
+
+    const span = 135 * scale * Math.min(1, prog * 1.5);
+    ctx.beginPath();
+    ctx.moveTo(cx + 68 * scale, cy - 68 * scale);
+    ctx.lineTo(cx + 68 * scale - span, cy - 68 * scale + span);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = isUltimate ? 8 : 5;
+    ctx.beginPath();
+    ctx.moveTo(cx + 68 * scale, cy - 68 * scale);
+    ctx.lineTo(cx + 68 * scale - span, cy - 68 * scale + span);
+    ctx.stroke();
+
+    if (prog > 0.22) {
+      const span2 = 120 * scale * Math.min(1, (prog - 0.22) * 1.8);
+      ctx.strokeStyle = isUltimate ? '#fb923c' : '#fde047';
+      ctx.lineWidth = isUltimate ? 12 : 8;
+      ctx.beginPath();
+      ctx.moveTo(cx - 56 * scale, cy - 48 * scale);
+      ctx.lineTo(cx - 56 * scale + span2, cy - 48 * scale + span2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawEsperSummonOverlay(ctx, W, H, prog, t) {
+    // prog: 0 -> 1 over ~1.55s
+    const fade = prog < 0.15 ? prog / 0.15 : (prog > 0.82 ? (1 - prog) / 0.18 : 1);
+    ctx.save();
+    // Cosmic dim
+    ctx.fillStyle = `rgba(12, 4, 24, ${0.68 * fade})`;
+    ctx.fillRect(0, 0, W, H);
+
+    // Glowing rotating magic circle behind Esper
+    const cx = W * 0.42;
+    const cy = H * 0.46;
+    const r = 95 + Math.sin(prog * Math.PI) * 55;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(t * 2.4);
+    ctx.globalAlpha = 0.78 * fade;
+    ctx.strokeStyle = '#fde047';
+    ctx.lineWidth = 4;
+    ctx.shadowColor = '#f97316';
+    ctx.shadowBlur = 22;
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.72, 0, Math.PI * 2);
+    ctx.stroke();
+    // Hexagram lines
+    for (let k = 0; k < 6; k++) {
+      const a1 = (Math.PI / 3) * k;
+      const a2 = a1 + (Math.PI * 2) / 3;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a1) * r, Math.sin(a1) * r);
+      ctx.lineTo(Math.cos(a2) * r, Math.sin(a2) * r);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Soaring 16-bit Phoenix Esper sweeping across the battlefield!
+    if (ASSETS.esper) {
+      const ex = W * 0.72 - prog * (W * 0.56);
+      const ey = H * 0.62 - Math.sin(prog * Math.PI) * 75;
+      const eh = 245 + Math.sin(prog * Math.PI) * 35;
+      ctx.save();
+      ctx.globalAlpha = fade;
+      ctx.shadowColor = '#fb923c';
+      ctx.shadowBlur = 28;
+      drawFittedSprite(ctx, ASSETS.esper, ex, ey + eh * 0.45, eh);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawGroundedShadow(ctx, cx, cy, rx, ry) {
+    ctx.save();
+    const g = ctx.createRadialGradient(cx, cy, 4, cx, cy, rx);
+    g.addColorStop(0, 'rgba(0, 0, 0, 0.65)');
+    g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawFittedSprite(ctx, img, cx, groundY, targetH, opts = {}) {
+    if (!img) return;
+    const ratio = img.naturalWidth / img.naturalHeight;
+    const h = targetH * (opts.scaleY || 1);
+    const w = targetH * ratio * (opts.scaleX || 1);
+    const x = cx - w / 2;
+    const y = groundY - h + (opts.yOff || 0);
+    ctx.save();
+    if (opts.alpha !== undefined) ctx.globalAlpha = opts.alpha;
+    if (opts.hitWhite) ctx.filter = 'brightness(3.8) saturate(0.2)';
+    if (opts.tilt) {
+      ctx.translate(cx, groundY);
+      ctx.rotate(opts.tilt);
+      ctx.drawImage(img, -w / 2, -h + (opts.yOff || 0), w, h);
+    } else {
+      ctx.drawImage(img, x, y, w, h);
+    }
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // 5. GAME STATE & DOM REFERENCES
+  // =========================================================================
+  const $ = id => document.getElementById(id);
+
+  const screenTitle    = $('screenTitle');
+  const screenBattle   = $('screenBattle');
+  const screenResult   = $('screenResult');
+  const btnBgm         = $('btnBgm');
+  const btnMute        = $('btnMute');
+  const btnHudTitle    = $('btnHudTitle');
+  const btnHudPause    = $('btnHudPause');
+  const btnStart       = $('btnStart');
+  const courseButtons  = Array.from(document.querySelectorAll('.course-pill'));
+  const btnModeTyping  = $('btnModeTyping');
+  const btnModeChoice  = $('btnModeChoice');
+  const btnSwitchModeInBattle = $('btnSwitchModeInBattle');
+  const typingPanel    = $('typingPanel');
+  const typingHintTxt  = $('typingHintTxt');
+  const typingCombo    = $('typingCombo');
+  const typingSlots    = $('typingSlots');
+  const typingInput    = $('typingInput');
+  const cmdGrid        = $('cmdGrid');
+  const btnRetry       = $('btnRetry');
+  const btnBackTitle   = $('btnBackTitle');
+  const btnReplayAudio = $('btnReplayAudio');
+  const btnNextBattle  = $('btnNextBattle');
+
+  const btnLimit       = $('btnLimit');
+  const btnEsper       = $('btnEsper');
+  const btnPotion      = $('btnPotion');
+  const btnLibra       = $('btnLibra');
+  const btnStop        = $('btnStop');
+  const cntPotion      = $('cntPotion');
+  const cntLibra       = $('cntLibra');
+  const cntStop        = $('cntStop');
+
+  const titleCanvas  = $('titleCanvas');
+  const titleCtx     = titleCanvas.getContext('2d');
+  const battleCanvas = $('battleCanvas');
+  const battleCtx    = battleCanvas.getContext('2d');
+
+  const battleStage  = $('battleStage');
+  const flashOverlay = $('flashOverlay');
+  const esperBanner  = $('esperBanner');
+  const damagePopup  = $('damagePopup');
+  const enemyHpHud   = $('enemyHpHud');
+  const enemyHpLabel = $('enemyHpLabel');
+  const enemyHpVal   = $('enemyHpVal');
+  const enemyHpFill  = $('enemyHpFill');
+  const atbLabel     = $('atbLabel');
+  const atbFill      = $('atbFill');
+  const atbSec       = $('atbSec');
+
+  const qStageBadge  = $('qStageBadge');
+  const qEnemyName   = $('qEnemyName');
+  const qGroupBadge  = $('qGroupBadge');
+  const qVerb        = $('qVerb');
+  const qReading     = $('qReading');
+  const qTarget      = $('qTarget');
+
+  const feedbackWin  = $('feedbackWin');
+  const fbHeadline   = $('fbHeadline');
+  const fbExample    = $('fbExample');
+  const fbTip        = $('fbTip');
+  const cmdButtons   = Array.from(document.querySelectorAll('#cmdGrid .ff-cmd-btn'));
+
+  const titleSaveBadge = $('titleSaveBadge');
+  const titleRoadmapTrack   = $('titleRoadmapTrack');
+  const titleRoadmapSummary = $('titleRoadmapSummary');
+  const resRoadmapTrack     = $('resRoadmapTrack');
+  const resRoadmapSummary   = $('resRoadmapSummary');
+  const heroRosterGrid = $('heroRosterGrid');
+  const partySlotTabs  = Array.from(document.querySelectorAll('#partySlotTabs .slot-tab'));
+  const slotNameEls    = [$('slotName0'), $('slotName1'), $('slotName2')];
+  const btnRandomParty = $('btnRandomParty');
+  const stJob        = $('stJob');
+  const stLv         = $('stLv');
+  const partyHpList  = $('partyHpList');
+  const stExpTxt     = $('stExpTxt');
+  const expFill      = $('expFill');
+  const stScore      = $('stScore');
+  const stEsperTxt   = $('stEsperTxt');
+  const esperPips    = Array.from(document.querySelectorAll('#esperPips .pip'));
+
+  const resEyebrow      = $('resEyebrow');
+  const resTitle        = $('resTitle');
+  const resRank         = $('resRank');
+  const resScore        = $('resScore');
+  const resThirdLabel   = $('resThirdLabel');
+  const resDefeated     = $('resDefeated');
+  const resUnlockBanner = $('resUnlockBanner');
+  const resReviewList   = $('resReviewList');
+
+  const SAVE_KEY = 'ohayo_ff6_verb_save_v1';
+
+  const ROADMAP_COURSES = [
+    { id: 'hiragana',   step: 'AREA 1', icon: '🌱', name: 'ひらがな',   area: 'はじまりの草原' },
+    { id: 'katakana',   step: 'AREA 2', icon: '⚡', name: 'カタカナ',   area: '雷鳴の遺跡' },
+    { id: 'verb',       step: 'AREA 3', icon: '⚔️', name: '動詞活用',   area: '魔導帝国城' },
+    { id: 'kanji_read', step: 'AREA 4', icon: '🈶', name: '漢字よみ',   area: '漢字の神殿' },
+    { id: 'kanji_pick', step: 'AREA 5', icon: '✍️', name: '漢字えらび', area: '筆の回廊' },
+    { id: 'ultra',      step: 'FINAL',  icon: '💀', name: '超上級',     area: '終焉の塔' }
+  ];
+  const RANK_ORDER = { S: 4, A: 3, B: 2, C: 1, '': 0 };
+
+  function makeEmptyCourseProgress() {
+    return {
+      hiragana:   { cleared: false, bestRank: '', bestStage: 0, clears: 0 },
+      katakana:   { cleared: false, bestRank: '', bestStage: 0, clears: 0 },
+      verb:       { cleared: false, bestRank: '', bestStage: 0, clears: 0 },
+      kanji_read: { cleared: false, bestRank: '', bestStage: 0, clears: 0 },
+      kanji_pick: { cleared: false, bestRank: '', bestStage: 0, clears: 0 },
+      ultra:      { cleared: false, bestRank: '', bestStage: 0, clears: 0 }
+    };
+  }
+
+  function getJobTitle(lv) {
+    if (lv >= 11) return '伝説の勇者';
+    if (lv >= 8)  return '幻獣召喚士';
+    if (lv >= 5)  return '活用マスター';
+    if (lv >= 3)  return '動詞ナイト';
+    return '見習い剣士';
+  }
+
+  function getMaxHpForLv(lv) {
+    return Math.min(250, MAX_HP + (lv - 1) * 10);
+  }
+
+  function getExpNeeded(lv) {
+    return 80 + (lv - 1) * 35;
+  }
+
+  function loadProgress() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (raw) {
+        const d = JSON.parse(raw);
+        if (typeof d.lv === 'number' && d.lv >= 1) state.lv = d.lv;
+        if (typeof d.exp === 'number' && d.exp >= 0) state.exp = d.exp;
+        if (typeof d.highScore === 'number' && d.highScore >= 0) state.highScore = d.highScore;
+        if (Array.isArray(d.party) && d.party.length === 3 && d.party.every(id => HERO_BY_ID[id])) {
+          state.party = d.party.slice();
+        }
+        if (d.courseProgress && typeof d.courseProgress === 'object') {
+          ROADMAP_COURSES.forEach(c => {
+            const p = d.courseProgress[c.id];
+            if (p && typeof p === 'object') {
+              state.courseProgress[c.id] = {
+                cleared: !!p.cleared,
+                bestRank: typeof p.bestRank === 'string' ? p.bestRank : '',
+                bestStage: typeof p.bestStage === 'number' ? p.bestStage : 0,
+                clears: typeof p.clears === 'number' ? p.clears : 0
+              };
+            }
+          });
+        }
+      }
+    } catch (_) {}
+    state.maxHp = getMaxHpForLv(state.lv);
+    updateTitleSaveBadge();
+    renderRoadmaps();
+  }
+
+  function saveProgress() {
+    if (state.score > state.highScore) state.highScore = state.score;
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify({
+        lv: state.lv,
+        exp: state.exp,
+        highScore: state.highScore,
+        party: state.party,
+        courseProgress: state.courseProgress
+      }));
+    } catch (_) {}
+    updateTitleSaveBadge();
+  }
+
+  function renderRoadmaps(justClearedCourseId = null) {
+    const clearedCount = ROADMAP_COURSES.filter(c => state.courseProgress[c.id]?.cleared).length;
+    const allDone = clearedCount === ROADMAP_COURSES.length;
+    const summaryText = allDone ? '🏆 ALL CLEAR! 全制覇' : `${clearedCount} / ${ROADMAP_COURSES.length} CLEAR`;
+
+    const targets = [
+      { track: titleRoadmapTrack, summary: titleRoadmapSummary, isResult: false },
+      { track: resRoadmapTrack,   summary: resRoadmapSummary,   isResult: true }
+    ];
+
+    targets.forEach(({ track, summary, isResult }) => {
+      if (summary) {
+        summary.textContent = summaryText;
+        summary.classList.toggle('complete', allDone);
+      }
+      if (!track) return;
+      track.innerHTML = '';
+      ROADMAP_COURSES.forEach(c => {
+        const p = state.courseProgress[c.id] || { cleared: false, bestRank: '', bestStage: 0, clears: 0 };
+        const isSel = state.course === c.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'rm-node'
+          + (p.cleared ? ' cleared' : '')
+          + (isSel ? ' selected' : '')
+          + (isResult && justClearedCourseId === c.id ? ' just-cleared' : '');
+        btn.dataset.course = c.id;
+        btn.title = `${c.name}（${c.area}）を選択`;
+
+        const statusTxt = p.cleared
+          ? `CLEAR ★${p.bestRank || 'C'}`
+          : (p.bestStage > 0 ? `${Math.min(p.bestStage, TOTAL_BATTLES)}/${TOTAL_BATTLES}戦` : '未挑戦');
+
+        btn.innerHTML = `
+          ${p.cleared ? '<span class="rm-crown" aria-hidden="true">👑</span>' : ''}
+          <span class="rm-step">${c.step}</span>
+          <span class="rm-icon" aria-hidden="true">${c.icon}</span>
+          <span class="rm-name">${c.name}</span>
+          <span class="rm-area">${c.area}</span>
+          <span class="rm-status">${statusTxt}</span>
+        `;
+        btn.addEventListener('click', () => {
+          RetroAudio.cursor();
+          setCourse(c.id);
+          if (isResult) {
+            startNewGame();
+          }
+        });
+        track.appendChild(btn);
+      });
+    });
+  }
+
+  function isHeroUnlocked(hero) {
+    if (!hero || !hero.unlock) return true;
+    return !!state.courseProgress[hero.unlock]?.cleared;
+  }
+
+  function getUnlockedHeroes() {
+    return HERO_ROSTER.filter(isHeroUnlocked);
+  }
+
+  function sanitizeParty() {
+    const unlockedIds = getUnlockedHeroes().map(h => h.id);
+    const next = [];
+    state.party.forEach(id => {
+      if (unlockedIds.includes(id) && !next.includes(id)) next.push(id);
+    });
+    for (const id of unlockedIds) {
+      if (next.length >= 3) break;
+      if (!next.includes(id)) next.push(id);
+    }
+    state.party = next.slice(0, 3);
+  }
+
+  function initPartyMembers() {
+    sanitizeParty();
+    const lvBonusHp = (state.lv - 1) * 8;
+    state.partyMembers = state.party.map((id, slot) => {
+      const hero = HERO_BY_ID[id] || HERO_ROSTER[0];
+      // Slight per-run random roll (±10%) so every adventure feels alive!
+      const hpRoll = 0.90 + Math.random() * 0.20;
+      const atkRoll = 0.90 + Math.random() * 0.20;
+      const maxHp = Math.max(50, Math.round((hero.baseHp + lvBonusHp) * hpRoll));
+      const atk = Math.max(70, Math.round(hero.baseAtk * atkRoll));
+      return {
+        slot,
+        id: hero.id,
+        hero,
+        hp: maxHp,
+        maxHp,
+        atk,
+        hurt: 0,
+        fade: 1,
+        dead: false
+      };
+    });
+    syncPartyHpSummary();
+  }
+
+  function getAliveParty() {
+    return state.partyMembers.filter(m => !m.dead && m.hp > 0);
+  }
+
+  function getPartyAtkFactor() {
+    const alive = getAliveParty();
+    if (!alive.length) return 1.0;
+    const avgAtk = alive.reduce((s, m) => s + m.atk, 0) / alive.length;
+    return avgAtk / 100;
+  }
+
+  function syncPartyHpSummary() {
+    if (!state.partyMembers.length) return;
+    state.hp = state.partyMembers.reduce((s, m) => s + Math.max(0, m.hp), 0);
+    state.maxHp = state.partyMembers.reduce((s, m) => s + m.maxHp, 0);
+  }
+
+  function renderPartyPicker() {
+    if (!heroRosterGrid) return;
+    sanitizeParty();
+    const badges = ['①', '②', '③'];
+    partySlotTabs.forEach((tab, idx) => {
+      tab.classList.toggle('active', idx === state.activePartySlot);
+      const hero = HERO_BY_ID[state.party[idx]] || HERO_ROSTER[0];
+      if (slotNameEls[idx]) slotNameEls[idx].textContent = hero.name;
+    });
+
+    heroRosterGrid.innerHTML = '';
+    HERO_ROSTER.forEach(hero => {
+      const unlocked = isHeroUnlocked(hero);
+      const slotIdx = unlocked ? state.party.indexOf(hero.id) : -1;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'hero-card' + (slotIdx !== -1 ? ' picked' : '') + (!unlocked ? ' locked' : '');
+      btn.dataset.heroId = hero.id;
+      btn.disabled = !unlocked;
+      btn.title = unlocked
+        ? `${hero.name}（HP ${hero.baseHp} / ATK ${hero.baseAtk}）をパーティに編成`
+        : `未解放：${UNLOCK_LABELS[hero.unlock] || 'クリア'}で仲間に！`;
+      btn.innerHTML = `
+        ${slotIdx !== -1 ? `<span class="hero-slot-badge">${badges[slotIdx]}</span>` : ''}
+        ${!unlocked ? `<span class="hero-lock-badge">🔒${UNLOCK_LABELS[hero.unlock] || ''}</span>` : ''}
+        <img src="${hero.src}" alt="${hero.name}" loading="lazy">
+        <span class="hero-card-name">${hero.name}</span>
+        <span class="hero-card-stats">${unlocked ? `HP${hero.baseHp} 攻${hero.baseAtk}` : '???'}</span>
+      `;
+      if (unlocked) {
+        btn.addEventListener('click', () => {
+          RetroAudio.cursor();
+          const existingSlot = state.party.indexOf(hero.id);
+          if (existingSlot !== -1) {
+            if (existingSlot !== state.activePartySlot) {
+              const tmp = state.party[state.activePartySlot];
+              state.party[state.activePartySlot] = hero.id;
+              state.party[existingSlot] = tmp;
+            }
+            state.activePartySlot = (state.activePartySlot + 1) % 3;
+          } else {
+            state.party[state.activePartySlot] = hero.id;
+            state.activePartySlot = (state.activePartySlot + 1) % 3;
+          }
+          saveProgress();
+          renderPartyPicker();
+        });
+      }
+      heroRosterGrid.appendChild(btn);
+    });
+  }
+
+  function updateTitleSaveBadge() {
+    if (!titleSaveBadge) return;
+    titleSaveBadge.textContent = `LV ${state.lv} ${getJobTitle(state.lv)} ／ HIGH SCORE: ${state.highScore}`;
+  }
+
+  function gainExp(amount) {
+    state.exp += amount;
+    let leveledUp = false;
+    while (state.exp >= getExpNeeded(state.lv)) {
+      state.exp -= getExpNeeded(state.lv);
+      state.lv += 1;
+      leveledUp = true;
+    }
+    if (leveledUp) {
+      state.partyMembers.forEach(m => {
+        m.maxHp += 8;
+        m.hp = m.maxHp;
+        m.dead = false;
+        m.fade = 1;
+      });
+      syncPartyHpSummary();
+      RetroAudio.levelUp();
+      playHeroVoice('levelup', 0);
+      spawnParticles(655, 290, ['#fde047', '#fef08a', '#38bdf8', '#ffffff'], 34, -220);
+      showBanner(`⭐ LEVEL UP!! LV ${state.lv}「${getJobTitle(state.lv)}」（全員HP上昇＆全回復！）`);
+    }
+    saveProgress();
+    return leveledUp;
+  }
+
+  const state = {
+    screen: 'title',
+    course: 'hiragana', // 'hiragana' | 'katakana' | 'verb'
+    playMode: 'typing', // 'typing' | 'choice'
+    party: DEFAULT_PARTY.slice(), // [front, mid, back]
+    partyMembers: [],             // Battle runtime instances [{ slot, id, hero, hp, maxHp, atk, hurt, fade, dead }]
+    activePartySlot: 0,
+    courseProgress: makeEmptyCourseProgress(),
+    allQuestions: [],
+    runQuestions: [],
+    battleIdx: 0,
+    currentQ: null,
+    enemies: [],       // Individual enemy instances { id, name, hp, maxHp, cx, gy, h, yOff, blink, fade, dying }
+    slashTargets: [],  // Enemies hit by current slash arc
+    enemyHp: 100,
+    enemyMaxHp: 100,
+    hp: MAX_HP,
+    maxHp: MAX_HP,
+    lv: 1,
+    exp: 0,
+    highScore: 0,
+    score: 0,
+    noMissStreak: 0,
+    defeated: 0,
+    cursorIdx: 0,
+    phase: 'choosing',
+    timeLimit: TIME_LIMIT_TYPING,
+    timeLeft: TIME_LIMIT_TYPING,
+    paused: false,
+    atbFrozen: false,
+    introFreeze: 0,
+    bossIntroTimer: null,
+    libraUsedThisTurn: false,
+    items: { potion: 2, libra: 2, stop: 1 },
+    currentChoices: [],
+    // Typing state
+    typedRomaji: '',
+    activeTargetRomaji: '',
+    typosThisWord: 0,
+    keyCombo: 0,
+    totalKeysHit: 0,
+    totalKeysMiss: 0,
+    logs: [],
+    // Animation state
+    heroDash: 0,
+    partyLunge: [0, 0, 0], // [sword, knight, mage] rapid forward attack lunges!
+    mageCast: 0,
+    heroHurt: 0,
+    enemyBlink: 0,
+    enemyFade: 1,
+    enemyDying: false,
+    enemyDieTimer: null,
+    autoNextTimer: null,
+    slashProg: 0,
+    slashUltimate: false,
+    esperProg: 0
+  };
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function switchScreen(name) {
+    state.screen = name;
+    state.paused = false;
+    screenTitle.classList.toggle('active', name === 'title');
+    screenBattle.classList.toggle('active', name === 'battle');
+    screenResult.classList.toggle('active', name === 'result');
+    if (btnHudTitle) btnHudTitle.classList.toggle('hidden', name !== 'battle');
+    if (btnHudPause) {
+      btnHudPause.classList.toggle('hidden', name !== 'battle');
+      btnHudPause.textContent = '⏸️ 停止';
+    }
+  }
+
+  function showBanner(text) {
+    esperBanner.className = 'esper-banner';
+    esperBanner.textContent = text;
+    void esperBanner.offsetWidth;
+    esperBanner.classList.add('show');
+  }
+
+  function getAliveEnemies() {
+    return state.enemies.filter(e => e.hp > 0);
+  }
+
+  // Target front-most alive enemy (rightmost in formation) one by one!
+  function getTargetEnemy() {
+    for (let i = state.enemies.length - 1; i >= 0; i--) {
+      if (state.enemies[i].hp > 0) return state.enemies[i];
+    }
+    return state.enemies[0] || null;
+  }
+
+  function updateEnemyHpUI() {
+    const form = FORMATIONS[state.battleIdx % FORMATIONS.length];
+    const alive = getAliveEnemies();
+    const totalHp = state.enemies.reduce((s, e) => s + Math.max(0, e.hp), 0);
+    const totalMax = state.enemies.reduce((s, e) => s + e.maxHp, 0) || 100;
+    state.enemyHp = totalHp;
+    state.enemyMaxHp = totalMax;
+
+    if (!enemyHpHud) return;
+    const target = getTargetEnemy();
+    const showHp = target ? Math.max(0, target.hp) : 0;
+    const showMax = target ? target.maxHp : totalMax;
+    const isBossLike = form.isBoss || form.isMidBoss;
+    enemyHpHud.classList.toggle('boss', isBossLike || showMax >= 200);
+    if (alive.length > 0 && target) {
+      const icon = form.isBoss ? '💀' : (form.isMidBoss ? '👑' : '🎯');
+      enemyHpLabel.textContent = `${icon} ${target.name}（残${alive.length}体）`;
+      enemyHpVal.textContent = `${showHp} / ${showMax}`;
+      enemyHpFill.style.width = `${Math.max(0, (showHp / showMax) * 100)}%`;
+    } else {
+      enemyHpLabel.textContent = form.isBoss ? 'FINAL BOSS DEFEATED!' : (form.isMidBoss ? 'MID-BOSS DEFEATED!' : 'ALL CLEAR!');
+      enemyHpVal.textContent = `0 / ${showMax}`;
+      enemyHpFill.style.width = '0%';
+    }
+  }
+
+  function pickExtraQuestion(excludeId) {
+    const pool = state.allQuestions.filter(q => (q.course || 'verb') === state.course && q.id !== excludeId);
+    const list = pool.length ? pool : state.allQuestions;
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
+  function updateStatusAndTacticalUI() {
+    syncPartyHpSummary();
+    stLv.textContent = state.lv;
+    if (stJob) stJob.textContent = getJobTitle(state.lv);
+
+    if (partyHpList) {
+      partyHpList.innerHTML = '';
+      state.partyMembers.forEach(m => {
+        const pct = Math.max(0, (m.hp / m.maxHp) * 100);
+        const cls = pct <= 25 ? 'low' : (pct <= 50 ? 'mid' : '');
+        const row = document.createElement('div');
+        row.className = 'pm-row' + (m.dead ? ' dead' : '') + (m.hurt > 0.2 ? ' hurt' : '');
+        row.innerHTML = `
+          <div class="pm-head">
+            <span class="pm-name">${m.hero.name}<small class="pm-atk">攻${m.atk}</small></span>
+            <span class="pm-hp-txt">${m.dead ? '💀 戦闘不能' : `${Math.max(0, m.hp)} / ${m.maxHp}`}</span>
+          </div>
+          <div class="pm-bar-track">
+            <div class="pm-bar-fill ${cls}" style="width:${m.dead ? 0 : pct}%;"></div>
+          </div>
+        `;
+        partyHpList.appendChild(row);
+      });
+    }
+
+    const need = getExpNeeded(state.lv);
+    if (stExpTxt) stExpTxt.textContent = `${state.exp} / ${need}`;
+    if (expFill) expFill.style.width = `${Math.min(100, (state.exp / need) * 100)}%`;
+    stScore.textContent = state.score;
+
+    const pipsVal = Math.min(3, state.noMissStreak);
+    stEsperTxt.textContent = `${pipsVal} / 3`;
+    esperPips.forEach((p, i) => p.classList.toggle('on', i < pipsVal));
+
+    const choosing = state.phase === 'choosing';
+    const limitReady = choosing && state.noMissStreak >= 2;
+    const esperReady = choosing && state.noMissStreak >= 3;
+
+    btnLimit.disabled = !limitReady;
+    btnLimit.classList.toggle('ready', limitReady);
+    btnEsper.disabled = !esperReady;
+    btnEsper.classList.toggle('ready', esperReady);
+
+    cntPotion.textContent = state.items.potion;
+    cntLibra.textContent = state.items.libra;
+    cntStop.textContent = state.items.stop;
+
+    const anyNeedsHeal = state.partyMembers.some(m => m.dead || m.hp < m.maxHp);
+    btnPotion.disabled = !choosing || state.items.potion <= 0 || !anyNeedsHeal;
+    btnLibra.disabled = !choosing || state.items.libra <= 0 || state.libraUsedThisTurn;
+    btnStop.disabled = !choosing || state.items.stop <= 0 || state.atbFrozen;
+  }
+
+  function setCursor(idx, playSfx = false) {
+    state.cursorIdx = (idx + 4) % 4;
+    cmdButtons.forEach((b, i) => b.classList.toggle('selected', i === state.cursorIdx));
+    if (playSfx) RetroAudio.cursor();
+  }
+
+  function triggerDamagePopup(text, mode = 'enemy') {
+    damagePopup.className = 'damage-popup';
+    if (mode === 'hero') damagePopup.classList.add('hero-side');
+    else if (mode === 'heal') damagePopup.classList.add('heal');
+    else if (mode === 'crit') damagePopup.classList.add('crit');
+    damagePopup.textContent = text;
+    void damagePopup.offsetWidth;
+    damagePopup.classList.add('pop');
+  }
+
+  function triggerFlash(kind) {
+    flashOverlay.className = 'flash-overlay';
+    void flashOverlay.offsetWidth;
+    flashOverlay.classList.add(kind);
+  }
+
+  function triggerShake() {
+    battleStage.classList.remove('shake');
+    void battleStage.offsetWidth;
+    battleStage.classList.add('shake');
+  }
+
+  // =========================================================================
+  // 6. BATTLE FLOW, TYPING ENGINE, SKILLS & ITEMS
+  // =========================================================================
+  function setPlayMode(mode) {
+    const choiceOnly = state.course === 'kanji_pick';
+    state.playMode = choiceOnly ? 'choice' : (mode === 'choice' ? 'choice' : 'typing');
+    btnModeTyping.classList.toggle('active', state.playMode === 'typing');
+    btnModeChoice.classList.toggle('active', state.playMode === 'choice');
+    btnModeTyping.disabled = choiceOnly;
+    typingPanel.classList.toggle('hidden', state.playMode !== 'typing');
+    cmdGrid.classList.toggle('hidden', state.playMode !== 'choice');
+    btnSwitchModeInBattle.disabled = choiceOnly;
+    btnSwitchModeInBattle.textContent = choiceOnly
+      ? '✍️ 3択専用'
+      : (state.playMode === 'typing' ? '👆 選択へ' : '⌨️ タイピングへ');
+    if (state.screen === 'battle' && state.phase === 'choosing' && state.playMode === 'typing') {
+      typingInput.focus();
+    }
+  }
+
+  function getRomajiCandidates(q) {
+    const list = [q.romaji];
+    if (Array.isArray(q.romajiAlt)) list.push(...q.romajiAlt);
+    return list.map(s => s.toLowerCase());
+  }
+
+  function getActiveQ() {
+    return state.currentQ || state.runQuestions[state.battleIdx];
+  }
+
+  function renderTypingSlots() {
+    const q = getActiveQ();
+    if (!q) return;
+    const target = state.activeTargetRomaji || q.romaji;
+    const typed = state.typedRomaji;
+    const hintCount = state.libraUsedThisTurn ? Math.ceil(target.length * 0.55) : 0;
+
+    // Find word-break positions from spaced display answer (visual gaps only; no spacebar needed!)
+    const spaceAfterIdx = new Set();
+    if (q.answer && q.answer.includes(' ') && q.answer.replace(/\s+/g, '').toLowerCase() === target.toLowerCase()) {
+      let charPos = 0;
+      for (const ch of q.answer) {
+        if (ch === ' ') spaceAfterIdx.add(charPos);
+        else charPos++;
+      }
+    }
+
+    const compact = target.length >= 12;
+    typingSlots.innerHTML = '';
+    for (let i = 0; i < target.length; i++) {
+      if (spaceAfterIdx.has(i)) {
+        const gap = document.createElement('span');
+        gap.className = 't-space';
+        gap.setAttribute('aria-hidden', 'true');
+        typingSlots.appendChild(gap);
+      }
+      const sp = document.createElement('span');
+      sp.className = compact ? 't-slot compact' : 't-slot';
+      if (i < typed.length) {
+        sp.classList.add('typed');
+        sp.textContent = typed[i];
+      } else if (i === typed.length) {
+        sp.classList.add('current');
+        if (i < hintCount) {
+          sp.classList.add('ghost');
+          sp.textContent = target[i];
+        } else {
+          sp.textContent = '•';
+        }
+      } else if (i < hintCount) {
+        sp.classList.add('ghost');
+        sp.textContent = target[i];
+      } else {
+        sp.textContent = '•';
+      }
+      typingSlots.appendChild(sp);
+    }
+    const isFever = state.keyCombo >= 15;
+    battleStage.classList.toggle('fever', isFever);
+    typingCombo.textContent = isFever
+      ? `🔥 FEVER ×2!! ${state.keyCombo} HIT!`
+      : (state.keyCombo >= 2 ? `🔥 ${state.keyCombo} HIT!` : '');
+  }
+
+  function handleTypingChar(ch) {
+    if (state.phase !== 'choosing' || state.playMode !== 'typing') return;
+    const q = getActiveQ();
+    const form = FORMATIONS[state.battleIdx % FORMATIONS.length];
+    const nextStr = state.typedRomaji + ch.toLowerCase();
+    const cands = getRomajiCandidates(q);
+    const matchedCand = cands.find(c => c.startsWith(nextStr));
+
+    if (matchedCand) {
+      state.typedRomaji = nextStr;
+      state.activeTargetRomaji = matchedCand;
+      state.keyCombo += 1;
+      state.totalKeysHit += 1;
+      const isFever = state.keyCombo >= 15;
+      RetroAudio.keyHit(state.keyCombo);
+
+      // Direct FF6 rapid sword-slash combo focused on the current single target!
+      const targetEnemy = getTargetEnemy() || form.enemies[form.enemies.length - 1];
+      const aliveParty = getAliveParty();
+      const attackerMember = aliveParty.length ? aliveParty[(state.keyCombo - 1) % aliveParty.length] : state.partyMembers[0];
+      const attackerSlot = attackerMember ? attackerMember.slot : 0;
+      const atkMult = attackerMember ? (attackerMember.atk / 100) : 1.0;
+      const hitDmg = Math.round(((isFever ? 220 : 85) + Math.floor(Math.random() * 55) + state.keyCombo * 3) * atkMult);
+      state.partyLunge[attackerSlot] = 1.0;
+      if (targetEnemy) {
+        spawnQuickSlash(
+          targetEnemy.cx,
+          targetEnemy.gy - targetEnemy.h * 0.45,
+          isFever,
+          hitDmg,
+          state.keyCombo
+        );
+        targetEnemy.blink = Math.max(targetEnemy.blink || 0, 0.25);
+      }
+      state.score += isFever ? 24 : 10;
+      stScore.textContent = state.score;
+
+      // Party shouts every 3rd hit matched to the living attacker's gender!
+      if (state.keyCombo % 3 === 1 && attackerMember) {
+        const maleShouts = ['hit1', 'hit2', 'hit3'];
+        const femaleShouts = ['fhit1', 'fhit2', 'fhit3'];
+        if (attackerMember.hero.gender === 'm') {
+          playHeroVoice(maleShouts[Math.floor(state.keyCombo / 3) % maleShouts.length], 400);
+        } else {
+          playHeroVoice(femaleShouts[Math.floor(state.keyCombo / 3) % femaleShouts.length], 400);
+        }
+      }
+
+      typingInput.value = state.typedRomaji;
+      renderTypingSlots();
+
+      if (state.typedRomaji === matchedCand) {
+        completeTypingVictory();
+      }
+    } else {
+      // Typo! Buzz + red shake + shave 0.8s off ATB (no backspace needed!)
+      state.typosThisWord += 1;
+      state.totalKeysMiss += 1;
+      state.keyCombo = 0;
+      if (!state.atbFrozen) {
+        state.timeLeft = Math.max(0.2, state.timeLeft - 0.8);
+        updateAtbUI();
+      }
+      RetroAudio.typo();
+      typingSlots.classList.remove('typo-shake');
+      void typingSlots.offsetWidth;
+      typingSlots.classList.add('typo-shake');
+      typingInput.value = state.typedRomaji;
+      renderTypingSlots();
+    }
+  }
+
+  function clearAutoNext() {
+    if (state.autoNextTimer) {
+      clearTimeout(state.autoNextTimer);
+      state.autoNextTimer = null;
+    }
+  }
+
+  function completeTypingVictory() {
+    if (state.phase !== 'choosing') return;
+    state.phase = 'feedback';
+
+    const q = getActiveQ();
+    const form = FORMATIONS[state.battleIdx % FORMATIONS.length];
+    // Ensure the final typed letter is visibly rendered in golden slots & input!
+    state.typedRomaji = state.activeTargetRomaji || q.romaji;
+    typingInput.value = state.typedRomaji;
+    renderTypingSlots();
+    typingInput.disabled = true;
+
+    const isPerfect = state.typosThisWord === 0;
+    const speedBonus = Math.round(state.timeLeft * 55);
+    const atkFactor = getPartyAtkFactor();
+    const hpDmg = Math.max(100, Math.round((isPerfect ? 120 : 100) * atkFactor));
+    const dmg = Math.round((isPerfect ? 999 : 520 + Math.floor(Math.random() * 140)) * atkFactor);
+
+    // Normal stages (oneShot) clear the whole squad in 1 answer; Bosses take targeted hits!
+    const aliveBefore = getAliveEnemies();
+    const target = getTargetEnemy();
+    const hitTargets = form.oneShot ? aliveBefore : (target ? [target] : []);
+    const killedThisHit = [];
+    hitTargets.forEach(e => {
+      e.hp = Math.max(0, e.hp - hpDmg);
+      e.blink = 1.1;
+      if (e.hp <= 0) killedThisHit.push(e);
+    });
+    const targetKilled = killedThisHit.length > 0;
+    const formationCleared = getAliveEnemies().length === 0;
+    updateEnemyHpUI();
+
+    if (isPerfect) state.noMissStreak += 1;
+    state.score += (isPerfect ? 320 : 180) + speedBonus + state.noMissStreak * 60;
+    if (formationCleared) {
+      state.defeated += 1;
+      const expGain = (form.isBoss ? 120 : (state.enemyMaxHp >= 200 ? 80 : 55)) + (isPerfect ? 25 : 0);
+      gainExp(expGain);
+    }
+    state.logs.push({ q, ok: true });
+
+    state.heroDash = 1.0;
+    state.slashProg = 0.01;
+    state.slashUltimate = isPerfect || form.oneShot;
+    state.slashTargets = hitTargets;
+    RetroAudio.attackHit();
+    if (isPerfect) playHeroVoice(state.battleIdx % 2 === 0 ? 'perfect' : 'fperfect', 0);
+    triggerFlash('white-flash');
+    triggerDamagePopup(isPerfect ? `PERFECT! ${dmg}` : `HIT! ${dmg}`, isPerfect ? 'crit' : 'enemy');
+    hitTargets.forEach(e => {
+      spawnParticles(e.cx, e.gy - e.h * 0.45, isPerfect ? ['#fde047', '#ffffff', '#38bdf8'] : ['#7dd3fc', '#ffffff'], form.oneShot ? 16 : 24);
+    });
+
+    if (killedThisHit.length > 0) {
+      const battleIdAtHit = state.battleIdx;
+      state.enemyDieTimer = setTimeout(() => {
+        if (state.battleIdx === battleIdAtHit && state.phase === 'feedback') {
+          killedThisHit.forEach(e => { if (e.hp <= 0) e.dying = true; });
+        }
+      }, 360);
+    }
+
+    let streakNote = '';
+    if (isPerfect && state.noMissStreak === 2) streakNote = '（⚡全体必殺技が解放！）';
+    else if (isPerfect && state.noMissStreak >= 3) streakNote = '（🔥全体幻獣召喚が解放！）';
+
+    const dispWord = q.course === 'verb' ? q.answer : q.dict;
+    const remCount = getAliveEnemies().length;
+    fbHeadline.className = 'fb-headline';
+    if (!formationCleared) {
+      if (targetKilled && target) {
+        fbHeadline.textContent = `⚔️ ${target.name}を撃破！「${dispWord}（${q.romaji}）」— 残り${remCount}体！${streakNote}`;
+      } else if (target) {
+        fbHeadline.textContent = `⚔️ ${target.name}に大ダメージ！「${dispWord}（${q.romaji}）」— 残HP ${target.hp}！${streakNote}`;
+      }
+    } else {
+      fbHeadline.textContent = isPerfect
+        ? `⚔️ PERFECT!! 「${dispWord}（${q.romaji}）」 敵部隊を殲滅！${streakNote}`
+        : `⚔️ 撃破！ 「${dispWord}（${q.romaji}）」（ミス ${state.typosThisWord}回）`;
+    }
+    fbExample.textContent = `例文：${q.example}（${q.exampleEn}）`;
+    fbTip.textContent = `💡 ${q.tip}`;
+
+    setTimeout(() => playPhraseAudio(q.audio, getSpeakText(q)), 260);
+
+    updateStatusAndTacticalUI();
+    btnReplayAudio.onclick = () => {
+      clearAutoNext();
+      playPhraseAudio(q.audio, getSpeakText(q));
+    };
+    const isLast = formationCleared && state.battleIdx >= TOTAL_BATTLES - 1;
+    btnNextBattle.textContent = !formationCleared ? '次の敵へ追撃 ▶' : (isLast ? '勝利リザルト ▶' : 'つぎのステージ ▶');
+    feedbackWin.classList.remove('hidden');
+
+    // Smooth arcade auto-advance in Typing Mode (1.45s) so hands stay on keyboard!
+    clearAutoNext();
+    const curBattle = state.battleIdx;
+    state.autoNextTimer = setTimeout(() => {
+      if (state.screen === 'battle' && state.phase === 'feedback' && state.battleIdx === curBattle) {
+        advanceBattle();
+      }
+    }, 1450);
+  }
+
+  function setCourse(course) {
+    state.course = course;
+    courseButtons.forEach(b => b.classList.toggle('active', b.dataset.course === course));
+    if (course === 'kanji_pick') {
+      setPlayMode('choice');
+    } else {
+      setPlayMode(state.playMode);
+    }
+    renderRoadmaps();
+  }
+
+  function getSpeakText(q) {
+    return q.course === 'verb' ? q.answer : q.dict;
+  }
+
+  function getQuestionTier(q) {
+    if (typeof q.tier === 'number') return q.tier;
+    if (q.romaji.length >= 10) return 3;
+    if (q.romaji.length >= 6) return 2;
+    return 1;
+  }
+
+  function pickLevelScaledRun(source) {
+    const t1 = shuffle(source.filter(q => getQuestionTier(q) === 1));
+    const t2 = shuffle(source.filter(q => getQuestionTier(q) === 2));
+    const t3 = shuffle(source.filter(q => getQuestionTier(q) === 3));
+    const picked = [];
+    const take = (...pools) => {
+      for (const p of pools) {
+        while (p.length) {
+          const cand = p.pop();
+          if (!picked.includes(cand)) return cand;
+        }
+      }
+      return null;
+    };
+
+    // Scale 5-battle difficulty smoothly with player LV (escalating toward Mid-Boss 4 & Final Boss 5!)
+    let plan;
+    if (state.lv <= 1) {
+      plan = [
+        [t1,t2,t3],[t1,t2,t3],[t2,t1,t3],[t2,t3,t1],[t3,t2,t1]
+      ];
+    } else if (state.lv <= 3) {
+      plan = [
+        [t1,t2,t3],[t2,t1,t3],[t2,t3,t1],[t3,t2,t1],[t3,t2,t1]
+      ];
+    } else {
+      plan = [
+        [t2,t1,t3],[t2,t3,t1],[t3,t2,t1],[t3,t2,t1],[t3,t2,t1]
+      ];
+    }
+
+    for (const pools of plan) {
+      const q = take(...pools);
+      if (q) picked.push(q);
+    }
+    return picked;
+  }
+
+  function startNewGame() {
+    if (!state.allQuestions.length) return;
+    RetroAudio.confirm();
+    playHeroVoice('start', 0);
+    const pool = state.allQuestions.filter(q => (q.course || 'verb') === state.course);
+    const source = pool.length >= TOTAL_BATTLES ? pool : state.allQuestions;
+    state.runQuestions = pickLevelScaledRun(source);
+    state.battleIdx = 0;
+    initPartyMembers();
+    state.score = 0;
+    state.noMissStreak = 0;
+    state.defeated = 0;
+    state.keyCombo = 0;
+    state.totalKeysHit = 0;
+    state.totalKeysMiss = 0;
+    state.items = { potion: 2, libra: 2, stop: 1 };
+    state.logs = [];
+    switchScreen('battle');
+    setPlayMode(state.playMode);
+    loadBattle(0);
+  }
+
+  function loadBattle(idx, continueSameEnemy = false) {
+    clearAutoNext();
+    if (state.enemyDieTimer) {
+      clearTimeout(state.enemyDieTimer);
+      state.enemyDieTimer = null;
+    }
+    const form = FORMATIONS[idx % FORMATIONS.length];
+    if (!continueSameEnemy) {
+      state.enemies = form.enemies.map(e => ({
+        ...e,
+        hp: e.hp || 100,
+        maxHp: e.hp || 100,
+        blink: 0,
+        fade: 1,
+        dying: false
+      }));
+      state.currentQ = state.runQuestions[idx];
+    } else {
+      // Ensure already-dead enemies stay hidden on follow-up questions
+      state.enemies.forEach(e => {
+        if (e.hp <= 0) { e.dying = true; e.fade = 0; }
+        e.blink = 0;
+      });
+      state.currentQ = pickExtraQuestion(state.currentQ ? state.currentQ.id : '');
+    }
+    const q = state.currentQ;
+    state.battleIdx = idx;
+    state.phase = 'choosing';
+    // Scale ATB generously for long Tier 3 & Ultra typing phrases (14s..38s)
+    state.timeLimit = state.playMode === 'typing'
+      ? Math.min(38.0, Math.max(14.0, 9.5 + q.romaji.length * 0.78))
+      : TIME_LIMIT_CHOICE;
+    state.timeLeft = state.timeLimit;
+    state.atbFrozen = false;
+    state.libraUsedThisTurn = false;
+    state.enemyDying = false;
+    state.enemyFade = 1;
+    state.enemyBlink = 0;
+    state.heroDash = 0;
+    state.mageCast = 0;
+    state.heroHurt = 0;
+    state.slashProg = 0;
+    state.slashUltimate = false;
+    state.slashTargets = [];
+    state.esperProg = 0;
+
+    state.typedRomaji = '';
+    state.activeTargetRomaji = q.romaji;
+    state.typosThisWord = 0;
+
+    battleStage.classList.toggle('midboss', !!form.isMidBoss);
+    battleStage.classList.toggle('finalboss', !!form.isBoss);
+    qStageBadge.classList.toggle('midboss', !!form.isMidBoss);
+    qStageBadge.classList.toggle('finalboss', !!form.isBoss);
+
+    updateEnemyHpUI();
+    const bossIntroEl = document.getElementById('bossIntroOverlay');
+    if (state.bossIntroTimer) {
+      clearTimeout(state.bossIntroTimer);
+      state.bossIntroTimer = null;
+    }
+    if (bossIntroEl) bossIntroEl.classList.add('hidden');
+    state.introFreeze = 0;
+
+    if (!continueSameEnemy) {
+      const bgmMode = form.isBoss ? 'boss' : (form.isMidBoss ? 'midboss' : 'normal');
+      RetroAudio.startBgm(bgmMode);
+      if (form.isBoss || form.isMidBoss) {
+        state.introFreeze = 1.4;
+        RetroAudio.bossWarning(!!form.isBoss);
+        triggerFlash(form.isBoss ? 'red-flash' : 'white-flash');
+        triggerShake();
+        if (bossIntroEl) {
+          const kicker = document.getElementById('bossIntroKicker');
+          const nameEl = document.getElementById('bossIntroName');
+          const subEl = document.getElementById('bossIntroSub');
+          bossIntroEl.className = 'boss-intro-overlay' + (form.isMidBoss ? ' midboss' : '');
+          if (kicker) kicker.textContent = form.isBoss ? '🔥 WARNING!! FINAL BOSS' : '⚠️ WARNING!! MID-BOSS';
+          if (nameEl) nameEl.textContent = form.bossTitle || form.label;
+          if (subEl) subEl.textContent = form.isBoss ? '♪ FINAL BOSS BGM — 3撃で撃破せよ！' : '♪ BOSS BGM START — 強敵出現！';
+          void bossIntroEl.offsetWidth;
+          state.bossIntroTimer = setTimeout(() => {
+            bossIntroEl.classList.add('hidden');
+          }, 1450);
+        }
+        showBanner(form.isBoss
+          ? '🔥 FINAL BOSS 降臨!! ♪ 決戦BGM START!!'
+          : '⚠️ MID-BOSS 出現!! ♪ ボスBGM START!!');
+      }
+    }
+
+    qStageBadge.textContent = form.isBoss
+      ? `🔥 FINAL ${idx + 1} / ${TOTAL_BATTLES}`
+      : (form.isMidBoss ? `⚠️ MID-BOSS ${idx + 1} / ${TOTAL_BATTLES}` : `BATTLE ${idx + 1} / ${TOTAL_BATTLES}`);
+    qEnemyName.textContent = form.label;
+    qGroupBadge.textContent = q.group;
+    qVerb.textContent = q.dict;
+    if (q.course === 'hiragana' || q.course === 'katakana' || q.course === 'ultra') {
+      qReading.textContent = `（${q.meaning}）`;
+      qTarget.textContent = q.course === 'ultra' ? '【超上級ローマ字】' : '【ローマ字】';
+    } else if (q.course === 'kanji_read') {
+      qReading.textContent = `（${q.meaning}）`;
+      qTarget.textContent = '【ひらがな】';
+    } else if (q.course === 'kanji_pick') {
+      qReading.textContent = `（${q.meaning}）`;
+      qTarget.textContent = '【漢字】';
+    } else {
+      qReading.textContent = `（${q.reading} / ${q.meaning}）`;
+      qTarget.textContent = `【${q.targetForm}】`;
+    }
+
+    atbLabel.textContent = 'ATB';
+    esperBanner.className = 'esper-banner';
+    damagePopup.className = 'damage-popup';
+    feedbackWin.classList.add('hidden');
+    state.currentChoices = shuffle(q.choices);
+    const numChoices = state.currentChoices.length;
+    cmdGrid.classList.toggle('choices-3', numChoices === 3);
+
+    cmdButtons.forEach((btn, i) => {
+      if (i < numChoices) {
+        btn.disabled = false;
+        btn.className = 'ff-cmd-btn';
+        btn.querySelector('.cmd-text').textContent = state.currentChoices[i];
+      } else {
+        btn.disabled = true;
+        btn.className = 'ff-cmd-btn hidden';
+        btn.querySelector('.cmd-text').textContent = '';
+      }
+    });
+    setCursor(0, false);
+
+    // Reset Typing Panel
+    typingInput.disabled = false;
+    typingInput.value = '';
+    typingHintTxt.textContent = `⌨️ ローマ字 ${q.romaji.length}文字で打て！（ひらがな＋EnterもOK）`;
+    renderTypingSlots();
+    if (state.playMode === 'typing') {
+      setTimeout(() => typingInput.focus(), 40);
+    }
+
+    updateAtbUI();
+    updateStatusAndTacticalUI();
+  }
+
+  function updateAtbUI() {
+    const pct = Math.max(0, (state.timeLeft / state.timeLimit) * 100);
+    atbFill.style.width = `${pct}%`;
+    atbFill.classList.toggle('warn', !state.atbFrozen && pct <= 45 && pct > 22);
+    atbFill.classList.toggle('danger', !state.atbFrozen && pct <= 22);
+    atbSec.textContent = state.atbFrozen ? 'STOP' : Math.max(0, state.timeLeft).toFixed(1);
+  }
+
+  // --- Item Handlers ---
+  function usePotion() {
+    if (state.phase !== 'choosing' || state.items.potion <= 0) return;
+    // Prioritize reviving a fallen ally first; otherwise heal the most injured living ally!
+    const fallen = state.partyMembers.find(m => m.dead || m.hp <= 0);
+    let target = fallen;
+    if (!target) {
+      const injured = state.partyMembers
+        .filter(m => m.hp < m.maxHp)
+        .sort((a, b) => (a.hp / a.maxHp) - (b.hp / b.maxHp));
+      target = injured[0];
+    }
+    if (!target) return;
+
+    state.items.potion -= 1;
+    const hasPriest = getAliveParty().some(m => m.id === 'heroPriest');
+    const healAmt = hasPriest ? 75 : 55;
+    const wasDead = target.dead;
+    const before = Math.max(0, target.hp);
+    target.dead = false;
+    target.fade = 1;
+    target.hp = Math.min(target.maxHp, before + healAmt);
+    const healed = target.hp - before;
+    syncPartyHpSummary();
+
+    RetroAudio.heal();
+    playHeroVoice('fheal', 0);
+    triggerDamagePopup(`+${healed}`, 'heal');
+    spawnParticles(655, 250, ['#4ade80', '#bbf7d0', '#ffffff'], 24, -180);
+    showBanner(wasDead
+      ? `🧪 ポーション！ ${target.hero.name} が戦線復帰（HP +${healed}）！`
+      : `🧪 ポーション！ ${target.hero.name} のHPが ${healed} 回復！`);
+    updateStatusAndTacticalUI();
+  }
+
+  function useLibra() {
+    if (state.phase !== 'choosing' || state.items.libra <= 0 || state.libraUsedThisTurn) return;
+    const q = getActiveQ();
+    state.items.libra -= 1;
+    state.libraUsedThisTurn = true;
+    state.mageCast = 1.0;
+    RetroAudio.itemUse();
+    playHeroVoice('flibra', 0);
+    spawnParticles(710, 290, ['#38bdf8', '#fde047', '#ffffff'], 20, -140);
+
+    if (state.playMode === 'typing') {
+      renderTypingSlots();
+      showBanner('🔮 黒魔道士のライブラ！ ローマ字のヒントが出現！');
+      typingInput.focus();
+    } else {
+      const wrongIndices = [];
+      state.currentChoices.forEach((c, i) => { if (c !== q.answer) wrongIndices.push(i); });
+      const elimCount = state.currentChoices.length <= 3 ? 1 : 2;
+      const toEliminate = shuffle(wrongIndices).slice(0, elimCount);
+      toEliminate.forEach(i => {
+        cmdButtons[i].classList.add('eliminated');
+        cmdButtons[i].disabled = true;
+      });
+      showBanner(`🔮 黒魔道士のライブラ！ 誤答を${elimCount}つ見抜いた！`);
+      const firstValid = cmdButtons.findIndex(b => !b.disabled);
+      if (firstValid >= 0) setCursor(firstValid, false);
+    }
+    updateStatusAndTacticalUI();
+  }
+
+  function useStopClock() {
+    if (state.phase !== 'choosing' || state.items.stop <= 0 || state.atbFrozen) return;
+    state.items.stop -= 1;
+    state.atbFrozen = true;
+    state.mageCast = 1.0;
+    atbLabel.textContent = 'STOP ❄';
+    RetroAudio.itemUse();
+    playHeroVoice('fstop', 0);
+    spawnParticles(710, 290, ['#7dd3fc', '#e0f2fe', '#ffffff'], 20, -120);
+    showBanner('⏱️ 黒魔道士のストップ！ 時間の流れが止まった！');
+    updateAtbUI();
+    updateStatusAndTacticalUI();
+  }
+
+  // --- Special Moves (Require No-Miss Streak!) ---
+  function unleashSpecial(kind) {
+    if (state.phase !== 'choosing') return;
+    if (kind === 'limit' && state.noMissStreak < 2) return;
+    if (kind === 'esper' && state.noMissStreak < 3) return;
+
+    state.phase = 'feedback';
+    typingInput.disabled = true;
+    const q = getActiveQ();
+    const form = FORMATIONS[state.battleIdx % FORMATIONS.length];
+
+    cmdButtons.forEach((btn, i) => {
+      btn.disabled = true;
+      if (state.currentChoices[i] === q.answer) btn.classList.add('correct');
+    });
+
+    const hpDmg = kind === 'esper' ? 999 : 200;
+    // AoE ALL-ENEMY SPECIAL ATTACK! Hits every alive enemy at once!
+    const aliveBefore = getAliveEnemies();
+    const killedThisHit = [];
+    aliveBefore.forEach(e => {
+      e.hp = Math.max(0, e.hp - hpDmg);
+      e.blink = kind === 'esper' ? 1.4 : 1.1;
+      if (e.hp <= 0) killedThisHit.push(e);
+    });
+    const formationCleared = getAliveEnemies().length === 0;
+    updateEnemyHpUI();
+
+    state.logs.push({ q, ok: true });
+    if (formationCleared) {
+      state.defeated += 1;
+      gainExp(form.isBoss ? 120 : 70);
+    }
+
+    if (kind === 'esper') {
+      state.noMissStreak = 0; // Consumes full 3-streak Esper gauge
+      state.score += 1200;
+      state.mageCast = 1.4;
+      state.esperProg = 0.01;
+      RetroAudio.esperSummon();
+      playHeroVoice('esper', 0);
+      triggerFlash('white-flash');
+      triggerShake();
+      showBanner('🔥 幻獣召喚：フェニックス — 転生の炎（全体攻撃）!!');
+      setTimeout(() => {
+        triggerDamagePopup('9999 ALL!', 'crit');
+        aliveBefore.forEach(e => {
+          spawnParticles(e.cx, e.gy - e.h * 0.4, ['#fde047', '#fb923c', '#ef4444', '#ffffff'], 24);
+        });
+      }, 480);
+
+      fbHeadline.className = 'fb-headline';
+      fbHeadline.textContent = `🔥 幻獣フェニックス発動！ 正解「${q.answer}」— 敵全体9999ダメージで殲滅！`;
+    } else {
+      state.noMissStreak -= 2; // Consumes 2-streak Limit gauge
+      state.score += 750;
+      state.heroDash = 1.0;
+      state.slashProg = 0.01;
+      state.slashUltimate = true;
+      state.slashTargets = aliveBefore.slice();
+      RetroAudio.limitSlash();
+      playHeroVoice('limit', 0);
+      triggerFlash('white-flash');
+      triggerShake();
+      showBanner('⚡ 必殺技：アルテマ斬り（全体攻撃）!!');
+      triggerDamagePopup('3999 ALL!', 'crit');
+      aliveBefore.forEach(e => {
+        spawnParticles(e.cx, e.gy - e.h * 0.45, ['#7dd3fc', '#fde047', '#ffffff'], 22);
+      });
+
+      fbHeadline.className = 'fb-headline';
+      fbHeadline.textContent = formationCleared
+        ? `⚡ アルテマ斬り炸裂！ 正解「${q.answer}」— 敵全体をまとめて一掃！`
+        : `⚡ アルテマ斬り炸裂！ 正解「${q.answer}」— 敵全体に200ダメージ！`;
+    }
+
+    if (killedThisHit.length > 0) {
+      const battleIdAtHit = state.battleIdx;
+      state.enemyDieTimer = setTimeout(() => {
+        if (state.battleIdx === battleIdAtHit && state.phase === 'feedback') {
+          killedThisHit.forEach(e => { if (e.hp <= 0) e.dying = true; });
+        }
+      }, kind === 'esper' ? 780 : 420);
+    }
+
+    fbExample.textContent = `例文：${q.example}（${q.exampleEn}）`;
+    fbTip.textContent = `💡 ${q.tip}`;
+    setTimeout(() => playPhraseAudio(q.audio, getSpeakText(q)), kind === 'esper' ? 750 : 320);
+
+    updateStatusAndTacticalUI();
+    btnReplayAudio.onclick = () => {
+      clearAutoNext();
+      playPhraseAudio(q.audio, getSpeakText(q));
+    };
+    const isLast = formationCleared && state.battleIdx >= TOTAL_BATTLES - 1;
+    btnNextBattle.textContent = !formationCleared ? '追撃する ▶' : (isLast ? '勝利リザルト ▶' : 'つぎのステージ ▶');
+    feedbackWin.classList.remove('hidden');
+
+    // Smooth arcade auto-advance in Typing Mode (1.45s) so hands stay on keyboard!
+    clearAutoNext();
+    const curBattle = state.battleIdx;
+    state.autoNextTimer = setTimeout(() => {
+      if (state.screen === 'battle' && state.phase === 'feedback' && state.battleIdx === curBattle) {
+        advanceBattle();
+      }
+    }, 1450);
+  }
+
+  // --- Standard Verb Command Attack ---
+  function submitChoice(choiceIdx) {
+    if (state.phase !== 'choosing') return;
+    if (choiceIdx >= 0 && cmdButtons[choiceIdx].disabled) return;
+    state.phase = 'feedback';
+
+    const q = getActiveQ();
+    const form = FORMATIONS[state.battleIdx % FORMATIONS.length];
+    const chosen = choiceIdx >= 0 ? state.currentChoices[choiceIdx] : null;
+    const isCorrect = chosen === q.answer;
+    const isTimeout = choiceIdx < 0;
+
+    cmdButtons.forEach((btn, i) => {
+      btn.disabled = true;
+      const txt = state.currentChoices[i];
+      if (txt === q.answer) btn.classList.add('correct');
+      else if (i === choiceIdx && !isCorrect) btn.classList.add('wrong');
+    });
+
+    state.logs.push({ q, ok: isCorrect });
+    let formationCleared = false;
+
+    if (isCorrect) {
+      const speedBonus = Math.round(state.timeLeft * 50);
+      const isCrit = state.timeLeft >= state.timeLimit * 0.65;
+      const atkFactor = getPartyAtkFactor();
+      const dmg = Math.round((isCrit ? 999 : 480 + Math.floor(Math.random() * 140)) * atkFactor);
+      const hpDmg = Math.max(100, Math.round((isCrit ? 120 : 100) * atkFactor));
+
+      // Normal stages (oneShot) clear the whole squad in 1 answer; Bosses take targeted hits!
+      const aliveBefore = getAliveEnemies();
+      const target = getTargetEnemy();
+      const hitTargets = form.oneShot ? aliveBefore : (target ? [target] : []);
+      const killedThisHit = [];
+      hitTargets.forEach(e => {
+        e.hp = Math.max(0, e.hp - hpDmg);
+        e.blink = 1.0;
+        if (e.hp <= 0) killedThisHit.push(e);
+      });
+      const targetKilled = killedThisHit.length > 0;
+      formationCleared = getAliveEnemies().length === 0;
+      updateEnemyHpUI();
+
+      state.noMissStreak += 1;
+      state.score += 200 + speedBonus + state.noMissStreak * 60;
+      if (formationCleared) {
+        state.defeated += 1;
+        gainExp((form.isBoss ? 120 : 60) + (isCrit ? 20 : 0));
+      }
+
+      state.heroDash = 1.0;
+      state.slashProg = 0.01;
+      state.slashUltimate = form.oneShot;
+      state.slashTargets = hitTargets;
+      RetroAudio.attackHit();
+      triggerFlash('white-flash');
+      triggerDamagePopup(isCrit ? `CRIT! ${dmg}` : `${dmg}`, isCrit ? 'crit' : 'enemy');
+      hitTargets.forEach(e => {
+        spawnParticles(e.cx, e.gy - e.h * 0.45, isCrit ? ['#fde047', '#ffffff', '#38bdf8'] : ['#7dd3fc', '#ffffff'], form.oneShot ? 14 : 20);
+      });
+
+      if (killedThisHit.length > 0) {
+        const battleIdAtHit = state.battleIdx;
+        state.enemyDieTimer = setTimeout(() => {
+          if (state.battleIdx === battleIdAtHit && state.phase === 'feedback') {
+            killedThisHit.forEach(e => { if (e.hp <= 0) e.dying = true; });
+          }
+        }, 360);
+      }
+
+      let streakNote = '';
+      if (state.noMissStreak === 2) streakNote = '（⚡全体必殺技が解放！）';
+      else if (state.noMissStreak >= 3) streakNote = '（🔥全体幻獣召喚が解放！）';
+
+      const remCount = getAliveEnemies().length;
+      fbHeadline.className = 'fb-headline';
+      if (!formationCleared) {
+        fbHeadline.textContent = targetKilled && target
+          ? `⚔️ ${target.name}を撃破！「${q.answer}」— 残り${remCount}体！${streakNote}`
+          : `⚔️ 正解！「${q.answer}」— ${target ? target.name : '敵'}の残HP ${target ? target.hp : 0}！${streakNote}`;
+      } else {
+        fbHeadline.textContent = `⚔️ 正解！ 「${q.answer}」 — ${isCrit ? 'CRITICAL 殲滅!' : '部隊撃破！'}${streakNote}`;
+      }
+      fbExample.textContent = `例文：${q.example}（${q.exampleEn}）`;
+      fbTip.textContent = `💡 ${q.tip}`;
+
+      setTimeout(() => playPhraseAudio(q.audio, getSpeakText(q)), 280);
+    } else {
+      // Pick one living party member to take the hit (front-row slightly more likely!)
+      const alive = getAliveParty();
+      let victim = alive[0];
+      if (alive.length > 1) {
+        const weights = alive.map(m => (m.slot === 0 ? 2 : 1));
+        const totalW = weights.reduce((a, b) => a + b, 0);
+        let r = Math.random() * totalW;
+        for (let i = 0; i < alive.length; i++) {
+          r -= weights[i];
+          if (r <= 0) { victim = alive[i]; break; }
+        }
+      }
+      let koMsg = '';
+      if (victim) {
+        victim.hp = Math.max(0, victim.hp - DAMAGE_PER_MISS);
+        victim.hurt = 1.0;
+        if (victim.hp <= 0) {
+          victim.dead = true;
+          koMsg = ` 💀 ${victim.hero.name} は力尽きた！`;
+          showBanner(`💀 ${victim.hero.name} が倒れた！`);
+        }
+      }
+      syncPartyHpSummary();
+
+      state.noMissStreak = 0; // Miss resets no-miss Esper gauge!
+      state.heroHurt = 1.0;
+      RetroAudio.heroHurt();
+      playHeroVoice('hurt', 0);
+      triggerFlash('red-flash');
+      triggerShake();
+      triggerDamagePopup(`${victim ? victim.hero.name : ''} -${DAMAGE_PER_MISS}`, 'hero');
+      spawnParticles(655, 240, ['#f87171', '#fca5a5', '#ffffff'], 20);
+
+      fbHeadline.className = 'fb-headline wrong';
+      fbHeadline.textContent = isTimeout
+        ? `⏰ TIME UP! ${victim ? victim.hero.name + 'に' : ''}${DAMAGE_PER_MISS}ダメージ！正解「${q.answer}（${q.romaji}）」${koMsg}`
+        : `💥 ミス！ ${victim ? victim.hero.name + 'に' : ''}${DAMAGE_PER_MISS}ダメージ！正解「${q.answer}（${q.romaji}）」${koMsg}`;
+      fbExample.textContent = `例文：${q.example}（${q.exampleEn}）`;
+      fbTip.textContent = `💡 ${q.tip}`;
+    }
+
+    updateStatusAndTacticalUI();
+    btnReplayAudio.onclick = (ev) => {
+      if (ev) ev.stopPropagation();
+      clearAutoNext();
+      playPhraseAudio(q.audio, getSpeakText(q));
+    };
+
+    const isGameOver = state.hp <= 0;
+    const isLast = formationCleared && state.battleIdx >= TOTAL_BATTLES - 1;
+    btnNextBattle.textContent = isGameOver ? 'リザルトへ ▶' : (!formationCleared ? '次の敵へ追撃 ▶' : (isLast ? '勝利リザルト ▶' : 'つぎのステージ ▶'));
+    feedbackWin.classList.remove('hidden');
+
+    // Auto-advance on correct answers in 4-choice mode too (1.15s) for snappy mobile flow!
+    clearAutoNext();
+    if (isCorrect && !isGameOver) {
+      const curBattle = state.battleIdx;
+      state.autoNextTimer = setTimeout(() => {
+        if (state.screen === 'battle' && state.phase === 'feedback' && state.battleIdx === curBattle) {
+          advanceBattle();
+        }
+      }, 1150);
+    }
+  }
+
+  function advanceBattle() {
+    if (state.phase !== 'feedback') return;
+    clearAutoNext();
+    RetroAudio.confirm();
+    if (state.hp <= 0) {
+      showResult();
+    } else if (state.enemyHp > 0) {
+      // Mid-Boss / Final Boss still standing! Launch follow-up question!
+      loadBattle(state.battleIdx, true);
+    } else if (state.battleIdx >= TOTAL_BATTLES - 1) {
+      showResult();
+    } else {
+      loadBattle(state.battleIdx + 1, false);
+    }
+  }
+
+  function showResult() {
+    const victory = state.hp > 0;
+    switchScreen('result');
+
+    resEyebrow.textContent = victory ? 'VICTORY FANFARE' : 'DEFEATED...';
+    resTitle.textContent = victory ? 'ALL FORMATIONS DEFEATED!' : 'GAME OVER';
+    resTitle.classList.toggle('gameover', !victory);
+
+    let rank = 'C';
+    if (victory && state.defeated === TOTAL_BATTLES && state.hp === state.maxHp) rank = 'S';
+    else if (victory && state.defeated >= Math.max(1, TOTAL_BATTLES - 1)) rank = 'A';
+    else if (victory && state.defeated >= Math.max(1, TOTAL_BATTLES - 2)) rank = 'B';
+
+    // Track newly unlocked heroes before updating courseProgress!
+    const unlockedBefore = new Set(getUnlockedHeroes().map(h => h.id));
+
+    // Update World Adventure Roadmap progress for the played course!
+    const cp = state.courseProgress[state.course] || { cleared: false, bestRank: '', bestStage: 0, clears: 0 };
+    const reachedStage = victory ? TOTAL_BATTLES : Math.min(TOTAL_BATTLES, state.defeated);
+    if (reachedStage > cp.bestStage) cp.bestStage = reachedStage;
+    if (victory) {
+      cp.cleared = true;
+      cp.clears = (cp.clears || 0) + 1;
+      if ((RANK_ORDER[rank] || 0) >= (RANK_ORDER[cp.bestRank] || 0)) {
+        cp.bestRank = rank;
+      }
+    }
+    state.courseProgress[state.course] = cp;
+    saveProgress();
+    renderRoadmaps(victory ? state.course : null);
+    renderPartyPicker();
+
+    const newlyUnlocked = getUnlockedHeroes().filter(h => !unlockedBefore.has(h.id));
+    if (resUnlockBanner) {
+      if (newlyUnlocked.length > 0) {
+        const names = newlyUnlocked.map(h => h.name).join('・');
+        resUnlockBanner.textContent = `🎉 NEW HERO UNLOCKED!!「${names}」がパーティ編成で選べるようになった！`;
+        resUnlockBanner.classList.remove('hidden');
+      } else {
+        resUnlockBanner.classList.add('hidden');
+      }
+    }
+
+    resRank.textContent = rank;
+    resRank.className = rank === 'S' ? 'rank-s' : '';
+    resScore.textContent = state.score;
+    const totalTyped = state.totalKeysHit + state.totalKeysMiss;
+    if (state.playMode === 'typing' && totalTyped > 0) {
+      const acc = Math.round((state.totalKeysHit / totalTyped) * 100);
+      resThirdLabel.textContent = 'ACCURACY';
+      resDefeated.textContent = `${acc}%`;
+    } else {
+      resThirdLabel.textContent = 'DEFEATED';
+      resDefeated.textContent = `${state.defeated} / ${TOTAL_BATTLES}`;
+    }
+
+    resReviewList.innerHTML = '';
+    state.logs.forEach(({ q, ok }) => {
+      const row = document.createElement('div');
+      row.className = 'res-item';
+      row.innerHTML = `
+        <div class="res-item-main">
+          <span class="res-mark ${ok ? 'ok' : 'ng'}">${ok ? '⭕' : '❌'}</span>
+          <strong>${q.dict}</strong>
+          <span>(${q.targetForm}) →</span>
+          <strong style="color:#fde047;">${q.answer}</strong>
+        </div>
+        <button type="button" class="ff-mini-btn" aria-label="再生">🔊</button>
+      `;
+      row.querySelector('button').onclick = () => playPhraseAudio(q.audio, getSpeakText(q));
+      resReviewList.appendChild(row);
+    });
+
+    if (victory) RetroAudio.victoryFanfare();
+    else RetroAudio.gameOver();
+  }
+
+  // =========================================================================
+  // 7. CINEMATIC 16-BIT RENDER LOOP
+  // =========================================================================
+  let lastTs = 0;
+
+  function drawCoverBg(ctx, img, W, H, tint) {
+    if (img) {
+      const ir = img.naturalWidth / img.naturalHeight;
+      const cr = W / H;
+      let dw = W, dh = H;
+      if (ir > cr) { dh = H; dw = H * ir; }
+      else { dw = W; dh = W / ir; }
+      ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    } else {
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#0f172a');
+      g.addColorStop(1, '#1e3a8a');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    }
+    if (tint) {
+      ctx.fillStyle = tint;
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  function drawAmbientMotes(ctx, W, H, t, isBoss) {
+    for (let i = 0; i < 16; i++) {
+      const x = ((i * 89 + t * (isBoss ? 22 : 12)) % (W + 40)) - 20;
+      const y = H - ((i * 53 + t * (isBoss ? 38 : 16)) % H);
+      const a = 0.25 + 0.5 * Math.abs(Math.sin(t * 2.5 + i));
+      ctx.fillStyle = isBoss ? `rgba(251, 146, 60, ${a})` : `rgba(186, 230, 253, ${a})`;
+      ctx.fillRect(x, y, isBoss ? 3 : 2, isBoss ? 3 : 2);
+    }
+  }
+
+  function renderTitleCanvas(t) {
+    const W = titleCanvas.width;
+    const H = titleCanvas.height;
+    drawCoverBg(titleCtx, ASSETS.bgBoss || ASSETS.bgPlains, W, H, 'rgba(2, 6, 23, 0.22)');
+    drawAmbientMotes(titleCtx, W, H, t, true);
+
+    const bob = Math.sin(t * 3.2) * 4;
+    drawGroundedShadow(titleCtx, 155, 212, 72, 14);
+    drawFittedSprite(titleCtx, ASSETS.dragon, 155, 210 + bob, 162);
+
+    drawGroundedShadow(titleCtx, 286, 216, 44, 10);
+    drawFittedSprite(titleCtx, ASSETS.monFallenSeraph || ASSETS.skeleton, 286, 214 - bob * 0.6, 118);
+
+    const h0 = HERO_BY_ID[state.party[0]] || HERO_ROSTER[0];
+    const h1 = HERO_BY_ID[state.party[1]] || HERO_ROSTER[1];
+    const h2 = HERO_BY_ID[state.party[2]] || HERO_ROSTER[2];
+
+    drawGroundedShadow(titleCtx, 575, 198, 34, 8);
+    drawFittedSprite(titleCtx, ASSETS[h1.id], 575, 198 - bob * 0.3, 94 * (h1.scale || 1));
+
+    drawGroundedShadow(titleCtx, 445, 206, 36, 9);
+    drawFittedSprite(titleCtx, ASSETS[h0.id], 445, 206 - bob * 0.5, 98 * (h0.scale || 1));
+
+    drawGroundedShadow(titleCtx, 515, 222, 36, 9);
+    drawFittedSprite(titleCtx, ASSETS[h2.id], 515, 222 - bob * 0.4, 92 * (h2.scale || 1));
+  }
+
+  function renderBattleCanvas(t, dt) {
+    const W = battleCanvas.width;
+    const H = battleCanvas.height;
+    const form = FORMATIONS[state.battleIdx % FORMATIONS.length];
+
+    drawCoverBg(battleCtx, ASSETS[form.bg], W, H, form.tint);
+    drawAmbientMotes(battleCtx, W, H, t, form.isBoss);
+
+    if (state.heroDash > 0) state.heroDash = Math.max(0, state.heroDash - dt * 2.4);
+    for (let k = 0; k < 3; k++) {
+      if (state.partyLunge[k] > 0) state.partyLunge[k] = Math.max(0, state.partyLunge[k] - dt * 5.2);
+    }
+    if (state.mageCast > 0) state.mageCast = Math.max(0, state.mageCast - dt * 1.8);
+    if (state.heroHurt > 0) state.heroHurt = Math.max(0, state.heroHurt - dt * 2.2);
+    if (state.enemyBlink > 0) state.enemyBlink = Math.max(0, state.enemyBlink - dt * 1.4);
+    if (state.enemyDying && state.enemyFade > 0) {
+      state.enemyFade = Math.max(0, state.enemyFade - dt * 2.1);
+    }
+    if (state.slashProg > 0) {
+      state.slashProg += dt * 3.2;
+      if (state.slashProg > 1) state.slashProg = 0;
+    }
+    if (state.esperProg > 0) {
+      state.esperProg += dt * 0.65;
+      if (state.esperProg > 1) state.esperProg = 0;
+    }
+
+    // Draw ALL Enemies Individually (each with its own HP, blink, fade & target arrow!)
+    const activeTarget = state.phase === 'choosing' ? getTargetEnemy() : null;
+    state.enemies.forEach((e, i) => {
+      if (e.blink > 0) e.blink = Math.max(0, e.blink - dt * 1.4);
+      if (e.dying && e.fade > 0) e.fade = Math.max(0, e.fade - dt * 2.3);
+      if (e.fade <= 0.01) return;
+
+      const bob = Math.sin(t * 3.1 + i * 1.4) * 3.5;
+      const breathe = 1 + Math.sin(t * 3.1 + i * 1.4) * 0.025;
+      const blinkSkip = e.blink > 0 && Math.floor(t * 28) % 2 === 0;
+
+      // Pulsing boss aura ring under Mid-Boss & Final Boss!
+      if ((form.isBoss || form.isMidBoss) && e.hp > 0) {
+        const pulse = 0.65 + 0.35 * Math.sin(t * (form.isBoss ? 5.5 : 4.0) + i);
+        battleCtx.save();
+        battleCtx.globalAlpha = e.fade * pulse * 0.85;
+        const rx = e.h * 0.48;
+        const ry = 18;
+        const grad = battleCtx.createRadialGradient(e.cx, e.gy + 2, 6, e.cx, e.gy + 2, rx);
+        if (form.isBoss) {
+          grad.addColorStop(0, 'rgba(253, 224, 71, 0.75)');
+          grad.addColorStop(0.55, 'rgba(239, 68, 68, 0.55)');
+          grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+        } else {
+          grad.addColorStop(0, 'rgba(233, 213, 255, 0.72)');
+          grad.addColorStop(0.55, 'rgba(168, 85, 247, 0.5)');
+          grad.addColorStop(1, 'rgba(168, 85, 247, 0)');
+        }
+        battleCtx.fillStyle = grad;
+        battleCtx.beginPath();
+        battleCtx.ellipse(e.cx, e.gy + 2, rx, ry, 0, 0, Math.PI * 2);
+        battleCtx.fill();
+        battleCtx.strokeStyle = form.isBoss ? 'rgba(253, 224, 71, 0.7)' : 'rgba(216, 180, 254, 0.7)';
+        battleCtx.lineWidth = 2;
+        battleCtx.beginPath();
+        battleCtx.ellipse(e.cx, e.gy + 2, rx * (0.72 + 0.1 * pulse), ry * 0.75, 0, 0, Math.PI * 2);
+        battleCtx.stroke();
+        battleCtx.restore();
+      }
+
+      drawGroundedShadow(battleCtx, e.cx, e.gy + 4, e.h * 0.42, 13);
+      if (!blinkSkip) {
+        drawFittedSprite(battleCtx, ASSETS[e.id], e.cx, e.gy + bob, e.h, {
+          yOff: e.yOff,
+          scaleY: breathe,
+          alpha: e.fade,
+          hitWhite: e.blink > 0.45
+        });
+      }
+
+      // Draw retro golden target arrow ▼ above the currently targeted enemy!
+      if (activeTarget === e && e.hp > 0) {
+        const ay = e.gy - e.h + (e.yOff || 0) - 10 + Math.sin(t * 7.5) * 5;
+        battleCtx.save();
+        battleCtx.fillStyle = '#fde047';
+        battleCtx.strokeStyle = '#0f172a';
+        battleCtx.lineWidth = 3;
+        battleCtx.shadowColor = '#f59e0b';
+        battleCtx.shadowBlur = 10;
+        battleCtx.beginPath();
+        battleCtx.moveTo(e.cx, ay + 12);
+        battleCtx.lineTo(e.cx - 10, ay);
+        battleCtx.lineTo(e.cx + 10, ay);
+        battleCtx.closePath();
+        battleCtx.stroke();
+        battleCtx.fill();
+        battleCtx.restore();
+      }
+
+      // Draw mini HP bar under damaged or multi-hit enemies
+      if (e.hp > 0 && (e.hp < e.maxHp || e.maxHp > 100)) {
+        const bw = 66, bh = 6;
+        const bx = e.cx - bw / 2, by = e.gy + 8;
+        battleCtx.save();
+        battleCtx.fillStyle = 'rgba(2, 6, 23, 0.85)';
+        battleCtx.fillRect(bx - 1, by - 1, bw + 2, bh + 2);
+        battleCtx.fillStyle = e.maxHp >= 200 ? '#f97316' : '#ef4444';
+        battleCtx.fillRect(bx, by, bw * Math.max(0, e.hp / e.maxHp), bh);
+        battleCtx.restore();
+      }
+    });
+
+    // Slash Effect on struck target(s) only (single enemy for normal, all alive for AoE!)
+    if (state.slashProg > 0) {
+      const targets = state.slashTargets.length ? state.slashTargets : [getTargetEnemy()].filter(Boolean);
+      targets.forEach(e => {
+        drawSlashArc(battleCtx, e.cx, e.gy - e.h * 0.45, state.slashProg, state.slashUltimate);
+      });
+    }
+
+    // Classic FF6 3-Hero Staggered Party Formation (Right Side — individual HP/KO fade!)
+    const dashOffset = Math.sin(state.heroDash * Math.PI) * 160;
+    const mageStep = Math.sin(Math.min(1, state.mageCast) * Math.PI) * 75;
+
+    const lunge0 = Math.sin(state.partyLunge[0] * Math.PI);
+    const lunge1 = Math.sin(state.partyLunge[1] * Math.PI);
+    const lunge2 = Math.sin(state.partyLunge[2] * Math.PI);
+
+    // Update per-member hurt flash & KO fade-out
+    state.partyMembers.forEach(m => {
+      if (m.hurt > 0) m.hurt = Math.max(0, m.hurt - dt * 2.2);
+      if (m.dead && m.fade > 0) m.fade = Math.max(0, m.fade - dt * 2.1);
+    });
+
+    const m0 = state.partyMembers[0] || { hero: HERO_BY_ID[state.party[0]] || HERO_ROSTER[0], hurt: 0, fade: 1, dead: false };
+    const m1 = state.partyMembers[1] || { hero: HERO_BY_ID[state.party[1]] || HERO_ROSTER[1], hurt: 0, fade: 1, dead: false };
+    const m2 = state.partyMembers[2] || { hero: HERO_BY_ID[state.party[2]] || HERO_ROSTER[2], hurt: 0, fade: 1, dead: false };
+    const h0 = m0.hero, h1 = m1.hero, h2 = m2.hero;
+
+    const getHeroImg = (h, attacking) => {
+      if (attacking && h.atkId && ASSETS[h.atkId]) return ASSETS[h.atkId];
+      return ASSETS[h.id];
+    };
+
+    // 1. Back-Top: Slot ② (中衛)
+    if (m1.fade > 0.01) {
+      const mHurtOff = Math.sin(m1.hurt * Math.PI * 3) * 14;
+      const mHurtWhite = m1.hurt > 0 && Math.floor(t * 24) % 2 === 0;
+      const midAttacking = !m1.dead && (state.partyLunge[1] > 0.05 || (state.slashUltimate && state.heroDash > 0.05));
+      const midCx = 742 - (state.slashUltimate ? dashOffset * 0.7 : 0) - lunge1 * 58 + mHurtOff;
+      drawGroundedShadow(battleCtx, midCx, 274, 44 * m1.fade, 10 * m1.fade);
+      drawFittedSprite(battleCtx, getHeroImg(h1, midAttacking), midCx, 272 - lunge1 * 6, (midAttacking ? 128 : 122) * (h1.scale || 1), {
+        scaleY: 1 + Math.sin(t * 3.6 + 1) * 0.02,
+        tilt: (midAttacking && !h1.atkId) ? -0.14 * Math.max(lunge1, 0.5) : 0,
+        alpha: m1.fade,
+        hitWhite: mHurtWhite
+      });
+    }
+
+    // 2. Front-Middle: Slot ① (前衛・リーダー)
+    if (m0.fade > 0.01) {
+      const mHurtOff = Math.sin(m0.hurt * Math.PI * 3) * 14;
+      const mHurtWhite = m0.hurt > 0 && Math.floor(t * 24) % 2 === 0;
+      const frontAttacking = !m0.dead && (state.partyLunge[0] > 0.05 || state.heroDash > 0.05);
+      const frontCx = 626 - (m0.dead ? 0 : dashOffset) - lunge0 * 64 + mHurtOff;
+      drawGroundedShadow(battleCtx, frontCx, 306, 46 * m0.fade, 11 * m0.fade);
+      drawFittedSprite(battleCtx, getHeroImg(h0, frontAttacking), frontCx, 304 - lunge0 * 8, (frontAttacking ? 132 : 128) * (h0.scale || 1), {
+        scaleY: 1 + Math.sin(t * 4.2) * 0.022,
+        tilt: (frontAttacking && !h0.atkId) ? -0.15 * Math.max(lunge0, Math.sin(state.heroDash * Math.PI)) : 0,
+        alpha: m0.fade,
+        hitWhite: mHurtWhite
+      });
+    }
+
+    // 3. Back-Bottom: Slot ③ (後衛)
+    if (m2.fade > 0.01) {
+      const mHurtOff = Math.sin(m2.hurt * Math.PI * 3) * 14;
+      const mHurtWhite = m2.hurt > 0 && Math.floor(t * 24) % 2 === 0;
+      const backAttacking = !m2.dead && (state.partyLunge[2] > 0.05 || state.mageCast > 0.05);
+      const backCx = 718 - (m2.dead ? 0 : mageStep) - lunge2 * 52 + mHurtOff;
+      drawGroundedShadow(battleCtx, backCx, 336, 42 * m2.fade, 10 * m2.fade);
+      drawFittedSprite(battleCtx, getHeroImg(h2, backAttacking), backCx, 334 - lunge2 * 6, (backAttacking ? 126 : 118) * (h2.scale || 1), {
+        scaleY: 1 + Math.sin(t * 3.8 + 2) * 0.022,
+        tilt: (backAttacking && !h2.atkId) ? -0.14 * Math.max(lunge2, 0.5) : 0,
+        alpha: m2.fade,
+        hitWhite: mHurtWhite
+      });
+    }
+
+    // Esper Summon Cinematic Overlay!
+    if (state.esperProg > 0) {
+      drawEsperSummonOverlay(battleCtx, W, H, state.esperProg, t);
+    }
+
+    updateAndDrawQuickSlashes(battleCtx, dt);
+    updateAndDrawParticles(battleCtx, dt);
+    updateAndDrawFloatingNums(battleCtx, dt);
+  }
+
+  function tick(ts) {
+    const dt = lastTs ? Math.min(0.1, (ts - lastTs) / 1000) : 0.016;
+    lastTs = ts;
+    const t = ts / 1000;
+
+    if (state.screen === 'title') {
+      renderTitleCanvas(t);
+    } else if (state.screen === 'battle') {
+      if (state.introFreeze > 0) {
+        state.introFreeze = Math.max(0, state.introFreeze - dt);
+      } else if (state.phase === 'choosing' && !state.atbFrozen && !state.paused) {
+        state.timeLeft -= dt;
+        updateAtbUI();
+        if (state.timeLeft <= 0) {
+          state.timeLeft = 0;
+          updateAtbUI();
+          submitChoice(-1);
+        }
+      }
+      renderBattleCanvas(t, dt);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // =========================================================================
+  // 8. INPUT HANDLING (Keyboard + Mouse + Touch)
+  // =========================================================================
+  btnBgm.addEventListener('click', () => {
+    const next = !RetroAudio.isBgmMuted();
+    RetroAudio.setBgmMuted(next);
+    btnBgm.textContent = next ? '🔇 BGM' : '🎵 BGM';
+    btnBgm.classList.toggle('muted', next);
+  });
+
+  btnMute.addEventListener('click', () => {
+    const next = !RetroAudio.isSfxMuted();
+    RetroAudio.setSfxMuted(next);
+    btnMute.textContent = next ? '🔇 SFX' : '🔊 SFX';
+    btnMute.classList.toggle('muted', next);
+    if (!next) RetroAudio.cursor();
+  });
+
+  btnStart.addEventListener('click', startNewGame);
+  courseButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      RetroAudio.cursor();
+      setCourse(btn.dataset.course);
+    });
+  });
+  btnModeTyping.addEventListener('click', () => { RetroAudio.cursor(); setPlayMode('typing'); });
+  btnModeChoice.addEventListener('click', () => { RetroAudio.cursor(); setPlayMode('choice'); });
+
+  partySlotTabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => {
+      RetroAudio.cursor();
+      state.activePartySlot = idx;
+      renderPartyPicker();
+    });
+  });
+
+  if (btnRandomParty) {
+    btnRandomParty.addEventListener('click', () => {
+      RetroAudio.cursor();
+      state.party = shuffle(getUnlockedHeroes()).slice(0, 3).map(h => h.id);
+      saveProgress();
+      renderPartyPicker();
+    });
+  }
+  btnSwitchModeInBattle.addEventListener('click', () => {
+    RetroAudio.cursor();
+    setPlayMode(state.playMode === 'typing' ? 'choice' : 'typing');
+  });
+
+  // Real-time typing input (supports both direct Romaji & Japanese IME Kana!)
+  typingInput.addEventListener('input', (e) => {
+    if (state.phase !== 'choosing' || state.playMode !== 'typing') return;
+    if (e.isComposing) return;
+    const val = typingInput.value;
+    const q = getActiveQ();
+    if (!q) return;
+
+    // Direct Kana or Kanji match (if user typed with Japanese IME)
+    if (val === q.answer || val === q.answerKana) {
+      completeTypingVictory();
+      return;
+    }
+
+    // Allow Backspace / deletion cleanly (including clearing to empty string)
+    if (val.length === 0) {
+      state.typedRomaji = '';
+      renderTypingSlots();
+      return;
+    }
+
+    // ASCII Romaji live keystroke matching
+    if (/^[a-zA-Z]+$/.test(val)) {
+      if (val.length < state.typedRomaji.length) {
+        state.typedRomaji = val.toLowerCase();
+        renderTypingSlots();
+      } else if (val.length > state.typedRomaji.length) {
+        const added = val.slice(state.typedRomaji.length);
+        for (const ch of added) {
+          if (state.phase !== 'choosing') break;
+          handleTypingChar(ch);
+        }
+      }
+    }
+  });
+
+  typingInput.addEventListener('keydown', (e) => {
+    if (state.phase !== 'choosing' || state.playMode !== 'typing') return;
+    if (e.key === 'Enter' && !e.isComposing) {
+      e.preventDefault();
+      const val = typingInput.value.trim();
+      const q = getActiveQ();
+      if (!q) return;
+      const cands = getRomajiCandidates(q);
+      if (val === q.answer || val === q.answerKana || cands.includes(val.toLowerCase())) {
+        completeTypingVictory();
+      } else if (val.length > 0) {
+        RetroAudio.typo();
+        typingSlots.classList.remove('typo-shake');
+        void typingSlots.offsetWidth;
+        typingSlots.classList.add('typo-shake');
+      }
+    }
+  });
+
+  btnRetry.addEventListener('click', startNewGame);
+  btnBackTitle.addEventListener('click', () => {
+    clearAutoNext();
+    RetroAudio.cursor();
+    switchScreen('title');
+    RetroAudio.startBgm('title');
+  });
+
+  if (btnHudTitle) {
+    btnHudTitle.addEventListener('click', () => {
+      clearAutoNext();
+      if (state.enemyDieTimer) { clearTimeout(state.enemyDieTimer); state.enemyDieTimer = null; }
+      const cp = state.courseProgress[state.course];
+      if (cp && state.defeated > cp.bestStage) {
+        cp.bestStage = Math.min(TOTAL_BATTLES, state.defeated);
+        saveProgress();
+      }
+      renderRoadmaps();
+      RetroAudio.cursor();
+      switchScreen('title');
+      RetroAudio.startBgm('title');
+    });
+  }
+
+  if (btnHudPause) {
+    btnHudPause.addEventListener('click', () => {
+      if (state.screen !== 'battle') return;
+      state.paused = !state.paused;
+      btnHudPause.textContent = state.paused ? '▶️ 再開' : '⏸️ 停止';
+      atbLabel.textContent = state.paused ? 'PAUSE' : (state.atbFrozen ? 'STOP ❄' : 'ATB');
+      RetroAudio.cursor();
+      if (!state.paused && state.playMode === 'typing' && state.phase === 'choosing') {
+        typingInput.focus();
+      }
+    });
+  }
+
+  // Start Title Crystal Prelude on first user click on the Title Screen (browser autoplay-safe)
+  screenTitle.addEventListener('pointerdown', () => {
+    if (state.screen === 'title') {
+      RetroAudio.startBgm('title');
+    }
+  });
+  btnNextBattle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    advanceBattle();
+  });
+  feedbackWin.addEventListener('click', (e) => {
+    if (e.target && e.target.closest && e.target.closest('#btnReplayAudio')) return;
+    if (state.screen === 'battle' && state.phase === 'feedback') advanceBattle();
+  });
+
+  btnLimit.addEventListener('click', () => unleashSpecial('limit'));
+  btnEsper.addEventListener('click', () => unleashSpecial('esper'));
+  btnPotion.addEventListener('click', usePotion);
+  btnLibra.addEventListener('click', useLibra);
+  btnStop.addEventListener('click', useStopClock);
+
+  cmdButtons.forEach((btn, idx) => {
+    btn.addEventListener('mouseenter', () => {
+      if (state.phase === 'choosing' && !btn.disabled && state.cursorIdx !== idx) setCursor(idx, true);
+    });
+    btn.addEventListener('click', () => {
+      if (state.phase === 'choosing' && !btn.disabled) {
+        setCursor(idx, false);
+        submitChoice(idx);
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (state.screen === 'title' || state.screen === 'result') {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        startNewGame();
+      }
+      return;
+    }
+
+    if (state.screen === 'battle') {
+      if (state.phase === 'choosing') {
+        if (state.playMode === 'typing') {
+          // If user starts typing a-z anywhere on screen, route directly to typing engine!
+          if (document.activeElement !== typingInput && /^[a-zA-Z]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            e.preventDefault();
+            typingInput.focus();
+            handleTypingChar(e.key);
+          }
+          return;
+        }
+        const n = Math.max(1, state.currentChoices.length);
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          setCursor((state.cursorIdx + 1) % n, true);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          setCursor((state.cursorIdx - 1 + n) % n, true);
+        } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          setCursor(n === 3 ? (state.cursorIdx + (e.key === 'ArrowDown' ? 1 : -1) + n) % n : (state.cursorIdx + 2) % n, true);
+        } else if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          submitChoice(state.cursorIdx);
+        }
+      } else if (state.phase === 'feedback') {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          advanceBattle();
+        } else if (e.key.toLowerCase() === 'r') {
+          e.preventDefault();
+          btnReplayAudio.click();
+        }
+      }
+    }
+  });
+
+  async function init() {
+    loadProgress();
+    // Auto-select 4-choice mode on mobile / touch screens for comfortable thumb play!
+    const isMobile = window.matchMedia && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
+    setPlayMode(isMobile ? 'choice' : 'typing');
+    renderPartyPicker();
+    preloadAssets();
+    try {
+      const res = await fetch('data/questions.json');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      state.allQuestions = await res.json();
+    } catch (err) {
+      console.error('Failed to load questions.json:', err);
+      btnStart.disabled = true;
+      btnStart.textContent = 'データ読み込みエラー';
+    }
+    requestAnimationFrame(tick);
+  }
+
+  init();
+})();
