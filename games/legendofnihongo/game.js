@@ -484,7 +484,8 @@
     perfect:   'audio/voice-perfect.mp3',
     limit:     'audio/voice-limit.mp3',
     esper:     'audio/voice-esper.mp3',
-    hurt:      'audio/voice-hurt.mp3',
+    hurt:      'audio/voice-hurt.mp3?v=2',
+    fhurt:     'audio/voice-f-hurt.mp3',
     levelup:   'audio/voice-levelup.mp3'
   };
 
@@ -2235,7 +2236,7 @@
       state.noMissStreak = 0; // Miss resets no-miss Esper gauge!
       state.heroHurt = 1.0;
       RetroAudio.heroHurt();
-      playHeroVoice('hurt', 0);
+      playHeroVoice(victim && victim.hero.gender === 'f' ? 'fhurt' : 'hurt', 0);
       triggerFlash('red-flash');
       triggerShake();
       triggerDamagePopup(`${victim ? victim.hero.name : ''} -${DAMAGE_PER_MISS}`, 'hero');
