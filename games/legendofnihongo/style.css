@@ -222,6 +222,7 @@ html, body {
 .title-actions {
   display: flex;
   justify-content: center;
+  margin-bottom: 12px;
 }
 
 .course-switch-row {
@@ -1333,6 +1334,7 @@ html, body {
   cursor: not-allowed;
   border-style: dashed;
   border-color: rgba(148, 163, 184, 0.35);
+  padding-top: 15px;
 }
 .hero-card.locked:hover {
   transform: none;
@@ -1512,8 +1514,8 @@ html, body {
   border-color: var(--ff-cyan);
 }
 
-/* Connecting road line between nodes */
-.rm-node:not(:last-child)::after {
+/* Connecting road line between nodes (skip right edge of 3-column rows) */
+.rm-node:not(:nth-child(3n)):not(:last-child)::after {
   content: '';
   position: absolute;
   top: 50%;
@@ -1525,7 +1527,7 @@ html, body {
   z-index: 0;
   pointer-events: none;
 }
-.rm-node.cleared:not(:last-child)::after {
+.rm-node.cleared:not(:nth-child(3n)):not(:last-child)::after {
   background: linear-gradient(90deg, #fde047, #f59e0b);
   box-shadow: 0 0 8px rgba(253, 224, 71, 0.75);
 }
@@ -1679,9 +1681,9 @@ html, body {
     height: 36px;
   }
 
-  /* Battle Screen: Fit Question + Stage + Controls + 4-Choices + Party HP on 1 screen */
+  /* Battle Screen: Question -> Stage -> Input/Choices -> Items -> Party HP (1-screen fit!) */
   .ff-window { padding: 7px 9px; border-width: 2px; border-radius: 8px; }
-  .question-win { padding: 6px 9px; }
+  .question-win { order: 1; padding: 6px 9px; }
   .q-meta { margin-bottom: 3px; font-size: 0.7rem; gap: 4px; }
   .q-enemy-name { display: none; }
   .q-main-line { font-size: 0.96rem; line-height: 1.35; }
@@ -1689,16 +1691,30 @@ html, body {
   .q-reading { font-size: 0.76em; }
 
   /* Prevent Enemy HP & ATB HUD overlap on narrow phones */
-  .battle-stage { border-width: 2px; border-radius: 8px; }
+  .battle-stage { order: 2; border-width: 2px; border-radius: 8px; }
   .enemy-hp-hud {
     top: 5px;
     left: 6px;
     min-width: 0;
-    width: 44%;
+    width: 47%;
     padding: 3px 6px;
     border-width: 1.5px;
   }
-  .enemy-hp-top { font-size: 0.62rem; margin-bottom: 2px; }
+  .enemy-hp-top {
+    font-size: 0.6rem;
+    margin-bottom: 2px;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .enemy-hp-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  .enemy-hp-val {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
   .enemy-hp-track { height: 6px; }
   .atb-hud {
     top: 5px;
@@ -1706,7 +1722,7 @@ html, body {
     right: 6px;
     transform: none;
     min-width: 0;
-    width: 49%;
+    width: 47%;
     padding: 3px 7px;
     gap: 5px;
     border-width: 1.5px;
@@ -1724,32 +1740,34 @@ html, body {
     text-overflow: ellipsis;
   }
 
-  /* Slim Tactical Bar */
+  /* Slim Tactical Bar — clean 3x2 grid placed BELOW input/choices on mobile */
   .tactical-bar {
+    order: 4;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     padding: 5px 6px;
     gap: 4px;
-    justify-content: center;
   }
   .tactical-group {
-    gap: 4px;
-    justify-content: center;
+    display: contents;
   }
   .tac-btn {
-    font-size: 0.68rem;
-    padding: 5px 6px;
-    gap: 3px;
+    font-size: 0.66rem;
+    padding: 5px 4px;
+    gap: 2px;
     border-width: 1.5px;
     border-radius: 6px;
+    justify-content: center;
+    white-space: nowrap;
   }
   .tac-req { font-size: 0.62rem; }
   .tac-cnt { min-width: 15px; height: 15px; font-size: 0.64rem; }
 
-  /* Bottom Windows: Thumb-friendly 2x2 choices + Ultra-compact 3-member HP bar */
+  /* Bottom Windows: unwrap into flex items so Input/Choices sit right under Battle Stage! */
   .bottom-windows {
-    grid-template-columns: 1fr;
-    gap: 6px;
+    display: contents;
   }
-  .cmd-win { padding: 7px; }
+  .cmd-win { order: 3; padding: 7px; }
   .cmd-grid { gap: 7px; }
   .cmd-grid.choices-3 { grid-template-columns: 1fr; gap: 6px; }
   .cmd-grid.choices-3 .ff-cmd-btn { min-height: 46px; font-size: 1.06rem; }
@@ -1764,6 +1782,7 @@ html, body {
   .typing-input { font-size: 16px; padding: 8px 10px; } /* 16px prevents iOS Safari auto-zoom */
 
   .status-win {
+    order: 5;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 4px 8px;

@@ -846,6 +846,7 @@
   const qVerb        = $('qVerb');
   const qReading     = $('qReading');
   const qTarget      = $('qTarget');
+  const qActionVerb  = $('qActionVerb');
 
   const feedbackWin  = $('feedbackWin');
   const fbHeadline   = $('fbHeadline');
@@ -1165,8 +1166,9 @@
 
   const state = {
     screen: 'title',
-    course: 'hiragana', // 'hiragana' | 'katakana' | 'verb'
+    course: 'hiragana', // 'hiragana' | 'katakana' | 'verb' | 'kanji_read' | 'kanji_pick' | 'ultra'
     playMode: 'typing', // 'typing' | 'choice'
+    preferredPlayMode: 'typing',
     party: DEFAULT_PARTY.slice(), // [front, mid, back]
     partyMembers: [],             // Battle runtime instances [{ slot, id, hero, hp, maxHp, atk, hurt, fade, dead }]
     activePartySlot: 0,
@@ -1378,8 +1380,11 @@
   // =========================================================================
   // 6. BATTLE FLOW, TYPING ENGINE, SKILLS & ITEMS
   // =========================================================================
-  function setPlayMode(mode) {
+  function setPlayMode(mode, remember = false) {
     const choiceOnly = state.course === 'kanji_pick';
+    if (remember && !choiceOnly) {
+      state.preferredPlayMode = mode === 'choice' ? 'choice' : 'typing';
+    }
     state.playMode = choiceOnly ? 'choice' : (mode === 'choice' ? 'choice' : 'typing');
     btnModeTyping.classList.toggle('active', state.playMode === 'typing');
     btnModeChoice.classList.toggle('active', state.playMode === 'choice');
@@ -1390,15 +1395,43 @@
     btnSwitchModeInBattle.textContent = choiceOnly
       ? '✍️ 3択専用'
       : (state.playMode === 'typing' ? '👆 選択へ' : '⌨️ タイピングへ');
+    if (qActionVerb) {
+      qActionVerb.textContent = state.playMode === 'typing' ? 'を打て！' : 'を選べ！';
+    }
     if (state.screen === 'battle' && state.phase === 'choosing' && state.playMode === 'typing') {
       typingInput.focus();
     }
   }
 
+  const ROMAJI_EQUIV_PAIRS = [
+    ['chi', 'ti'], ['tsu', 'tu'], ['shi', 'si'], ['fu', 'hu'], ['ji', 'zi'],
+    ['sha', 'sya'], ['shu', 'syu'], ['sho', 'syo'],
+    ['cha', 'tya'], ['chu', 'tyu'], ['cho', 'tyo'],
+    ['ja', 'zya'], ['ju', 'zyu'], ['jo', 'zyo']
+  ];
+
   function getRomajiCandidates(q) {
-    const list = [q.romaji];
-    if (Array.isArray(q.romajiAlt)) list.push(...q.romajiAlt);
-    return list.map(s => s.toLowerCase());
+    const base = [q.romaji];
+    if (Array.isArray(q.romajiAlt)) base.push(...q.romajiAlt);
+    const out = new Set();
+    base.forEach(raw => {
+      if (!raw) return;
+      const s = raw.replace(/\s+/g, '').toLowerCase();
+      out.add(s);
+      // Generate Kunrei-shiki / Hepburn variants (full conversion + single-rule variants)
+      let allAlt = s;
+      ROMAJI_EQUIV_PAIRS.forEach(([hep, kun]) => {
+        if (s.includes(hep)) {
+          out.add(s.split(hep).join(kun));
+          allAlt = allAlt.split(hep).join(kun);
+        }
+        if (s.includes(kun)) {
+          out.add(s.split(kun).join(hep));
+        }
+      });
+      out.add(allAlt);
+    });
+    return Array.from(out);
   }
 
   function getActiveQ() {
@@ -1468,6 +1501,7 @@
     const matchedCand = cands.find(c => c.startsWith(nextStr));
 
     if (matchedCand) {
+      typingSlots.classList.remove('typo-shake');
       state.typedRomaji = nextStr;
       state.activeTargetRomaji = matchedCand;
       state.keyCombo += 1;
@@ -1646,9 +1680,9 @@
     state.course = course;
     courseButtons.forEach(b => b.classList.toggle('active', b.dataset.course === course));
     if (course === 'kanji_pick') {
-      setPlayMode('choice');
+      setPlayMode('choice', false);
     } else {
-      setPlayMode(state.playMode);
+      setPlayMode(state.preferredPlayMode, false);
     }
     renderRoadmaps();
   }
@@ -1856,10 +1890,14 @@
     });
     setCursor(0, false);
 
-    // Reset Typing Panel
+    // Reset Typing Panel (always clear lingering typo-shake error border!)
+    typingSlots.classList.remove('typo-shake');
     typingInput.disabled = false;
     typingInput.value = '';
-    typingHintTxt.textContent = `⌨️ ローマ字 ${q.romaji.length}文字で打て！（ひらがな＋EnterもOK）`;
+    if (qActionVerb) {
+      qActionVerb.textContent = state.playMode === 'typing' ? 'を打て！' : 'を選べ！';
+    }
+    typingHintTxt.textContent = `⌨️ ローマ字 ${q.romaji.length}文字で打て！（スペース不要・ひらがな＋EnterもOK）`;
     renderTypingSlots();
     if (state.playMode === 'typing') {
       setTimeout(() => typingInput.focus(), 40);
@@ -2069,6 +2107,9 @@
     if (state.phase !== 'choosing') return;
     if (choiceIdx >= 0 && cmdButtons[choiceIdx].disabled) return;
     state.phase = 'feedback';
+    typingInput.disabled = true;
+    typingInput.value = '';
+    typingSlots.classList.remove('typo-shake');
 
     const q = getActiveQ();
     const form = FORMATIONS[state.battleIdx % FORMATIONS.length];
@@ -2618,8 +2659,8 @@
       setCourse(btn.dataset.course);
     });
   });
-  btnModeTyping.addEventListener('click', () => { RetroAudio.cursor(); setPlayMode('typing'); });
-  btnModeChoice.addEventListener('click', () => { RetroAudio.cursor(); setPlayMode('choice'); });
+  btnModeTyping.addEventListener('click', () => { RetroAudio.cursor(); setPlayMode('typing', true); });
+  btnModeChoice.addEventListener('click', () => { RetroAudio.cursor(); setPlayMode('choice', true); });
 
   partySlotTabs.forEach((tab, idx) => {
     tab.addEventListener('click', () => {
@@ -2639,21 +2680,27 @@
   }
   btnSwitchModeInBattle.addEventListener('click', () => {
     RetroAudio.cursor();
-    setPlayMode(state.playMode === 'typing' ? 'choice' : 'typing');
+    setPlayMode(state.playMode === 'typing' ? 'choice' : 'typing', true);
   });
 
-  // Real-time typing input (supports both direct Romaji & Japanese IME Kana!)
+  // Real-time typing input (supports both direct Romaji with/without spaces & Japanese IME Kana!)
   typingInput.addEventListener('input', (e) => {
     if (state.phase !== 'choosing' || state.playMode !== 'typing') return;
     if (e.isComposing) return;
-    const val = typingInput.value;
+    const rawVal = typingInput.value;
     const q = getActiveQ();
     if (!q) return;
 
     // Direct Kana or Kanji match (if user typed with Japanese IME)
-    if (val === q.answer || val === q.answerKana) {
+    if (rawVal === q.answer || rawVal === q.answerKana) {
       completeTypingVictory();
       return;
+    }
+
+    // Strip spaces automatically so pressing Space between words in Ultra mode never stalls!
+    const val = rawVal.replace(/\s+/g, '');
+    if (val !== rawVal) {
+      typingInput.value = val;
     }
 
     // Allow Backspace / deletion cleanly (including clearing to empty string)
@@ -2680,13 +2727,19 @@
 
   typingInput.addEventListener('keydown', (e) => {
     if (state.phase !== 'choosing' || state.playMode !== 'typing') return;
+    // Ignore Spacebar gracefully in Romaji typing mode (word gaps are visual)
+    if (e.key === ' ' && !e.isComposing) {
+      e.preventDefault();
+      return;
+    }
     if (e.key === 'Enter' && !e.isComposing) {
       e.preventDefault();
       const val = typingInput.value.trim();
+      const valNoSpace = val.replace(/\s+/g, '').toLowerCase();
       const q = getActiveQ();
       if (!q) return;
       const cands = getRomajiCandidates(q);
-      if (val === q.answer || val === q.answerKana || cands.includes(val.toLowerCase())) {
+      if (val === q.answer || val === q.answerKana || cands.includes(valNoSpace)) {
         completeTypingVictory();
       } else if (val.length > 0) {
         RetroAudio.typo();
@@ -2817,7 +2870,7 @@
     loadProgress();
     // Auto-select 4-choice mode on mobile / touch screens for comfortable thumb play!
     const isMobile = window.matchMedia && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
-    setPlayMode(isMobile ? 'choice' : 'typing');
+    setPlayMode(isMobile ? 'choice' : 'typing', true);
     renderPartyPicker();
     preloadAssets();
     try {
