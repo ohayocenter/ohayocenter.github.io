@@ -694,14 +694,6 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
     <div class="helper-card">
       <div class="helper-top">
         <div class="helper-controls">
-          <div class="lang-switch" role="group" aria-label="Translation language">
-            <button type="button" class="lang-pill active" data-lang="en">🇺🇸 EN</button>
-            <button type="button" class="lang-pill" data-lang="zh">🇨🇳 中文</button>
-            <button type="button" class="lang-pill" data-lang="hk">🇭🇰 廣東話</button>
-            <button type="button" class="lang-pill" data-lang="pt">🇧🇷 PT</button>
-            <button type="button" class="lang-pill" data-lang="it">🇮🇹 IT</button>
-            <button type="button" class="lang-pill" data-lang="es">🇪🇸 ES</button>
-          </div>
           <button class="toggle-pill on" id="romajiToggle">Aa Romaji ON</button>
         </div>
         <div class="stats-row">
@@ -2101,7 +2093,13 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
     }
 
     // Wire events
-    document.querySelectorAll('.lang-pill').forEach(b => b.onclick = () => { if (window.OhayoLang) OhayoLang.remember(b.dataset.lang); setLang(b.dataset.lang); });
+    if (window.OhayoLang && OhayoLang.mountHeaderSwitch) {
+      OhayoLang.mountHeaderSwitch({
+        codes: ['en', 'zh', 'hk', 'pt', 'it', 'es'],
+        current: curLang,
+        onSelect: code => setLang(code)
+      });
+    }
 
     document.querySelectorAll('.mode-tab').forEach(b => b.onclick = () => {
       document.querySelectorAll('.mode-tab').forEach(x => x.classList.remove('active'));
