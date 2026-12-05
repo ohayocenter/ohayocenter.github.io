@@ -586,6 +586,148 @@
     .status-banner.success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
     .status-banner.error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
 
+    /* --- Top Mode Tabs (Book vs Cancel/Reschedule) --- */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 5px;
+      background: #f8f3ec;
+      border-radius: 14px;
+      border: 1px solid #f0e2d0;
+    }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+    .mode-tab.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: 0 3px 10px rgba(44, 62, 80, 0.08);
+    }
+    .manage-intro {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+    .manage-lookup-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .manage-lookup-row input {
+      flex: 1;
+      min-width: 200px;
+      padding: 11px 14px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--dark);
+    }
+    .manage-credits {
+      display: none;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #166534;
+      align-items: center;
+    }
+    .manage-credits.show { display: flex; }
+    .manage-credit-pill {
+      background: #ffffff;
+      border: 1px solid #86efac;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+    .manage-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .manage-item {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #fafafa;
+      border: 1.5px solid #ece7df;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .manage-item-info { flex: 1; min-width: 190px; }
+    .manage-item-info .local-dt { font-weight: 700; color: var(--dark); display: block; font-size: 0.92rem; }
+    .manage-item-info .jst-dt { font-size: 0.78rem; color: var(--muted); display: block; }
+    .manage-item-info .dur-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+    .manage-item-actions {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-mini-resched {
+      border: 1.5px solid #ffd2a6;
+      background: #fff;
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn-mini-resched:hover { background: var(--primary-light); border-color: var(--primary); }
+    .btn-mini-cancel {
+      border: 1.5px solid #fecaca;
+      background: #fff;
+      color: #b91c1c;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn-mini-cancel:hover { background: #fef2f2; border-color: #ef4444; }
+    .locked-24h {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
     .hours-note {
       font-size: 0.82rem;
       color: var(--muted);
@@ -666,6 +808,12 @@
         <span>🇯🇵 <span data-i18n="teacherTimeLabel">Teacher's time</span>: <strong data-i18n="japanTimeName">Japan time</strong></span>
       </div>
 
+      <div class="mode-tabs" role="tablist" aria-label="Booking mode">
+        <button type="button" class="mode-tab active" id="tabBookBtn" role="tab" aria-selected="true" data-i18n="tabBook">📅 Book Lessons</button>
+        <button type="button" class="mode-tab" id="tabManageBtn" role="tab" aria-selected="false" data-i18n="tabManage">🔄 Cancel / Reschedule</button>
+      </div>
+
+      <div id="bookPanel">
       <!-- 1. Lesson Length -->
       <div class="section-label">
         <span data-i18n="sec1">1. Lesson Length</span>
@@ -681,14 +829,15 @@
         <span data-i18n="sec2">2. Number of Weekly Lessons</span>
       </div>
       <div class="pill-group" id="countGroup" role="radiogroup" aria-label="Number of lessons">
+        <button type="button" class="pill-btn" data-count="1"><span data-i18n="cnt1">1 Lesson</span><small data-i18n="cnt1Sub">Single</small></button>
         <button type="button" class="pill-btn active" data-count="5"><span data-i18n="cnt5">5 Lessons</span><small data-i18n="cnt5Sub">5 weeks</small></button>
         <button type="button" class="pill-btn" data-count="10"><span data-i18n="cnt10">10 Lessons</span><small data-i18n="cnt10Sub">10 weeks</small></button>
-        <button type="button" class="pill-btn" data-count="custom"><span data-i18n="cntCustom">Custom</span><small data-i18n="cntCustomSub">2–12 lessons</small></button>
+        <button type="button" class="pill-btn" data-count="custom"><span data-i18n="cntCustom">Custom</span><small data-i18n="cntCustomSub">1–12 lessons</small></button>
       </div>
       <div class="form-grid" id="customCountRow" style="display:none;">
         <div class="field full">
-          <label for="customCountInput" data-i18n="customCountLabel">Custom Lesson Count (2–12)</label>
-          <input type="number" id="customCountInput" min="2" max="12" value="8">
+          <label for="customCountInput" data-i18n="customCountLabel">Custom Lesson Count (1–12)</label>
+          <input type="number" id="customCountInput" min="1" max="12" value="3">
         </div>
       </div>
 
@@ -787,6 +936,19 @@
           <button type="button" class="btn btn-confirm" id="btnConfirm" data-i18n="btnConfirm">✅ Confirm &amp; Book All Lessons</button>
         </div>
       </div>
+      </div><!-- /#bookPanel -->
+
+      <!-- Self-Service Cancel / Reschedule Panel -->
+      <div id="managePanel" style="display:none;">
+        <p class="manage-intro" data-i18n="manageIntro">Enter the email address you used to book. You can freely reschedule or cancel any lesson at least 24 hours before class (canceled lessons automatically return +1 credit).</p>
+        <div class="manage-lookup-row">
+          <input type="email" id="manageEmail" autocomplete="email" placeholder="e.g. alex@example.com">
+          <button type="button" class="btn btn-primary" id="btnFindBookings" style="flex:0 0 auto; min-width:160px;" data-i18n="btnFindBookings">🔍 Find My Lessons</button>
+        </div>
+        <div class="manage-credits" id="manageCredits"></div>
+        <div class="status-banner" id="manageBanner" role="status" aria-live="polite"></div>
+        <ul class="manage-list" id="manageList"></ul>
+      </div>
     </div>
 
     <div class="hours-note">
@@ -832,10 +994,23 @@
         min45: '🥪 45 min', min45Sub: 'Balanced',
         min60: '🍜 60 min', min60Sub: 'Most popular',
         sec2: '2. Number of Weekly Lessons',
+        cnt1: '1 Lesson', cnt1Sub: 'Single',
         cnt5: '5 Lessons', cnt5Sub: '5 weeks', cnt5Sub2x: '~3 weeks',
         cnt10: '10 Lessons', cnt10Sub: '10 weeks', cnt10Sub2x: '5 weeks',
-        cntCustom: 'Custom', cntCustomSub: '2–12 lessons',
-        customCountLabel: 'Custom Lesson Count (2–12)',
+        cntCustom: 'Custom', cntCustomSub: '1–12 lessons',
+        customCountLabel: 'Custom Lesson Count (1–12)',
+        tabBook: '📅 Book Lessons', tabManage: '🔄 Cancel / Reschedule',
+        manageIntro: 'Enter the email address you used to book. You can freely reschedule or cancel any lesson at least 24 hours before class (canceled lessons automatically return +1 credit).',
+        btnFindBookings: '🔍 Find My Lessons',
+        manageLoading: 'Loading your upcoming lessons...',
+        manageNone: 'No upcoming lessons found for this email address.',
+        manageBalanceLabel: 'Paid balance:',
+        btnReschedule: '🔄 Reschedule', btnCancelLesson: '❌ Cancel',
+        btnConfirmReschedule: 'Save New Time',
+        locked24h: '🔒 Within 24h',
+        confirmCancelPrompt: 'Cancel this lesson? (+1 credit will be returned to your balance automatically.)',
+        msgCanceled: '✅ Lesson canceled and +1 credit returned to your balance.',
+        msgRescheduled: '✅ Lesson rescheduled! Your Google Calendar invitation has been updated.',
         pickLaterDate: '📅 Pick a later start date',
         sec3: '3. Weekly Schedule & First Date',
         freq1: '📅 Once a week', freq1Sub: '1 lesson / week',
@@ -906,10 +1081,23 @@
         min45: '🥪 45分', min45Sub: 'バランス重視',
         min60: '🍜 60分', min60Sub: '一番人気',
         sec2: '2. レッスン回数',
+        cnt1: '1回のみ', cnt1Sub: '単発予約',
         cnt5: '5回分', cnt5Sub: '5週間', cnt5Sub2x: '約3週間',
         cnt10: '10回分', cnt10Sub: '10週間', cnt10Sub2x: '5週間',
-        cntCustom: 'カスタム', cntCustomSub: '2〜12回',
-        customCountLabel: 'カスタム回数（2〜12回）',
+        cntCustom: 'カスタム', cntCustomSub: '1〜12回',
+        customCountLabel: 'カスタム回数（1〜12回）',
+        tabBook: '📅 レッスン予約', tabManage: '🔄 振替・キャンセル',
+        manageIntro: '予約時のメールアドレスを入力してください。レッスン開始の24時間前まで無料で振替・キャンセルできます（キャンセル時は自動で残数が+1戻ります）。',
+        btnFindBookings: '🔍 予約を確認する',
+        manageLoading: 'ご予約一覧を読み込んでいます...',
+        manageNone: 'このメールアドレスの今後のご予約は見つかりませんでした。',
+        manageBalanceLabel: 'お支払い済み残数：',
+        btnReschedule: '🔄 振替', btnCancelLesson: '❌ キャンセル',
+        btnConfirmReschedule: 'この日時へ振替する',
+        locked24h: '🔒 24時間以内のため変更不可',
+        confirmCancelPrompt: 'このレッスンをキャンセルしますか？（残数が自動で+1戻ります）',
+        msgCanceled: '✅ キャンセルが完了し、残数が+1戻りました。',
+        msgRescheduled: '✅ 振替が完了しました！Googleカレンダーの予定も自動更新されました。',
         pickLaterDate: '📅 2週間以上先から始めたい場合',
         sec3: '3. 毎週のスケジュール・初回日',
         freq1: '📅 週1回', freq1Sub: '毎週1レッスン',
@@ -980,10 +1168,23 @@
         min45: '🥪 45 分鐘', min45Sub: '節奏適中',
         min60: '🍜 60 分鐘', min60Sub: '最受歡迎',
         sec2: '2. 預約堂數',
+        cnt1: '1 堂', cnt1Sub: '單次預約',
         cnt5: '5 堂', cnt5Sub: '連續 5 週', cnt5Sub2x: '約 3 週',
         cnt10: '10 堂', cnt10Sub: '連續 10 週', cnt10Sub2x: '5 週',
-        cntCustom: '自訂', cntCustomSub: '2–12 堂',
-        customCountLabel: '自訂堂數（2–12 堂）',
+        cntCustom: '自訂', cntCustomSub: '1–12 堂',
+        customCountLabel: '自訂堂數（1–12 堂）',
+        tabBook: '📅 預約課堂', tabManage: '🔄 改期／取消',
+        manageIntro: '請輸入預約用嘅電郵地址。開課前 24 小時免費改期或取消（取消會自動退回 +1 堂餘額）。',
+        btnFindBookings: '🔍 查詢我嘅預約',
+        manageLoading: '正在載入你嘅預約...',
+        manageNone: '搵唔到呢個電郵嘅未來預約。',
+        manageBalanceLabel: '已付餘額：',
+        btnReschedule: '🔄 改期', btnCancelLesson: '❌ 取消',
+        btnConfirmReschedule: '確認改期',
+        locked24h: '🔒 24小時內不可更改',
+        confirmCancelPrompt: '確定取消呢堂課？（系統會自動退回 +1 堂餘額）',
+        msgCanceled: '✅ 已取消並自動退回 +1 堂餘額。',
+        msgRescheduled: '✅ 改期完成！Google 日曆邀請已自動更新。',
         pickLaterDate: '📅 揀選較後嘅開始日期',
         sec3: '3. 每週時間表同第一堂日期',
         freq1: '📅 每週 1 堂', freq1Sub: '每星期 1 次',
@@ -1054,10 +1255,23 @@
         min45: '🥪 45 分钟', min45Sub: '节奏适中',
         min60: '🍜 60 分钟', min60Sub: '最受欢迎',
         sec2: '2. 预约节数',
+        cnt1: '1 节课', cnt1Sub: '单次预约',
         cnt5: '5 节课', cnt5Sub: '连续 5 周', cnt5Sub2x: '约 3 周',
         cnt10: '10 节课', cnt10Sub: '连续 10 周', cnt10Sub2x: '5 周',
-        cntCustom: '自定义', cntCustomSub: '2–12 节',
-        customCountLabel: '自定义节数（2–12 节）',
+        cntCustom: '自定义', cntCustomSub: '1–12 节',
+        customCountLabel: '自定义节数（1–12 节）',
+        tabBook: '📅 预约课程', tabManage: '🔄 改期／取消',
+        manageIntro: '请输入预约时使用的邮箱。开课前 24 小时可免费改期或取消（取消后自动退回 +1 节余额）。',
+        btnFindBookings: '🔍 查询我的预约',
+        manageLoading: '正在加载您的预约...',
+        manageNone: '未找到该邮箱的未来预约。',
+        manageBalanceLabel: '已付余额：',
+        btnReschedule: '🔄 改期', btnCancelLesson: '❌ 取消',
+        btnConfirmReschedule: '确认改期',
+        locked24h: '🔒 24小时内不可更改',
+        confirmCancelPrompt: '确定取消这节课吗？（系统将自动退回 +1 节余额）',
+        msgCanceled: '✅ 已取消课程并自动退回 +1 节余额。',
+        msgRescheduled: '✅ 改期成功！Google 日历邀请已自动更新。',
         pickLaterDate: '📅 选择更晚的开始日期',
         sec3: '3. 每周时间表与首次日期',
         freq1: '📅 每周 1 节', freq1Sub: '每周 1 次课',
@@ -1128,10 +1342,23 @@
         min45: '🥪 45 min', min45Sub: 'Équilibré',
         min60: '🍜 60 min', min60Sub: 'Le plus populaire',
         sec2: '2. Nombre de cours',
+        cnt1: '1 cours', cnt1Sub: 'Séance unique',
         cnt5: '5 cours', cnt5Sub: '5 semaines', cnt5Sub2x: '~3 semaines',
         cnt10: '10 cours', cnt10Sub: '10 semaines', cnt10Sub2x: '5 semaines',
-        cntCustom: 'Personnalisé', cntCustomSub: '2–12 cours',
-        customCountLabel: 'Nombre de cours (2–12)',
+        cntCustom: 'Personnalisé', cntCustomSub: '1–12 cours',
+        customCountLabel: 'Nombre de cours (1–12)',
+        tabBook: '📅 Réserver', tabManage: '🔄 Reporter / Annuler',
+        manageIntro: 'Saisissez votre e-mail de réservation. Vous pouvez reporter ou annuler gratuitement jusqu’à 24 h avant le cours (+1 crédit recrédité automatiquement).',
+        btnFindBookings: '🔍 Voir mes cours',
+        manageLoading: 'Chargement de vos cours...',
+        manageNone: 'Aucun cours à venir trouvé pour cet e-mail.',
+        manageBalanceLabel: 'Solde payé :',
+        btnReschedule: '🔄 Reporter', btnCancelLesson: '❌ Annuler',
+        btnConfirmReschedule: 'Enregistrer',
+        locked24h: '🔒 Moins de 24 h',
+        confirmCancelPrompt: 'Annuler ce cours ? (+1 crédit sera automatiquement recrédité.)',
+        msgCanceled: '✅ Cours annulé et +1 crédit recrédité.',
+        msgRescheduled: '✅ Cours reporté ! Google Agenda a été mis à jour.',
         pickLaterDate: '📅 Choisir une date ultérieure',
         sec3: '3. Planning hebdomadaire et 1re date',
         freq1: '📅 1 fois / semaine', freq1Sub: '1 cours / sem.',
@@ -1202,10 +1429,23 @@
         min45: '🥪 45 min', min45Sub: 'Equilibrada',
         min60: '🍜 60 min', min60Sub: 'Más popular',
         sec2: '2. Número de clases',
+        cnt1: '1 clase', cnt1Sub: 'Individual',
         cnt5: '5 clases', cnt5Sub: '5 semanas', cnt5Sub2x: '~3 semanas',
         cnt10: '10 clases', cnt10Sub: '10 semanas', cnt10Sub2x: '5 semanas',
-        cntCustom: 'Personalizado', cntCustomSub: '2–12 clases',
-        customCountLabel: 'Número personalizado (2–12)',
+        cntCustom: 'Personalizado', cntCustomSub: '1–12 clases',
+        customCountLabel: 'Número personalizado (1–12)',
+        tabBook: '📅 Reservar', tabManage: '🔄 Cambiar / Cancelar',
+        manageIntro: 'Introduce tu correo de reserva. Puedes reprogramar o cancelar gratis hasta 24 h antes de la clase (se devuelve +1 crédito automáticamente).',
+        btnFindBookings: '🔍 Ver mis clases',
+        manageLoading: 'Cargando tus clases...',
+        manageNone: 'No se encontraron clases próximas para este correo.',
+        manageBalanceLabel: 'Saldo pagado:',
+        btnReschedule: '🔄 Reprogramar', btnCancelLesson: '❌ Cancelar',
+        btnConfirmReschedule: 'Guardar nuevo horario',
+        locked24h: '🔒 Menos de 24 h',
+        confirmCancelPrompt: '¿Cancelar esta clase? (Se devolverá +1 crédito automáticamente.)',
+        msgCanceled: '✅ Clase cancelada y +1 crédito devuelto.',
+        msgRescheduled: '✅ ¡Clase reprogramada! Google Calendar se actualizó.',
         pickLaterDate: '📅 Elegir una fecha posterior',
         sec3: '3. Horario semanal y 1.ª fecha',
         freq1: '📅 1 vez / semana', freq1Sub: '1 clase / sem.',
@@ -1276,10 +1516,23 @@
         min45: '🥪 45 min', min45Sub: 'Equilibrada',
         min60: '🍜 60 min', min60Sub: 'Mais popular',
         sec2: '2. Quantidade de aulas',
+        cnt1: '1 aula', cnt1Sub: 'Avulsa',
         cnt5: '5 aulas', cnt5Sub: '5 semanas', cnt5Sub2x: '~3 semanas',
         cnt10: '10 aulas', cnt10Sub: '10 semanas', cnt10Sub2x: '5 semanas',
-        cntCustom: 'Personalizado', cntCustomSub: '2–12 aulas',
-        customCountLabel: 'Quantidade personalizada (2–12)',
+        cntCustom: 'Personalizado', cntCustomSub: '1–12 aulas',
+        customCountLabel: 'Quantidade personalizada (1–12)',
+        tabBook: '📅 Agendar', tabManage: '🔄 Remarcar / Cancelar',
+        manageIntro: 'Digite o e-mail usado no agendamento. Você pode remarcar ou cancelar grátis até 24 h antes da aula (+1 crédito devolvido automaticamente).',
+        btnFindBookings: '🔍 Ver minhas aulas',
+        manageLoading: 'Carregando suas aulas...',
+        manageNone: 'Nenhuma aula futura encontrada para este e-mail.',
+        manageBalanceLabel: 'Saldo pago:',
+        btnReschedule: '🔄 Remarcar', btnCancelLesson: '❌ Cancelar',
+        btnConfirmReschedule: 'Salvar novo horário',
+        locked24h: '🔒 Menos de 24 h',
+        confirmCancelPrompt: 'Cancelar esta aula? (+1 crédito será devolvido automaticamente.)',
+        msgCanceled: '✅ Aula cancelada e +1 crédito devolvido.',
+        msgRescheduled: '✅ Aula remarcada! Google Agenda atualizado.',
         pickLaterDate: '📅 Escolher uma data mais adiante',
         sec3: '3. Agenda semanal e 1.ª data',
         freq1: '📅 1 vez / semana', freq1Sub: '1 aula / sem.',
@@ -1404,6 +1657,17 @@
     const statusBanner = $('statusBanner');
     const existingWarn = $('existingWarn');
     const creditStatus = $('creditStatus');
+    const tabBookBtn = $('tabBookBtn');
+    const tabManageBtn = $('tabManageBtn');
+    const bookPanel = $('bookPanel');
+    const managePanel = $('managePanel');
+    const manageEmailEl = $('manageEmail');
+    const btnFindBookings = $('btnFindBookings');
+    const manageCreditsEl = $('manageCredits');
+    const manageBannerEl = $('manageBanner');
+    const manageListEl = $('manageList');
+    const freqGroupEl = $('freqGroup');
+    const autoSkipRowEl = autoSkipEl ? autoSkipEl.closest('.checkbox-row') : null;
 
     userTzName.textContent = userTz;
 
@@ -1417,6 +1681,10 @@
     let editingSlotIdx = -1;
     let creditsEnabled = false;
     let studentCredits = null;
+    let manageBookings = [];
+    let manageReschedId = '';
+    let manageLastCredits = null;
+    let manageLastCreditsEnabled = false;
 
     // Open hours in JST (matches index.html)
     const JST_OPEN_WINDOWS = {
@@ -1426,9 +1694,23 @@
 
     function getLessonCount() {
       if (selectedCountMode === 'custom') {
-        return Math.max(2, Math.min(12, parseInt(customCountInput.value, 10) || 5));
+        return Math.max(1, Math.min(12, parseInt(customCountInput.value, 10) || 1));
       }
       return parseInt(selectedCountMode, 10) || 5;
+    }
+
+    function syncSingleLessonUI() {
+      const isSingle = (getLessonCount() === 1);
+      if (freqGroupEl) freqGroupEl.style.display = isSingle ? 'none' : '';
+      if (autoSkipRowEl) autoSkipRowEl.style.display = isSingle ? 'none' : '';
+      if (isSingle && selectedFreq === 2) {
+        selectedFreq = 1;
+        slot1Box.classList.remove('two-mode');
+        slot2Box.classList.remove('show');
+        document.querySelectorAll('#freqGroup .pill-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.freq === '1');
+        });
+      }
     }
 
     function pad2(n) { return String(n).padStart(2, '0'); }
@@ -1483,8 +1765,9 @@
     }
 
     // Find all teacher open slots (in JST) that start on `localDateStr` in `userTz`
-    function getSlotsForLocalDate(localDateStr) {
+    function getSlotsForLocalDate(localDateStr, durOverride) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(String(localDateStr || ''))) return [];
+      const dur = Number(durOverride) || selectedDuration;
       const slots = [];
       const localDateFmt = new Intl.DateTimeFormat('en-CA', { timeZone: userTz });
       const localTimeFmt = new Intl.DateTimeFormat(T().locale, {
@@ -1502,15 +1785,15 @@
         const windows = isWeekendJst ? JST_OPEN_WINDOWS.weekend : JST_OPEN_WINDOWS.weekday;
 
         windows.forEach(([startM, endM]) => {
-          for (let m = startM; m + selectedDuration <= endM; m += 30) {
+          for (let m = startM; m + dur <= endM; m += 30) {
             const hh = pad2(Math.floor(m / 60));
             const mm = pad2(m % 60);
             const jstTimeStr = `${hh}:${mm}`;
             const dtStart = jstDateTimeToDate(jstDateStr, jstTimeStr);
             if (localDateFmt.format(dtStart) !== localDateStr) continue;
 
-            const dtEnd = new Date(dtStart.getTime() + selectedDuration * 60000);
-            const endTot = m + selectedDuration;
+            const dtEnd = new Date(dtStart.getTime() + dur * 60000);
+            const endTot = m + dur;
             const ehh = pad2(Math.floor(endTot / 60));
             const emm = pad2(endTot % 60);
             const localHour = parseInt(localHourFmt.format(dtStart), 10) % 24;
@@ -1566,10 +1849,10 @@
       });
     }
 
-    function fillTimeSelect(selectEl, localDateStr) {
+    function fillTimeSelect(selectEl, localDateStr, durOverride) {
       const prevParsed = parseSlotValue(selectEl.value);
       const prevTimeJst = prevParsed ? prevParsed.jstTimeStr : '';
-      const slots = getSlotsForLocalDate(localDateStr);
+      const slots = getSlotsForLocalDate(localDateStr, durOverride);
       selectEl.innerHTML = '';
 
       slots.forEach(s => {
@@ -1673,6 +1956,7 @@
       studentNameEl.placeholder = dict.namePh;
       studentEmailEl.placeholder = dict.emailPh;
       studentNoteEl.placeholder = dict.notePh;
+      if (manageEmailEl) manageEmailEl.placeholder = dict.emailPh;
 
       updateCountSublabels();
       populateTimeOptions();
@@ -1681,6 +1965,9 @@
       }
       renderExistingWarn(lastExistingCount);
       renderCreditStatus();
+      if (managePanel && managePanel.style.display !== 'none') {
+        renderManageList();
+      }
     }
 
     function updateConfirmEnabled() {
@@ -1809,9 +2096,11 @@
         btn.classList.add('active');
         selectedCountMode = btn.dataset.count;
         customCountRow.style.display = selectedCountMode === 'custom' ? 'grid' : 'none';
+        syncSingleLessonUI();
         clearPreview();
       });
     });
+    customCountInput.addEventListener('change', () => { syncSingleLessonUI(); clearPreview(); });
 
     document.querySelectorAll('#freqGroup .pill-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -2140,8 +2429,8 @@
           b.classList.toggle('active', parseInt(b.dataset.min, 10) === qMin);
         });
       }
-      if (qCount >= 2 && qCount <= 12) {
-        if (qCount === 5 || qCount === 10) {
+      if (qCount >= 1 && qCount <= 12) {
+        if (qCount === 1 || qCount === 5 || qCount === 10) {
           selectedCountMode = String(qCount);
           customCountRow.style.display = 'none';
         } else {
@@ -2153,7 +2442,213 @@
           b.classList.toggle('active', b.dataset.count === selectedCountMode);
         });
       }
+      if (manageEmailEl && studentEmailEl.value) {
+        manageEmailEl.value = studentEmailEl.value;
+      }
+      syncSingleLessonUI();
     }
+
+    // ===== Mode Tabs & Self-Service Cancel / Reschedule =====
+    function switchModeTab(tab) {
+      const isManage = (tab === 'manage');
+      tabBookBtn.classList.toggle('active', !isManage);
+      tabBookBtn.setAttribute('aria-selected', isManage ? 'false' : 'true');
+      tabManageBtn.classList.toggle('active', isManage);
+      tabManageBtn.setAttribute('aria-selected', isManage ? 'true' : 'false');
+      bookPanel.style.display = isManage ? 'none' : '';
+      managePanel.style.display = isManage ? '' : 'none';
+      if (isManage && manageEmailEl && !manageEmailEl.value && studentEmailEl.value) {
+        manageEmailEl.value = studentEmailEl.value;
+      }
+    }
+    tabBookBtn.addEventListener('click', () => switchModeTab('book'));
+    tabManageBtn.addEventListener('click', () => switchModeTab('manage'));
+
+    function setManageBanner(kind, msg) {
+      if (!manageBannerEl) return;
+      if (!msg) {
+        manageBannerEl.className = 'status-banner';
+        manageBannerEl.textContent = '';
+        return;
+      }
+      manageBannerEl.className = `status-banner show ${kind}`;
+      manageBannerEl.textContent = msg;
+    }
+
+    function renderManageCredits() {
+      if (!manageCreditsEl) return;
+      if (!manageLastCreditsEnabled || !manageLastCredits) {
+        manageCreditsEl.className = 'manage-credits';
+        manageCreditsEl.innerHTML = '';
+        return;
+      }
+      const c = manageLastCredits;
+      manageCreditsEl.innerHTML = `
+        <span>💳 ${T().manageBalanceLabel}</span>
+        <span class="manage-credit-pill">30 min: ${c[30] || 0}</span>
+        <span class="manage-credit-pill">45 min: ${c[45] || 0}</span>
+        <span class="manage-credit-pill">60 min: ${c[60] || 0}</span>
+      `;
+      manageCreditsEl.className = 'manage-credits show';
+    }
+
+    function renderManageList() {
+      if (!manageListEl) return;
+      const dict = T();
+      renderManageCredits();
+      manageListEl.innerHTML = '';
+      if (!manageBookings.length) return;
+
+      manageBookings.forEach(item => {
+        const dt = new Date(item.startIso);
+        const li = document.createElement('li');
+        li.className = 'manage-item';
+        const jstTxt = formatJstRange(dt, item.durationMin);
+        li.innerHTML = `
+          <div class="manage-item-info">
+            <span class="local-dt">${formatLocalRange(dt, item.durationMin)}</span>
+            ${jstTxt ? `<span class="jst-dt">${jstTxt}</span>` : ''}
+            <span class="dur-tag">${item.durationMin} min</span>
+          </div>
+          <div class="manage-item-actions">
+            ${item.canModify
+              ? `<button type="button" class="btn-mini-resched">${dict.btnReschedule}</button>
+                 <button type="button" class="btn-mini-cancel">${dict.btnCancelLesson}</button>`
+              : `<span class="locked-24h">${dict.locked24h}</span>`}
+          </div>
+        `;
+
+        if (item.canModify) {
+          li.querySelector('.btn-mini-resched').addEventListener('click', () => {
+            manageReschedId = (manageReschedId === item.eventId) ? '' : item.eventId;
+            renderManageList();
+          });
+
+          li.querySelector('.btn-mini-cancel').addEventListener('click', async () => {
+            if (!window.confirm(dict.confirmCancelPrompt)) return;
+            const email = manageEmailEl.value.trim();
+            setManageBanner('info', dict.manageLoading);
+            try {
+              const res = await callGas({ action: 'cancelBooking', email, eventId: item.eventId });
+              if (!res.ok) {
+                setManageBanner('error', res.error || dict.errBookFail);
+              } else {
+                manageReschedId = '';
+                await loadMyBookings(true);
+                setManageBanner('success', dict.msgCanceled);
+              }
+            } catch (err) {
+              setManageBanner('error', dict.errConn(err.message));
+            }
+          });
+        }
+
+        if (item.canModify && manageReschedId === item.eventId) {
+          const editor = document.createElement('div');
+          editor.className = 'slot-editor';
+          const curLocalDate = new Intl.DateTimeFormat('en-CA', { timeZone: userTz }).format(dt);
+          editor.innerHTML = `
+            <div class="slot-editor-row">
+              <input type="date" class="slot-edit-date" min="${localTomorrowStr}" value="${curLocalDate}">
+              <select class="slot-edit-time"></select>
+            </div>
+            <div class="slot-edit-msg" role="alert"></div>
+            <div class="slot-editor-btns">
+              <button type="button" class="slot-edit-save">${dict.btnConfirmReschedule}</button>
+              <button type="button" class="slot-edit-cancel">${dict.btnCancelSlot}</button>
+            </div>
+          `;
+          const dateInp = editor.querySelector('.slot-edit-date');
+          const timeSel = editor.querySelector('.slot-edit-time');
+          const msgEl = editor.querySelector('.slot-edit-msg');
+          const saveBtn = editor.querySelector('.slot-edit-save');
+          const cancelBtn = editor.querySelector('.slot-edit-cancel');
+
+          fillTimeSelect(timeSel, dateInp.value, item.durationMin);
+          dateInp.addEventListener('click', () => {
+            try { if (typeof dateInp.showPicker === 'function') dateInp.showPicker(); } catch (_) {}
+          });
+          dateInp.addEventListener('change', () => {
+            msgEl.className = 'slot-edit-msg';
+            fillTimeSelect(timeSel, dateInp.value, item.durationMin);
+          });
+          cancelBtn.addEventListener('click', () => {
+            manageReschedId = '';
+            renderManageList();
+          });
+          saveBtn.addEventListener('click', async () => {
+            const parsed = parseSlotValue(timeSel.value);
+            if (!parsed) return;
+            const newStart = jstDateTimeToDate(parsed.jstDateStr, parsed.jstTimeStr);
+            saveBtn.disabled = true;
+            msgEl.textContent = dict.msgCheckingSlot;
+            msgEl.className = 'slot-edit-msg info show';
+            try {
+              const res = await callGas({
+                action: 'rescheduleBooking',
+                email: manageEmailEl.value.trim(),
+                eventId: item.eventId,
+                newStartIso: newStart.toISOString()
+              });
+              if (!res.ok) {
+                msgEl.textContent = res.error || dict.errSlotBusy;
+                msgEl.className = 'slot-edit-msg show';
+                saveBtn.disabled = false;
+              } else {
+                manageReschedId = '';
+                await loadMyBookings(true);
+                setManageBanner('success', dict.msgRescheduled);
+              }
+            } catch (err) {
+              msgEl.textContent = dict.errConn(err.message);
+              msgEl.className = 'slot-edit-msg show';
+              saveBtn.disabled = false;
+            }
+          });
+          li.appendChild(editor);
+        }
+
+        manageListEl.appendChild(li);
+      });
+    }
+
+    async function loadMyBookings(silentBanner = false) {
+      const dict = T();
+      const email = manageEmailEl.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setManageBanner('error', dict.errInvalidInfo);
+        manageEmailEl.focus();
+        return;
+      }
+      if (!studentEmailEl.value) studentEmailEl.value = email;
+      btnFindBookings.disabled = true;
+      if (!silentBanner) setManageBanner('info', dict.manageLoading);
+      try {
+        const data = await callGas({ action: 'listBookings', email });
+        if (!data.ok) {
+          manageBookings = [];
+          renderManageList();
+          setManageBanner('error', data.error || dict.errCheckFail);
+        } else {
+          manageBookings = data.bookings || [];
+          manageLastCreditsEnabled = !!data.creditsEnabled;
+          manageLastCredits = data.credits || null;
+          renderManageList();
+          if (!silentBanner) {
+            setManageBanner(manageBookings.length ? '' : 'info', manageBookings.length ? '' : dict.manageNone);
+          }
+        }
+      } catch (err) {
+        setManageBanner('error', dict.errConn(err.message));
+      } finally {
+        btnFindBookings.disabled = false;
+      }
+    }
+
+    btnFindBookings.addEventListener('click', () => loadMyBookings(false));
+    manageEmailEl.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); loadMyBookings(false); }
+    });
 
     function saveStudentProfile() {
       try {
@@ -2173,6 +2668,10 @@
     // Apply initial language & prefill on load
     loadStudentPrefill();
     applyLanguage(currentLang);
+    if ((URL_PARAMS.get('tab') || '').toLowerCase() === 'manage') {
+      switchModeTab('manage');
+      if (manageEmailEl && manageEmailEl.value) loadMyBookings(false);
+    }
   })();
   </script>
 </body>
