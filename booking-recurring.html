@@ -2034,6 +2034,7 @@
     }
 
     function renderCreditStatus() {
+      renderExistingWarn(lastExistingCount);
       if (!creditStatus) return;
       if (!creditsEnabled || !lastCheckedSlots.length || lastPreviewIsDemo) {
         creditStatus.className = 'credit-status';
@@ -2065,7 +2066,9 @@
     function renderExistingWarn(existingCount) {
       lastExistingCount = Number(existingCount) || 0;
       if (!existingWarn) return;
-      if (lastExistingCount > 0 && lastCheckedSlots.length > 0) {
+      // When the paid-credit ledger is on, the credit status line (✅ / 🔒) already checks the balance,
+      // so this older "you already have N bookings" warning is only shown when the ledger is off.
+      if (lastExistingCount > 0 && lastCheckedSlots.length > 0 && !creditsEnabled) {
         existingWarn.textContent = T().existingWarn(lastExistingCount, lastCheckedSlots.length);
         existingWarn.classList.add('show');
       } else {
