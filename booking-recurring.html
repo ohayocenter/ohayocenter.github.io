@@ -513,6 +513,7 @@
       .pill-btn { padding: 10px 6px; font-size: 0.84rem; }
     }
   </style>
+<script src="i18n/lang-carry.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -1166,6 +1167,7 @@
     function detectInitialLang() {
       const qLang = (URL_PARAMS.get('lang') || '').toLowerCase();
       if (qLang && I18N[qLang]) return qLang;
+      if (window.OhayoLang) { const siteL = OhayoLang.pick(Object.keys(I18N), ''); if (siteL) return siteL; }
       try {
         const saved = localStorage.getItem(LANG_STORAGE_KEY);
         if (saved && I18N[saved]) return saved;
@@ -1551,7 +1553,7 @@
 
     // Language switcher clicks
     document.querySelectorAll('#langBar .lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+      btn.addEventListener('click', () => { if (window.OhayoLang) OhayoLang.remember(btn.dataset.lang); applyLanguage(btn.dataset.lang); });
     });
 
     // Event bindings

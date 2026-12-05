@@ -603,6 +603,7 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
     }
   }
   </script>
+<script src="i18n/lang-carry.js"></script>
 </head>
 <body>
   <nav>
@@ -1640,6 +1641,7 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
       const savedL = localStorage.getItem(LANG_KEY) || localStorage.getItem('ohayo_idioms_lang_v1') || localStorage.getItem('ohayo_onomato_lang_v1');
       if (savedL && I18N[savedL]) curLang = savedL;
     } catch (e) {}
+    if (window.OhayoLang) curLang = OhayoLang.pick(Object.keys(I18N), curLang);
     let mode = 'gallery';
     let cat = 'all';
     let unlearnedOnly = false;
@@ -1970,7 +1972,7 @@ body.dark-mode .ohayo-dojo-crumb a:hover, [data-theme="dark"] .ohayo-dojo-crumb 
     }
 
     // Wire events
-    document.querySelectorAll('.lang-pill').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+    document.querySelectorAll('.lang-pill').forEach(b => b.onclick = () => { if (window.OhayoLang) OhayoLang.remember(b.dataset.lang); setLang(b.dataset.lang); });
 
     document.querySelectorAll('.mode-tab').forEach(b => b.onclick = () => {
       document.querySelectorAll('.mode-tab').forEach(x => x.classList.remove('active'));

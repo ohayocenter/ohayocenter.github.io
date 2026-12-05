@@ -955,6 +955,7 @@
     }
   }
   </script>
+<script src="i18n/lang-carry.js"></script>
 </head>
 <body>
 
@@ -2217,6 +2218,7 @@
     } catch (e) {}
   }
 
+  if (window.OhayoLang) saved.lang = OhayoLang.pick(Object.keys(UI), saved.lang);
   var state = {
     mode: 'quiz',
     lang: saved.lang,
@@ -2696,6 +2698,7 @@
   document.querySelectorAll('.lang-btn').forEach(function (btn) {
     btn.onclick = function () {
       state.lang = btn.dataset.lang;
+      if (window.OhayoLang) OhayoLang.remember(state.lang);
       persist();
       renderAll();
     };

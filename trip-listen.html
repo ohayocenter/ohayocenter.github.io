@@ -280,6 +280,7 @@ body.dark-mode .map-btn:hover { background: #475569; }
     }
   }
   </script>
+<script src="i18n/lang-carry.js"></script>
 </head>
 <body>
 
@@ -401,6 +402,7 @@ try {
     const savedLang = localStorage.getItem("ohayo_listen_lang");
     if (savedLang && DATA.ui[savedLang]) lang = savedLang;
 } catch (e) {}
+if (window.OhayoLang) lang = OhayoLang.pick(Object.keys(LANG_NAMES), lang);
 let progress = {};
 try {
     progress = JSON.parse(localStorage.getItem("ohayo_listen_progress") || "{}") || {};
@@ -450,7 +452,7 @@ function buildLangSwitcher() {
         const btn = document.createElement("button");
         btn.className = "lang-btn" + (code === lang ? " active" : "");
         btn.textContent = LANG_NAMES[code];
-        btn.onclick = function () { setLang(code); };
+        btn.onclick = function () { if (window.OhayoLang) OhayoLang.remember(code); setLang(code); };
         box.appendChild(btn);
     });
 }

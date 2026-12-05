@@ -851,6 +851,7 @@
     }
   }
   </script>
+<script src="i18n/lang-carry.js"></script>
 </head>
 <body>
 
@@ -1872,6 +1873,7 @@
   }
 
   var init = loadSaved();
+  if (window.OhayoLang) init.lang = OhayoLang.pick(Object.keys(UI), init.lang);
   var state = {
     mode: 'explore',
     lang: init.lang,
@@ -2408,6 +2410,7 @@
   document.querySelectorAll('.lang-btn').forEach(function (b) {
     b.onclick = function () {
       state.lang = b.dataset.lang;
+      if (window.OhayoLang) OhayoLang.remember(state.lang);
       persist();
       renderAll();
     };

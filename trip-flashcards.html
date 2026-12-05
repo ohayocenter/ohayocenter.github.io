@@ -536,6 +536,7 @@
     }
   }
   </script>
+<script src="i18n/lang-carry.js"></script>
 </head>
 <body>
   <nav class="site-nav" aria-label="Main navigation">
@@ -1899,6 +1900,7 @@
     let deck = 'phrases';
     let lang = localStorage.getItem(LS_LANG) || 'pt';
     if (!LANG_NAMES[lang]) lang = 'pt';
+    if (window.OhayoLang) lang = OhayoLang.pick(Object.keys(LANG_NAMES), lang);
     let scene = 'all';
     let idx = 0;
     let hideRomaji = false;
@@ -2142,6 +2144,7 @@
         b.classList.add('active');
         lang = b.dataset.lang;
         localStorage.setItem(LS_LANG, lang);
+        if (window.OhayoLang) OhayoLang.remember(lang);
         renderCard();
         if (mode === 'quiz' && qIdx < qList.length) renderQuiz();
         if (mode === 'list') renderList();
