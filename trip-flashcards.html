@@ -298,6 +298,7 @@
 
     .trans-block { width: 100%; padding: 10px 0; border-bottom: 1px dashed var(--border); }
     .trans-block:last-of-type { border-bottom: 0; }
+    .trans-block:has(+ .trans-block.hidden) { border-bottom: 0; } /* EN only: no line under English */
     .trans-block small { display: block; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 3px; }
     .trans-block strong { font-size: 1.22rem; color: var(--dark); }
     .dict-note {
@@ -536,6 +537,32 @@
     }
   }
   </script>
+<script src="i18n/lang-carry.js"></script>
+<style id="ohayo-nav-mobile-fix">
+/* Small phones: keep the logo and the menu links apart, and keep the whole menu on screen */
+@media (max-width: 430px) {
+  nav { padding-left: 10px !important; padding-right: 10px !important; gap: 8px; }
+  nav .logo, nav .site-logo { flex-shrink: 0; }
+  nav .logo span, nav .site-logo span { font-size: 0.86rem; }
+  nav .nav-right, nav .ohayo-nav-right { gap: 0.4rem !important; }
+  nav .nav-links, nav .site-nav-links { gap: 0.45rem !important; margin: 0; padding: 0; }
+  nav .nav-links a, nav .site-nav-links a { font-size: 0.62rem !important; letter-spacing: 0 !important; }
+  nav .nav-links a i { font-size: 0.9rem; }
+  nav .theme-btn, nav .ohayo-theme-btn { width: 28px !important; height: 28px !important; font-size: 0.78rem !important; }
+}
+@media (max-width: 370px) {
+  nav .logo span, nav .site-logo span { font-size: 0.8rem; }
+  nav .nav-links a, nav .site-nav-links a { font-size: 0.58rem !important; }
+}
+@media (max-width: 340px) {
+  nav { gap: 6px; }
+  nav .logo span, nav .site-logo span { font-size: 0.74rem; }
+  nav .nav-right, nav .ohayo-nav-right { gap: 0.35rem !important; }
+  nav .nav-links, nav .site-nav-links { gap: 0.35rem !important; }
+  nav .nav-links a, nav .site-nav-links a { font-size: 0.55rem !important; }
+  nav .theme-btn, nav .ohayo-theme-btn { width: 26px !important; height: 26px !important; }
+}
+</style>
 </head>
 <body>
   <nav class="site-nav" aria-label="Main navigation">
@@ -568,8 +595,9 @@
         <button class="seg-btn" data-deck="verbs">🏃 Verbs (50)</button>
       </div>
       <div class="seg-group">
-        <span style="font-size:0.74rem; color:var(--muted); font-weight:700;">🌐 EN +</span>
-        <button class="lang-btn active" data-lang="pt">Português</button>
+        <span style="font-size:0.9rem;" aria-hidden="true">🌐</span>
+        <button class="lang-btn active" data-lang="en">EN only</button>
+        <button class="lang-btn" data-lang="pt">Português</button>
         <button class="lang-btn" data-lang="it">Italiano</button>
         <button class="lang-btn" data-lang="es">Español</button>
       </div>
@@ -604,7 +632,7 @@
               <small>ENGLISH</small>
               <strong id="backEn"></strong>
             </div>
-            <div class="trans-block">
+            <div class="trans-block" id="backLangBlock">
               <small id="backLangLabel">PORTUGUÊS</small>
               <strong id="backLang"></strong>
             </div>
@@ -1897,8 +1925,13 @@
 
     let mode = 'cards';
     let deck = 'phrases';
-    let lang = localStorage.getItem(LS_LANG) || 'pt';
-    if (!LANG_NAMES[lang]) lang = 'pt';
+    // 'en' = English only (no second language). New visitors start with English only;
+    // visitors who chose PT/IT/ES on the top page start with that language.
+    // A saved "EN only" choice on this page is kept.
+    const savedLang = localStorage.getItem(LS_LANG);
+    let lang = (savedLang === 'en' || LANG_NAMES[savedLang]) ? savedLang : 'en';
+    if (window.OhayoLang && (lang !== 'en' || !savedLang)) lang = OhayoLang.pick(Object.keys(LANG_NAMES), lang);
+    const enOnly = () => !LANG_NAMES[lang];
     let scene = 'all';
     let idx = 0;
     let hideRomaji = false;
@@ -1987,8 +2020,9 @@
       document.getElementById('frontJp').textContent = hideRomaji ? item.kana : item.jp;
       document.getElementById('frontKana').textContent = hideRomaji ? '(Romaji hidden)' : item.kana;
       document.getElementById('backEn').textContent = item.en;
-      document.getElementById('backLangLabel').textContent = LANG_NAMES[lang];
-      document.getElementById('backLang').textContent = item[lang];
+      document.getElementById('backLangBlock').classList.toggle('hidden', enOnly());
+      document.getElementById('backLangLabel').textContent = enOnly() ? '' : LANG_NAMES[lang];
+      document.getElementById('backLang').textContent = enOnly() ? '' : item[lang];
       const dictEl = document.getElementById('backDict');
       dictEl.textContent = item.dictionary || '';
       dictEl.classList.toggle('hidden', !item.dictionary);
@@ -2039,7 +2073,7 @@
       opts.forEach(o => {
         const b = document.createElement('button');
         b.className = 'quiz-opt';
-        b.textContent = `${o.en}  ·  ${o[lang]}`;
+        b.textContent = enOnly() ? o.en : `${o.en}  ·  ${o[lang]}`;
         b.onclick = () => {
           [...box.children].forEach(c => c.disabled = true);
           if (o.id === item.id) {
@@ -2082,7 +2116,7 @@
         x.en.toLowerCase().includes(q) ||
         x.jp.toLowerCase().includes(q) ||
         x.kana.includes(q) ||
-        x[lang].toLowerCase().includes(q)
+        (!enOnly() && x[lang].toLowerCase().includes(q))
       );
       if (!hits.length) {
         box.innerHTML = '<p style="text-align:center; color:var(--muted); padding:20px;">No matching phrases found.</p>';
@@ -2095,7 +2129,7 @@
           <div>
             <div class="list-jp">${item.jp}</div>
             <div class="list-kana">${item.kana}</div>
-            <div class="list-en">${item.en} · ${item[lang]}${item.dictionary ? ' (' + item.dictionary + ')' : ''}</div>
+            <div class="list-en">${item.en}${enOnly() ? '' : ' · ' + item[lang]}${item.dictionary ? ' (' + item.dictionary + ')' : ''}</div>
           </div>
           <div class="list-actions">
             <button class="audio-btn" data-act="norm" type="button" aria-label="Play audio">🔊</button>
@@ -2142,6 +2176,7 @@
         b.classList.add('active');
         lang = b.dataset.lang;
         localStorage.setItem(LS_LANG, lang);
+        if (window.OhayoLang && !enOnly()) OhayoLang.remember(lang);
         renderCard();
         if (mode === 'quiz' && qIdx < qList.length) renderQuiz();
         if (mode === 'list') renderList();

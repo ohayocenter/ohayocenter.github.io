@@ -1296,6 +1296,7 @@
     }
   }
   </script>
+<script src="i18n/lang-carry.js"></script>
 </head>
 <body data-theme="light" data-skin="classic">
 
@@ -1336,11 +1337,11 @@
       <div id="gqxSettings" class="gqx-settings hidden">
         <div class="gqx-settings-title" id="gqxSettingsTitle">Settings</div>
         <div class="lang-bar gqx-lang-bar" role="group" aria-label="Language">
-          <button onclick="setLang('en')" id="lang-en" class="lang-btn active">🇺🇸 EN</button>
-          <button onclick="setLang('pt')" id="lang-pt" class="lang-btn">🇧🇷 PT</button>
-          <button onclick="setLang('it')" id="lang-it" class="lang-btn">🇮🇹 IT</button>
-          <button onclick="setLang('es')" id="lang-es" class="lang-btn">🇪🇸 ES</button>
-          <button onclick="setLang('hk')" id="lang-hk" class="lang-btn">🇭🇰 粵</button>
+          <button onclick="setLang('en'); window.OhayoLang && OhayoLang.remember('en')" id="lang-en" class="lang-btn active">🇺🇸 EN</button>
+          <button onclick="setLang('pt'); window.OhayoLang && OhayoLang.remember('pt')" id="lang-pt" class="lang-btn">🇧🇷 PT</button>
+          <button onclick="setLang('it'); window.OhayoLang && OhayoLang.remember('it')" id="lang-it" class="lang-btn">🇮🇹 IT</button>
+          <button onclick="setLang('es'); window.OhayoLang && OhayoLang.remember('es')" id="lang-es" class="lang-btn">🇪🇸 ES</button>
+          <button onclick="setLang('hk'); window.OhayoLang && OhayoLang.remember('hk')" id="lang-hk" class="lang-btn">🇭🇰 粵</button>
         </div>
         <div class="btn-row">
           <button id="btnFuri" onclick="toggleFuri()" class="game-btn">あ ON</button>
@@ -3729,6 +3730,7 @@
     // INIT
     // =========================================================================
     loadSaved();
+    if (window.OhayoLang) state.lang = OhayoLang.pick(Object.keys(UI), state.lang);
     applyVisualPrefs();
     initBlitzQueue();
     setLang(state.lang);

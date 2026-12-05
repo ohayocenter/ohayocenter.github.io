@@ -436,6 +436,7 @@
       flex-wrap: wrap;
     }
     .preview-item.ok { background: #f2fcf6; border-color: #bfead0; }
+    .preview-item.custom { background: #f0f9ff; border-color: #bae6fd; }
     .preview-item.shifted { background: #fff9f0; border-color: #ffd9a8; }
     .preview-item.conflict { background: #fef2f2; border-color: #fecaca; }
     .preview-num {
@@ -445,10 +446,17 @@
     }
     .preview-dates {
       flex: 1;
-      min-width: 190px;
+      min-width: 170px;
     }
     .preview-dates .local-dt { font-weight: 700; color: var(--dark); display: block; }
     .preview-dates .jst-dt { font-size: 0.76rem; color: var(--muted); }
+    .preview-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+      flex-wrap: wrap;
+    }
     .preview-status {
       font-size: 0.76rem;
       font-weight: 700;
@@ -457,8 +465,99 @@
       white-space: nowrap;
     }
     .preview-item.ok .preview-status { background: #dcfce7; color: #166534; }
+    .preview-item.custom .preview-status { background: #e0f2fe; color: #075985; }
     .preview-item.shifted .preview-status { background: #ffedd5; color: #9a3412; }
     .preview-item.conflict .preview-status { background: #fee2e2; color: #991b1b; }
+    .preview-edit-btn {
+      border: 1.5px solid #e2d5c5;
+      background: #ffffff;
+      color: var(--dark);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+    .preview-edit-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: var(--primary-light);
+    }
+    .preview-edit-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+      margin-bottom: 6px;
+    }
+    .slot-editor {
+      flex-basis: 100%;
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1.5px solid #f0dfd0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .slot-editor-row {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 8px;
+    }
+    .slot-editor input[type="date"],
+    .slot-editor select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      color: var(--dark);
+      background: #fff;
+    }
+    .slot-editor-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .slot-edit-save {
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .slot-edit-save:disabled { opacity: 0.55; cursor: not-allowed; }
+    .slot-edit-cancel {
+      border: 1.5px solid #e2e8f0;
+      background: #fff;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .slot-edit-msg {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #991b1b;
+      display: none;
+    }
+    .slot-edit-msg.info { color: #1b4f72; }
+    .slot-edit-msg.show { display: block; }
+    @media (max-width: 520px) {
+      .slot-editor-row { grid-template-columns: 1fr; }
+    }
 
     .status-banner {
       display: none;
@@ -513,6 +612,7 @@
       .pill-btn { padding: 10px 6px; font-size: 0.84rem; }
     }
   </style>
+<script src="i18n/lang-carry.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -645,6 +745,7 @@
           <span data-i18n="previewTitle">📋 Proposed Weekly Schedule</span>
           <small id="previewSummary"></small>
         </div>
+        <div class="preview-edit-hint" data-i18n="editHint">Need to adjust one date? Click "✏️ Change" on any row.</div>
         <ul class="preview-list" id="previewList"></ul>
 
         <div class="section-label" style="margin-top:16px;">
@@ -744,7 +845,12 @@
         btnCheck: '🔍 Check Availability',
         previewTitle: '📋 Proposed Weekly Schedule',
         btnConfirm: '✅ Confirm & Book All Lessons',
-        badgeOk: '✅ Available', badgeShifted: '⏭️ Shifted (+1 wk)', badgeConflict: '❌ Busy',
+        badgeOk: '✅ Available', badgeShifted: '✅ Available (auto-adjusted)', badgeConflict: '❌ Busy', badgeCustom: '✏️ Changed',
+        editHint: 'Need to adjust one date? Click "✏️ Change" on any row.',
+        btnEditSlot: '✏️ Change', btnSaveSlot: 'Check & Save', btnCancelSlot: 'Cancel',
+        msgCheckingSlot: 'Checking availability...',
+        errSlotBusy: '❌ That time is already booked. Please choose another date or time.',
+        errOverlapSlot: '❌ That overlaps with another lesson in your list.',
         summaryDemo: n => `Preview (${n} lessons — GAS not connected yet)`,
         summaryLive: (ok, conf) => `${ok} available${conf ? ` / ${conf} busy` : ''}`,
         errSelectDate: 'Please select a first lesson date and start time.',
@@ -809,7 +915,12 @@
         btnCheck: '🔍 空き状況を確認する',
         previewTitle: '📋 予約予定リスト',
         btnConfirm: '✅ この内容でまとめて予約確定',
-        badgeOk: '✅ 空きあり', badgeShifted: '⏭️ 翌週へスライド', badgeConflict: '❌ 予約済',
+        badgeOk: '✅ 空きあり', badgeShifted: '✅ 空きあり（自動調整）', badgeConflict: '❌ 予約済', badgeCustom: '✏️ 変更済',
+        editHint: '都合の悪い日がある場合は、各行の「✏️ 変更」から個別に日時を変更できます。',
+        btnEditSlot: '✏️ 変更', btnSaveSlot: '空き確認して保存', btnCancelSlot: 'キャンセル',
+        msgCheckingSlot: '空き状況を確認中...',
+        errSlotBusy: '❌ その日時はすでに予約済みです。別の日時をお選びください。',
+        errOverlapSlot: '❌ リスト内の他のレッスンと時間が重なっています。',
         summaryDemo: n => `プレビュー（${n}回分・GAS未接続）`,
         summaryLive: (ok, conf) => `空き ${ok}回${conf ? ` ／ 埋まり ${conf}回` : ''}`,
         errSelectDate: '初回レッスン日と開始時刻を選択してください。',
@@ -874,7 +985,12 @@
         btnCheck: '🔍 查詢空位情況',
         previewTitle: '📋 預計上課時間表',
         btnConfirm: '✅ 確認並一次過預約全部課堂',
-        badgeOk: '✅ 有空位', badgeShifted: '⏭️ 已順延（+1週）', badgeConflict: '❌ 已滿',
+        badgeOk: '✅ 有空位', badgeShifted: '✅ 有空位（自動調整）', badgeConflict: '❌ 已滿', badgeCustom: '✏️ 已更改',
+        editHint: '如果有某一日唔方便，可以撳該行嘅「✏️ 更改」單獨調整日期同時間。',
+        btnEditSlot: '✏️ 更改', btnSaveSlot: '檢查並儲存', btnCancelSlot: '取消',
+        msgCheckingSlot: '正在檢查空位...',
+        errSlotBusy: '❌ 該時段已經約滿，請揀選其他日期或時間。',
+        errOverlapSlot: '❌ 同清單入面另一堂嘅時間重疊咗。',
         summaryDemo: n => `預覽模式（共 ${n} 堂・未連接 GAS）`,
         summaryLive: (ok, conf) => `有空位 ${ok} 堂${conf ? ` ／ 已滿 ${conf} 堂` : ''}`,
         errSelectDate: '請選擇第一堂日期同開始時間。',
@@ -939,7 +1055,12 @@
         btnCheck: '🔍 查询空闲时间',
         previewTitle: '📋 预计上课日程',
         btnConfirm: '✅ 确认并一次性预约全部课程',
-        badgeOk: '✅ 可预约', badgeShifted: '⏭️ 已顺延（+1周）', badgeConflict: '❌ 已满',
+        badgeOk: '✅ 可预约', badgeShifted: '✅ 可预约（自动调整）', badgeConflict: '❌ 已满', badgeCustom: '✏️ 已修改',
+        editHint: '如果某一天不方便，可点击该行的“✏️ 修改”单独调整日期和时间。',
+        btnEditSlot: '✏️ 修改', btnSaveSlot: '检查并保存', btnCancelSlot: '取消',
+        msgCheckingSlot: '正在检查空闲时间...',
+        errSlotBusy: '❌ 该时段已被预约，请选择其他日期或时间。',
+        errOverlapSlot: '❌ 与列表中另一节课的时间重叠。',
         summaryDemo: n => `预览模式（共 ${n} 节・未连接 GAS）`,
         summaryLive: (ok, conf) => `可约 ${ok} 节${conf ? ` ／ 已满 ${conf} 节` : ''}`,
         errSelectDate: '请选择首次上课日期和开始时间。',
@@ -1004,7 +1125,12 @@
         btnCheck: '🔍 Vérifier les disponibilités',
         previewTitle: '📋 Planning hebdomadaire proposé',
         btnConfirm: '✅ Confirmer et réserver tous les cours',
-        badgeOk: '✅ Disponible', badgeShifted: '⏭️ Décalé (+1 sem.)', badgeConflict: '❌ Occupé',
+        badgeOk: '✅ Disponible', badgeShifted: '✅ Disponible (ajusté)', badgeConflict: '❌ Occupé', badgeCustom: '✏️ Modifié',
+        editHint: 'Une date ne vous convient pas ? Cliquez sur « ✏️ Modifier » sur cette ligne.',
+        btnEditSlot: '✏️ Modifier', btnSaveSlot: 'Vérifier et enregistrer', btnCancelSlot: 'Annuler',
+        msgCheckingSlot: 'Vérification en cours...',
+        errSlotBusy: '❌ Ce créneau est déjà pris. Veuillez choisir une autre date ou heure.',
+        errOverlapSlot: '❌ Ce créneau chevauche un autre cours de votre liste.',
         summaryDemo: n => `Aperçu (${n} cours — GAS non connecté)`,
         summaryLive: (ok, conf) => `${ok} disponible(s)${conf ? ` / ${conf} occupé(s)` : ''}`,
         errSelectDate: 'Veuillez choisir une date et une heure de début.',
@@ -1069,7 +1195,12 @@
         btnCheck: '🔍 Comprobar disponibilidad',
         previewTitle: '📋 Calendario semanal propuesto',
         btnConfirm: '✅ Confirmar y reservar todas las clases',
-        badgeOk: '✅ Disponible', badgeShifted: '⏭️ Movido (+1 sem.)', badgeConflict: '❌ Ocupado',
+        badgeOk: '✅ Disponible', badgeShifted: '✅ Disponible (ajustado)', badgeConflict: '❌ Ocupado', badgeCustom: '✏️ Cambiado',
+        editHint: '¿Alguna fecha no te conviene? Pulsa "✏️ Cambiar" en esa fila.',
+        btnEditSlot: '✏️ Cambiar', btnSaveSlot: 'Comprobar y guardar', btnCancelSlot: 'Cancelar',
+        msgCheckingSlot: 'Comprobando disponibilidad...',
+        errSlotBusy: '❌ Ese horario ya está ocupado. Elige otra fecha u hora.',
+        errOverlapSlot: '❌ Se superpone con otra clase de tu lista.',
         summaryDemo: n => `Vista previa (${n} clases — GAS sin conectar)`,
         summaryLive: (ok, conf) => `${ok} disponible(s)${conf ? ` / ${conf} ocupado(s)` : ''}`,
         errSelectDate: 'Selecciona una fecha de inicio y una hora.',
@@ -1134,7 +1265,12 @@
         btnCheck: '🔍 Verificar disponibilidade',
         previewTitle: '📋 Cronograma semanal proposto',
         btnConfirm: '✅ Confirmar e agendar todas as aulas',
-        badgeOk: '✅ Disponível', badgeShifted: '⏭️ Adiado (+1 sem.)', badgeConflict: '❌ Ocupado',
+        badgeOk: '✅ Disponível', badgeShifted: '✅ Disponível (ajustado)', badgeConflict: '❌ Ocupado', badgeCustom: '✏️ Alterado',
+        editHint: 'Precisa ajustar alguma data? Clique em "✏️ Alterar" na linha desejada.',
+        btnEditSlot: '✏️ Alterar', btnSaveSlot: 'Verificar e salvar', btnCancelSlot: 'Cancelar',
+        msgCheckingSlot: 'Verificando disponibilidade...',
+        errSlotBusy: '❌ Esse horário já está ocupado. Escolha outra data ou horário.',
+        errOverlapSlot: '❌ Esse horário coincide com outra aula da sua lista.',
         summaryDemo: n => `Prévia (${n} aulas — GAS não conectado)`,
         summaryLive: (ok, conf) => `${ok} disponível(is)${conf ? ` / ${conf} ocupado(s)` : ''}`,
         errSelectDate: 'Selecione a data da primeira aula e o horário.',
@@ -1166,6 +1302,9 @@
     function detectInitialLang() {
       const qLang = (URL_PARAMS.get('lang') || '').toLowerCase();
       if (qLang && I18N[qLang]) return qLang;
+      // French exists only on this page, so a French choice made here wins over the site language
+      try { if (localStorage.getItem(LANG_STORAGE_KEY) === 'fr' && I18N.fr) return 'fr'; } catch (_) {}
+      if (window.OhayoLang) { const siteL = OhayoLang.pick(Object.keys(I18N), ''); if (siteL) return siteL; }
       try {
         const saved = localStorage.getItem(LANG_STORAGE_KEY);
         if (saved && I18N[saved]) return saved;
@@ -1231,6 +1370,7 @@
     let lastCheckedSlots = [];
     let lastPreviewIsDemo = false;
     let lastExistingCount = 0;
+    let editingSlotIdx = -1;
 
     // Open hours in JST (matches index.html)
     const JST_OPEN_WINDOWS = {
@@ -1298,6 +1438,7 @@
 
     // Find all teacher open slots (in JST) that start on `localDateStr` in `userTz`
     function getSlotsForLocalDate(localDateStr) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(localDateStr || ''))) return [];
       const slots = [];
       const localDateFmt = new Intl.DateTimeFormat('en-CA', { timeZone: userTz });
       const localTimeFmt = new Intl.DateTimeFormat(T().locale, {
@@ -1538,6 +1679,7 @@
       previewBox.classList.remove('show');
       previewList.innerHTML = '';
       lastCheckedSlots = [];
+      editingSlotIdx = -1;
       renderExistingWarn(0);
       statusBanner.className = 'status-banner';
       statusBanner.textContent = '';
@@ -1551,7 +1693,7 @@
 
     // Language switcher clicks
     document.querySelectorAll('#langBar .lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+      btn.addEventListener('click', () => { if (window.OhayoLang) OhayoLang.remember(btn.dataset.lang); applyLanguage(btn.dataset.lang); });
     });
 
     // Event bindings
@@ -1612,15 +1754,148 @@
         li.className = `preview-item ${slot.status}`;
         const badgeText = slot.status === 'ok'
           ? dict.badgeOk
-          : (slot.status === 'shifted' ? dict.badgeShifted : dict.badgeConflict);
+          : (slot.status === 'custom'
+              ? dict.badgeCustom
+              : (slot.status === 'shifted' ? dict.badgeShifted : dict.badgeConflict));
         li.innerHTML = `
           <span class="preview-num">#${idx + 1}</span>
           <div class="preview-dates">
             <span class="local-dt">${formatLocalRange(dt, selectedDuration)}</span>
             <span class="jst-dt">${formatJstRange(dt, selectedDuration)}</span>
           </div>
-          <span class="preview-status">${badgeText}</span>
+          <div class="preview-actions">
+            <span class="preview-status">${badgeText}</span>
+            <button type="button" class="preview-edit-btn" data-edit-idx="${idx}">${dict.btnEditSlot}</button>
+          </div>
         `;
+
+        li.querySelector('.preview-edit-btn').addEventListener('click', () => {
+          editingSlotIdx = (editingSlotIdx === idx) ? -1 : idx;
+          renderPreview(lastCheckedSlots, lastPreviewIsDemo);
+        });
+
+        if (editingSlotIdx === idx) {
+          const editor = document.createElement('div');
+          editor.className = 'slot-editor';
+          const curLocalDate = new Intl.DateTimeFormat('en-CA', { timeZone: userTz }).format(dt);
+          const curJstTime = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hour12: false
+          }).format(dt);
+
+          editor.innerHTML = `
+            <div class="slot-editor-row">
+              <input type="date" class="slot-edit-date" min="${localTomorrowStr}" value="${curLocalDate}">
+              <select class="slot-edit-time"></select>
+            </div>
+            <div class="slot-edit-msg" role="alert"></div>
+            <div class="slot-editor-btns">
+              <button type="button" class="slot-edit-save">${dict.btnSaveSlot}</button>
+              <button type="button" class="slot-edit-cancel">${dict.btnCancelSlot}</button>
+            </div>
+          `;
+
+          const dateInp = editor.querySelector('.slot-edit-date');
+          const timeSel = editor.querySelector('.slot-edit-time');
+          const msgEl = editor.querySelector('.slot-edit-msg');
+          const saveBtn = editor.querySelector('.slot-edit-save');
+          const cancelBtn = editor.querySelector('.slot-edit-cancel');
+
+          const fillEditorTimes = (preferJstTime) => {
+            fillTimeSelect(timeSel, dateInp.value);
+            if (preferJstTime) {
+              const match = Array.from(timeSel.options).find(o => {
+                const p = parseSlotValue(o.value);
+                return p && p.jstTimeStr === preferJstTime;
+              });
+              if (match) timeSel.value = match.value;
+            }
+          };
+          fillEditorTimes(curJstTime);
+          dateInp.addEventListener('click', () => {
+            try { if (typeof dateInp.showPicker === 'function') dateInp.showPicker(); } catch (_) {}
+          });
+          dateInp.addEventListener('change', () => {
+            msgEl.className = 'slot-edit-msg';
+            fillEditorTimes('');
+          });
+          timeSel.addEventListener('change', () => {
+            msgEl.className = 'slot-edit-msg';
+          });
+          cancelBtn.addEventListener('click', () => {
+            editingSlotIdx = -1;
+            renderPreview(lastCheckedSlots, lastPreviewIsDemo);
+          });
+
+          saveBtn.addEventListener('click', async () => {
+            const parsed = parseSlotValue(timeSel.value);
+            if (!parsed) return;
+            const newStart = jstDateTimeToDate(parsed.jstDateStr, parsed.jstTimeStr);
+            const newEndMs = newStart.getTime() + selectedDuration * 60000;
+
+            // Check overlap against other slots in the list
+            const hasOverlap = lastCheckedSlots.some((other, j) => {
+              if (j === idx) return false;
+              const oStart = new Date(other.startIso).getTime();
+              const oEnd = oStart + selectedDuration * 60000;
+              return newStart.getTime() < oEnd && oStart < newEndMs;
+            });
+            if (hasOverlap) {
+              msgEl.textContent = dict.errOverlapSlot;
+              msgEl.className = 'slot-edit-msg show';
+              return;
+            }
+
+            if (GAS_BOOKING_URL && !lastPreviewIsDemo) {
+              saveBtn.disabled = true;
+              msgEl.textContent = dict.msgCheckingSlot;
+              msgEl.className = 'slot-edit-msg info show';
+              try {
+                const data = await callGas({
+                  action: 'check',
+                  startDate: parsed.jstDateStr,
+                  startTimeJst: parsed.jstTimeStr,
+                  durationMin: selectedDuration,
+                  count: 2,
+                  autoSkip: false
+                });
+                const firstRes = data && data.ok && Array.isArray(data.slots) && data.slots[0];
+                if (!firstRes) {
+                  msgEl.textContent = (data && data.error) || dict.errSlotBusy;
+                  msgEl.className = 'slot-edit-msg show';
+                  saveBtn.disabled = false;
+                  return;
+                }
+                if (firstRes.status === 'conflict') {
+                  msgEl.textContent = dict.errSlotBusy;
+                  msgEl.className = 'slot-edit-msg show';
+                  saveBtn.disabled = false;
+                  return;
+                }
+              } catch (err) {
+                msgEl.textContent = dict.errConn(err.message);
+                msgEl.className = 'slot-edit-msg show';
+                saveBtn.disabled = false;
+                return;
+              }
+            }
+
+            const updated = lastCheckedSlots.slice();
+            updated[idx] = { startIso: newStart.toISOString(), status: 'custom' };
+            updated.sort((a, b) => new Date(a.startIso) - new Date(b.startIso));
+            editingSlotIdx = -1;
+            renderPreview(updated, lastPreviewIsDemo);
+            if (!lastPreviewIsDemo) {
+              if (updated.some(s => s.status === 'conflict')) {
+                setBanner('error', dict.errConflict);
+              } else {
+                setBanner('success', dict.msgAllOk(updated.length));
+              }
+            }
+          });
+
+          li.appendChild(editor);
+        }
+
         previewList.appendChild(li);
       });
 
