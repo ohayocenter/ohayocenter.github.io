@@ -935,6 +935,9 @@
         <div class="btn-row">
           <button type="button" class="btn btn-confirm" id="btnConfirm" data-i18n="btnConfirm">✅ Confirm &amp; Book All Lessons</button>
         </div>
+        <div class="btn-row" id="bookAnotherRow" style="display:none; margin-top:10px;">
+          <button type="button" class="btn btn-primary" id="btnBookAnother" data-i18n="btnBookAnother">📅 Book Another Lesson</button>
+        </div>
       </div>
       </div><!-- /#bookPanel -->
 
@@ -982,9 +985,9 @@
     const I18N = {
       en: {
         locale: 'en-US',
-        eyebrow: '📅 WEEKLY PACK BOOKING',
-        title: 'Book 5–10 Weekly Lessons at Once',
-        subtitle: 'For current students & lesson pack members. Reserve the same weekly slot (e.g., every Wednesday for 10 weeks) in one step — synced directly with Google Calendar.',
+        eyebrow: '📅 LESSON BOOKING',
+        title: 'Book Your Lessons (Single or Weekly Pack)',
+        subtitle: 'Book 1 lesson at a time or reserve 5–10 weekly lessons at once — shown in your local time and synced with Google Calendar.',
         yourTimeLabel: 'Your local time',
         teacherTimeLabel: "Teacher's time",
         japanTimeName: 'Japan time',
@@ -1013,6 +1016,11 @@
         msgRescheduled: '✅ Lesson rescheduled! Your Google Calendar invitation has been updated.',
         pickLaterDate: '📅 Pick a later start date',
         sec3: '3. Weekly Schedule & First Date',
+        sec3Single: '3. Choose Date & Time',
+        previewTitleSingle: '📋 Selected Lesson',
+        btnConfirmSingle: '✅ Confirm & Book Lesson',
+        btnBookAnother: '📅 Book Another Lesson',
+        msgRemainingTail: n => ` (${n} remaining)`,
         freq1: '📅 Once a week', freq1Sub: '1 lesson / week',
         freq2: '🔥 Twice a week', freq2Sub: '2 lessons / week',
         slot1Title: '① 1st Weekly Day & Time',
@@ -1069,9 +1077,9 @@
       },
       ja: {
         locale: 'ja-JP',
-        eyebrow: '📅 定期一括予約（5〜10回パック）',
-        title: '毎週のレッスンを5〜10回まとめて予約',
-        subtitle: '既存生徒・回数パック受講者向け。毎週同じ曜日・時間（例：毎週水曜 21:00 × 10回）を1回でまとめて予約できます（Googleカレンダー自動連携）。',
+        eyebrow: '📅 レッスン予約（単発・まとめ予約）',
+        title: 'レッスン予約（1回単発・5〜10回まとめ予約）',
+        subtitle: '好きな日時に1回ずつ予約することも、毎週同じ曜日で5〜10回まとめて予約することもできます（現地時間で自動表示）。',
         yourTimeLabel: 'あなたの現地時間',
         teacherTimeLabel: '先生の時間',
         japanTimeName: '日本時間',
@@ -1100,6 +1108,11 @@
         msgRescheduled: '✅ 振替が完了しました！Googleカレンダーの予定も自動更新されました。',
         pickLaterDate: '📅 2週間以上先から始めたい場合',
         sec3: '3. 毎週のスケジュール・初回日',
+        sec3Single: '3. 日時を選ぶ',
+        previewTitleSingle: '📋 選択したレッスン',
+        btnConfirmSingle: '✅ この1回を予約確定',
+        btnBookAnother: '📅 続けてもう1回予約する',
+        msgRemainingTail: n => `（残り ${n} 回）`,
         freq1: '📅 週1回', freq1Sub: '毎週1レッスン',
         freq2: '🔥 週2回', freq2Sub: '毎週2レッスン',
         slot1Title: '① 1つ目の曜日・時間',
@@ -1156,9 +1169,9 @@
       },
       yue: {
         locale: 'zh-HK',
-        eyebrow: '📅 每週固定時間一次預約（5–10 堂）',
-        title: '一次過預約 5–10 堂每週固定日文課',
-        subtitle: '專為現有學生及套票學員而設。只需一步即可預約每週同一時段（例如逢星期三連續 10 週），自動同步至 Google 日曆。',
+        eyebrow: '📅 預約日文課（單堂／每週套票）',
+        title: '預約課堂（單堂或 5–10 堂每週預約）',
+        subtitle: '可以逐堂預約唔同日期，亦可以一次過預約 5–10 堂每週固定時段，自動同步至 Google 日曆。',
         yourTimeLabel: '你嘅當地時間',
         teacherTimeLabel: '老師時間',
         japanTimeName: '日本時間',
@@ -1187,6 +1200,11 @@
         msgRescheduled: '✅ 改期完成！Google 日曆邀請已自動更新。',
         pickLaterDate: '📅 揀選較後嘅開始日期',
         sec3: '3. 每週時間表同第一堂日期',
+        sec3Single: '3. 選擇日期同時間',
+        previewTitleSingle: '📋 已揀選嘅課堂',
+        btnConfirmSingle: '✅ 確認預約呢一堂',
+        btnBookAnother: '📅 繼續預約下一堂',
+        msgRemainingTail: n => `（剩餘 ${n} 堂）`,
         freq1: '📅 每週 1 堂', freq1Sub: '每星期 1 次',
         freq2: '🔥 每週 2 堂', freq2Sub: '每星期 2 次',
         slot1Title: '① 第一個固定星期同時間',
@@ -1243,9 +1261,9 @@
       },
       zh: {
         locale: 'zh-CN',
-        eyebrow: '📅 每周固定时间批量预约（5–10 节）',
-        title: '一次预约 5–10 节每周固定日语课',
-        subtitle: '面向老学员与课时包学员。一步即可预约每周相同时段（例如每周三连约 10 周），自动同步至 Google 日历。',
+        eyebrow: '📅 课程预约（单节／每周课时包）',
+        title: '预约课程（单节或 5–10 节每周预约）',
+        subtitle: '可按需逐节预约任意日期，也可一次预约 5–10 节每周固定时段，自动同步至 Google 日历。',
         yourTimeLabel: '您的当地时间',
         teacherTimeLabel: '老师时间',
         japanTimeName: '日本时间',
@@ -1274,6 +1292,11 @@
         msgRescheduled: '✅ 改期成功！Google 日历邀请已自动更新。',
         pickLaterDate: '📅 选择更晚的开始日期',
         sec3: '3. 每周时间表与首次日期',
+        sec3Single: '3. 选择日期与时间',
+        previewTitleSingle: '📋 已选课程',
+        btnConfirmSingle: '✅ 确认预约此课程',
+        btnBookAnother: '📅 继续预约下一节',
+        msgRemainingTail: n => `（剩余 ${n} 节）`,
         freq1: '📅 每周 1 节', freq1Sub: '每周 1 次课',
         freq2: '🔥 每周 2 节', freq2Sub: '每周 2 次课',
         slot1Title: '① 第一个固定星期与时间',
@@ -1330,9 +1353,9 @@
       },
       fr: {
         locale: 'fr-FR',
-        eyebrow: '📅 RÉSERVATION HEBDOMADAIRE (5–10 COURS)',
-        title: 'Réservez 5 à 10 cours hebdomadaires en une fois',
-        subtitle: 'Pour les élèves actuels et détenteurs de packs. Réservez le même créneau chaque semaine (ex. chaque mercredi pendant 10 semaines) — synchronisé avec Google Agenda.',
+        eyebrow: '📅 RÉSERVATION DE COURS',
+        title: 'Réservez vos cours (1 cours ou pack 5–10)',
+        subtitle: 'Réservez 1 cours à la fois ou 5 à 10 cours hebdomadaires en une fois — dans votre heure locale.',
         yourTimeLabel: 'Votre heure locale',
         teacherTimeLabel: 'Heure du professeur',
         japanTimeName: 'Heure du Japon',
@@ -1361,6 +1384,11 @@
         msgRescheduled: '✅ Cours reporté ! Google Agenda a été mis à jour.',
         pickLaterDate: '📅 Choisir une date ultérieure',
         sec3: '3. Planning hebdomadaire et 1re date',
+        sec3Single: '3. Choisir la date et l’heure',
+        previewTitleSingle: '📋 Cours sélectionné',
+        btnConfirmSingle: '✅ Confirmer ce cours',
+        btnBookAnother: '📅 Réserver un autre cours',
+        msgRemainingTail: n => ` (${n} restant(s))`,
         freq1: '📅 1 fois / semaine', freq1Sub: '1 cours / sem.',
         freq2: '🔥 2 fois / semaine', freq2Sub: '2 cours / sem.',
         slot1Title: '① 1er jour et horaire hebdomadaire',
@@ -1417,9 +1445,9 @@
       },
       es: {
         locale: 'es-ES',
-        eyebrow: '📅 RESERVA SEMANAL (PACK 5–10 CLASES)',
-        title: 'Reserva 5 a 10 clases semanales de una vez',
-        subtitle: 'Para estudiantes actuales y miembros con pack de clases. Reserva el mismo horario semanal (ej. todos los miércoles por 10 semanas) en un paso — sincronizado con Google Calendar.',
+        eyebrow: '📅 RESERVA DE CLASES',
+        title: 'Reserva tus clases (1 clase o pack 5–10)',
+        subtitle: 'Reserva 1 clase cuando quieras o 5 a 10 clases semanales de una vez — en tu hora local.',
         yourTimeLabel: 'Tu hora local',
         teacherTimeLabel: 'Hora del profesor',
         japanTimeName: 'Hora de Japón',
@@ -1448,6 +1476,11 @@
         msgRescheduled: '✅ ¡Clase reprogramada! Google Calendar se actualizó.',
         pickLaterDate: '📅 Elegir una fecha posterior',
         sec3: '3. Horario semanal y 1.ª fecha',
+        sec3Single: '3. Elige fecha y hora',
+        previewTitleSingle: '📋 Clase seleccionada',
+        btnConfirmSingle: '✅ Confirmar esta clase',
+        btnBookAnother: '📅 Reservar otra clase',
+        msgRemainingTail: n => ` (${n} restante(s))`,
         freq1: '📅 1 vez / semana', freq1Sub: '1 clase / sem.',
         freq2: '🔥 2 veces / semana', freq2Sub: '2 clases / sem.',
         slot1Title: '① 1.er día y horario semanal',
@@ -1504,9 +1537,9 @@
       },
       pt: {
         locale: 'pt-BR',
-        eyebrow: '📅 AGENDAMENTO SEMANAL (PACOTE 5–10 AULAS)',
-        title: 'Agende de 5 a 10 aulas semanais de uma vez',
-        subtitle: 'Para alunos atuais e pacotes de aulas. Reserve o mesmo horário toda semana (ex.: toda quarta por 10 semanas) em um passo — sincronizado com o Google Agenda.',
+        eyebrow: '📅 AGENDAMENTO DE AULAS',
+        title: 'Agende suas aulas (1 aula ou pacote 5–10)',
+        subtitle: 'Agende 1 aula por vez ou 5 a 10 aulas semanais de uma vez — no seu horário local.',
         yourTimeLabel: 'Seu horário local',
         teacherTimeLabel: 'Horário do professor',
         japanTimeName: 'Horário do Japão',
@@ -1535,6 +1568,11 @@
         msgRescheduled: '✅ Aula remarcada! Google Agenda atualizado.',
         pickLaterDate: '📅 Escolher uma data mais adiante',
         sec3: '3. Agenda semanal e 1.ª data',
+        sec3Single: '3. Escolha a data e o horário',
+        previewTitleSingle: '📋 Aula selecionada',
+        btnConfirmSingle: '✅ Confirmar esta aula',
+        btnBookAnother: '📅 Agendar outra aula',
+        msgRemainingTail: n => ` (${n} restante(s))`,
         freq1: '📅 1 vez / semana', freq1Sub: '1 aula / sem.',
         freq2: '🔥 2 vezes / semana', freq2Sub: '2 aulas / sem.',
         slot1Title: '① 1.º dia e horário semanal',
@@ -1668,6 +1706,8 @@
     const manageListEl = $('manageList');
     const freqGroupEl = $('freqGroup');
     const autoSkipRowEl = autoSkipEl ? autoSkipEl.closest('.checkbox-row') : null;
+    const bookAnotherRow = $('bookAnotherRow');
+    const btnBookAnother = $('btnBookAnother');
 
     userTzName.textContent = userTz;
 
@@ -1701,6 +1741,7 @@
 
     function syncSingleLessonUI() {
       const isSingle = (getLessonCount() === 1);
+      const dict = T();
       if (freqGroupEl) freqGroupEl.style.display = isSingle ? 'none' : '';
       if (autoSkipRowEl) autoSkipRowEl.style.display = isSingle ? 'none' : '';
       if (isSingle && selectedFreq === 2) {
@@ -1711,6 +1752,11 @@
           b.classList.toggle('active', b.dataset.freq === '1');
         });
       }
+      const sec3El = document.querySelector('[data-i18n="sec3"]');
+      if (sec3El) sec3El.textContent = isSingle ? dict.sec3Single : dict.sec3;
+      const prevTitleEl = document.querySelector('[data-i18n="previewTitle"]');
+      if (prevTitleEl) prevTitleEl.textContent = isSingle ? dict.previewTitleSingle : dict.previewTitle;
+      if (btnConfirm) btnConfirm.textContent = isSingle ? dict.btnConfirmSingle : dict.btnConfirm;
     }
 
     function pad2(n) { return String(n).padStart(2, '0'); }
@@ -1918,9 +1964,13 @@
       const localDateStr = startDateEl.value;
       if (!localDateStr) return;
       const localDow = getDowOfDateStr(localDateStr);
-      const everyTxt = T().everyWeekday(T().weekdays[localDow]);
-      weekdayHint.textContent = everyTxt;
-      if (weekdayHint1Top) weekdayHint1Top.textContent = everyTxt;
+      const isSingle = (getLessonCount() === 1);
+      const [, mm, dd] = localDateStr.split('-');
+      const hintTxt = isSingle
+        ? `${T().weekdaysShort[localDow]} ${parseInt(mm, 10)}/${parseInt(dd, 10)}`
+        : T().everyWeekday(T().weekdays[localDow]);
+      weekdayHint.textContent = hintTxt;
+      if (weekdayHint1Top) weekdayHint1Top.textContent = hintTxt;
       renderWeekdayPicker(localDow);
       fillTimeSelect(startTimeEl, localDateStr);
       updateLocalTimePreview();
@@ -1959,6 +2009,7 @@
       if (manageEmailEl) manageEmailEl.placeholder = dict.emailPh;
 
       updateCountSublabels();
+      syncSingleLessonUI();
       populateTimeOptions();
       if (lastCheckedSlots.length) {
         renderPreview(lastCheckedSlots, lastPreviewIsDemo);
@@ -2062,6 +2113,7 @@
       lastCheckedSlots = [];
       editingSlotIdx = -1;
       studentCredits = null;
+      if (bookAnotherRow) bookAnotherRow.style.display = 'none';
       renderExistingWarn(0);
       renderCreditStatus();
       statusBanner.className = 'status-banner';
@@ -2097,10 +2149,11 @@
         selectedCountMode = btn.dataset.count;
         customCountRow.style.display = selectedCountMode === 'custom' ? 'grid' : 'none';
         syncSingleLessonUI();
+        populateTimeOptions();
         clearPreview();
       });
     });
-    customCountInput.addEventListener('change', () => { syncSingleLessonUI(); clearPreview(); });
+    customCountInput.addEventListener('change', () => { syncSingleLessonUI(); populateTimeOptions(); clearPreview(); });
 
     document.querySelectorAll('#freqGroup .pill-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -2401,7 +2454,13 @@
         if (!data.ok) {
           setBanner('error', data.error || dict.errBookFail);
         } else {
-          setBanner('success', dict.msgBooked(data.bookedCount, email));
+          const remTail = (typeof data.remainingCredits === 'number') ? dict.msgRemainingTail(data.remainingCredits) : '';
+          if (typeof data.remainingCredits === 'number' && studentCredits) {
+            studentCredits[selectedDuration] = data.remainingCredits;
+            renderCreditStatus();
+          }
+          setBanner('success', dict.msgBooked(data.bookedCount, email) + remTail);
+          if (bookAnotherRow) bookAnotherRow.style.display = 'flex';
           btnCheck.disabled = false;
         }
       } catch (err) {
@@ -2409,6 +2468,14 @@
         btnConfirm.disabled = false;
       }
     });
+
+    if (btnBookAnother) {
+      btnBookAnother.addEventListener('click', () => {
+        clearPreview();
+        populateTimeOptions();
+        if (weekdayPicker) weekdayPicker.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
 
     // Restore saved student name/email (or prefill from URL params: ?name=...&email=...&min=...&count=...)
     function loadStudentPrefill() {
