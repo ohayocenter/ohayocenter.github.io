@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recurring Lesson Booking (5–10 Pack) | OHAYO CENTER</title>
+  <meta name="description" content="Book 5 to 10 weekly Japanese lessons at once at OHAYO CENTER. Pick your day, time, and lesson length — automatically synced with Google Calendar.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OHAYO CENTER">
+  <meta property="og:title" content="Recurring Lesson Booking (5–10 Pack) | OHAYO CENTER">
+  <meta property="og:description" content="Book 5 to 10 weekly Japanese lessons in one step at OHAYO CENTER.">
+  <meta property="og:url" content="https://ohayocenter.com/booking-recurring.html">
+  <meta property="og:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Recurring Lesson Booking | OHAYO CENTER">
+  <meta name="twitter:description" content="Book 5 to 10 weekly Japanese lessons in one step at OHAYO CENTER.">
+  <meta name="twitter:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" sizes="192x192" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Sawarabi+Mincho&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff9f43;
+      --primary-dark: #e67e22;
+      --primary-light: #fff5eb;
+      --dark: #2c3e50;
+      --text: #444444;
+      --muted: #6b7280;
+      --border: #ece6df;
+      --ok: #2ecc71;
+      --warn: #e67e22;
+      --err: #e74c3c;
+      --shadow: 0 10px 30px rgba(44, 62, 80, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: hidden; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #fffaf4 0%, #ffffff 45%, #fff8f0 100%);
+      line-height: 1.65;
+      padding-top: 70px;
+      min-height: 100vh;
+    }
+
+    /* --- Shared OHAYO CENTER Top Nav (Height 70px) --- */
+    header.site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 70px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #f2e8dc;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: 'Sawarabi Mincho', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--dark);
+      white-space: nowrap;
+    }
+    .logo img { width: 32px; height: 32px; border-radius: 50%; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.6px;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* --- Main Container --- */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 16px 64px;
+    }
+
+    .hero-head {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
+    }
+    h1 {
+      font-family: 'Sawarabi Mincho', serif;
+      font-size: clamp(1.55rem, 4vw, 2.1rem);
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .hero-sub {
+      font-size: 0.94rem;
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .section-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .section-label small {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .pill-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .pill-btn {
+      font-family: inherit;
+      padding: 12px 10px;
+      border-radius: 14px;
+      border: 2px solid #e5e7eb;
+      background: #ffffff;
+      color: var(--dark);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .pill-btn small {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .pill-btn:hover { border-color: var(--primary); }
+    .pill-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      box-shadow: 0 4px 12px rgba(255, 159, 67, 0.22);
+    }
+
+    .pill-group.two-col {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .slot1-box.two-mode {
+      margin-top: 4px;
+      margin-bottom: 12px;
+      padding: 14px 14px 4px;
+      border-radius: 14px;
+      background: #fffaf4;
+      border: 1.5px solid #ffd29d;
+    }
+    .slot1-head {
+      display: none;
+      margin-bottom: 8px;
+    }
+    .slot1-box.two-mode .slot1-head { display: flex; }
+    .slot2-box {
+      display: none;
+      margin-top: 0;
+      margin-bottom: 16px;
+      padding: 14px 14px 4px;
+      border-radius: 14px;
+      background: #fffaf4;
+      border: 1.5px solid #ffd29d;
+    }
+    .slot2-box.show { display: block; }
+    .weekday-picker {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .wd-btn {
+      font-family: inherit;
+      padding: 8px 2px;
+      border-radius: 12px;
+      border: 1.5px solid #e5e7eb;
+      background: #ffffff;
+      color: var(--dark);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.14s ease;
+    }
+    .wd-btn .wd-name { font-size: 0.84rem; font-weight: 700; line-height: 1.1; }
+    .wd-btn .wd-date { font-size: 0.66rem; color: var(--muted); }
+    .wd-btn:hover { border-color: var(--primary); }
+    .wd-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 3px 10px rgba(255, 159, 67, 0.24);
+    }
+    .wd-btn.active .wd-name { color: var(--primary-dark); }
+    .wd-btn.active .wd-date { color: var(--primary-dark); font-weight: 700; }
+
+    .custom-date-details {
+      margin: 0 0 12px;
+      font-size: 0.82rem;
+    }
+    .custom-date-details summary {
+      cursor: pointer;
+      color: var(--primary-dark);
+      font-weight: 700;
+      user-select: none;
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .custom-date-details summary::-webkit-details-marker { display: none; }
+    .custom-date-details[open] summary { margin-bottom: 8px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid #d1d5db;
+      background: #ffffff;
+      color: var(--dark);
+      transition: border-color 0.16s, box-shadow 0.16s;
+      width: 100%;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(255, 159, 67, 0.2);
+    }
+    .field-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .tz-info-bar {
+      background: var(--primary-light);
+      border: 1px solid #ffd8b0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      color: var(--dark);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tz-info-bar strong { color: var(--primary-dark); }
+
+    .lang-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 auto 18px;
+    }
+    .lang-btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid #e5d8c8;
+      background: #ffffff;
+      color: var(--dark);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .lang-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .lang-btn.active {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(255, 159, 67, 0.3);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      background: #f9fafb;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      margin-bottom: 18px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .checkbox-row input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--primary); flex-shrink: 0; }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 200px;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(230, 126, 34, 0.3);
+    }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(230, 126, 34, 0.38); }
+    .btn-confirm {
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(46, 204, 113, 0.3);
+    }
+    .btn-confirm:hover:not(:disabled) { transform: translateY(-2px); }
+
+    /* --- Schedule Preview List --- */
+    .preview-box {
+      display: none;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 2px dashed #eee4d8;
+    }
+    .preview-box.show { display: block; }
+    .existing-warn {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #fff8e6;
+      border: 1.5px solid #f5c26b;
+      color: #7c4d03;
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+    .existing-warn.show { display: block; }
+    .preview-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0 18px;
+    }
+    .preview-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #fafafa;
+      border: 1px solid #ececec;
+      font-size: 0.86rem;
+      flex-wrap: wrap;
+    }
+    .preview-item.ok { background: #f2fcf6; border-color: #bfead0; }
+    .preview-item.shifted { background: #fff9f0; border-color: #ffd9a8; }
+    .preview-item.conflict { background: #fef2f2; border-color: #fecaca; }
+    .preview-num {
+      font-weight: 700;
+      color: var(--primary-dark);
+      min-width: 44px;
+    }
+    .preview-dates {
+      flex: 1;
+      min-width: 190px;
+    }
+    .preview-dates .local-dt { font-weight: 700; color: var(--dark); display: block; }
+    .preview-dates .jst-dt { font-size: 0.76rem; color: var(--muted); }
+    .preview-status {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .preview-item.ok .preview-status { background: #dcfce7; color: #166534; }
+    .preview-item.shifted .preview-status { background: #ffedd5; color: #9a3412; }
+    .preview-item.conflict .preview-status { background: #fee2e2; color: #991b1b; }
+
+    .status-banner {
+      display: none;
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-top: 14px;
+    }
+    .status-banner.show { display: block; }
+    .status-banner.info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; }
+    .status-banner.success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+    .status-banner.error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+
+    .hours-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #fafafa;
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1px solid #eee;
+    }
+    .hours-note h3 {
+      font-size: 0.88rem;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+    .hours-note ul { padding-left: 18px; }
+    .hours-note li { margin-bottom: 4px; }
+
+    .back-links {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.86rem;
+    }
+    .back-links a {
+      color: var(--primary-dark);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .back-links a:hover { text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      header.site-header { padding: 0 10px; gap: 6px; }
+      .logo { font-size: 0.88rem; gap: 5px; }
+      .logo img { width: 22px; height: 22px; }
+      .nav-links { gap: 8px; }
+      .nav-links a { font-size: 0.7rem; letter-spacing: 0.2px; }
+      .card { padding: 20px 15px; border-radius: 18px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .pill-group { gap: 7px; }
+      .pill-btn { padding: 10px 6px; font-size: 0.84rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      <img src="icon.png" alt="OHAYO CENTER">
+      <span>OHAYO CENTER</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html#lessons">LESSONS</a>
+      <a href="index.html#profile">PROFILE</a>
+      <a href="index.html#resources">MATERIAL</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="lang-bar" id="langBar" role="group" aria-label="Language selector">
+      <button type="button" class="lang-btn active" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+      <button type="button" class="lang-btn" data-lang="yue">廣東話</button>
+      <button type="button" class="lang-btn" data-lang="zh">中文</button>
+      <button type="button" class="lang-btn" data-lang="fr">Français</button>
+      <button type="button" class="lang-btn" data-lang="es">Español</button>
+      <button type="button" class="lang-btn" data-lang="pt">Português</button>
+    </div>
+
+    <div class="hero-head">
+      <span class="eyebrow" data-i18n="eyebrow">📅 WEEKLY PACK BOOKING</span>
+      <h1 data-i18n="title">Book 5–10 Weekly Lessons at Once</h1>
+      <p class="hero-sub" data-i18n="subtitle">
+        For current students &amp; lesson pack members. Reserve the same weekly slot (e.g., every Wednesday 21:00 JST for 10 weeks) in one step — synced directly with Google Calendar.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="tz-info-bar">
+        <span>🌐 <span data-i18n="yourTimeLabel">Your local time</span>: <strong id="userTzName">Detecting...</strong></span>
+        <span>🇯🇵 <span data-i18n="teacherTimeLabel">Teacher's time</span>: <strong data-i18n="japanTimeName">Japan time</strong></span>
+      </div>
+
+      <!-- 1. Lesson Length -->
+      <div class="section-label">
+        <span data-i18n="sec1">1. Lesson Length</span>
+      </div>
+      <div class="pill-group" id="durationGroup" role="radiogroup" aria-label="Lesson length">
+        <button type="button" class="pill-btn" data-min="30"><span data-i18n="min30">🍙 30 min</span><small data-i18n="min30Sub">Short &amp; steady</small></button>
+        <button type="button" class="pill-btn" data-min="45"><span data-i18n="min45">🥪 45 min</span><small data-i18n="min45Sub">Balanced</small></button>
+        <button type="button" class="pill-btn active" data-min="60"><span data-i18n="min60">🍜 60 min</span><small data-i18n="min60Sub">Most popular</small></button>
+      </div>
+
+      <!-- 2. Number of Lessons -->
+      <div class="section-label">
+        <span data-i18n="sec2">2. Number of Weekly Lessons</span>
+      </div>
+      <div class="pill-group" id="countGroup" role="radiogroup" aria-label="Number of lessons">
+        <button type="button" class="pill-btn active" data-count="5"><span data-i18n="cnt5">5 Lessons</span><small data-i18n="cnt5Sub">5 weeks</small></button>
+        <button type="button" class="pill-btn" data-count="10"><span data-i18n="cnt10">10 Lessons</span><small data-i18n="cnt10Sub">10 weeks</small></button>
+        <button type="button" class="pill-btn" data-count="custom"><span data-i18n="cntCustom">Custom</span><small data-i18n="cntCustomSub">2–12 lessons</small></button>
+      </div>
+      <div class="form-grid" id="customCountRow" style="display:none;">
+        <div class="field full">
+          <label for="customCountInput" data-i18n="customCountLabel">Custom Lesson Count (2–12)</label>
+          <input type="number" id="customCountInput" min="2" max="12" value="8">
+        </div>
+      </div>
+
+      <!-- 3. First Date & Time -->
+      <div class="section-label">
+        <span data-i18n="sec3">3. Weekly Schedule &amp; First Date</span>
+        <small data-i18n="sec3Sub">Times shown in your local time</small>
+      </div>
+      <div class="pill-group two-col" id="freqGroup" role="radiogroup" aria-label="Weekly frequency">
+        <button type="button" class="pill-btn active" data-freq="1"><span data-i18n="freq1">📅 Once a week</span><small data-i18n="freq1Sub">1 lesson / week</small></button>
+        <button type="button" class="pill-btn" data-freq="2"><span data-i18n="freq2">🔥 Twice a week</span><small data-i18n="freq2Sub">2 lessons / week</small></button>
+      </div>
+      <div class="slot1-box" id="slot1Box">
+        <div class="section-label slot1-head">
+          <span data-i18n="slot1Title">① 1st Weekly Day &amp; Time</span>
+          <small id="weekdayHint1Top"></small>
+        </div>
+        <div class="weekday-picker" id="weekdayPicker" role="radiogroup" aria-label="Choose weekday"></div>
+        <div class="form-grid" style="margin-bottom:8px;">
+          <div class="field full">
+            <label for="startTimeJst" data-i18n="startTimeLabel">Start Time (Your local time)</label>
+            <select id="startTimeJst" required></select>
+            <span class="field-hint" id="localTimePreview"></span>
+          </div>
+        </div>
+        <details class="custom-date-details" id="customDateDetails">
+          <summary data-i18n="pickLaterDate">📅 Pick a later start date</summary>
+          <div class="field">
+            <label for="startDate" data-i18n="firstDateLabel">First Lesson Date</label>
+            <input type="date" id="startDate" required>
+            <span class="field-hint" id="weekdayHint">Every week on the same weekday</span>
+          </div>
+        </details>
+      </div>
+
+      <div class="slot2-box" id="slot2Box">
+        <div class="section-label" style="margin-bottom:8px;">
+          <span data-i18n="slot2Title">② 2nd Weekly Day &amp; Time</span>
+          <small id="weekdayHint2"></small>
+        </div>
+        <div class="weekday-picker" id="weekdayPicker2" role="radiogroup" aria-label="Choose 2nd weekday"></div>
+        <div class="form-grid" style="margin-bottom:10px;">
+          <div class="field full">
+            <label for="startTimeJst2" data-i18n="startTimeLabel2">2nd Day Start Time</label>
+            <select id="startTimeJst2"></select>
+            <span class="field-hint" id="localTimePreview2"></span>
+          </div>
+        </div>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="autoSkipConflict" checked>
+        <span>
+          <strong data-i18n="autoSkipTitle">Auto-skip busy weeks</strong><br>
+          <small style="color:var(--muted);" data-i18n="autoSkipDesc">If one week is already booked on the teacher's calendar, automatically move to the next open week so you get all 5–10 lessons.</small>
+        </span>
+      </label>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btnCheck" data-i18n="btnCheck">🔍 Check Availability</button>
+      </div>
+
+      <div class="status-banner" id="statusBanner" role="status" aria-live="polite"></div>
+
+      <!-- Step 2: Preview + Student Details + Confirm -->
+      <div class="preview-box" id="previewBox">
+        <div class="section-label">
+          <span data-i18n="previewTitle">📋 Proposed Weekly Schedule</span>
+          <small id="previewSummary"></small>
+        </div>
+        <ul class="preview-list" id="previewList"></ul>
+
+        <div class="section-label" style="margin-top:16px;">
+          <span data-i18n="sec4">4. Your Details</span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="studentName" data-i18n="nameLabel">Name *</label>
+            <input type="text" id="studentName" name="name" autocomplete="name" placeholder="e.g. Alex Smith" required>
+          </div>
+          <div class="field">
+            <label for="studentEmail" data-i18n="emailLabel">Email (for Google Calendar invites) *</label>
+            <input type="email" id="studentEmail" name="email" autocomplete="email" placeholder="e.g. alex@example.com" required>
+          </div>
+          <div class="field full">
+            <label for="studentNote" data-i18n="noteLabel">Note (Optional)</label>
+            <textarea id="studentNote" rows="2" placeholder="e.g. 10-lesson pack, JLPT N4 prep"></textarea>
+          </div>
+        </div>
+
+        <div class="existing-warn" id="existingWarn" role="alert"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-confirm" id="btnConfirm" data-i18n="btnConfirm">✅ Confirm &amp; Book All Lessons</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hours-note">
+      <h3 data-i18n="hoursTitle">🕒 Regular Open Hours (Japan Standard Time / JST)</h3>
+      <ul>
+        <li data-i18n-html="hoursWeekday"><strong>Mon – Fri:</strong> 20:00 – 24:00 JST</li>
+        <li data-i18n-html="hoursWeekend"><strong>Sat &amp; Sun:</strong> 09:00 – 14:00 JST &amp; 18:00 – 24:00 JST</li>
+        <li data-i18n-html="hoursSingle"><strong>Need just 1 single lesson?</strong> Use the standard <a href="index.html#booking-links" style="color:var(--primary-dark); font-weight:700;">Single Booking Schedule</a>.</li>
+        <li data-i18n-html="hoursCancel"><strong>Free reschedule / cancel:</strong> Up to 24 hours before each lesson.</li>
+      </ul>
+    </div>
+
+    <div class="back-links">
+      <a href="index.html" data-i18n="backHome">← Back to OHAYO CENTER Home</a>
+    </div>
+  </main>
+
+  <script>
+  (() => {
+    'use strict';
+
+    // =========================================================================
+    // Paste your deployed Google Apps Script Web App URL below after setup!
+    // Example: 'https://script.google.com/macros/s/AKfycb.../exec'
+    // =========================================================================
+    const GAS_BOOKING_URL = 'https://script.google.com/macros/s/AKfycbyVBMFWz6FnfWXMdNeH3njFp9cpyVoekfhEIhghlR8uuowrctRM106RMVeG8zDoGDQc/exec';
+
+    // =========================================================================
+    // 7-Language i18n Dictionary (EN, JA, Cantonese, Mandarin, FR, ES, PT)
+    // =========================================================================
+    const I18N = {
+      en: {
+        locale: 'en-US',
+        eyebrow: '📅 WEEKLY PACK BOOKING',
+        title: 'Book 5–10 Weekly Lessons at Once',
+        subtitle: 'For current students & lesson pack members. Reserve the same weekly slot (e.g., every Wednesday for 10 weeks) in one step — synced directly with Google Calendar.',
+        yourTimeLabel: 'Your local time',
+        teacherTimeLabel: "Teacher's time",
+        japanTimeName: 'Japan time',
+        japanShort: 'Japan',
+        sec1: '1. Lesson Length',
+        min30: '🍙 30 min', min30Sub: 'Short & steady',
+        min45: '🥪 45 min', min45Sub: 'Balanced',
+        min60: '🍜 60 min', min60Sub: 'Most popular',
+        sec2: '2. Number of Weekly Lessons',
+        cnt5: '5 Lessons', cnt5Sub: '5 weeks', cnt5Sub2x: '~3 weeks',
+        cnt10: '10 Lessons', cnt10Sub: '10 weeks', cnt10Sub2x: '5 weeks',
+        cntCustom: 'Custom', cntCustomSub: '2–12 lessons',
+        customCountLabel: 'Custom Lesson Count (2–12)',
+        pickLaterDate: '📅 Pick a later start date',
+        sec3: '3. Weekly Schedule & First Date',
+        freq1: '📅 Once a week', freq1Sub: '1 lesson / week',
+        freq2: '🔥 Twice a week', freq2Sub: '2 lessons / week',
+        slot1Title: '① 1st Weekly Day & Time',
+        slot2Title: '② 2nd Weekly Day & Time',
+        startTimeLabel2: '2nd Day Start Time',
+        errSameDay: 'Please choose two different weekdays for twice-a-week lessons.',
+        sec3Sub: 'Times shown in your local time',
+        firstDateLabel: 'First Lesson Date',
+        startTimeLabel: 'Start Time (Your local time)',
+        weekdays: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        weekdaysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        everyWeekday: w => `Every ${w}`,
+        yourTimePrefix: 'Your time',
+        autoSkipTitle: 'Auto-skip busy weeks',
+        autoSkipDesc: "If one week is already booked on the teacher's calendar, automatically move to the next open week so you get all 5–10 lessons.",
+        sec4: '4. Your Details',
+        nameLabel: 'Name *', namePh: 'e.g. Alex Smith',
+        emailLabel: 'Email (for Google Calendar invites) *', emailPh: 'e.g. alex@example.com',
+        noteLabel: 'Note (Optional)', notePh: 'e.g. 10-lesson pack, JLPT N4 prep',
+        btnCheck: '🔍 Check Availability',
+        previewTitle: '📋 Proposed Weekly Schedule',
+        btnConfirm: '✅ Confirm & Book All Lessons',
+        badgeOk: '✅ Available', badgeShifted: '⏭️ Shifted (+1 wk)', badgeConflict: '❌ Busy',
+        summaryDemo: n => `Preview (${n} lessons — GAS not connected yet)`,
+        summaryLive: (ok, conf) => `${ok} available${conf ? ` / ${conf} busy` : ''}`,
+        errSelectDate: 'Please select a first lesson date and start time.',
+        msgDemoInfo: 'Preview mode: Paste your Google Apps Script Web App URL into GAS_BOOKING_URL to enable live Google Calendar booking.',
+        msgChecking: 'Checking Google Calendar availability for all weeks...',
+        errCheckFail: 'Could not check availability.',
+        errConflict: 'Some weeks are already booked. Enable "Auto-skip busy weeks" or pick another time.',
+        msgAllOk: n => `All ${n} weekly slots are available! Review below and click Confirm.`,
+        errConn: m => `Connection error: ${m}`,
+        errInvalidInfo: 'Please enter your name and a valid email address.',
+        msgBooking: 'Booking all lessons on Google Calendar...',
+        errBookFail: 'Booking failed. One of the slots may have just been taken — please check availability again.',
+        msgBooked: (n, email) => `🎉 Booked ${n} weekly lessons! Google Calendar invites & confirmation email have been sent to ${email}.`,
+        existingWarn: (ex, add) => `⚠️ You already have ${ex} upcoming lesson${ex > 1 ? 's' : ''} booked (including single bookings). Adding ${add} more makes ${ex + add} in total — please make sure this matches your remaining paid pack (you can adjust the count under "Custom" above).`,
+        errBookErr: m => `Booking error: ${m}`,
+        hoursTitle: '🕒 Regular Open Hours (Japan Time)',
+        hoursWeekday: '<strong>Mon – Fri:</strong> 20:00 – 24:00 (Japan time)',
+        hoursWeekend: '<strong>Sat &amp; Sun:</strong> 09:00 – 14:00 &amp; 18:00 – 24:00 (Japan time)',
+        hoursSingle: '<strong>Need just 1 single lesson?</strong> Use the standard <a href="index.html#booking-links" style="color:var(--primary-dark); font-weight:700;">Single Booking Schedule</a>.',
+        hoursCancel: '<strong>Free reschedule / cancel:</strong> Up to 24 hours before each lesson.',
+        backHome: '← Back to OHAYO CENTER Home'
+      },
+      ja: {
+        locale: 'ja-JP',
+        eyebrow: '📅 定期一括予約（5〜10回パック）',
+        title: '毎週のレッスンを5〜10回まとめて予約',
+        subtitle: '既存生徒・回数パック受講者向け。毎週同じ曜日・時間（例：毎週水曜 21:00 × 10回）を1回でまとめて予約できます（Googleカレンダー自動連携）。',
+        yourTimeLabel: 'あなたの現地時間',
+        teacherTimeLabel: '先生の時間',
+        japanTimeName: '日本時間',
+        japanShort: '日本',
+        sec1: '1. レッスン時間',
+        min30: '🍙 30分', min30Sub: 'スキマ時間に',
+        min45: '🥪 45分', min45Sub: 'バランス重視',
+        min60: '🍜 60分', min60Sub: '一番人気',
+        sec2: '2. レッスン回数',
+        cnt5: '5回分', cnt5Sub: '5週間', cnt5Sub2x: '約3週間',
+        cnt10: '10回分', cnt10Sub: '10週間', cnt10Sub2x: '5週間',
+        cntCustom: 'カスタム', cntCustomSub: '2〜12回',
+        customCountLabel: 'カスタム回数（2〜12回）',
+        pickLaterDate: '📅 2週間以上先から始めたい場合',
+        sec3: '3. 毎週のスケジュール・初回日',
+        freq1: '📅 週1回', freq1Sub: '毎週1レッスン',
+        freq2: '🔥 週2回', freq2Sub: '毎週2レッスン',
+        slot1Title: '① 1つ目の曜日・時間',
+        slot2Title: '② 2つ目の曜日・時間',
+        startTimeLabel2: '2つ目の曜日の開始時刻',
+        errSameDay: '週2回の場合は、異なる2つの曜日をお選びください。',
+        sec3Sub: 'あなたの現地時間で表示されます',
+        firstDateLabel: '初回レッスン日',
+        startTimeLabel: '開始時刻',
+        weekdays: ['日曜日', '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日'],
+        weekdaysShort: ['日', '月', '火', '水', '木', '金', '土'],
+        everyWeekday: w => `毎週${w}`,
+        yourTimePrefix: 'あなたの現地時間',
+        autoSkipTitle: '埋まっている週は自動で翌週にスライド',
+        autoSkipDesc: '途中の週にすでに別の予定が入っている場合、自動で次の空き週へスライドして全5〜10回分を確保します。',
+        sec4: '4. お名前・メールアドレス',
+        nameLabel: 'お名前 *', namePh: '例：Alex Smith / 田中太郎',
+        emailLabel: 'メールアドレス（カレンダー招待送付先） *', emailPh: '例：alex@example.com',
+        noteLabel: 'ご要望・メモ（任意）', notePh: '例：10回パック、JLPT N4対策',
+        btnCheck: '🔍 空き状況を確認する',
+        previewTitle: '📋 予約予定リスト',
+        btnConfirm: '✅ この内容でまとめて予約確定',
+        badgeOk: '✅ 空きあり', badgeShifted: '⏭️ 翌週へスライド', badgeConflict: '❌ 予約済',
+        summaryDemo: n => `プレビュー（${n}回分・GAS未接続）`,
+        summaryLive: (ok, conf) => `空き ${ok}回${conf ? ` ／ 埋まり ${conf}回` : ''}`,
+        errSelectDate: '初回レッスン日と開始時刻を選択してください。',
+        msgDemoInfo: 'プレビュー表示中です。GASのウェブアプリURLを設定するとGoogleカレンダーと連動して予約できます。',
+        msgChecking: 'Googleカレンダーの全週の空き状況を確認しています...',
+        errCheckFail: '空き状況の確認に失敗しました。',
+        errConflict: '一部の週が埋まっています。「自動で翌週にスライド」をオンにするか、別の日時をお選びください。',
+        msgAllOk: n => `全${n}回分の空きを確認しました！下の予定を確認して確定ボタンを押してください。`,
+        errConn: m => `通信エラー: ${m}`,
+        errInvalidInfo: 'お名前と正しいメールアドレスを入力してください。',
+        msgBooking: 'Googleカレンダーへまとめて予約登録しています...',
+        errBookFail: '予約に失敗しました。直前に枠が埋まった可能性があるため、もう一度空き状況を確認してください。',
+        msgBooked: (n, email) => `🎉 全${n}回分の予約が完了しました！${email} 宛にカレンダー招待と確認メールを送信しました。`,
+        existingWarn: (ex, add) => `⚠️ 現在すでに ${ex} 回分の予約（単発予約含む）が入っています。今回の ${add} 回と合わせて合計 ${ex + add} 回になります。お支払い済みの残り回数と合っているかご確認ください（上部の「カスタム」から回数を調整できます）。`,
+        errBookErr: m => `予約エラー: ${m}`,
+        hoursTitle: '🕒 レッスン受付時間（日本時間）',
+        hoursWeekday: '<strong>月〜金：</strong> 20:00 – 24:00（日本時間）',
+        hoursWeekend: '<strong>土・日：</strong> 09:00 – 14:00 ＆ 18:00 – 24:00（日本時間）',
+        hoursSingle: '<strong>1回だけ単発予約したい場合：</strong> <a href="index.html#booking-links" style="color:var(--primary-dark); font-weight:700;">通常の単発予約</a>をご利用ください。',
+        hoursCancel: '<strong>キャンセル・振替：</strong> 各レッスンの24時間前まで無料。',
+        backHome: '← OHAYO CENTER トップへ戻る'
+      },
+      yue: {
+        locale: 'zh-HK',
+        eyebrow: '📅 每週固定時間一次預約（5–10 堂）',
+        title: '一次過預約 5–10 堂每週固定日文課',
+        subtitle: '專為現有學生及套票學員而設。只需一步即可預約每週同一時段（例如逢星期三連續 10 週），自動同步至 Google 日曆。',
+        yourTimeLabel: '你嘅當地時間',
+        teacherTimeLabel: '老師時間',
+        japanTimeName: '日本時間',
+        japanShort: '日本',
+        sec1: '1. 課堂時間',
+        min30: '🍙 30 分鐘', min30Sub: '輕鬆持續',
+        min45: '🥪 45 分鐘', min45Sub: '節奏適中',
+        min60: '🍜 60 分鐘', min60Sub: '最受歡迎',
+        sec2: '2. 預約堂數',
+        cnt5: '5 堂', cnt5Sub: '連續 5 週', cnt5Sub2x: '約 3 週',
+        cnt10: '10 堂', cnt10Sub: '連續 10 週', cnt10Sub2x: '5 週',
+        cntCustom: '自訂', cntCustomSub: '2–12 堂',
+        customCountLabel: '自訂堂數（2–12 堂）',
+        pickLaterDate: '📅 揀選較後嘅開始日期',
+        sec3: '3. 每週時間表同第一堂日期',
+        freq1: '📅 每週 1 堂', freq1Sub: '每星期 1 次',
+        freq2: '🔥 每週 2 堂', freq2Sub: '每星期 2 次',
+        slot1Title: '① 第一個固定星期同時間',
+        slot2Title: '② 第二個固定星期同時間',
+        startTimeLabel2: '第二日開始時間',
+        errSameDay: '每週 2 堂請揀選兩個唔同嘅星期。',
+        sec3Sub: '以你嘅當地時間顯示',
+        firstDateLabel: '第一堂日期',
+        startTimeLabel: '開始時間（當地時間）',
+        weekdays: ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'],
+        weekdaysShort: ['日', '一', '二', '三', '四', '五', '六'],
+        everyWeekday: w => `逢${w}`,
+        yourTimePrefix: '你嘅當地時間',
+        autoSkipTitle: '如果該週已滿，自動順延去下星期',
+        autoSkipDesc: '如果其中一星期老師已經有其他預約，系統會自動跳去下一個有空位嘅星期，確保約齊 5–10 堂。',
+        sec4: '4. 聯絡資料',
+        nameLabel: '姓名 *', namePh: '例如：Alex Chan',
+        emailLabel: '電郵地址（接收 Google 日曆邀請） *', emailPh: '例如：alex@example.com',
+        noteLabel: '備註（選填）', notePh: '例如：10 堂套票、JLPT N4 準備',
+        btnCheck: '🔍 查詢空位情況',
+        previewTitle: '📋 預計上課時間表',
+        btnConfirm: '✅ 確認並一次過預約全部課堂',
+        badgeOk: '✅ 有空位', badgeShifted: '⏭️ 已順延（+1週）', badgeConflict: '❌ 已滿',
+        summaryDemo: n => `預覽模式（共 ${n} 堂・未連接 GAS）`,
+        summaryLive: (ok, conf) => `有空位 ${ok} 堂${conf ? ` ／ 已滿 ${conf} 堂` : ''}`,
+        errSelectDate: '請選擇第一堂日期同開始時間。',
+        msgDemoInfo: '目前係預覽模式。貼入 Google Apps Script 網址後即可即時連接 Google 日曆預約。',
+        msgChecking: '正在檢查 Google 日曆每週空位...',
+        errCheckFail: '無法查詢空位，請稍後再試。',
+        errConflict: '部分星期已經約滿。請剔選「自動順延去下星期」或揀選其他時間。',
+        msgAllOk: n => `全部 ${n} 堂都有空位！請核對以下日期再按確認預約。`,
+        errConn: m => `連線錯誤：${m}`,
+        errInvalidInfo: '請輸入你嘅姓名同有效電郵地址。',
+        msgBooking: '正在為你一次過預約全部課堂...',
+        errBookFail: '預約失敗，部分時段可能啱啱俾人約咗，請重新查詢空位。',
+        msgBooked: (n, email) => `🎉 已經成功預約 ${n} 堂每週課堂！Google 日曆邀請同確認電郵已發送至 ${email}。`,
+        existingWarn: (ex, add) => `⚠️ 你目前已經有 ${ex} 堂已預約嘅課堂（包括單次預約）。加埋今次 ${add} 堂一共係 ${ex + add} 堂，請確認同你剩餘嘅已付堂數相符（可喺上面揀「自訂」調整堂數）。`,
+        errBookErr: m => `預約錯誤：${m}`,
+        hoursTitle: '🕒 常規上課時間（日本時間）',
+        hoursWeekday: '<strong>星期一至五：</strong> 20:00 – 24:00（日本時間）',
+        hoursWeekend: '<strong>星期六、日：</strong> 09:00 – 14:00 及 18:00 – 24:00（日本時間）',
+        hoursSingle: '<strong>只想預約單堂？</strong> 請使用<a href="index.html#booking-links" style="color:var(--primary-dark); font-weight:700;">一般單次預約</a>。',
+        hoursCancel: '<strong>免費改期／取消：</strong> 開課前 24 小時免費更改。',
+        backHome: '← 返回 OHAYO CENTER 主頁'
+      },
+      zh: {
+        locale: 'zh-CN',
+        eyebrow: '📅 每周固定时间批量预约（5–10 节）',
+        title: '一次预约 5–10 节每周固定日语课',
+        subtitle: '面向老学员与课时包学员。一步即可预约每周相同时段（例如每周三连约 10 周），自动同步至 Google 日历。',
+        yourTimeLabel: '您的当地时间',
+        teacherTimeLabel: '老师时间',
+        japanTimeName: '日本时间',
+        japanShort: '日本',
+        sec1: '1. 课程时长',
+        min30: '🍙 30 分钟', min30Sub: '轻松坚持',
+        min45: '🥪 45 分钟', min45Sub: '节奏适中',
+        min60: '🍜 60 分钟', min60Sub: '最受欢迎',
+        sec2: '2. 预约节数',
+        cnt5: '5 节课', cnt5Sub: '连续 5 周', cnt5Sub2x: '约 3 周',
+        cnt10: '10 节课', cnt10Sub: '连续 10 周', cnt10Sub2x: '5 周',
+        cntCustom: '自定义', cntCustomSub: '2–12 节',
+        customCountLabel: '自定义节数（2–12 节）',
+        pickLaterDate: '📅 选择更晚的开始日期',
+        sec3: '3. 每周时间表与首次日期',
+        freq1: '📅 每周 1 节', freq1Sub: '每周 1 次课',
+        freq2: '🔥 每周 2 节', freq2Sub: '每周 2 次课',
+        slot1Title: '① 第一个固定星期与时间',
+        slot2Title: '② 第二个固定星期与时间',
+        startTimeLabel2: '第二天开始时间',
+        errSameDay: '每周 2 节请选择两个不同的星期。',
+        sec3Sub: '按您的当地时间显示',
+        firstDateLabel: '首次上课日期',
+        startTimeLabel: '开始时间（当地时间）',
+        weekdays: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'],
+        weekdaysShort: ['日', '一', '二', '三', '四', '五', '六'],
+        everyWeekday: w => `每${w}`,
+        yourTimePrefix: '您的当地时间',
+        autoSkipTitle: '若某周已满，自动顺延至下一周',
+        autoSkipDesc: '如果其中一周老师已有其他预约，系统会自动顺延至下一个空闲周，确保约满 5–10 节课。',
+        sec4: '4. 联系信息',
+        nameLabel: '姓名 *', namePh: '例如：Alex Wang',
+        emailLabel: '电子邮箱（接收 Google 日历邀请） *', emailPh: '例如：alex@example.com',
+        noteLabel: '备注（选填）', notePh: '例如：10 节课时包、JLPT N4 备考',
+        btnCheck: '🔍 查询空闲时间',
+        previewTitle: '📋 预计上课日程',
+        btnConfirm: '✅ 确认并一次性预约全部课程',
+        badgeOk: '✅ 可预约', badgeShifted: '⏭️ 已顺延（+1周）', badgeConflict: '❌ 已满',
+        summaryDemo: n => `预览模式（共 ${n} 节・未连接 GAS）`,
+        summaryLive: (ok, conf) => `可约 ${ok} 节${conf ? ` ／ 已满 ${conf} 节` : ''}`,
+        errSelectDate: '请选择首次上课日期和开始时间。',
+        msgDemoInfo: '当前为预览模式。填入 Google Apps Script 网址后即可连接 Google 日历实时预约。',
+        msgChecking: '正在查询 Google 日历每周空闲情况...',
+        errCheckFail: '查询失败，请稍后重试。',
+        errConflict: '部分日期已被预约。请勾选“自动顺延至下一周”或选择其他时段。',
+        msgAllOk: n => `全部 ${n} 节课均有空位！请核对下方日期后点击确认预约。`,
+        errConn: m => `连接错误：${m}`,
+        errInvalidInfo: '请输入您的姓名和有效的电子邮箱。',
+        msgBooking: '正在为您批量预约全部课程...',
+        errBookFail: '预约失败，部分时段可能刚刚被预约，请重新查询空闲时间。',
+        msgBooked: (n, email) => `🎉 已成功预约 ${n} 节每周课程！Google 日历邀请与确认邮件已发送至 ${email}。`,
+        existingWarn: (ex, add) => `⚠️ 您目前已有 ${ex} 节已预约课程（含单次预约）。加上本次 ${add} 节共 ${ex + add} 节，请确认与您已付款的剩余课时相符（可在上方选择“自定义”调整节数）。`,
+        errBookErr: m => `预约错误：${m}`,
+        hoursTitle: '🕒 常规上课时间（日本时间）',
+        hoursWeekday: '<strong>周一至周五：</strong> 20:00 – 24:00（日本时间）',
+        hoursWeekend: '<strong>周六、周日：</strong> 09:00 – 14:00 与 18:00 – 24:00（日本时间）',
+        hoursSingle: '<strong>只需预约单节课程？</strong> 请使用<a href="index.html#booking-links" style="color:var(--primary-dark); font-weight:700;">常规单次预约</a>。',
+        hoursCancel: '<strong>免费改期／取消：</strong> 开课前 24 小时可免费更改。',
+        backHome: '← 返回 OHAYO CENTER 首页'
+      },
+      fr: {
+        locale: 'fr-FR',
+        eyebrow: '📅 RÉSERVATION HEBDOMADAIRE (5–10 COURS)',
+        title: 'Réservez 5 à 10 cours hebdomadaires en une fois',
+        subtitle: 'Pour les élèves actuels et détenteurs de packs. Réservez le même créneau chaque semaine (ex. chaque mercredi pendant 10 semaines) — synchronisé avec Google Agenda.',
+        yourTimeLabel: 'Votre heure locale',
+        teacherTimeLabel: 'Heure du professeur',
+        japanTimeName: 'Heure du Japon',
+        japanShort: 'Japon',
+        sec1: '1. Durée du cours',
+        min30: '🍙 30 min', min30Sub: 'Court et régulier',
+        min45: '🥪 45 min', min45Sub: 'Équilibré',
+        min60: '🍜 60 min', min60Sub: 'Le plus populaire',
+        sec2: '2. Nombre de cours',
+        cnt5: '5 cours', cnt5Sub: '5 semaines', cnt5Sub2x: '~3 semaines',
+        cnt10: '10 cours', cnt10Sub: '10 semaines', cnt10Sub2x: '5 semaines',
+        cntCustom: 'Personnalisé', cntCustomSub: '2–12 cours',
+        customCountLabel: 'Nombre de cours (2–12)',
+        pickLaterDate: '📅 Choisir une date ultérieure',
+        sec3: '3. Planning hebdomadaire et 1re date',
+        freq1: '📅 1 fois / semaine', freq1Sub: '1 cours / sem.',
+        freq2: '🔥 2 fois / semaine', freq2Sub: '2 cours / sem.',
+        slot1Title: '① 1er jour et horaire hebdomadaire',
+        slot2Title: '② 2e jour et horaire hebdomadaire',
+        startTimeLabel2: 'Heure du 2e jour',
+        errSameDay: 'Veuillez choisir deux jours différents pour 2 cours par semaine.',
+        sec3Sub: 'Horaires affichés dans votre heure locale',
+        firstDateLabel: 'Date du 1er cours',
+        startTimeLabel: 'Heure de début (votre heure)',
+        weekdays: ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'],
+        weekdaysShort: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'],
+        everyWeekday: w => `Chaque ${w}`,
+        yourTimePrefix: 'Votre heure',
+        autoSkipTitle: 'Décaler automatiquement les semaines complètes',
+        autoSkipDesc: "Si une semaine est déjà prise dans l'agenda du professeur, passe automatiquement à la semaine suivante disponible.",
+        sec4: '4. Vos coordonnées',
+        nameLabel: 'Nom *', namePh: 'ex. Camille Martin',
+        emailLabel: 'E-mail (pour les invitations Google Agenda) *', emailPh: 'ex. camille@example.com',
+        noteLabel: 'Remarque (facultatif)', notePh: 'ex. Pack 10 cours, préparation JLPT N4',
+        btnCheck: '🔍 Vérifier les disponibilités',
+        previewTitle: '📋 Planning hebdomadaire proposé',
+        btnConfirm: '✅ Confirmer et réserver tous les cours',
+        badgeOk: '✅ Disponible', badgeShifted: '⏭️ Décalé (+1 sem.)', badgeConflict: '❌ Occupé',
+        summaryDemo: n => `Aperçu (${n} cours — GAS non connecté)`,
+        summaryLive: (ok, conf) => `${ok} disponible(s)${conf ? ` / ${conf} occupé(s)` : ''}`,
+        errSelectDate: 'Veuillez choisir une date et une heure de début.',
+        msgDemoInfo: "Mode aperçu : collez l'URL Google Apps Script dans GAS_BOOKING_URL pour activer la réservation en direct.",
+        msgChecking: 'Vérification des disponibilités sur Google Agenda...',
+        errCheckFail: 'Impossible de vérifier les disponibilités.',
+        errConflict: 'Certaines semaines sont déjà prises. Activez le décalage automatique ou choisissez un autre créneau.',
+        msgAllOk: n => `Les ${n} créneaux sont disponibles ! Vérifiez ci-dessous puis confirmez.`,
+        errConn: m => `Erreur de connexion : ${m}`,
+        errInvalidInfo: 'Veuillez saisir votre nom et une adresse e-mail valide.',
+        msgBooking: 'Réservation de tous les cours sur Google Agenda...',
+        errBookFail: 'La réservation a échoué. Un créneau vient peut-être d’être pris — veuillez revérifier.',
+        msgBooked: (n, email) => `🎉 ${n} cours hebdomadaires réservés ! Les invitations Google Agenda et l'e-mail de confirmation ont été envoyés à ${email}.`,
+        existingWarn: (ex, add) => `⚠️ Vous avez déjà ${ex} cours à venir réservé(s) (réservations individuelles incluses). Avec ces ${add} cours, cela fera ${ex + add} au total — vérifiez que cela correspond à votre solde payé (modifiable via « Personnalisé » ci-dessus).`,
+        errBookErr: m => `Erreur de réservation : ${m}`,
+        hoursTitle: '🕒 Horaires d’ouverture (Heure du Japon)',
+        hoursWeekday: '<strong>Lun – Ven :</strong> 20h00 – 24h00 (Heure du Japon)',
+        hoursWeekend: '<strong>Sam &amp; Dim :</strong> 09h00 – 14h00 &amp; 18h00 – 24h00 (Heure du Japon)',
+        hoursSingle: '<strong>Besoin d’un seul cours ?</strong> Utilisez la <a href="index.html#booking-links" style="color:var(--primary-dark); font-weight:700;">réservation individuelle</a>.',
+        hoursCancel: '<strong>Report / annulation gratuits :</strong> jusqu’à 24 heures avant chaque cours.',
+        backHome: '← Retour à l’accueil OHAYO CENTER'
+      },
+      es: {
+        locale: 'es-ES',
+        eyebrow: '📅 RESERVA SEMANAL (PACK 5–10 CLASES)',
+        title: 'Reserva 5 a 10 clases semanales de una vez',
+        subtitle: 'Para estudiantes actuales y miembros con pack de clases. Reserva el mismo horario semanal (ej. todos los miércoles por 10 semanas) en un paso — sincronizado con Google Calendar.',
+        yourTimeLabel: 'Tu hora local',
+        teacherTimeLabel: 'Hora del profesor',
+        japanTimeName: 'Hora de Japón',
+        japanShort: 'Japón',
+        sec1: '1. Duración de la clase',
+        min30: '🍙 30 min', min30Sub: 'Corta y constante',
+        min45: '🥪 45 min', min45Sub: 'Equilibrada',
+        min60: '🍜 60 min', min60Sub: 'Más popular',
+        sec2: '2. Número de clases',
+        cnt5: '5 clases', cnt5Sub: '5 semanas', cnt5Sub2x: '~3 semanas',
+        cnt10: '10 clases', cnt10Sub: '10 semanas', cnt10Sub2x: '5 semanas',
+        cntCustom: 'Personalizado', cntCustomSub: '2–12 clases',
+        customCountLabel: 'Número personalizado (2–12)',
+        pickLaterDate: '📅 Elegir una fecha posterior',
+        sec3: '3. Horario semanal y 1.ª fecha',
+        freq1: '📅 1 vez / semana', freq1Sub: '1 clase / sem.',
+        freq2: '🔥 2 veces / semana', freq2Sub: '2 clases / sem.',
+        slot1Title: '① 1.er día y horario semanal',
+        slot2Title: '② 2.º día y horario semanal',
+        startTimeLabel2: 'Hora del 2.º día',
+        errSameDay: 'Elige dos días diferentes para clases 2 veces por semana.',
+        sec3Sub: 'Horarios mostrados en tu hora local',
+        firstDateLabel: 'Fecha de la 1.ª clase',
+        startTimeLabel: 'Hora de inicio (tu hora)',
+        weekdays: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'],
+        weekdaysShort: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
+        everyWeekday: w => `Todos los ${w === 'domingo' || w === 'sábado' ? w + 's' : w}`,
+        yourTimePrefix: 'Tu hora',
+        autoSkipTitle: 'Saltar automáticamente semanas ocupadas',
+        autoSkipDesc: 'Si alguna semana ya está reservada en el calendario del profesor, pasa automáticamente a la siguiente semana libre.',
+        sec4: '4. Tus datos',
+        nameLabel: 'Nombre *', namePh: 'ej. Carlos López',
+        emailLabel: 'Correo (para invitaciones de Google Calendar) *', emailPh: 'ej. carlos@example.com',
+        noteLabel: 'Nota (Opcional)', notePh: 'ej. Pack de 10 clases, preparación JLPT N4',
+        btnCheck: '🔍 Comprobar disponibilidad',
+        previewTitle: '📋 Calendario semanal propuesto',
+        btnConfirm: '✅ Confirmar y reservar todas las clases',
+        badgeOk: '✅ Disponible', badgeShifted: '⏭️ Movido (+1 sem.)', badgeConflict: '❌ Ocupado',
+        summaryDemo: n => `Vista previa (${n} clases — GAS sin conectar)`,
+        summaryLive: (ok, conf) => `${ok} disponible(s)${conf ? ` / ${conf} ocupado(s)` : ''}`,
+        errSelectDate: 'Selecciona una fecha de inicio y una hora.',
+        msgDemoInfo: 'Modo vista previa: pega la URL de Google Apps Script en GAS_BOOKING_URL para activar las reservas reales.',
+        msgChecking: 'Comprobando disponibilidad en Google Calendar...',
+        errCheckFail: 'No se pudo comprobar la disponibilidad.',
+        errConflict: 'Algunas semanas están ocupadas. Activa "Saltar automáticamente semanas ocupadas" o elige otro horario.',
+        msgAllOk: n => `¡Las ${n} clases están disponibles! Revisa abajo y pulsa Confirmar.`,
+        errConn: m => `Error de conexión: ${m}`,
+        errInvalidInfo: 'Introduce tu nombre y un correo electrónico válido.',
+        msgBooking: 'Reservando todas las clases en Google Calendar...',
+        errBookFail: 'Error al reservar. Es posible que algún horario se haya ocupado recién — vuelve a comprobar.',
+        msgBooked: (n, email) => `🎉 ¡${n} clases semanales reservadas! Se han enviado las invitaciones de Google Calendar y el correo de confirmación a ${email}.`,
+        existingWarn: (ex, add) => `⚠️ Ya tienes ${ex} clase(s) próxima(s) reservada(s) (incluyendo reservas individuales). Al sumar ${add} más serán ${ex + add} en total — asegúrate de que coincida con tus clases pagadas restantes (puedes ajustar el número en "Personalizado" arriba).`,
+        errBookErr: m => `Error de reserva: ${m}`,
+        hoursTitle: '🕒 Horario habitual (Hora de Japón)',
+        hoursWeekday: '<strong>Lun – Vie:</strong> 20:00 – 24:00 (Hora de Japón)',
+        hoursWeekend: '<strong>Sáb y Dom:</strong> 09:00 – 14:00 y 18:00 – 24:00 (Hora de Japón)',
+        hoursSingle: '<strong>¿Solo necesitas 1 clase?</strong> Usa la <a href="index.html#booking-links" style="color:var(--primary-dark); font-weight:700;">reserva individual</a>.',
+        hoursCancel: '<strong>Cambio / cancelación gratis:</strong> hasta 24 horas antes de cada clase.',
+        backHome: '← Volver al inicio de OHAYO CENTER'
+      },
+      pt: {
+        locale: 'pt-BR',
+        eyebrow: '📅 AGENDAMENTO SEMANAL (PACOTE 5–10 AULAS)',
+        title: 'Agende de 5 a 10 aulas semanais de uma vez',
+        subtitle: 'Para alunos atuais e pacotes de aulas. Reserve o mesmo horário toda semana (ex.: toda quarta por 10 semanas) em um passo — sincronizado com o Google Agenda.',
+        yourTimeLabel: 'Seu horário local',
+        teacherTimeLabel: 'Horário do professor',
+        japanTimeName: 'Horário do Japão',
+        japanShort: 'Japão',
+        sec1: '1. Duração da aula',
+        min30: '🍙 30 min', min30Sub: 'Curta e constante',
+        min45: '🥪 45 min', min45Sub: 'Equilibrada',
+        min60: '🍜 60 min', min60Sub: 'Mais popular',
+        sec2: '2. Quantidade de aulas',
+        cnt5: '5 aulas', cnt5Sub: '5 semanas', cnt5Sub2x: '~3 semanas',
+        cnt10: '10 aulas', cnt10Sub: '10 semanas', cnt10Sub2x: '5 semanas',
+        cntCustom: 'Personalizado', cntCustomSub: '2–12 aulas',
+        customCountLabel: 'Quantidade personalizada (2–12)',
+        pickLaterDate: '📅 Escolher uma data mais adiante',
+        sec3: '3. Agenda semanal e 1.ª data',
+        freq1: '📅 1 vez / semana', freq1Sub: '1 aula / sem.',
+        freq2: '🔥 2 vezes / semana', freq2Sub: '2 aulas / sem.',
+        slot1Title: '① 1.º dia e horário semanal',
+        slot2Title: '② 2.º dia e horário semanal',
+        startTimeLabel2: 'Horário do 2.º dia',
+        errSameDay: 'Escolha dois dias diferentes para aulas 2 vezes por semana.',
+        sec3Sub: 'Horários exibidos no seu fuso local',
+        firstDateLabel: 'Data da 1.ª aula',
+        startTimeLabel: 'Horário de início (seu horário)',
+        weekdays: ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'],
+        weekdaysShort: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
+        everyWeekday: w => `${w === 'domingo' || w === 'sábado' ? 'Todo' : 'Toda'} ${w}`,
+        yourTimePrefix: 'Seu horário',
+        autoSkipTitle: 'Pular automaticamente semanas ocupadas',
+        autoSkipDesc: 'Se alguma semana já estiver ocupada na agenda do professor, avança automaticamente para a próxima semana livre.',
+        sec4: '4. Seus dados',
+        nameLabel: 'Nome *', namePh: 'ex. Lucas Silva',
+        emailLabel: 'E-mail (para convites do Google Agenda) *', emailPh: 'ex. lucas@example.com',
+        noteLabel: 'Observação (Opcional)', notePh: 'ex. Pacote de 10 aulas, foco em JLPT N4',
+        btnCheck: '🔍 Verificar disponibilidade',
+        previewTitle: '📋 Cronograma semanal proposto',
+        btnConfirm: '✅ Confirmar e agendar todas as aulas',
+        badgeOk: '✅ Disponível', badgeShifted: '⏭️ Adiado (+1 sem.)', badgeConflict: '❌ Ocupado',
+        summaryDemo: n => `Prévia (${n} aulas — GAS não conectado)`,
+        summaryLive: (ok, conf) => `${ok} disponível(is)${conf ? ` / ${conf} ocupado(s)` : ''}`,
+        errSelectDate: 'Selecione a data da primeira aula e o horário.',
+        msgDemoInfo: 'Modo prévia: cole a URL do Google Apps Script em GAS_BOOKING_URL para ativar agendamentos reais.',
+        msgChecking: 'Verificando disponibilidade no Google Agenda...',
+        errCheckFail: 'Não foi possível verificar a disponibilidade.',
+        errConflict: 'Algumas semanas estão ocupadas. Ative "Pular automaticamente semanas ocupadas" ou escolha outro horário.',
+        msgAllOk: n => `Todos os ${n} horários estão disponíveis! Revise abaixo e clique em Confirmar.`,
+        errConn: m => `Erro de conexão: ${m}`,
+        errInvalidInfo: 'Digite seu nome e um endereço de e-mail válido.',
+        msgBooking: 'Agendando todas as aulas no Google Agenda...',
+        errBookFail: 'Falha no agendamento. Algum horário pode ter sido reservado agora — verifique novamente.',
+        msgBooked: (n, email) => `🎉 ${n} aulas semanais agendadas! Os convites do Google Agenda e o e-mail de confirmação foram enviados para ${email}.`,
+        existingWarn: (ex, add) => `⚠️ Você já tem ${ex} aula(s) futura(s) agendada(s) (incluindo aulas avulsas). Somando mais ${add}, serão ${ex + add} no total — confirme se corresponde ao saldo pago do seu pacote (você pode ajustar em "Personalizado" acima).`,
+        errBookErr: m => `Erro no agendamento: ${m}`,
+        hoursTitle: '🕒 Horário de atendimento (Horário do Japão)',
+        hoursWeekday: '<strong>Seg – Sex:</strong> 20:00 – 24:00 (Horário do Japão)',
+        hoursWeekend: '<strong>Sáb e Dom:</strong> 09:00 – 14:00 e 18:00 – 24:00 (Horário do Japão)',
+        hoursSingle: '<strong>Precisa de apenas 1 aula?</strong> Use o <a href="index.html#booking-links" style="color:var(--primary-dark); font-weight:700;">agendamento avulso</a>.',
+        hoursCancel: '<strong>Remarcação / cancelamento grátis:</strong> até 24 horas antes de cada aula.',
+        backHome: '← Voltar para o início do OHAYO CENTER'
+      }
+    };
+
+    const LANG_STORAGE_KEY = 'ohayo_booking_lang';
+    const PROFILE_STORAGE_KEY = 'ohayo_booking_student_v1';
+    const URL_PARAMS = new URLSearchParams(window.location.search);
+
+    function detectInitialLang() {
+      const qLang = (URL_PARAMS.get('lang') || '').toLowerCase();
+      if (qLang && I18N[qLang]) return qLang;
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved && I18N[saved]) return saved;
+      } catch (_) {}
+      const nav = (navigator.language || 'en').toLowerCase();
+      if (nav.startsWith('ja')) return 'ja';
+      if (nav.includes('hk') || nav.includes('mo') || nav.includes('yue') || nav.includes('hant')) return 'yue';
+      if (nav.startsWith('zh')) return 'zh';
+      if (nav.startsWith('fr')) return 'fr';
+      if (nav.startsWith('es')) return 'es';
+      if (nav.startsWith('pt')) return 'pt';
+      return 'en';
+    }
+    let currentLang = detectInitialLang();
+    const T = () => I18N[currentLang] || I18N.en;
+
+    const userTz = (() => {
+      const qTz = (URL_PARAMS.get('tz') || '').trim();
+      if (qTz) {
+        try {
+          new Intl.DateTimeFormat('en-US', { timeZone: qTz }).format(new Date());
+          return qTz;
+        } catch (_) {}
+      }
+      try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Tokyo'; }
+      catch (_) { return 'Asia/Tokyo'; }
+    })();
+
+    const $ = id => document.getElementById(id);
+    const userTzName = $('userTzName');
+    const slot1Box = $('slot1Box');
+    const weekdayHint1Top = $('weekdayHint1Top');
+    const weekdayPicker = $('weekdayPicker');
+    const slot2Box = $('slot2Box');
+    const weekdayPicker2 = $('weekdayPicker2');
+    const weekdayHint2 = $('weekdayHint2');
+    const startTimeEl2 = $('startTimeJst2');
+    const localTimePreview2 = $('localTimePreview2');
+    const startDateEl = $('startDate');
+    const startTimeEl = $('startTimeJst');
+    const weekdayHint = $('weekdayHint');
+    const localTimePreview = $('localTimePreview');
+    const customCountRow = $('customCountRow');
+    const customCountInput = $('customCountInput');
+    const autoSkipEl = $('autoSkipConflict');
+    const studentNameEl = $('studentName');
+    const studentEmailEl = $('studentEmail');
+    const studentNoteEl = $('studentNote');
+    const btnCheck = $('btnCheck');
+    const btnConfirm = $('btnConfirm');
+    const previewBox = $('previewBox');
+    const previewList = $('previewList');
+    const previewSummary = $('previewSummary');
+    const statusBanner = $('statusBanner');
+    const existingWarn = $('existingWarn');
+
+    userTzName.textContent = userTz;
+
+    let selectedDuration = 60;
+    let selectedCountMode = '5';
+    let selectedFreq = 1;
+    let selectedDow2 = 6; // default 2nd day = Saturday (auto-adjusted if same as day 1)
+    let lastCheckedSlots = [];
+    let lastPreviewIsDemo = false;
+    let lastExistingCount = 0;
+
+    // Open hours in JST (matches index.html)
+    const JST_OPEN_WINDOWS = {
+      weekday: [[20 * 60, 24 * 60]],
+      weekend: [[9 * 60, 14 * 60], [18 * 60, 24 * 60]]
+    };
+
+    function getLessonCount() {
+      if (selectedCountMode === 'custom') {
+        return Math.max(2, Math.min(12, parseInt(customCountInput.value, 10) || 5));
+      }
+      return parseInt(selectedCountMode, 10) || 5;
+    }
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    function jstDateTimeToDate(dateStr, timeStr) {
+      return new Date(`${dateStr}T${timeStr}:00+09:00`);
+    }
+
+    function formatLocalRange(startDateObj, durationMin) {
+      const endObj = new Date(startDateObj.getTime() + durationMin * 60000);
+      const loc = T().locale;
+      const dFmt = new Intl.DateTimeFormat(loc, {
+        timeZone: userTz, weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'
+      });
+      const tFmt = new Intl.DateTimeFormat(loc, {
+        timeZone: userTz, hour: '2-digit', minute: '2-digit', hour12: false
+      });
+      return `${dFmt.format(startDateObj)}  ${tFmt.format(startDateObj)}–${tFmt.format(endObj)}`;
+    }
+
+    function formatJstRange(startDateObj, durationMin) {
+      if (userTz === 'Asia/Tokyo') return '';
+      const endObj = new Date(startDateObj.getTime() + durationMin * 60000);
+      const dFmt = new Intl.DateTimeFormat(T().locale, {
+        timeZone: 'Asia/Tokyo', month: 'short', day: 'numeric', weekday: 'short'
+      });
+      const tFmt = new Intl.DateTimeFormat(T().locale, {
+        timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hour12: false
+      });
+      return `${T().japanShort}: ${dFmt.format(startDateObj)} ${tFmt.format(startDateObj)}–${tFmt.format(endObj)}`;
+    }
+
+    // Add days to a YYYY-MM-DD calendar date string safely in UTC
+    function addDaysToDateStr(dateStr, deltaDays) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + deltaDays, 12, 0, 0));
+      return `${dt.getUTCFullYear()}-${pad2(dt.getUTCMonth() + 1)}-${pad2(dt.getUTCDate())}`;
+    }
+
+    function getDowOfDateStr(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return new Date(Date.UTC(y, m - 1, d, 12, 0, 0)).getUTCDay();
+    }
+
+    // Compute next upcoming local date string (YYYY-MM-DD in userTz) for a target local weekday (0=Sun..6=Sat), starting from tomorrow local
+    function getNextDateForWeekdayLocal(targetDow) {
+      const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000);
+      const baseDateStr = new Intl.DateTimeFormat('en-CA', { timeZone: userTz }).format(tomorrow);
+      const baseDow = getDowOfDateStr(baseDateStr);
+      const diff = (targetDow - baseDow + 7) % 7;
+      return addDaysToDateStr(baseDateStr, diff);
+    }
+
+    // Find all teacher open slots (in JST) that start on `localDateStr` in `userTz`
+    function getSlotsForLocalDate(localDateStr) {
+      const slots = [];
+      const localDateFmt = new Intl.DateTimeFormat('en-CA', { timeZone: userTz });
+      const localTimeFmt = new Intl.DateTimeFormat(T().locale, {
+        timeZone: userTz, hour: '2-digit', minute: '2-digit', hour12: false
+      });
+      const localHourFmt = new Intl.DateTimeFormat('en-US', {
+        timeZone: userTz, hour: '2-digit', hour12: false
+      });
+      const dict = T();
+
+      for (const offset of [-1, 0, 1]) {
+        const jstDateStr = addDaysToDateStr(localDateStr, offset);
+        const jstDow = getDowOfDateStr(jstDateStr);
+        const isWeekendJst = (jstDow === 0 || jstDow === 6);
+        const windows = isWeekendJst ? JST_OPEN_WINDOWS.weekend : JST_OPEN_WINDOWS.weekday;
+
+        windows.forEach(([startM, endM]) => {
+          for (let m = startM; m + selectedDuration <= endM; m += 30) {
+            const hh = pad2(Math.floor(m / 60));
+            const mm = pad2(m % 60);
+            const jstTimeStr = `${hh}:${mm}`;
+            const dtStart = jstDateTimeToDate(jstDateStr, jstTimeStr);
+            if (localDateFmt.format(dtStart) !== localDateStr) continue;
+
+            const dtEnd = new Date(dtStart.getTime() + selectedDuration * 60000);
+            const endTot = m + selectedDuration;
+            const ehh = pad2(Math.floor(endTot / 60));
+            const emm = pad2(endTot % 60);
+            const localHour = parseInt(localHourFmt.format(dtStart), 10) % 24;
+
+            let label;
+            if (userTz === 'Asia/Tokyo') {
+              label = `${hh}:${mm} – ${ehh}:${emm}`;
+            } else {
+              const jstDayPart = jstDateStr !== localDateStr ? `${dict.weekdaysShort[jstDow]} ` : '';
+              label = `${localTimeFmt.format(dtStart)} – ${localTimeFmt.format(dtEnd)}  (${dict.japanShort}: ${jstDayPart}${hh}:${mm})`;
+            }
+            slots.push({
+              dtStart,
+              jstDateStr,
+              jstTimeStr,
+              jstDow,
+              localHour,
+              value: `${jstDateStr}|${jstTimeStr}|${jstDow}`,
+              label
+            });
+          }
+        });
+      }
+
+      slots.sort((a, b) => a.dtStart.getTime() - b.dtStart.getTime());
+      return slots;
+    }
+
+    function parseSlotValue(val) {
+      if (!val || !val.includes('|')) return null;
+      const [jstDateStr, jstTimeStr, jstDowStr] = val.split('|');
+      return { jstDateStr, jstTimeStr, jstDow: parseInt(jstDowStr, 10) };
+    }
+
+    function renderWeekdayPicker(activeDow) {
+      if (!weekdayPicker) return;
+      const dict = T();
+      const order = [1, 2, 3, 4, 5, 6, 0]; // Mon -> Sun
+      weekdayPicker.innerHTML = '';
+      order.forEach(dow => {
+        const nextStr = getNextDateForWeekdayLocal(dow);
+        const [, mm, dd] = nextStr.split('-');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'wd-btn' + (dow === 0 || dow === 6 ? ' weekend' : '') + (dow === activeDow ? ' active' : '');
+        btn.innerHTML = `<span class="wd-name">${dict.weekdaysShort[dow]}</span><span class="wd-date">${parseInt(mm, 10)}/${parseInt(dd, 10)}</span>`;
+        btn.addEventListener('click', () => {
+          startDateEl.value = nextStr;
+          populateTimeOptions();
+          clearPreview();
+        });
+        weekdayPicker.appendChild(btn);
+      });
+    }
+
+    function fillTimeSelect(selectEl, localDateStr) {
+      const prevParsed = parseSlotValue(selectEl.value);
+      const prevTimeJst = prevParsed ? prevParsed.jstTimeStr : '';
+      const slots = getSlotsForLocalDate(localDateStr);
+      selectEl.innerHTML = '';
+
+      slots.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.value;
+        opt.textContent = s.label;
+        selectEl.appendChild(opt);
+      });
+
+      if (!slots.length) return;
+      const matchPrev = prevTimeJst && slots.find(s => s.jstTimeStr === prevTimeJst);
+      if (matchPrev) {
+        selectEl.value = matchPrev.value;
+      } else if (userTz === 'Asia/Tokyo') {
+        const match21 = slots.find(s => s.jstTimeStr === '21:00');
+        selectEl.value = match21 ? match21.value : slots[0].value;
+      } else {
+        // For overseas students (e.g., US), prefer a comfortable daytime/evening slot (>= 08:00 local)
+        const comfy = slots.find(s => s.localHour >= 16) || slots.find(s => s.localHour >= 8) || slots[0];
+        selectEl.value = comfy.value;
+      }
+    }
+
+    function renderWeekdayPicker2(day1LocalDow) {
+      if (!weekdayPicker2) return;
+      if (selectedDow2 === day1LocalDow) {
+        selectedDow2 = (day1LocalDow + 3) % 7;
+      }
+      const dict = T();
+      const order = [1, 2, 3, 4, 5, 6, 0];
+      weekdayPicker2.innerHTML = '';
+      order.forEach(dow => {
+        const nextStr = getNextDateForWeekdayLocal(dow);
+        const [, mm, dd] = nextStr.split('-');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'wd-btn' + (dow === 0 || dow === 6 ? ' weekend' : '') + (dow === selectedDow2 ? ' active' : '');
+        btn.disabled = (dow === day1LocalDow);
+        if (dow === day1LocalDow) btn.style.opacity = '0.32';
+        btn.innerHTML = `<span class="wd-name">${dict.weekdaysShort[dow]}</span><span class="wd-date">${parseInt(mm, 10)}/${parseInt(dd, 10)}</span>`;
+        btn.addEventListener('click', () => {
+          selectedDow2 = dow;
+          populateTimeOptions();
+          clearPreview();
+        });
+        weekdayPicker2.appendChild(btn);
+      });
+      if (weekdayHint2) weekdayHint2.textContent = dict.everyWeekday(dict.weekdays[selectedDow2]);
+      const dateStr2 = getNextDateForWeekdayLocal(selectedDow2);
+      fillTimeSelect(startTimeEl2, dateStr2);
+      updateLocalTimePreview2();
+    }
+
+    function updateLocalTimePreview2() {
+      const p2 = parseSlotValue(startTimeEl2.value);
+      if (p2 && localTimePreview2) {
+        const dt2 = jstDateTimeToDate(p2.jstDateStr, p2.jstTimeStr);
+        localTimePreview2.textContent = `${T().yourTimePrefix}: ${formatLocalRange(dt2, selectedDuration)}`;
+      }
+    }
+
+    function populateTimeOptions() {
+      const localDateStr = startDateEl.value;
+      if (!localDateStr) return;
+      const localDow = getDowOfDateStr(localDateStr);
+      const everyTxt = T().everyWeekday(T().weekdays[localDow]);
+      weekdayHint.textContent = everyTxt;
+      if (weekdayHint1Top) weekdayHint1Top.textContent = everyTxt;
+      renderWeekdayPicker(localDow);
+      fillTimeSelect(startTimeEl, localDateStr);
+      updateLocalTimePreview();
+      if (selectedFreq === 2) renderWeekdayPicker2(localDow);
+    }
+
+    function updateLocalTimePreview() {
+      const p = parseSlotValue(startTimeEl.value);
+      if (!p) return;
+      const dt = jstDateTimeToDate(p.jstDateStr, p.jstTimeStr);
+      localTimePreview.textContent = `${T().yourTimePrefix}: ${formatLocalRange(dt, selectedDuration)}`;
+    }
+
+    function applyLanguage(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (_) {}
+      document.documentElement.lang = lang === 'yue' ? 'zh-Hant-HK' : lang;
+      const dict = T();
+
+      document.querySelectorAll('#langBar .lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (typeof dict[key] === 'string') el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.dataset.i18nHtml;
+        if (typeof dict[key] === 'string') el.innerHTML = dict[key];
+      });
+
+      studentNameEl.placeholder = dict.namePh;
+      studentEmailEl.placeholder = dict.emailPh;
+      studentNoteEl.placeholder = dict.notePh;
+
+      updateCountSublabels();
+      populateTimeOptions();
+      if (lastCheckedSlots.length) {
+        renderPreview(lastCheckedSlots, lastPreviewIsDemo);
+      }
+      renderExistingWarn(lastExistingCount);
+    }
+
+    function renderExistingWarn(existingCount) {
+      lastExistingCount = Number(existingCount) || 0;
+      if (!existingWarn) return;
+      if (lastExistingCount > 0 && lastCheckedSlots.length > 0) {
+        existingWarn.textContent = T().existingWarn(lastExistingCount, lastCheckedSlots.length);
+        existingWarn.classList.add('show');
+      } else {
+        existingWarn.textContent = '';
+        existingWarn.classList.remove('show');
+      }
+    }
+
+    async function checkExistingBookingsForEmail() {
+      const email = studentEmailEl.value.trim();
+      if (!GAS_BOOKING_URL || !lastCheckedSlots.length || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        renderExistingWarn(0);
+        return;
+      }
+      try {
+        const data = await callGas({ action: 'existingCount', email });
+        if (data && data.ok) {
+          renderExistingWarn(data.existingCount || 0);
+        }
+      } catch (_) {}
+    }
+
+    function updateCountSublabels() {
+      const dict = T();
+      const s5 = document.querySelector('[data-i18n="cnt5Sub"]');
+      const s10 = document.querySelector('[data-i18n="cnt10Sub"]');
+      if (s5) s5.textContent = selectedFreq === 2 ? dict.cnt5Sub2x : dict.cnt5Sub;
+      if (s10) s10.textContent = selectedFreq === 2 ? dict.cnt10Sub2x : dict.cnt10Sub;
+    }
+
+    function setBanner(kind, msg) {
+      statusBanner.className = `status-banner show ${kind}`;
+      statusBanner.textContent = msg;
+    }
+
+    function clearPreview() {
+      previewBox.classList.remove('show');
+      previewList.innerHTML = '';
+      lastCheckedSlots = [];
+      renderExistingWarn(0);
+      statusBanner.className = 'status-banner';
+      statusBanner.textContent = '';
+    }
+
+    // Set default first date = tomorrow in student's local timezone
+    const tomorrowLocal = new Date(Date.now() + 24 * 60 * 60 * 1000);
+    const localTomorrowStr = new Intl.DateTimeFormat('en-CA', { timeZone: userTz }).format(tomorrowLocal);
+    startDateEl.min = localTomorrowStr;
+    startDateEl.value = localTomorrowStr;
+
+    // Language switcher clicks
+    document.querySelectorAll('#langBar .lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    });
+
+    // Event bindings
+    document.querySelectorAll('#durationGroup .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#durationGroup .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedDuration = parseInt(btn.dataset.min, 10);
+        populateTimeOptions();
+        clearPreview();
+      });
+    });
+
+    document.querySelectorAll('#countGroup .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#countGroup .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedCountMode = btn.dataset.count;
+        customCountRow.style.display = selectedCountMode === 'custom' ? 'grid' : 'none';
+        clearPreview();
+      });
+    });
+
+    document.querySelectorAll('#freqGroup .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#freqGroup .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedFreq = parseInt(btn.dataset.freq, 10) || 1;
+        slot1Box.classList.toggle('two-mode', selectedFreq === 2);
+        slot2Box.classList.toggle('show', selectedFreq === 2);
+        updateCountSublabels();
+        populateTimeOptions();
+        clearPreview();
+      });
+    });
+
+    startDateEl.addEventListener('change', () => { populateTimeOptions(); clearPreview(); });
+    startTimeEl.addEventListener('change', () => { updateLocalTimePreview(); clearPreview(); });
+    startTimeEl2.addEventListener('change', () => {
+      updateLocalTimePreview2();
+      clearPreview();
+    });
+
+    function renderPreview(slots, isDemo = false) {
+      const dict = T();
+      previewList.innerHTML = '';
+      lastCheckedSlots = slots;
+      lastPreviewIsDemo = isDemo;
+      const okCount = slots.filter(s => s.status !== 'conflict').length;
+      const conflictCount = slots.filter(s => s.status === 'conflict').length;
+      previewSummary.textContent = isDemo
+        ? dict.summaryDemo(slots.length)
+        : dict.summaryLive(okCount, conflictCount);
+
+      slots.forEach((slot, idx) => {
+        const dt = new Date(slot.startIso);
+        const li = document.createElement('li');
+        li.className = `preview-item ${slot.status}`;
+        const badgeText = slot.status === 'ok'
+          ? dict.badgeOk
+          : (slot.status === 'shifted' ? dict.badgeShifted : dict.badgeConflict);
+        li.innerHTML = `
+          <span class="preview-num">#${idx + 1}</span>
+          <div class="preview-dates">
+            <span class="local-dt">${formatLocalRange(dt, selectedDuration)}</span>
+            <span class="jst-dt">${formatJstRange(dt, selectedDuration)}</span>
+          </div>
+          <span class="preview-status">${badgeText}</span>
+        `;
+        previewList.appendChild(li);
+      });
+
+      btnConfirm.disabled = isDemo || conflictCount > 0 || okCount === 0;
+      previewBox.classList.add('show');
+    }
+
+    async function callGas(payload) {
+      const res = await fetch(GAS_BOOKING_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    }
+
+    btnCheck.addEventListener('click', async () => {
+      const dict = T();
+      const slot1 = parseSlotValue(startTimeEl.value);
+      if (!startDateEl.value || !slot1) {
+        setBanner('error', dict.errSelectDate);
+        return;
+      }
+      const slot2 = selectedFreq === 2 ? parseSlotValue(startTimeEl2.value) : null;
+      const count = getLessonCount();
+      const firstDateObj = jstDateTimeToDate(slot1.jstDateStr, slot1.jstTimeStr);
+
+      if (!GAS_BOOKING_URL) {
+        const demoSlots = [];
+        if (slot2) {
+          const diffDays = (slot2.jstDow - slot1.jstDow + 7) % 7 || 7;
+          const date2Str = addDaysToDateStr(slot1.jstDateStr, diffDays);
+          const secondDateObj = jstDateTimeToDate(date2Str, slot2.jstTimeStr);
+          const cand = [];
+          for (let w = 0; w < count; w++) {
+            cand.push(new Date(firstDateObj.getTime() + w * 7 * 24 * 60 * 60 * 1000));
+            cand.push(new Date(secondDateObj.getTime() + w * 7 * 24 * 60 * 60 * 1000));
+          }
+          cand.sort((a, b) => a - b);
+          cand.slice(0, count).forEach(d => demoSlots.push({ startIso: d.toISOString(), status: 'ok' }));
+        } else {
+          for (let i = 0; i < count; i++) {
+            const d = new Date(firstDateObj.getTime() + i * 7 * 24 * 60 * 60 * 1000);
+            demoSlots.push({ startIso: d.toISOString(), status: 'ok' });
+          }
+        }
+        renderPreview(demoSlots, true);
+        setBanner('info', dict.msgDemoInfo);
+        return;
+      }
+
+      btnCheck.disabled = true;
+      setBanner('info', dict.msgChecking);
+      try {
+        const payload = {
+          action: 'check',
+          startDate: slot1.jstDateStr,
+          startTimeJst: slot1.jstTimeStr,
+          durationMin: selectedDuration,
+          count,
+          autoSkip: autoSkipEl.checked,
+          email: studentEmailEl.value.trim()
+        };
+        if (slot2) {
+          payload.secondSlot = { dow: slot2.jstDow, startTimeJst: slot2.jstTimeStr };
+        }
+        const data = await callGas(payload);
+        if (!data.ok) {
+          setBanner('error', data.error || dict.errCheckFail);
+          clearPreview();
+        } else {
+          renderPreview(data.slots || [], false);
+          renderExistingWarn(data.existingCount || 0);
+          if ((data.slots || []).some(s => s.status === 'conflict')) {
+            setBanner('error', dict.errConflict);
+          } else {
+            setBanner('success', dict.msgAllOk(data.slots.length));
+          }
+        }
+      } catch (err) {
+        setBanner('error', dict.errConn(err.message));
+      } finally {
+        btnCheck.disabled = false;
+      }
+    });
+
+    btnConfirm.addEventListener('click', async () => {
+      const dict = T();
+      const name = studentNameEl.value.trim();
+      const email = studentEmailEl.value.trim();
+      if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setBanner('error', dict.errInvalidInfo);
+        const focusEl = !name ? studentNameEl : studentEmailEl;
+        focusEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        focusEl.focus();
+        return;
+      }
+      if (!lastCheckedSlots.length) return;
+
+      btnConfirm.disabled = true;
+      setBanner('info', dict.msgBooking);
+      try {
+        const data = await callGas({
+          action: 'book',
+          name,
+          email,
+          note: studentNoteEl.value.trim(),
+          durationMin: selectedDuration,
+          slots: lastCheckedSlots.map(s => s.startIso),
+          userTz,
+          lang: currentLang
+        });
+        if (!data.ok) {
+          setBanner('error', data.error || dict.errBookFail);
+        } else {
+          setBanner('success', dict.msgBooked(data.bookedCount, email));
+          btnCheck.disabled = false;
+        }
+      } catch (err) {
+        setBanner('error', dict.errBookErr(err.message));
+        btnConfirm.disabled = false;
+      }
+    });
+
+    // Restore saved student name/email (or prefill from URL params: ?name=...&email=...&min=...&count=...)
+    function loadStudentPrefill() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || '{}');
+        if (saved.name) studentNameEl.value = saved.name;
+        if (saved.email) studentEmailEl.value = saved.email;
+      } catch (_) {}
+      const qName = URL_PARAMS.get('name');
+      const qEmail = URL_PARAMS.get('email');
+      const qMin = parseInt(URL_PARAMS.get('min') || '', 10);
+      const qCount = parseInt(URL_PARAMS.get('count') || '', 10);
+      if (qName) studentNameEl.value = qName;
+      if (qEmail) studentEmailEl.value = qEmail;
+      if ([30, 45, 60].includes(qMin)) {
+        selectedDuration = qMin;
+        document.querySelectorAll('#durationGroup .pill-btn').forEach(b => {
+          b.classList.toggle('active', parseInt(b.dataset.min, 10) === qMin);
+        });
+      }
+      if (qCount >= 2 && qCount <= 12) {
+        if (qCount === 5 || qCount === 10) {
+          selectedCountMode = String(qCount);
+          customCountRow.style.display = 'none';
+        } else {
+          selectedCountMode = 'custom';
+          customCountInput.value = String(qCount);
+          customCountRow.style.display = 'grid';
+        }
+        document.querySelectorAll('#countGroup .pill-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.count === selectedCountMode);
+        });
+      }
+    }
+
+    function saveStudentProfile() {
+      try {
+        localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify({
+          name: studentNameEl.value.trim(),
+          email: studentEmailEl.value.trim()
+        }));
+      } catch (_) {}
+    }
+    studentNameEl.addEventListener('change', saveStudentProfile);
+    studentEmailEl.addEventListener('change', () => {
+      saveStudentProfile();
+      checkExistingBookingsForEmail();
+    });
+    studentEmailEl.addEventListener('blur', checkExistingBookingsForEmail);
+
+    // Apply initial language & prefill on load
+    loadStudentPrefill();
+    applyLanguage(currentLang);
+  })();
+  </script>
+</body>
+</html>
