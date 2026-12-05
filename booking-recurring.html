@@ -608,6 +608,21 @@
       border-radius: 10px;
       cursor: pointer;
       transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      line-height: 1.3;
+    }
+    .mode-tab-sub {
+      font-size: 0.7rem;
+      font-weight: 600;
+      opacity: 0.8;
+    }
+    @media (max-width: 420px) {
+      .mode-tab { padding: 8px 6px; font-size: 0.82rem; }
+      .mode-tab-sub { font-size: 0.6rem; letter-spacing: -0.1px; }
     }
     .mode-tab.active {
       background: #ffffff;
@@ -810,7 +825,7 @@
 
       <div class="mode-tabs" role="tablist" aria-label="Booking mode">
         <button type="button" class="mode-tab active" id="tabBookBtn" role="tab" aria-selected="true" data-i18n="tabBook">📅 Book Lessons</button>
-        <button type="button" class="mode-tab" id="tabManageBtn" role="tab" aria-selected="false" data-i18n="tabManage">🔄 Cancel / Reschedule</button>
+        <button type="button" class="mode-tab" id="tabManageBtn" role="tab" aria-selected="false"><span data-i18n="tabManage">🗓️ My Lessons</span><span class="mode-tab-sub" data-i18n="tabManageSub">View / Reschedule / Cancel</span></button>
       </div>
 
       <div id="bookPanel">
@@ -1001,7 +1016,7 @@
         cnt10: '10 Lessons', cnt10Sub: '10 weeks', cnt10Sub2x: '5 weeks',
         cntCustom: 'Custom', cntCustomSub: '1–12 lessons',
         customCountLabel: 'Custom Lesson Count (1–12)',
-        tabBook: '📅 Book Lessons', tabManage: '🔄 Cancel / Reschedule',
+        tabBook: '📅 Book Lessons', tabManage: '🗓️ My Lessons', tabManageSub: 'View / Reschedule / Cancel',
         manageIntro: 'Enter the email address you used to book. You can freely reschedule or cancel any lesson at least 24 hours before class (canceled lessons automatically return +1 credit).',
         btnFindBookings: '🔍 Find My Lessons',
         manageLoading: 'Loading your upcoming lessons...',
@@ -1093,7 +1108,7 @@
         cnt10: '10回分', cnt10Sub: '10週間', cnt10Sub2x: '5週間',
         cntCustom: 'カスタム', cntCustomSub: '1〜12回',
         customCountLabel: 'カスタム回数（1〜12回）',
-        tabBook: '📅 レッスン予約', tabManage: '🔄 振替・キャンセル',
+        tabBook: '📅 レッスン予約', tabManage: '🗓️ マイ予約', tabManageSub: '確認・振替・キャンセル',
         manageIntro: '予約時のメールアドレスを入力してください。レッスン開始の24時間前まで無料で振替・キャンセルできます（キャンセル時は自動で残数が+1戻ります）。',
         btnFindBookings: '🔍 予約を確認する',
         manageLoading: 'ご予約一覧を読み込んでいます...',
@@ -1185,7 +1200,7 @@
         cnt10: '10 堂', cnt10Sub: '連續 10 週', cnt10Sub2x: '5 週',
         cntCustom: '自訂', cntCustomSub: '1–12 堂',
         customCountLabel: '自訂堂數（1–12 堂）',
-        tabBook: '📅 預約課堂', tabManage: '🔄 改期／取消',
+        tabBook: '📅 預約課堂', tabManage: '🗓️ 我嘅課堂', tabManageSub: '查看／改期／取消',
         manageIntro: '請輸入預約用嘅電郵地址。開課前 24 小時免費改期或取消（取消會自動退回 +1 堂餘額）。',
         btnFindBookings: '🔍 查詢我嘅預約',
         manageLoading: '正在載入你嘅預約...',
@@ -1277,7 +1292,7 @@
         cnt10: '10 节课', cnt10Sub: '连续 10 周', cnt10Sub2x: '5 周',
         cntCustom: '自定义', cntCustomSub: '1–12 节',
         customCountLabel: '自定义节数（1–12 节）',
-        tabBook: '📅 预约课程', tabManage: '🔄 改期／取消',
+        tabBook: '📅 预约课程', tabManage: '🗓️ 我的课程', tabManageSub: '查看／改期／取消',
         manageIntro: '请输入预约时使用的邮箱。开课前 24 小时可免费改期或取消（取消后自动退回 +1 节余额）。',
         btnFindBookings: '🔍 查询我的预约',
         manageLoading: '正在加载您的预约...',
@@ -1369,7 +1384,7 @@
         cnt10: '10 cours', cnt10Sub: '10 semaines', cnt10Sub2x: '5 semaines',
         cntCustom: 'Personnalisé', cntCustomSub: '1–12 cours',
         customCountLabel: 'Nombre de cours (1–12)',
-        tabBook: '📅 Réserver', tabManage: '🔄 Reporter / Annuler',
+        tabBook: '📅 Réserver', tabManage: '🗓️ Mes cours', tabManageSub: 'Voir / reporter / annuler',
         manageIntro: 'Saisissez votre e-mail de réservation. Vous pouvez reporter ou annuler gratuitement jusqu’à 24 h avant le cours (+1 crédit recrédité automatiquement).',
         btnFindBookings: '🔍 Voir mes cours',
         manageLoading: 'Chargement de vos cours...',
@@ -1461,7 +1476,7 @@
         cnt10: '10 clases', cnt10Sub: '10 semanas', cnt10Sub2x: '5 semanas',
         cntCustom: 'Personalizado', cntCustomSub: '1–12 clases',
         customCountLabel: 'Número personalizado (1–12)',
-        tabBook: '📅 Reservar', tabManage: '🔄 Cambiar / Cancelar',
+        tabBook: '📅 Reservar', tabManage: '🗓️ Mis clases', tabManageSub: 'Ver / cambiar / cancelar',
         manageIntro: 'Introduce tu correo de reserva. Puedes reprogramar o cancelar gratis hasta 24 h antes de la clase (se devuelve +1 crédito automáticamente).',
         btnFindBookings: '🔍 Ver mis clases',
         manageLoading: 'Cargando tus clases...',
@@ -1553,7 +1568,7 @@
         cnt10: '10 aulas', cnt10Sub: '10 semanas', cnt10Sub2x: '5 semanas',
         cntCustom: 'Personalizado', cntCustomSub: '1–12 aulas',
         customCountLabel: 'Quantidade personalizada (1–12)',
-        tabBook: '📅 Agendar', tabManage: '🔄 Remarcar / Cancelar',
+        tabBook: '📅 Agendar', tabManage: '🗓️ Minhas aulas', tabManageSub: 'Ver / remarcar / cancelar',
         manageIntro: 'Digite o e-mail usado no agendamento. Você pode remarcar ou cancelar grátis até 24 h antes da aula (+1 crédito devolvido automaticamente).',
         btnFindBookings: '🔍 Ver minhas aulas',
         manageLoading: 'Carregando suas aulas...',
