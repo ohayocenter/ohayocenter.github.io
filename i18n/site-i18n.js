@@ -194,6 +194,9 @@
     'body.dark-mode .lang-switch .ls-menu button{color:#e2e8f0}',
     'body.dark-mode .lang-switch .ls-menu button:hover,body.dark-mode .lang-switch .ls-menu button[aria-current="true"]{background:#334155}',
     '@media (max-width:600px){.lang-switch{margin:0 2px}.lang-switch .ls-btn{height:30px;width:30px;padding:0;justify-content:center}.lang-switch .ls-cur{display:none}.lang-switch .ls-globe{font-size:.9rem}}',
+    // Translated views: keep words together (Japanese) and avoid a lonely last word in headings
+    'html:lang(ja) body{word-break:auto-phrase}',
+    'html[data-site-lang]:not([data-site-lang="en"]) :is(h1,h2,h3,h4){text-wrap:balance}',
     'html:lang(zh-Hans) body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Noto Sans JP",sans-serif}',
     'html:lang(zh-Hant) body,html:lang(zh-HK) body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Noto Sans JP",sans-serif}'
   ].join('\n');
