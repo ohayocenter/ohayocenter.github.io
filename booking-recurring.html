@@ -1167,6 +1167,8 @@
     function detectInitialLang() {
       const qLang = (URL_PARAMS.get('lang') || '').toLowerCase();
       if (qLang && I18N[qLang]) return qLang;
+      // French exists only on this page, so a French choice made here wins over the site language
+      try { if (localStorage.getItem(LANG_STORAGE_KEY) === 'fr' && I18N.fr) return 'fr'; } catch (_) {}
       if (window.OhayoLang) { const siteL = OhayoLang.pick(Object.keys(I18N), ''); if (siteL) return siteL; }
       try {
         const saved = localStorage.getItem(LANG_STORAGE_KEY);
