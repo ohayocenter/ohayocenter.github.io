@@ -512,6 +512,7 @@
       .c-bus .row { font-size: 1rem; }
     }
   </style>
+<script src="i18n/lang-carry.js"></script>
 </head>
 <body>
 
@@ -1291,6 +1292,7 @@ function loadLang(lg, cb) {
 }
 function setLang(lg) {
   SV.settings.lang = lg; save();
+  if (window.OhayoLang) OhayoLang.remember(lg);
   loadLang(lg, () => {
     document.documentElement.lang = lg === 'hk' ? 'zh-HK' : lg;
     renderInfo();
@@ -1924,7 +1926,10 @@ function preloadFor(n) {
   if (cg) pre(IMG + cg + '.webp');
   if (n === 7) ['end2_best', 'end2_good', 'end2_again'].forEach(x => pre(IMG + x + '.webp'));
 }
-load(); renderInfo(); renderTitle(); preloadFor(1); musicIcon();
+load();
+/* Open in the language chosen on the top page (🌐), if this game has it */
+if (window.OhayoLang) SV.settings.lang = OhayoLang.pick(LANGS.map(l => l[0]), lang());
+renderInfo(); renderTitle(); preloadFor(1); musicIcon();
 if (lang() !== 'en') loadLang(lang(), () => { renderInfo(); if (LAST_PANEL) LAST_PANEL(); });
 window.TK = { DAYS, CANDO, get run() { return RUN; }, get save() { return SV; }, romaji };
 </script>
