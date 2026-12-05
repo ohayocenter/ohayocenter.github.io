@@ -31,6 +31,7 @@
     
     <!-- ====== カレンダー用ライブラリ ====== -->
     <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js'></script>
+    <script src='https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.11/locales-all.global.min.js'></script>
 
     <style>
         :root { --primary: #ff9f43; --primary-light: #fff5eb; --dark: #2c3e50; --text: #444; --shadow: 0 10px 30px rgba(0,0,0,0.06); }
@@ -676,6 +677,16 @@
             .nav-links { gap: 0.65rem; }
             .nav-links a { font-size: 0.7rem; letter-spacing: 0.4px; }
             .theme-btn { width: 30px; height: 30px; font-size: 0.82rem; }
+        }
+        @media (max-width: 380px) {
+            nav { padding: 0 10px; }
+            .nav-right { gap: 0.25rem; }
+            .logo { font-size: 0.82rem; }
+            .nav-links { gap: 0.36rem; }
+            .nav-links a { font-size: 0.62rem; letter-spacing: 0.15px; }
+            .theme-btn { width: 28px; height: 28px; }
+            nav .lang-switch { margin: 0; }
+            nav .lang-switch .ls-btn { width: 28px; height: 28px; }
             .swipe-hint { display: inline-flex; align-items: center; gap: 3px; }
             .horizontal-scroll-mobile {
                 padding-right: 26px;
@@ -846,7 +857,8 @@
         .hero-level-card small { font-size: 0.72rem; color: #4b5563; }
         .hero-level-card .hl-go { font-size: 0.7rem; color: #6b7280; }
         .hero-levels-more { margin-top: 0.8rem; font-size: 0.85rem; font-weight: bold; color: #fff; display: flex; gap: 12px; justify-content: center; }
-        .hero-levels-more a { color: #fff; text-decoration: underline; }
+        .hero-levels-more { flex-wrap: wrap; row-gap: 4px; }
+        .hero-levels-more a { color: #fff; text-decoration: underline; white-space: nowrap; }
 
         .level-tabs { position: sticky; top: 70px; z-index: 900; display: flex; gap: 6px; overflow-x: auto; margin: 0 0 1.2rem; padding: 0 4px; background: rgba(255,255,255,0.96); backdrop-filter: blur(5px); border-bottom: 1px solid #f1e3d3; box-shadow: 0 4px 12px rgba(44,62,80,0.06); scrollbar-width: none; }
         .level-tabs::-webkit-scrollbar { display: none; }
@@ -989,12 +1001,13 @@
     ]
   }
   </script>
+<script src="i18n/site-i18n.js" defer></script>
 </head>
 <body>
 
 <nav>
     <div class="logo"><a href="https://ohayocenter.com/"><img class="ohayo-nav-icon" src="icon.png" alt=""><span>OHAYO CENTER</span></a></div>
-    <div class="nav-right">
+    <div class="nav-right" data-lang-switch>
         <ul class="nav-links">
             <li><a href="#lessons">LESSONS</a></li>
             <li><a href="#profile">PROFILE</a></li>
@@ -2047,7 +2060,7 @@
     <p style="margin-top: 10px;">© 2026 Ohayo Center. All rights reserved.</p>
 </footer>
 
-<div id="legalModal" class="legal-modal">
+<div id="legalModal" class="legal-modal" data-no-i18n>
     <div class="legal-content">
         <span class="close-btn" id="closeLegalModal">×</span>
         <h2 style="font-family: 'Sawarabi Mincho', serif;">特定商取引法に基づく表記</h2>
@@ -2063,7 +2076,7 @@
     </div>
 </div>
 
-<div id="privacyModal" class="legal-modal">
+<div id="privacyModal" class="legal-modal" data-no-i18n>
     <div class="legal-content">
         <span class="close-btn" id="closePrivacyModal">×</span>
         <h2 style="font-family: 'Sawarabi Mincho', serif;">Privacy Policy<br><span style="font-size:0.9rem; color:#888;">プライバシーポリシー</span></h2>
@@ -2785,6 +2798,11 @@
             }
         });
         calendar.render();
+        // Calendar language follows the site language switch (🌐)
+        var FC_LOCALE = { ja: 'ja', 'zh-Hans': 'zh-cn', 'zh-Hant': 'zh-tw', yue: 'zh-tw', it: 'it', pt: 'pt-br', es: 'es' };
+        function calendarLang(l) { try { calendar.setOption('locale', FC_LOCALE[l] || 'en'); } catch (e) { /* locale file not loaded */ } }
+        if (window.OhayoI18n) calendarLang(window.OhayoI18n.lang);
+        document.addEventListener('ohayo:lang', function(e) { calendarLang(e.detail); });
     });
 </script>
 
