@@ -322,8 +322,6 @@ body.dark-mode .map-btn:hover { background: #475569; }
     <h2><i class="fa-solid fa-headphones"></i> <span id="page-title-text">Listening Quests</span></h2>
     <p class="intro-text" id="intro-text"></p>
 
-    <div class="lang-switcher" id="lang-switcher"></div>
-
     <div class="quest-card">
 
         <!-- クエスト選択メニュー -->
@@ -470,16 +468,19 @@ function setSpeed(v) {
     el("speed-08").classList.toggle("active", v === 0.8);
 }
 
+let headerLangSwitch = null;
 function buildLangSwitcher() {
-    const box = el("lang-switcher");
-    box.innerHTML = "";
-    Object.keys(LANG_NAMES).forEach(function (code) {
-        const btn = document.createElement("button");
-        btn.className = "lang-btn" + (code === lang ? " active" : "");
-        btn.textContent = LANG_NAMES[code];
-        btn.onclick = function () { if (window.OhayoLang) OhayoLang.remember(code); setLang(code); };
-        box.appendChild(btn);
-    });
+    if (headerLangSwitch) {
+        headerLangSwitch.set(lang);
+        return;
+    }
+    if (window.OhayoLang && OhayoLang.mountHeaderSwitch) {
+        headerLangSwitch = OhayoLang.mountHeaderSwitch({
+            codes: Object.keys(LANG_NAMES),
+            current: lang,
+            onSelect: function (code) { setLang(code); }
+        });
+    }
 }
 
 function applyTexts() {

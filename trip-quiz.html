@@ -1011,13 +1011,6 @@
 
   <div class="control-bar">
     <div class="ctrl-group">
-      <span class="ctrl-label" id="uiLangLabel">Lang:</span>
-      <button type="button" class="lang-btn active" data-lang="en">🇺🇸 EN</button>
-      <button type="button" class="lang-btn" data-lang="pt">🇧🇷 PT</button>
-      <button type="button" class="lang-btn" data-lang="it">🇮🇹 IT</button>
-      <button type="button" class="lang-btn" data-lang="es">🇪🇸 ES</button>
-    </div>
-    <div class="ctrl-group">
       <span class="ctrl-label" id="uiTextLabel">Text:</span>
       <button type="button" class="script-btn active" data-script="both">JP + Romaji</button>
       <button type="button" class="script-btn" data-script="romaji">Romaji First</button>
@@ -2361,7 +2354,8 @@
     document.getElementById('tabQuiz').textContent = t.tabQuiz;
     document.getElementById('tabListen').textContent = t.tabListen;
     document.getElementById('tabList').textContent = t.tabList;
-    document.getElementById('uiLangLabel').textContent = t.langLabel;
+    var uiLangLbl = document.getElementById('uiLangLabel');
+    if (uiLangLbl) uiLangLbl.textContent = t.langLabel;
     document.getElementById('uiTextLabel').textContent = t.textLabel;
     document.getElementById('shuffleToggle').textContent = t.shuffle;
     document.getElementById('autoAudioToggle').textContent = t.autoAudio;
@@ -2720,14 +2714,17 @@
     };
   });
 
-  document.querySelectorAll('.lang-btn').forEach(function (btn) {
-    btn.onclick = function () {
-      state.lang = btn.dataset.lang;
-      if (window.OhayoLang) OhayoLang.remember(state.lang);
-      persist();
-      renderAll();
-    };
-  });
+  if (window.OhayoLang && OhayoLang.mountHeaderSwitch) {
+    OhayoLang.mountHeaderSwitch({
+      codes: ['en', 'pt', 'it', 'es'],
+      current: state.lang,
+      onSelect: function (code) {
+        state.lang = code;
+        persist();
+        renderAll();
+      }
+    });
+  }
 
   document.querySelectorAll('.script-btn').forEach(function (btn) {
     btn.onclick = function () {

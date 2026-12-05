@@ -1180,13 +1180,6 @@
 
     <div class="hero-controls-row">
       <div class="hero-toggles">
-        <span class="ctrl-label" id="uiLangLabel">Lang:</span>
-        <button type="button" class="lang-btn active" data-lang="en">🇺🇸 EN</button>
-        <button type="button" class="lang-btn" data-lang="pt">🇧🇷 PT</button>
-        <button type="button" class="lang-btn" data-lang="it">🇮🇹 IT</button>
-        <button type="button" class="lang-btn" data-lang="es">🇪🇸 ES</button>
-      </div>
-      <div class="hero-toggles">
         <button type="button" class="pill-toggle active" data-script="both">JP + Romaji</button>
         <button type="button" class="pill-toggle" data-script="jp">JP Only</button>
         <button type="button" class="pill-toggle active" id="autoAudioBtn">🔊 Auto Audio</button>
@@ -2439,7 +2432,8 @@
     document.getElementById('uiEyebrow').textContent = t.eyebrow;
     document.getElementById('uiTitle').textContent = t.title;
     document.getElementById('uiSub').textContent = t.sub;
-    document.getElementById('uiLangLabel').textContent = t.langLabel;
+    var uiLangLbl = document.getElementById('uiLangLabel');
+    if (uiLangLbl) uiLangLbl.textContent = t.langLabel;
     document.getElementById('learningPathTitle').textContent = t.learningTitle;
     document.getElementById('beginnerStartBtn').textContent = t.beginnerStart;
     document.getElementById('learningStep1Title').textContent = t.learningStep1Title;
@@ -2994,14 +2988,17 @@
     }
   });
 
-  document.querySelectorAll('.lang-btn').forEach(function (b) {
-    b.onclick = function () {
-      state.lang = b.dataset.lang;
-      if (window.OhayoLang) OhayoLang.remember(state.lang);
-      persist();
-      renderAll();
-    };
-  });
+  if (window.OhayoLang && OhayoLang.mountHeaderSwitch) {
+    OhayoLang.mountHeaderSwitch({
+      codes: ['en', 'pt', 'it', 'es'],
+      current: state.lang,
+      onSelect: function (code) {
+        state.lang = code;
+        persist();
+        renderAll();
+      }
+    });
+  }
 
   document.querySelectorAll('[data-script]').forEach(function (b) {
     b.onclick = function () {
