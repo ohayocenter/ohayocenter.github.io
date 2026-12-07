@@ -335,6 +335,7 @@
             box-shadow: var(--shadow);
             border: 1.5px solid var(--border);
             margin-bottom: 1.2rem;
+            scroll-margin-top: 80px;
         }
         .stage-header {
             display: flex;
@@ -1116,6 +1117,18 @@ function getSharedAudioCtx() {
     return sharedAudioCtx;
 }
 
+// iOS Safari 対策：ユーザータップと同期で無音1サンプルを鳴らして音声ロックを即解除
+function unlockIOSAudio() {
+    try {
+        const c = getSharedAudioCtx();
+        const b = c.createBuffer(1, 1, 22050);
+        const s = c.createBufferSource();
+        s.buffer = b;
+        s.connect(c.destination);
+        s.start(0);
+    } catch (_) {}
+}
+
 async function loadNativeBuffer(url) {
     if (nativeBufferCache.has(url)) return nativeBufferCache.get(url);
     const res = await fetch(url);
@@ -1124,6 +1137,24 @@ async function loadNativeBuffer(url) {
     const decoded = await c.decodeAudioData(ab.slice(0));
     nativeBufferCache.set(url, decoded);
     return decoded;
+}
+
+// 軽量な15フレーズのMP3を裏でプリロード（スマホでもタップ即再生）
+async function preloadAllAudioBuffers() {
+    if (!dojoData) return;
+    for (const item of dojoData.items) {
+        const url = item.audio + "?v=2";
+        if (!nativeBufferCache.has(url)) {
+            try {
+                const res = await fetch(url);
+                const ab = await res.arrayBuffer();
+                if (sharedAudioCtx && sharedAudioCtx.state === "running") {
+                    const decoded = await sharedAudioCtx.decodeAudioData(ab.slice(0));
+                    nativeBufferCache.set(url, decoded);
+                }
+            } catch (_) {}
+        }
+    }
 }
 
 function toggleDarkMode() {
@@ -1189,7 +1220,15 @@ function renderList() {
             </div>
             ${badgeHtml}
         `;
-        btn.onclick = () => selectItem(idx, true);
+        btn.onclick = () => {
+            unlockIOSAudio();
+            selectItem(idx, true);
+            const stage = document.querySelector(".dojo-stage");
+            if (stage) {
+                stage.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+            preloadAllAudioBuffers();
+        };
         listEl.appendChild(btn);
     });
 }
@@ -1237,6 +1276,7 @@ function setUserAudioBtnsEnabled(enabled) {
 
 function stepItem(delta) {
     if (!dojoData) return;
+    unlockIOSAudio();
     const next = (currentIdx + delta + dojoData.items.length) % dojoData.items.length;
     selectItem(next, true);
 }
@@ -1349,6 +1389,7 @@ function setRecMode(mode) {
 // ネイティブ個別 MP3 再生 (Web Audio API 統一・iOS Safari 完全対応)
 // ======================================================
 function togglePlayNative() {
+    unlockIOSAudio();
     if (isPlayingNative) stopNativePlayback();
     else playNative();
 }
