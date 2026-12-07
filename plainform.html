@@ -472,9 +472,6 @@ body.dark-mode .support-section p { color: #cbd5e1; }
                 <h1>Plain Form Conjugation Trainer</h1>
                 <p class="hero-sub">Train instant conversion: ます形 → 辞書形 (Dict) · ない形 (Nai) · た形 (Ta) · なかった形 (Nakatta) with natural audio</p>
             </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-                <button id="btn-autoaudio" class="toggle-pill on" onclick="toggleAutoAudio()">🔊 Auto-Audio: ON</button>
-            </div>
         </div>
 
         <div class="stats-row">
@@ -664,7 +661,7 @@ function hiraToRomaji(str) {
     return out;
 }
 
-let state = { status: {}, bestSpeed: null, streak: 0, autoAudio: true, scriptMode: 'furi' };
+let state = { status: {}, bestSpeed: null, streak: 0, scriptMode: 'furi' };
 
 function initStarterGuide() {
     const guide = document.getElementById('starter-guide');
@@ -687,7 +684,6 @@ function loadState() {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) state = Object.assign(state, JSON.parse(raw));
     } catch (e) {}
-    syncAudioBtn();
     syncScriptBtns();
 }
 function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
@@ -698,10 +694,17 @@ function resetSavedProgress() {
 }
 
 let currentAudio = null;
+function stopAudio() {
+    if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio = null;
+    }
+    document.querySelectorAll('.audio-btn.playing').forEach(b => b.classList.remove('playing'));
+}
 function playAudio(vId, btnEl) {
     const src = `${AUDIO_DIR}/v${String(vId).padStart(3, '0')}.mp3`;
-    if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; }
-    document.querySelectorAll('.audio-btn.playing').forEach(b => b.classList.remove('playing'));
+    stopAudio();
     const a = new Audio(src);
     currentAudio = a;
     if (btnEl) btnEl.classList.add('playing');
@@ -709,13 +712,6 @@ function playAudio(vId, btnEl) {
     a.onerror = () => { if (btnEl) btnEl.classList.remove('playing'); };
     a.play().catch(() => { if (btnEl) btnEl.classList.remove('playing'); });
 }
-
-function syncAudioBtn() {
-    const b = document.getElementById('btn-autoaudio');
-    b.classList.toggle('on', state.autoAudio);
-    b.textContent = state.autoAudio ? '🔊 Auto-Audio: ON' : '🔇 Auto-Audio: OFF';
-}
-function toggleAutoAudio() { state.autoAudio = !state.autoAudio; syncAudioBtn(); saveState(); }
 
 function syncScriptBtns() {
     ['furi','hira','romaji','kanji'].forEach(m => {
@@ -889,6 +885,7 @@ function startBeginnerPractice() {
 
 function initMode() {
     stopTimer();
+    stopAudio();
     if (mode === 'drill') loadNextDrill();
     else if (mode === 'weak') loadNextWeak();
     else if (mode === 'speed') startSpeed();
@@ -917,6 +914,7 @@ function loadNextWeak() {
 
 function startSpeed() {
     stopTimer();
+    stopAudio();
     const pool = shuffle(getFilteredVerbs());
     speedQueue = pool.slice(0, 10).map(v => ({ verb: v, form: pickTargetForm() }));
     speedIdx = 0; speedScore = 0; speedResults = []; speedFinished = false; speedTimerSec = 90;
@@ -950,9 +948,6 @@ function answerChoice(idx) {
     }
     if (mode === 'speed') speedResults.push({ verb: curVerb, form: curForm, isOk, revealed: false });
     saveState(); updateStats(); render();
-    if (state.autoAudio) {
-        setTimeout(() => playAudio(curVerb.id, document.querySelector('.feedback .audio-btn')), 160);
-    }
 }
 
 function revealAnswer() {
@@ -962,12 +957,10 @@ function revealAnswer() {
     state.streak = 0;
     if (mode === 'speed') speedResults.push({ verb: curVerb, form: curForm, isOk: false, revealed: true });
     saveState(); updateStats(); render();
-    if (state.autoAudio) {
-        setTimeout(() => playAudio(curVerb.id, document.querySelector('.feedback .audio-btn')), 160);
-    }
 }
 
 function nextAction() {
+    stopAudio();
     if (mode === 'drill') { loadNextDrill(); render(); }
     else if (mode === 'weak') { loadNextWeak(); render(); }
     else if (mode === 'speed') {
@@ -977,7 +970,7 @@ function nextAction() {
 }
 
 function finishSpeed() {
-    stopTimer(); speedFinished = true;
+    stopTimer(); stopAudio(); speedFinished = true;
     const pct = Math.round((speedScore / speedQueue.length) * 100);
     if (state.bestSpeed === null || pct > state.bestSpeed) state.bestSpeed = pct;
     saveState(); updateStats(); render();
@@ -1107,6 +1100,21 @@ function renderDrillOrSpeed() {
     `;
 }
 
+function moveCard(delta) {
+    if (fcList.length === 0) return;
+    stopAudio();
+    fcIdx = (fcIdx + delta + fcList.length) % fcList.length;
+    fcFlipped = false;
+    render();
+}
+function shuffleCards() {
+    stopAudio();
+    fcList = shuffle(fcList);
+    fcIdx = 0;
+    fcFlipped = false;
+    render();
+}
+
 function renderCards() {
     if (fcList.length === 0) return '<p>No verbs in this group.</p>';
     const v = fcList[fcIdx];
@@ -1117,7 +1125,7 @@ function renderCards() {
             <span class="q-num">🃏 Card ${fcIdx + 1} / ${fcList.length}</span>
             <div style="display:flex; gap:8px; align-items:center;">
                 <span class="group-pill">Group ${v.g}</span>
-                <button class="chip-btn" onclick="fcList = shuffle(fcList); fcIdx=0; fcFlipped=false; render();">🔀 Shuffle</button>
+                <button class="chip-btn" onclick="shuffleCards()">🔀 Shuffle</button>
             </div>
         </div>
 
@@ -1136,13 +1144,13 @@ function renderCards() {
         </div>
 
         <div class="actions" style="justify-content:space-between; margin-top:16px;">
-            <button class="btn-ghost" onclick="fcIdx=(fcIdx-1+fcList.length)%fcList.length; fcFlipped=false; render();">← Prev</button>
+            <button class="btn-ghost" onclick="moveCard(-1)">← Prev</button>
             <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
                 <button class="audio-btn" onclick="playAudio(${v.id}, this)">🔊 Listen</button>
                 <button class="chip-btn ${st==='mastered'?'active':''}" onclick="state.status[${v.id}]='mastered'; saveState(); updateStats(); render();">✅ Mastered</button>
                 <button class="chip-btn ${st==='weak'?'active':''}" onclick="state.status[${v.id}]='weak'; saveState(); updateStats(); render();">🔴 Needs review</button>
             </div>
-            <button class="btn-primary" onclick="fcIdx=(fcIdx+1)%fcList.length; fcFlipped=false; render();">Next →</button>
+            <button class="btn-primary" onclick="moveCard(1)">Next →</button>
         </div>
     `;
 }
@@ -1227,8 +1235,8 @@ document.addEventListener('keydown', (e) => {
         else if (e.key === 'Enter' && answered) nextAction();
     } else if (mode === 'cards') {
         if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); fcFlipped = !fcFlipped; render(); }
-        else if (e.key === 'ArrowRight') { fcIdx=(fcIdx+1)%fcList.length; fcFlipped=false; render(); }
-        else if (e.key === 'ArrowLeft') { fcIdx=(fcIdx-1+fcList.length)%fcList.length; fcFlipped=false; render(); }
+        else if (e.key === 'ArrowRight') moveCard(1);
+        else if (e.key === 'ArrowLeft') moveCard(-1);
     }
 });
 
