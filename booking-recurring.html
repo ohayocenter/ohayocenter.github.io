@@ -773,17 +773,54 @@
 
     @media (max-width: 600px) {
       header.site-header { padding: 0 10px; gap: 6px; }
-      .logo { font-size: 0.88rem; gap: 5px; }
+      .logo { font-size: 0.85rem; gap: 5px; flex-shrink: 0; }
+      .logo span { display: inline-block; white-space: normal; max-width: 5.6em; line-height: 1.12; }
       .logo img { width: 22px; height: 22px; }
-      .nav-links { gap: 8px; }
-      .nav-links a { font-size: 0.7rem; letter-spacing: 0.2px; }
+      .nav-links { gap: 7px; }
+      .nav-links a { font-size: 0.68rem; letter-spacing: 0.1px; }
       .card { padding: 20px 15px; border-radius: 18px; }
       .form-grid { grid-template-columns: 1fr; }
       .pill-group { gap: 7px; }
       .pill-btn { padding: 10px 6px; font-size: 0.84rem; }
     }
+
+    /* --- Theme toggle & Dark mode (synced with ohayo_theme) --- */
+    .theme-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid #e5e7eb; background: #fff; color: var(--dark);
+      font-size: 0.92rem; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+      flex-shrink: 0;
+    }
+    .theme-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+    body.dark-mode {
+      --dark: #f8fafc;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary-light: rgba(255, 159, 67, 0.16);
+      background: linear-gradient(180deg, #0f172a 0%, #111827 50%, #0f172a 100%);
+      color: #e2e8f0;
+    }
+    body.dark-mode header.site-header { background: rgba(15, 23, 42, 0.96); border-bottom-color: #334155; }
+    body.dark-mode .logo, body.dark-mode .nav-links a { color: #f8fafc; }
+    body.dark-mode .theme-btn { background: #1e293b; border-color: #334155; color: #f8fafc; }
+    body.dark-mode .card, body.dark-mode .summary-card, body.dark-mode .mode-tabs { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+    body.dark-mode .pill-btn, body.dark-mode .lang-btn, body.dark-mode .slot-btn, body.dark-mode input, body.dark-mode select, body.dark-mode textarea {
+      background: #0f172a; border-color: #334155; color: #f8fafc;
+    }
+    body.dark-mode .pill-btn.active, body.dark-mode .lang-btn.active, body.dark-mode .slot-btn.active {
+      background: var(--primary); border-color: var(--primary); color: #fff;
+    }
+    body.dark-mode .mode-tab { color: #cbd5e1; }
+    body.dark-mode .mode-tab.active { background: #0f172a; color: #ffbe76; }
+    @media (max-width: 600px) {
+      .theme-btn { width: 30px; height: 30px; font-size: 0.82rem; }
+    }
   </style>
 <script src="i18n/lang-carry.js"></script>
+<script src="nav-dropdown.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -795,6 +832,7 @@
       <a href="index.html#lessons">LESSONS</a>
       <a href="index.html#profile">PROFILE</a>
       <a href="index.html#resources">MATERIAL</a>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
     </nav>
   </header>
 
@@ -2755,6 +2793,21 @@
     if ((URL_PARAMS.get('tab') || '').toLowerCase() === 'manage') {
       switchModeTab('manage');
       if (manageEmailEl && manageEmailEl.value) loadMyBookings(false);
+    }
+
+    // Dark mode sync (ohayo_theme)
+    const themeBtn = document.getElementById('themeBtn');
+    function applyTheme(isDark) {
+      document.body.classList.toggle('dark-mode', isDark);
+      if (themeBtn) themeBtn.textContent = isDark ? '☀️' : '🌙';
+    }
+    try { applyTheme(localStorage.getItem('ohayo_theme') === 'dark'); } catch (_) {}
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const next = !document.body.classList.contains('dark-mode');
+        applyTheme(next);
+        try { localStorage.setItem('ohayo_theme', next ? 'dark' : 'light'); } catch (_) {}
+      });
     }
   })();
   </script>

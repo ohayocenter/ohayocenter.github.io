@@ -831,6 +831,7 @@
             .ohayo-cta-btn { width: 100%; justify-content: center; }
         }
     </style>
+<script src="nav-dropdown.js" defer></script>
 </head>
 <body>
 
@@ -1159,12 +1160,19 @@ async function preloadAllAudioBuffers() {
 
 function toggleDarkMode() {
     document.body.classList.toggle("dark-mode");
-    localStorage.setItem("ohayo_dark", document.body.classList.contains("dark-mode") ? "1" : "0");
+    const isDark = document.body.classList.contains("dark-mode");
+    try {
+        localStorage.setItem("ohayo_theme", isDark ? "dark" : "light");
+        localStorage.setItem("ohayo_dark", isDark ? "1" : "0");
+    } catch (_) {}
     drawPitchCanvas();
 }
-if (localStorage.getItem("ohayo_dark") === "1") {
-    document.body.classList.add("dark-mode");
-}
+try {
+    const savedTheme = localStorage.getItem("ohayo_theme");
+    if (savedTheme === "dark" || (savedTheme !== "light" && localStorage.getItem("ohayo_dark") === "1")) {
+        document.body.classList.add("dark-mode");
+    }
+} catch (_) {}
 
 async function initDojo() {
     try {
