@@ -1454,8 +1454,8 @@ function playLine(spk, s, rate, auto) {
   });
 }
 /* ----- Explanation language (English / Japanese / other languages) ----- */
-const LANGS = [['ja', '🇯🇵 日本語'], ['en', '🇺🇸 English']];
-const I18N_DIR = 'tokimeki2-i18n/';
+const LANGS = [['ja', '🇯🇵 日本語'], ['en', '🇺🇸 English'], ['pt', '🇧🇷 Português'], ['es', '🇪🇸 Español'], ['it', '🇮🇹 Italiano'], ['hk', '🇭🇰 粵語']];
+const I18N_DIR = 'tokimeki3-i18n/';
 const I18N = {};
 const UIJA = {
 "Your turn": "あなたの番",
@@ -1526,7 +1526,6 @@ const UIJA = {
 "Small sounds for right and wrong answers": "正解・不正解の音",
 "Reset all data": "データをすべて消す",
 "Reset all progress for Tokimeki 3?": "Tokimeki 3 の記録をすべて消しますか？",
-"Chapter 3 is coming soon!": "第3章は、ただいま準備中です！",
 "Your voice": "あなたの声",
 "Female": "女性",
 "Male": "男性",
@@ -1534,7 +1533,7 @@ const UIJA = {
 };
 
 function lang() { return SV.settings.lang || 'ja'; }
-function chap(n) { return lang() === 'ja' ? '第' + n + '章' : 'Chapter ' + n; }
+function chap(n) { return (lang() === 'ja' || lang() === 'hk') ? '第' + n + '章' : 'Chapter ' + n; }
 function L(s) { if (!s || lang() === 'en') return s; const d = I18N[lang()]; return (d && d[s]) || s; }
 function loadLang(lg, cb) {
   if (lg === 'ja' && !I18N.ja) I18N.ja = Object.assign({}, UIJA, TJ);
@@ -1544,7 +1543,7 @@ function loadLang(lg, cb) {
 function setLang(lg) {
   SV.settings.lang = lg; save();
   loadLang(lg, () => {
-    document.documentElement.lang = lg;
+    document.documentElement.lang = lg === 'hk' ? 'zh-HK' : lg;
     renderInfo();
     const m = $('modal');
     if (!m.classList.contains('hidden') && m.dataset.kind === 'settings') openSettings();
@@ -2040,7 +2039,7 @@ function renderDayEnd(n, res) {
   setBg(d.bg);
   const gains = Object.keys(res.hearts).filter(c => res.hearts[c] > 0).map(c => esc(lang() === 'ja' ? CH[c].jp : CH[c].en) + ' 💓+' + res.hearts[c]).join(' · ');
   const nextDay = dayDef(n + 1);
-  const nextBtn = nextDay ? (nextDay.soon ? '<div class="soon-box">🔒 ' + L('Chapter 3 is coming soon!') + '</div>' : '<button class="btn" onclick="renderDayIntro(' + (n + 1) + ')">' + L('Next') + ': ' + chap(n + 1) + ' ▶</button>')
+  const nextBtn = nextDay ? '<button class="btn" onclick="renderDayIntro(' + (n + 1) + ')">' + L('Next') + ': ' + chap(n + 1) + ' ▶</button>'
     : '<button class="btn" onclick="renderEnding()">' + L('See your ending 💓') + '</button>';
   openPanel('<div class="p-inner"><div class="p-title">🎉 ' + chap(n) + ' ' + L('Clear!') + '</div>' +
     '<p class="p-sub">' + L('Can-do check') + ' · ' + jp(d.date) + '（' + jp(d.dow) + '）' + placeTxt(d, ' · ') + '</p>' +
