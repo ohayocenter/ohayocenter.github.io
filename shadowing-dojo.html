@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Master natural Japanese intonation and reactions with OHAYO CENTER Speaking & Pitch Dojo: listen to Shinya's native voice, see the real pitch curve, and overlay your own voice in real time.">
+    <title>OHAYO CENTER - Native Reactions & Pitch Dojo (15 Phrases)</title>
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="OHAYO CENTER">
+    <meta property="og:title" content="Native Reactions & Pitch Dojo | OHAYO CENTER">
+    <meta property="og:description" content="Practice 15 essential Japanese reactions and everyday phrases with real native pitch curves and live microphone comparison.">
+    <meta property="og:url" content="https://ohayocenter.com/shadowing-dojo.html">
+    <meta property="og:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Native Reactions & Pitch Dojo | OHAYO CENTER">
+    <meta name="twitter:description" content="See native Japanese pitch curves and overlay your own voice in real time.">
+    <meta name="twitter:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
+
+    <link rel="icon" href="icon.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="icon.png" sizes="192x192">
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Sawarabi+Mincho&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #ff9f43;
+            --primary-deep: #e67e22;
+            --primary-light: #fff5eb;
+            --user-pitch: #0ea5e9;
+            --user-pitch-soft: #e0f2fe;
+            --bg: #f4f6f8;
+            --card: #ffffff;
+            --surface: #f8fafc;
+            --dark: #2c3e50;
+            --text: #374151;
+            --muted: #64748b;
+            --border: #e5e7eb;
+            --ok: #10b981;
+            --ok-soft: #ecfdf5;
+            --err: #ef4444;
+            --shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+        }
+        body.dark-mode {
+            --bg: #14171c;
+            --card: #1f242d;
+            --surface: #181c23;
+            --dark: #f8fafc;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --border: #334155;
+            --primary-light: #332618;
+            --user-pitch-soft: #0c2d42;
+            --ok-soft: #064e3b;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            color: var(--text);
+            background-color: var(--bg);
+            line-height: 1.7;
+            transition: background 0.25s, color 0.25s;
+            overflow-x: hidden;
+        }
+        button { touch-action: manipulation; }
+
+        /* ナビゲーション */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(6px);
+            padding: 0 5%;
+            height: 70px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        }
+        body.dark-mode nav { background: rgba(20, 23, 28, 0.95); }
+        .logo {
+            font-family: 'Sawarabi Mincho', serif;
+            font-weight: bold;
+            color: var(--dark);
+            font-size: 1.15rem;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .logo a {
+            text-decoration: none;
+            color: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .ohayo-nav-icon { width: 26px; height: 26px; border-radius: 6px; object-fit: cover; }
+        .nav-links { list-style: none; display: flex; gap: 1.2rem; align-items: center; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .nav-links a:hover { color: var(--primary); }
+
+        @media (max-width: 600px) {
+            nav { padding: 0 3.5%; }
+            .nav-links { gap: 0.65rem; }
+            .logo { font-size: 0.95rem; }
+            .ohayo-nav-icon { width: 22px; height: 22px; }
+            .nav-links a { font-size: 0.7rem; letter-spacing: 0.3px; }
+        }
+        @media (max-width: 460px) {
+            nav { padding: 0 10px; gap: 6px; }
+            .logo { font-size: 0.84rem; }
+            .logo a { gap: 5px; }
+            .ohayo-nav-icon { width: 20px; height: 20px; }
+            .nav-links { gap: 0.48rem; }
+            .nav-links a { font-size: 0.64rem; letter-spacing: 0; }
+        }
+        @media (max-width: 360px) {
+            .logo { font-size: 0.76rem; }
+            .nav-links { gap: 0.36rem; }
+            .nav-links a { font-size: 0.58rem; }
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 92px 1rem 2.2rem;
+        }
+
+        .crumb {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .crumb a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 13px;
+            border-radius: 999px;
+            background: var(--card);
+            color: var(--dark);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            font-size: 0.76rem;
+            font-weight: 700;
+            transition: 0.18s;
+        }
+        .crumb a:hover { border-color: var(--primary); color: var(--primary-deep); }
+        .beta-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary-light);
+            color: var(--primary-deep);
+            border: 1px solid rgba(255, 159, 67, 0.45);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+        }
+
+        h1.page-title {
+            font-family: 'Sawarabi Mincho', serif;
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+        }
+        h1.page-title i { color: var(--primary); margin-right: 8px; }
+        .page-sub {
+            text-align: center;
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin-bottom: 1.2rem;
+        }
+
+        /* 進捗ヘッダー */
+        .progress-card {
+            background: var(--card);
+            border-radius: 18px;
+            padding: 14px 16px;
+            margin-bottom: 1.1rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .prog-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+        .ep-badge-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+        .vol-tag {
+            background: var(--primary);
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 800;
+        }
+        .prog-stats {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--muted);
+        }
+        .avg-pill {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 2px 9px;
+            border-radius: 999px;
+            color: var(--dark);
+        }
+        .prog-track {
+            width: 100%;
+            height: 8px;
+            background: var(--primary-light);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .prog-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-deep));
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        /* 全制覇バナー & お祝いモーダル */
+        .complete-banner {
+            display: none;
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border: 2px solid var(--primary);
+            border-radius: 16px;
+            padding: 14px 18px;
+            margin-bottom: 1.1rem;
+            text-align: center;
+            color: #78350f;
+            font-weight: 800;
+            font-size: 0.92rem;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+        }
+        .complete-banner.show { display: block; }
+        .celebrate-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .celebrate-backdrop.show { display: flex; }
+        .celebrate-modal {
+            background: var(--card);
+            border: 2.5px solid var(--primary);
+            border-radius: 24px;
+            padding: 28px 24px 22px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+            animation: popIn 0.35s ease;
+        }
+        .celebrate-trophy { font-size: 3.2rem; line-height: 1; margin-bottom: 10px; }
+        .celebrate-modal h2 {
+            font-family: 'Sawarabi Mincho', serif;
+            font-size: 1.45rem;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+        .celebrate-modal p { font-size: 0.86rem; color: var(--muted); margin-bottom: 16px; }
+        .celebrate-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        .cstat-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 10px 6px;
+        }
+        .cstat-val { font-size: 1.2rem; font-weight: 900; color: var(--primary-deep); }
+        .cstat-lbl { font-size: 0.68rem; font-weight: 700; color: var(--muted); }
+        .celebrate-actions { display: flex; flex-direction: column; gap: 8px; }
+        .celebrate-close {
+            background: var(--surface);
+            color: var(--dark);
+            border: 1.5px solid var(--border);
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* メイン道場ステージ */
+        .dojo-stage {
+            background: var(--card);
+            border-radius: 22px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+            border: 1.5px solid var(--border);
+            margin-bottom: 1.2rem;
+        }
+        .stage-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .stage-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .sent-counter {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--primary-deep);
+            background: var(--primary-light);
+            padding: 4px 11px;
+            border-radius: 999px;
+        }
+        .group-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--muted);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .stage-toggles { display: flex; gap: 5px; flex-wrap: wrap; }
+        .mini-toggle {
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            color: var(--dark);
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.16s;
+        }
+        .mini-toggle:hover { border-color: var(--primary); }
+        .mini-toggle.on { background: var(--dark); color: var(--card); border-color: var(--dark); }
+        .mini-toggle.done.on { background: var(--ok); color: #fff; border-color: var(--ok); }
+
+        /* 会話シチュエーション吹き出し */
+        .context-bubble {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: var(--surface);
+            border: 1px dashed rgba(255, 159, 67, 0.55);
+            border-radius: 14px;
+            padding: 10px 14px;
+            margin-bottom: 10px;
+        }
+        .context-bubble.hidden { display: none; }
+        .context-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+        .context-body { flex: 1; min-width: 0; }
+        .context-label {
+            font-size: 0.68rem;
+            font-weight: 800;
+            color: var(--primary-deep);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .context-jp { font-size: 0.88rem; font-weight: 700; color: var(--dark); line-height: 1.45; }
+        .context-en { font-size: 0.75rem; color: var(--muted); line-height: 1.35; }
+
+        /* フレーズ表示 */
+        .sentence-display {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px 14px 14px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .sentence-jp {
+            font-size: 1.48rem;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.85;
+            letter-spacing: 0.02em;
+        }
+        .sentence-jp ruby rt { font-size: 0.52em; color: var(--muted); font-weight: 500; }
+        .sentence-jp.no-ruby ruby rt { display: none; }
+        .sentence-romaji {
+            font-size: 0.84rem;
+            color: var(--primary-deep);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+        .sentence-en {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-top: 3px;
+        }
+        .sentence-tip {
+            margin-top: 9px;
+            padding: 7px 11px;
+            background: var(--primary-light);
+            border-radius: 10px;
+            font-size: 0.76rem;
+            color: var(--text);
+            display: inline-block;
+            text-align: left;
+            line-height: 1.5;
+        }
+        .hide-help .sentence-romaji,
+        .hide-help .sentence-en { display: none; }
+
+        /* ピッチ曲線キャンバス */
+        .pitch-card {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            padding: 10px 12px 9px;
+            margin-bottom: 12px;
+        }
+        .pitch-legend {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 7px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--muted);
+        }
+        .legend-items { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+        .legend-dot { display: inline-flex; align-items: center; gap: 5px; }
+        .swatch { width: 14px; height: 4px; border-radius: 99px; display: inline-block; }
+        .swatch.native { background: var(--primary); }
+        .swatch.user { background: var(--user-pitch); }
+        .canvas-wrap {
+            position: relative;
+            width: 100%;
+            height: 175px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--card);
+            border: 1px solid var(--border);
+        }
+        canvas#pitchCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: pointer;
+        }
+        .rec-indicator {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            background: var(--err);
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            display: none;
+            align-items: center;
+            gap: 5px;
+            animation: pulse 1s infinite;
+        }
+        .rec-indicator.show { display: inline-flex; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+        .countdown-overlay {
+            position: absolute;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(2px);
+            z-index: 5;
+            pointer-events: none;
+        }
+        .countdown-overlay.show { display: flex; }
+        .countdown-num {
+            font-size: 3.2rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+            line-height: 1;
+            animation: popIn 0.32s ease;
+        }
+        .countdown-sub {
+            margin-top: 6px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #fff5eb;
+            letter-spacing: 0.08em;
+        }
+        @keyframes popIn {
+            0% { transform: scale(1.45); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* スコアバナー */
+        .score-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: var(--user-pitch-soft);
+            border: 1.5px solid rgba(14, 165, 233, 0.35);
+            border-radius: 14px;
+            padding: 11px 14px;
+            margin-bottom: 12px;
+        }
+        .score-banner.show { display: flex; }
+        .score-left { display: flex; align-items: center; gap: 11px; flex: 1; min-width: 200px; }
+        .score-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--card);
+            border: 3px solid var(--user-pitch);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1rem;
+            color: var(--dark);
+            flex-shrink: 0;
+        }
+        .score-text strong { display: block; font-size: 0.9rem; color: var(--dark); }
+        .score-text span { font-size: 0.76rem; color: var(--muted); line-height: 1.4; display: block; }
+
+        /* メインボタン（スマホでも押しやすい2×2グリッド） */
+        .controls-main {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px;
+            margin-bottom: 12px;
+        }
+        .action-btn {
+            border: none;
+            border-radius: 14px;
+            padding: 13px 12px;
+            min-height: 48px;
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: transform 0.14s, filter 0.16s;
+            white-space: nowrap;
+        }
+        .action-btn:active { transform: scale(0.98); }
+        .btn-play {
+            background: linear-gradient(135deg, var(--primary), var(--primary-deep));
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(255, 159, 67, 0.3);
+        }
+        .btn-record {
+            background: linear-gradient(135deg, #0ea5e9, #0284c7);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.28);
+        }
+        .btn-record.recording {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+        }
+        .btn-compare {
+            background: var(--card);
+            color: var(--dark);
+            border: 1.5px solid var(--primary);
+        }
+        .btn-compare:not(:disabled):hover { background: var(--primary-light); }
+        .btn-replay-user {
+            background: var(--surface);
+            color: var(--dark);
+            border: 1.5px solid var(--border);
+        }
+        .btn-compare:disabled,
+        .btn-replay-user:disabled { opacity: 0.42; cursor: not-allowed; }
+        .btn-replay-user:not(:disabled):hover { border-color: var(--user-pitch); color: #0284c7; }
+
+        .controls-sub {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding-top: 11px;
+            border-top: 1px dashed var(--border);
+        }
+        .speed-pills, .nav-pills { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+        .pill-btn {
+            border: 1.5px solid var(--border);
+            background: var(--card);
+            color: var(--dark);
+            padding: 6px 11px;
+            min-height: 34px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.16s;
+        }
+        .pill-btn:hover { border-color: var(--primary); }
+        .pill-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .mode-label { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+
+        /* 全フレーズ一覧 */
+        .list-card {
+            background: var(--card);
+            border-radius: 18px;
+            padding: 15px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 1.8rem;
+        }
+        .list-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+            padding: 0 2px;
+        }
+        .list-head h2 { font-size: 0.98rem; color: var(--dark); }
+        .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 11px; }
+        .seg-list { display: flex; flex-direction: column; gap: 7px; }
+        .seg-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 12px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            transition: 0.15s;
+            width: 100%;
+        }
+        .seg-item:hover { border-color: var(--primary); }
+        .seg-item.active { background: var(--primary-light); border-color: var(--primary); }
+        .seg-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: var(--muted);
+            flex-shrink: 0;
+        }
+        .seg-item.active .seg-num { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .seg-item.done .seg-num { background: var(--ok); color: #fff; border-color: var(--ok); }
+        .seg-main { flex: 1; min-width: 0; }
+        .seg-jp { font-size: 0.92rem; font-weight: 700; color: var(--dark); line-height: 1.4; }
+        .seg-en { font-size: 0.75rem; color: var(--muted); }
+        .best-badge {
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 999px;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+        .best-badge.rank-s { background: #fef3c7; color: #b45309; border: 1px solid #f59e0b; }
+        .best-badge.rank-a { background: var(--ok-soft); color: #047857; border: 1px solid #10b981; }
+        .best-badge.rank-b { background: var(--user-pitch-soft); color: #0369a1; border: 1px solid #38bdf8; }
+        .best-badge.rank-c { background: var(--card); color: var(--muted); border: 1px solid var(--border); }
+
+        /* 体験レッスン CTA (主役) */
+        .ohayo-cta-wrap { max-width: 860px; margin: 0 auto 1.8rem; padding: 0 1rem; }
+        .ohayo-cta-lesson {
+            background: linear-gradient(135deg, #fff5eb 0%, #ffe8cc 100%);
+            border: 2px solid var(--primary);
+            border-radius: 20px;
+            padding: 22px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            box-shadow: var(--shadow);
+        }
+        body.dark-mode .ohayo-cta-lesson {
+            background: linear-gradient(135deg, #2d2218 0%, #3a291a 100%);
+        }
+        .ohayo-cta-lesson-eyebrow {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--primary-deep);
+            letter-spacing: 0.06em;
+            margin-bottom: 4px;
+        }
+        .ohayo-cta-lesson h3 { font-size: 1.1rem; color: var(--dark); margin-bottom: 4px; }
+        .ohayo-cta-lesson p { font-size: 0.84rem; color: var(--text); }
+        .ohayo-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.88rem;
+            padding: 12px 20px;
+            border-radius: 999px;
+            white-space: nowrap;
+            box-shadow: 0 5px 15px rgba(255, 159, 67, 0.35);
+            transition: 0.18s;
+        }
+        .ohayo-cta-btn:hover { background: var(--primary-deep); transform: translateY(-2px); }
+
+        /* フッター & Buy Me a Coffee (脇役) */
+        footer { text-align: center; padding: 1.5rem 1rem 2.5rem; color: var(--muted); font-size: 0.82rem; }
+        .support-section p { margin-bottom: 10px; font-size: 0.78rem; }
+        .bmc-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffdd00;
+            color: #1f2937;
+            padding: 8px 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.8rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        .bmc-btn img { height: 20px; }
+        .tip-note { font-size: 0.72rem; color: var(--muted); text-align: center; margin-top: 7px; }
+
+        @media (max-width: 520px) {
+            .container { padding: 84px 0.75rem 2rem; }
+            h1.page-title { font-size: 1.48rem; }
+            .dojo-stage { padding: 14px; border-radius: 18px; }
+            .sentence-jp { font-size: 1.24rem; }
+            .canvas-wrap { height: 155px; }
+            .action-btn { font-size: 0.8rem; padding: 12px 8px; gap: 5px; }
+            .ohayo-cta-lesson { padding: 18px; }
+            .ohayo-cta-btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">
+        <a href="https://ohayocenter.com/">
+            <img class="ohayo-nav-icon" src="icon.png" alt="OHAYO CENTER">
+            <span>OHAYO CENTER</span>
+        </a>
+    </div>
+    <ul class="nav-links">
+        <li><a href="https://ohayocenter.com/#lessons">LESSONS</a></li>
+        <li><a href="https://ohayocenter.com/#profile">PROFILE</a></li>
+        <li><a href="https://ohayocenter.com/#resources">MATERIAL</a></li>
+        <li><a onclick="toggleDarkMode()" title="Toggle Dark Mode"><i class="fa-solid fa-circle-half-stroke"></i></a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <div class="crumb">
+        <a href="index.html">← OHAYO CENTER トップへ戻る</a>
+        <span class="beta-pill"><i class="fa-solid fa-wave-square"></i> Real Native Pitch Lab</span>
+    </div>
+
+    <h1 class="page-title"><i class="fa-solid fa-microphone-lines"></i> NATIVE REACTIONS DOJO</h1>
+    <p class="page-sub">Listen to Shinya's natural Japanese, see the real pitch curve, and speak aloud to compare your intonation!</p>
+
+    <div class="progress-card">
+        <div class="prog-top">
+            <div class="ep-badge-title">
+                <span class="vol-tag">Vol.1</span>
+                <span>🗣️ Native Reactions & Everyday Phrases</span>
+            </div>
+            <div class="prog-stats">
+                <span class="avg-pill" id="avg-score">Avg: --</span>
+                <span id="prog-stat">0 / 15 Mastered ✨</span>
+                <button type="button" class="pill-btn" style="padding:3px 9px;min-height:26px;font-size:0.68rem;" onclick="resetAllProgress()" title="Reset all scores and progress">↺ Reset</button>
+            </div>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    </div>
+
+    <div class="complete-banner" id="complete-banner" onclick="openCelebrateModal()">
+        🎉 All 15 Phrases Complete! Tap here to see your Pitch Master Certificate 🏆
+    </div>
+
+    <div class="celebrate-backdrop" id="celebrate-backdrop" onclick="if(event.target===this)closeCelebrateModal()">
+        <div class="celebrate-modal">
+            <div class="celebrate-trophy">🏆</div>
+            <h2 id="cel-title">OHAYO Pitch Master!</h2>
+            <p id="cel-sub">You practiced all 15 native Japanese reactions! Try using them in a real conversation with Shinya.</p>
+            <div class="celebrate-stats">
+                <div class="cstat-box">
+                    <div class="cstat-val" id="cel-avg">--%</div>
+                    <div class="cstat-lbl">Avg Score</div>
+                </div>
+                <div class="cstat-box">
+                    <div class="cstat-val" id="cel-s">0</div>
+                    <div class="cstat-lbl">S Ranks 🌟</div>
+                </div>
+                <div class="cstat-box">
+                    <div class="cstat-val" id="cel-done">15/15</div>
+                    <div class="cstat-lbl">Mastered</div>
+                </div>
+            </div>
+            <div class="celebrate-actions">
+                <a class="ohayo-cta-btn" style="justify-content:center;" href="https://ohayocenter.com/#lessons">🍫 Use These in a Trial Lesson →</a>
+                <button type="button" class="celebrate-close" onclick="closeCelebrateModal()">Close & Keep Practicing</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="dojo-stage" aria-label="Speaking Practice Stage">
+        <div class="stage-header">
+            <div class="stage-badges">
+                <span class="sent-counter" id="sent-counter">Phrase 1 / 15</span>
+                <span class="group-tag" id="group-tag">Agreeing & Empathy</span>
+            </div>
+            <div class="stage-toggles">
+                <button type="button" class="mini-toggle on" id="btn-ctx" onclick="toggleContext()">💬 Context</button>
+                <button type="button" class="mini-toggle on" id="btn-ruby" onclick="toggleRuby()">あ Furigana</button>
+                <button type="button" class="mini-toggle on" id="btn-help" onclick="toggleHelp()">EN</button>
+                <button type="button" class="mini-toggle done" id="btn-done" onclick="toggleDone()">✓ Mastered</button>
+            </div>
+        </div>
+
+        <div class="context-bubble" id="context-bubble">
+            <div class="context-avatar">🗨️</div>
+            <div class="context-body">
+                <div class="context-label">Partner says:</div>
+                <div class="context-jp" id="context-jp">...</div>
+                <div class="context-en" id="context-en">...</div>
+            </div>
+        </div>
+
+        <div class="sentence-display" id="sentence-display">
+            <div class="sentence-jp" id="sentence-jp">Loading...</div>
+            <div class="sentence-romaji" id="sentence-romaji"></div>
+            <div class="sentence-en" id="sentence-en"></div>
+            <div class="sentence-tip" id="sentence-tip"></div>
+        </div>
+
+        <div class="pitch-card">
+            <div class="pitch-legend">
+                <div class="legend-items">
+                    <span class="legend-dot"><span class="swatch native"></span>Shinya (Native)</span>
+                    <span class="legend-dot"><span class="swatch user"></span>Your Voice</span>
+                </div>
+                <span>High ↑ / Low ↓</span>
+            </div>
+            <div class="canvas-wrap">
+                <canvas id="pitchCanvas"></canvas>
+                <div class="rec-indicator" id="rec-indicator"><i class="fa-solid fa-circle"></i> SPEAK NOW</div>
+                <div class="countdown-overlay" id="countdown-overlay">
+                    <div class="countdown-num" id="countdown-num">3</div>
+                    <div class="countdown-sub" id="countdown-sub">GET READY...</div>
+                </div>
+            </div>
+            <p class="tip-note">💡 Score 80%+ to auto-master! Works for any voice pitch (male or female).</p>
+        </div>
+
+        <div class="score-banner" id="score-banner">
+            <div class="score-left">
+                <div class="score-circle" id="score-val">--</div>
+                <div class="score-text">
+                    <strong id="score-title">Pitch Match</strong>
+                    <span id="score-msg">Compare your blue curve with Shinya's orange curve!</span>
+                </div>
+            </div>
+            <button type="button" class="pill-btn" onclick="clearUserPitch()">Clear</button>
+        </div>
+
+        <div class="controls-main">
+            <button type="button" class="action-btn btn-play" id="btn-play" onclick="togglePlayNative()">
+                <i class="fa-solid fa-play"></i> <span>Play Native</span>
+            </button>
+            <button type="button" class="action-btn btn-record" id="btn-record" onclick="toggleRecordPractice()">
+                <i class="fa-solid fa-microphone"></i> <span>Listen → Repeat</span>
+            </button>
+            <button type="button" class="action-btn btn-compare" id="btn-compare" onclick="playCompareAB()" disabled>
+                <i class="fa-solid fa-headphones"></i> <span>Compare A→B</span>
+            </button>
+            <button type="button" class="action-btn btn-replay-user" id="btn-replay-user" onclick="playUserRecording()" disabled>
+                <i class="fa-solid fa-volume-high"></i> <span>My Recording</span>
+            </button>
+        </div>
+
+        <div class="controls-sub">
+            <div class="speed-pills">
+                <span class="mode-label">Mode:</span>
+                <button type="button" class="pill-btn active" id="mode-repeat" onclick="setRecMode('repeat')">Listen→Repeat</button>
+                <button type="button" class="pill-btn" id="mode-direct" onclick="setRecMode('direct')">Record Only</button>
+                <span class="mode-label" style="margin-left:4px;">Speed:</span>
+                <button type="button" class="pill-btn" data-rate="0.8" onclick="setSpeed(0.8)">0.8x</button>
+                <button type="button" class="pill-btn active" data-rate="1.0" onclick="setSpeed(1.0)">1.0x</button>
+            </div>
+            <div class="nav-pills">
+                <button type="button" class="pill-btn" onclick="stepItem(-1)">◀ Prev</button>
+                <button type="button" class="pill-btn" onclick="stepItem(1)">Next ▶</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="list-card" aria-label="Phrase List">
+        <div class="list-head">
+            <h2><i class="fa-solid fa-list-ol" style="color:var(--primary);margin-right:6px;"></i>All 15 Phrases</h2>
+            <span style="font-size:0.74rem;color:var(--muted);">Tap any phrase to practice</span>
+        </div>
+        <div class="filter-row" id="filter-row">
+            <button type="button" class="pill-btn active" onclick="setFilter('All')">All (15)</button>
+            <button type="button" class="pill-btn" onclick="setFilter('Agreeing & Empathy')">Agreeing (5)</button>
+            <button type="button" class="pill-btn" onclick="setFilter('Surprise & Excitement')">Surprise (5)</button>
+            <button type="button" class="pill-btn" onclick="setFilter('Natural Everyday Responses')">Everyday (5)</button>
+        </div>
+        <div class="seg-list" id="seg-list"></div>
+    </section>
+</div>
+
+<section class="ohayo-cta-wrap" aria-label="Trial lesson">
+    <div class="ohayo-cta-lesson">
+        <div>
+            <p class="ohayo-cta-lesson-eyebrow">🗣️ SPEAK IT IN REAL CONVERSATION</p>
+            <h3>Want real-time pronunciation feedback from Shinya?</h3>
+            <p>Try a relaxed 30-min Trial Lesson (¥1,500 / ≈ $10). Practice natural Japanese reactions together — English OK!</p>
+        </div>
+        <a class="ohayo-cta-btn" href="https://ohayocenter.com/#lessons">🍫 Book Trial Lesson →</a>
+    </div>
+</section>
+
+<footer>
+    <div class="support-section">
+        <p>If you find these materials helpful, please consider supporting us!</p>
+        <a class="bmc-btn" href="https://www.buymeacoffee.com/ohayocenter" target="_blank" rel="noopener">
+            <img src="https://cdn.buymeacoffee.com/buttons/bmc-new-btn-logo.svg" alt="Buy me a coffee">
+            <span>Support OHAYO CENTER</span>
+        </a>
+    </div>
+    <p style="margin-top: 1.5rem;">&copy; 2026 OHAYO CENTER. All Rights Reserved.</p>
+</footer>
+
+<script>
+const STORAGE_DONE = "ohayo_reactions_dojo_v1";
+const STORAGE_BEST = "ohayo_reactions_best_v1";
+
+// 会話シチュエーション（相手の一言）
+const CONTEXT_MAP = {
+    1:  { jp: "実は、東京ディズニーランドは千葉県にあるんですよ。", en: "Actually, Tokyo Disneyland is located in Chiba Prefecture." },
+    2:  { jp: "この駅で乗り換えて、3つ目の駅で降りてください。", en: "Transfer at this station and get off at the third stop." },
+    3:  { jp: "毎日5分でも声を出すと、発音がすごく良くなりますよ。", en: "Speaking out loud for even 5 minutes a day really improves pronunciation." },
+    4:  { jp: "冬の朝って、布団から出るのが本当につらいですよね…", en: "Getting out of bed on winter mornings is really hard, isn't it..." },
+    5:  { jp: "昨日、電車が2時間も止まって家に帰れなかったんです。", en: "Yesterday the train stopped for 2 hours and I couldn't get home." },
+    6:  { jp: "来月、初めて日本に旅行することになったんです！", en: "I'm going to travel to Japan for the first time next month!" },
+    7:  { jp: "日本語を始めて半年で、JLPT N4に合格しました！", en: "I passed JLPT N4 just six months after starting Japanese!" },
+    8:  { jp: "週末は京都に行って、おいしい抹茶パフェを食べてきました。", en: "I went to Kyoto this weekend and had a delicious matcha parfait." },
+    9:  { jp: "今日のテスト、全部漢字で書けましたよ！", en: "I managed to write everything in kanji on today's test!" },
+    10: { jp: "この日本のアニメ、ストーリーが予想外すぎて止まらないんです。", en: "This Japanese anime has such unexpected twists I can't stop watching." },
+    11: { jp: "すみません、おすすめのラーメン屋さんの名前を教えてもらえますか？", en: "Excuse me, could you tell me the name of that ramen shop you recommend?" },
+    12: { jp: "あ、すみません！日本語を少し間違えてしまいました…", en: "Oh sorry! I made a little mistake in my Japanese..." },
+    13: { jp: "今ちょうど近くにいるんですが、少しお話しできますか？", en: "I happen to be nearby right now — do you have a moment to chat?" },
+    14: { jp: "近くにすごくおいしいお寿司屋さんを見つけたんですよ！", en: "I found a really delicious sushi restaurant nearby!" },
+    15: { jp: "今日のレッスンはここまでです。お疲れさまでした！", en: "That's all for today's lesson. Great job!" }
+};
+
+let dojoData = null;
+let currentIdx = 0;
+let activeFilter = "All";
+let playbackRate = 1.0;
+let showContext = true;
+let showRuby = true;
+let showHelp = true;
+let recMode = "repeat";
+let masteredSet = new Set(JSON.parse(localStorage.getItem(STORAGE_DONE) || "[]"));
+let bestScores = JSON.parse(localStorage.getItem(STORAGE_BEST) || "{}");
+
+const canvas = document.getElementById("pitchCanvas");
+const ctx = canvas.getContext("2d");
+
+// 個別 MP3 再生用
+let nativeAudio = new Audio();
+let isPlayingNative = false;
+let waitingForRepeatRec = false;
+let playRafId = null;
+
+// マイク録音＆ピッチ比較用（iOS Safari / Android Chrome 完全対応）
+let sharedAudioCtx = null;
+let isRecording = false;
+let isCountingDown = false;
+let countdownTimer = null;
+let micStream = null;
+let analyser = null;
+let mediaRecorder = null;
+let recordedChunks = [];
+let userAudioBlob = null;
+let userAudioUrl = null;
+let recStartTime = 0;
+let userPitchRaw = [];
+let userPitchNorm = [];
+let recRafId = null;
+let isComparingAB = false;
+
+function getSharedAudioCtx() {
+    if (!sharedAudioCtx || sharedAudioCtx.state === "closed") {
+        sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (sharedAudioCtx.state === "suspended") {
+        sharedAudioCtx.resume().catch(() => {});
+    }
+    return sharedAudioCtx;
+}
+
+function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+    localStorage.setItem("ohayo_dark", document.body.classList.contains("dark-mode") ? "1" : "0");
+    drawPitchCanvas();
+}
+if (localStorage.getItem("ohayo_dark") === "1") {
+    document.body.classList.add("dark-mode");
+}
+
+async function initDojo() {
+    try {
+        const res = await fetch("reactions-audio/reactions-dojo.json?v=2");
+        if (!res.ok) throw new Error("Failed to load reactions-dojo.json");
+        dojoData = await res.json();
+        renderList();
+        selectItem(0, false);
+        updateProgressUI();
+    } catch (err) {
+        document.getElementById("sentence-jp").textContent = "データの読み込みに失敗しました。";
+        console.error(err);
+    }
+}
+
+function rankMeta(score) {
+    if (score >= 88) return { label: "S", cls: "rank-s" };
+    if (score >= 76) return { label: "A", cls: "rank-a" };
+    if (score >= 60) return { label: "B", cls: "rank-b" };
+    return { label: "C", cls: "rank-c" };
+}
+
+function setFilter(group) {
+    activeFilter = group;
+    document.querySelectorAll("#filter-row .pill-btn").forEach(b => {
+        b.classList.toggle("active", b.textContent.startsWith(group.split(" ")[0]));
+    });
+    renderList();
+}
+
+function renderList() {
+    if (!dojoData) return;
+    const listEl = document.getElementById("seg-list");
+    listEl.innerHTML = "";
+    dojoData.items.forEach((item, idx) => {
+        if (activeFilter !== "All" && item.group !== activeFilter) return;
+        const isDone = masteredSet.has(item.id);
+        const best = bestScores[item.id];
+        let badgeHtml = `<span style="color:var(--primary-deep);font-size:0.85rem;padding:0 4px;"><i class="fa-solid fa-volume-high"></i></span>`;
+        if (typeof best === "number") {
+            const rm = rankMeta(best);
+            badgeHtml = `<span class="best-badge ${rm.cls}">${best}% ${rm.label}</span>`;
+        }
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "seg-item" + (idx === currentIdx ? " active" : "") + (isDone ? " done" : "");
+        btn.dataset.idx = idx;
+        btn.innerHTML = `
+            <span class="seg-num">${isDone ? "✓" : item.id}</span>
+            <div class="seg-main">
+                <div class="seg-jp">${item.jp}</div>
+                <div class="seg-en">${item.en}</div>
+            </div>
+            ${badgeHtml}
+        `;
+        btn.onclick = () => selectItem(idx, true);
+        listEl.appendChild(btn);
+    });
+}
+
+function selectItem(idx, autoPlay) {
+    stopNativePlayback();
+    if (isRecording || waitingForRepeatRec || isCountingDown) stopRecordPractice();
+    isComparingAB = false;
+
+    currentIdx = Math.max(0, Math.min(dojoData.items.length - 1, idx));
+    const item = dojoData.items[currentIdx];
+
+    userPitchRaw = [];
+    userPitchNorm = [];
+    userAudioBlob = null;
+    if (userAudioUrl) { URL.revokeObjectURL(userAudioUrl); userAudioUrl = null; }
+    document.getElementById("score-banner").classList.remove("show");
+    setUserAudioBtnsEnabled(false);
+
+    document.getElementById("sent-counter").textContent = `Phrase ${item.id} / ${dojoData.items.length}`;
+    document.getElementById("group-tag").textContent = item.group;
+
+    const ctxObj = CONTEXT_MAP[item.id];
+    if (ctxObj) {
+        document.getElementById("context-jp").textContent = ctxObj.jp;
+        document.getElementById("context-en").textContent = ctxObj.en;
+    }
+
+    document.getElementById("sentence-jp").innerHTML = item.ruby;
+    document.getElementById("sentence-romaji").textContent = item.romaji;
+    document.getElementById("sentence-en").textContent = item.en;
+    document.getElementById("sentence-tip").innerHTML = `<strong>💡 Tip:</strong> ${item.tip}`;
+
+    nativeAudio.pause();
+    nativeAudio = new Audio(item.audio + "?v=2");
+    nativeAudio.playbackRate = playbackRate;
+
+    updateDoneBtn();
+    renderList();
+    drawPitchCanvas();
+
+    if (autoPlay) playNative();
+}
+
+function setUserAudioBtnsEnabled(enabled) {
+    document.getElementById("btn-replay-user").disabled = !enabled;
+    document.getElementById("btn-compare").disabled = !enabled;
+}
+
+function stepItem(delta) {
+    if (!dojoData) return;
+    const next = (currentIdx + delta + dojoData.items.length) % dojoData.items.length;
+    selectItem(next, true);
+}
+
+function toggleContext() {
+    showContext = !showContext;
+    document.getElementById("context-bubble").classList.toggle("hidden", !showContext);
+    document.getElementById("btn-ctx").classList.toggle("on", showContext);
+}
+
+function toggleRuby() {
+    showRuby = !showRuby;
+    document.getElementById("sentence-jp").classList.toggle("no-ruby", !showRuby);
+    document.getElementById("btn-ruby").classList.toggle("on", showRuby);
+}
+
+function toggleHelp() {
+    showHelp = !showHelp;
+    document.getElementById("sentence-display").classList.toggle("hide-help", !showHelp);
+    document.getElementById("btn-help").classList.toggle("on", showHelp);
+}
+
+function toggleDone() {
+    if (!dojoData) return;
+    const id = dojoData.items[currentIdx].id;
+    if (masteredSet.has(id)) masteredSet.delete(id);
+    else masteredSet.add(id);
+    localStorage.setItem(STORAGE_DONE, JSON.stringify([...masteredSet]));
+    updateDoneBtn();
+    renderList();
+    updateProgressUI(true);
+}
+
+function updateDoneBtn() {
+    if (!dojoData) return;
+    const isDone = masteredSet.has(dojoData.items[currentIdx].id);
+    const btn = document.getElementById("btn-done");
+    btn.classList.toggle("on", isDone);
+    btn.textContent = isDone ? "✓ Mastered!" : "✓ Mastered";
+}
+
+let hasShownCelebrate = false;
+
+function openCelebrateModal() {
+    if (!dojoData) return;
+    const total = dojoData.items.length;
+    const vals = Object.values(bestScores).filter(v => typeof v === "number");
+    const avg = vals.length > 0 ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : 0;
+    const sCount = vals.filter(v => v >= 88).length;
+    document.getElementById("cel-avg").textContent = vals.length ? `${avg}%` : "--";
+    document.getElementById("cel-s").textContent = `${sCount}`;
+    document.getElementById("cel-done").textContent = `${masteredSet.size}/${total}`;
+    document.getElementById("cel-title").textContent = masteredSet.size >= total
+        ? "OHAYO Pitch Master! 🌟"
+        : "All 15 Phrases Practiced! 🎉";
+    document.getElementById("celebrate-backdrop").classList.add("show");
+}
+
+function closeCelebrateModal() {
+    document.getElementById("celebrate-backdrop").classList.remove("show");
+}
+
+function updateProgressUI(triggerPopup = false) {
+    if (!dojoData) return;
+    const total = dojoData.items.length;
+    const done = masteredSet.size;
+    const triedCount = Object.keys(bestScores).length;
+    document.getElementById("prog-stat").textContent = `${done} / ${total} Mastered ✨`;
+    document.getElementById("prog-fill").style.width = `${Math.round((done / total) * 100)}%`;
+
+    const vals = Object.values(bestScores).filter(v => typeof v === "number");
+    const avgEl = document.getElementById("avg-score");
+    if (vals.length > 0) {
+        const avg = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+        avgEl.textContent = `Avg: ${avg}%`;
+    } else {
+        avgEl.textContent = "Avg: --";
+    }
+
+    const isAllComplete = total > 0 && (done >= total || triedCount >= total);
+    document.getElementById("complete-banner").classList.toggle("show", isAllComplete);
+    if (isAllComplete && triggerPopup && !hasShownCelebrate) {
+        hasShownCelebrate = true;
+        setTimeout(() => openCelebrateModal(), 350);
+    }
+}
+
+function setSpeed(rate) {
+    playbackRate = rate;
+    nativeAudio.playbackRate = rate;
+    document.querySelectorAll(".speed-pills [data-rate]").forEach(b => {
+        b.classList.toggle("active", parseFloat(b.dataset.rate) === rate);
+    });
+}
+
+function setRecMode(mode) {
+    recMode = mode;
+    document.getElementById("mode-repeat").classList.toggle("active", mode === "repeat");
+    document.getElementById("mode-direct").classList.toggle("active", mode === "direct");
+    if (!isRecording && !waitingForRepeatRec && !isCountingDown) {
+        document.getElementById("btn-record").innerHTML = mode === "repeat"
+            ? '<i class="fa-solid fa-microphone"></i> <span>Listen → Repeat</span>'
+            : '<i class="fa-solid fa-microphone"></i> <span>Record Now</span>';
+    }
+}
+
+// ======================================================
+// ネイティブ個別 MP3 再生
+// ======================================================
+function togglePlayNative() {
+    if (isPlayingNative) stopNativePlayback();
+    else playNative();
+}
+
+function playNative(onDoneCallback = null) {
+    if (!dojoData) return;
+    const item = dojoData.items[currentIdx];
+    stopNativePlayback();
+
+    nativeAudio = new Audio(item.audio + "?v=2");
+    nativeAudio.playbackRate = playbackRate;
+
+    nativeAudio.onended = () => {
+        isPlayingNative = false;
+        updatePlayBtn(false);
+        if (playRafId) cancelAnimationFrame(playRafId);
+        drawPitchCanvas();
+        if (typeof onDoneCallback === "function") {
+            onDoneCallback();
+            return;
+        }
+        if (waitingForRepeatRec) {
+            waitingForRepeatRec = false;
+            startCountdownThenRecord();
+        }
+    };
+
+    nativeAudio.play().then(() => {
+        isPlayingNative = true;
+        updatePlayBtn(true);
+        tickNativePlayhead();
+    }).catch(err => {
+        console.error(err);
+        if (waitingForRepeatRec) {
+            waitingForRepeatRec = false;
+            startCountdownThenRecord();
+        }
+    });
+}
+
+function stopNativePlayback() {
+    isPlayingNative = false;
+    try {
+        nativeAudio.pause();
+        nativeAudio.currentTime = 0;
+    } catch (_) {}
+    updatePlayBtn(false);
+    if (playRafId) cancelAnimationFrame(playRafId);
+    drawPitchCanvas();
+}
+
+function updatePlayBtn(playing) {
+    document.getElementById("btn-play").innerHTML = playing
+        ? '<i class="fa-solid fa-stop"></i> <span>Stop</span>'
+        : '<i class="fa-solid fa-play"></i> <span>Play Native</span>';
+}
+
+function tickNativePlayhead() {
+    if (!isPlayingNative) return;
+    drawPitchCanvas(nativeAudio.currentTime);
+    playRafId = requestAnimationFrame(tickNativePlayhead);
+}
+
+// ======================================================
+// 機能①：先生 → 自分 連続聞き比べ (Compare A -> B)
+// ======================================================
+function playCompareAB() {
+    if (!userAudioBlob || isComparingAB) return;
+    getSharedAudioCtx(); // iOS Safari 用にタップ同期でAudioContextを起こす
+    isComparingAB = true;
+
+    const btn = document.getElementById("btn-compare");
+    btn.innerHTML = '<i class="fa-solid fa-volume-high"></i> <span>1. Shinya...</span>';
+
+    playNative(() => {
+        if (!isComparingAB) return;
+        btn.innerHTML = '<i class="fa-solid fa-microphone-lines"></i> <span>2. Your Voice...</span>';
+        setTimeout(() => {
+            if (!isComparingAB) return;
+            playUserRecording(() => {
+                isComparingAB = false;
+                btn.innerHTML = '<i class="fa-solid fa-headphones"></i> <span>Compare A→B</span>';
+            });
+        }, 380);
+    });
+}
+
+// ======================================================
+// マイク録音＆音声自動スタート＋リアルタイム・ピッチ比較
+// ======================================================
+function pickRecorderMimeType() {
+    if (typeof MediaRecorder === "undefined") return "";
+    const candidates = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/aac"];
+    for (const m of candidates) {
+        if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m;
+    }
+    return "";
+}
+
+async function toggleRecordPractice() {
+    if (isRecording || waitingForRepeatRec || isCountingDown) {
+        stopRecordPractice();
+        return;
+    }
+    if (!dojoData) return;
+
+    // iOS Safari 対策：タップ直後にAudioContextを起こしておく
+    getSharedAudioCtx();
+
+    try {
+        micStream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+                echoCancellation: false,
+                noiseSuppression: true,
+                autoGainControl: true
+            }
+        });
+    } catch (err) {
+        alert("マイクの使用が許可されていません。ブラウザの設定でマイクを許可してください。");
+        return;
+    }
+
+    userPitchRaw = [];
+    userPitchNorm = [];
+    recordedChunks = [];
+    userAudioBlob = null;
+    if (userAudioUrl) { URL.revokeObjectURL(userAudioUrl); userAudioUrl = null; }
+    document.getElementById("score-banner").classList.remove("show");
+    setUserAudioBtnsEnabled(false);
+
+    const recBtn = document.getElementById("btn-record");
+    recBtn.classList.add("recording");
+
+    if (recMode === "repeat") {
+        waitingForRepeatRec = true;
+        recBtn.innerHTML = '<i class="fa-solid fa-ear-listen"></i> <span>Listening...</span>';
+        playNative();
+    } else {
+        startCountdownThenRecord();
+    }
+}
+
+function playBeep(freq, durSec) {
+    try {
+        const c = getSharedAudioCtx();
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        g.gain.setValueAtTime(0.14, c.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + durSec);
+        osc.connect(g);
+        g.connect(c.destination);
+        osc.start();
+        osc.stop(c.currentTime + durSec);
+    } catch (_) {}
+}
+
+function startCountdownThenRecord() {
+    if (!micStream || !dojoData) return;
+    isCountingDown = true;
+
+    const overlay = document.getElementById("countdown-overlay");
+    const numEl = document.getElementById("countdown-num");
+    const subEl = document.getElementById("countdown-sub");
+    const recBtn = document.getElementById("btn-record");
+
+    const steps = [
+        { text: "3", sub: "GET READY...", freq: 520 },
+        { text: "2", sub: "GET READY...", freq: 520 },
+        { text: "1", sub: "GET READY...", freq: 520 },
+        { text: "🎤", sub: "SPEAK WHENEVER READY!", freq: 880 }
+    ];
+    let i = 0;
+
+    function nextStep() {
+        if (!isCountingDown) return;
+        const st = steps[i];
+        numEl.textContent = st.text;
+        subEl.textContent = st.sub;
+        recBtn.innerHTML = i < 3
+            ? `<i class="fa-solid fa-hourglass-half"></i> <span>${st.text}...</span>`
+            : `<i class="fa-solid fa-microphone"></i> <span>SPEAK NOW!</span>`;
+        numEl.style.animation = "none";
+        void numEl.offsetWidth;
+        numEl.style.animation = "popIn 0.32s ease";
+        overlay.classList.add("show");
+        playBeep(st.freq, i === 3 ? 0.1 : 0.08);
+
+        i++;
+        if (i < steps.length) {
+            countdownTimer = setTimeout(nextStep, 580);
+        } else {
+            countdownTimer = setTimeout(() => {
+                overlay.classList.remove("show");
+                isCountingDown = false;
+                beginMicCapture();
+            }, 180);
+        }
+    }
+    nextStep();
+}
+
+function beginMicCapture() {
+    if (!micStream || !dojoData) return;
+    const item = dojoData.items[currentIdx];
+
+    const c = getSharedAudioCtx();
+    const source = c.createMediaStreamSource(micStream);
+    analyser = c.createAnalyser();
+    analyser.fftSize = 2048;
+    source.connect(analyser);
+
+    const mime = pickRecorderMimeType();
+    mediaRecorder = mime ? new MediaRecorder(micStream, { mimeType: mime }) : new MediaRecorder(micStream);
+    mediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) recordedChunks.push(e.data); };
+    mediaRecorder.onstop = () => {
+        userAudioBlob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || mime || "audio/webm" });
+        userAudioUrl = URL.createObjectURL(userAudioBlob);
+        setUserAudioBtnsEnabled(true);
+    };
+    mediaRecorder.start();
+
+    isRecording = true;
+    const waitStartTime = performance.now();
+    let voiceStarted = false;
+    let lastVoiceTime = 0;
+    const firstNativePt = item.pitch.find(p => p.st !== null);
+    const nativeLeadOffset = firstNativePt ? firstNativePt.t : 0.08;
+
+    const ind = document.getElementById("rec-indicator");
+    ind.innerHTML = '<i class="fa-solid fa-ear-listen"></i> WAITING FOR VOICE...';
+    ind.classList.add("show");
+
+    const recBtn = document.getElementById("btn-record");
+    recBtn.classList.add("recording");
+    recBtn.innerHTML = '<i class="fa-solid fa-microphone"></i> <span>Speak Now...</span>';
+
+    const buf = new Float32Array(analyser.fftSize);
+    function trackMic() {
+        if (!isRecording) return;
+        const nowMs = performance.now();
+        analyser.getFloatTimeDomainData(buf);
+
+        let rms = 0;
+        for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
+        rms = Math.sqrt(rms / buf.length);
+
+        if (!voiceStarted) {
+            if (rms >= 0.020) {
+                voiceStarted = true;
+                recStartTime = nowMs;
+                lastVoiceTime = nowMs;
+                ind.innerHTML = '<i class="fa-solid fa-circle"></i> RECORDING';
+                recBtn.innerHTML = '<i class="fa-solid fa-stop"></i> <span>Recording (Stop)</span>';
+            } else {
+                if (nowMs - waitStartTime > 8000) {
+                    stopRecordPractice();
+                    return;
+                }
+                recRafId = requestAnimationFrame(trackMic);
+                return;
+            }
+        }
+
+        const elapsed = ((nowMs - recStartTime) / 1000) * playbackRate + nativeLeadOffset;
+        const hz = detectPitchAutocorrelate(buf, c.sampleRate);
+        if (rms >= 0.015 || hz !== null) {
+            lastVoiceTime = nowMs;
+        }
+
+        userPitchRaw.push({ t: elapsed, hz: hz });
+        normalizeUserPitchLive();
+        drawPitchCanvas(elapsed);
+
+        const spokenSec = (nowMs - recStartTime) / 1000;
+        const silenceAfterSec = (nowMs - lastVoiceTime) / 1000;
+
+        if ((spokenSec >= item.duration * 0.65 && silenceAfterSec >= 0.75) || elapsed >= item.duration + 1.6) {
+            stopRecordPractice();
+            return;
+        }
+        recRafId = requestAnimationFrame(trackMic);
+    }
+    recRafId = requestAnimationFrame(trackMic);
+}
+
+function stopRecordPractice() {
+    const wasRecording = isRecording;
+    waitingForRepeatRec = false;
+    isCountingDown = false;
+    if (countdownTimer) { clearTimeout(countdownTimer); countdownTimer = null; }
+    document.getElementById("countdown-overlay").classList.remove("show");
+    isRecording = false;
+    if (recRafId) cancelAnimationFrame(recRafId);
+    stopNativePlayback();
+
+    if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        try { mediaRecorder.stop(); } catch (_) {}
+    }
+    if (micStream) {
+        micStream.getTracks().forEach(t => t.stop());
+        micStream = null;
+    }
+
+    document.getElementById("rec-indicator").classList.remove("show");
+    const recBtn = document.getElementById("btn-record");
+    recBtn.classList.remove("recording");
+    recBtn.innerHTML = recMode === "repeat"
+        ? '<i class="fa-solid fa-microphone"></i> <span>Listen → Repeat</span>'
+        : '<i class="fa-solid fa-microphone"></i> <span>Record Now</span>';
+
+    if (wasRecording) {
+        alignUserPitchToStart();
+        drawPitchCanvas();
+        evaluatePitchMatch();
+    }
+}
+
+function detectPitchAutocorrelate(buf, sampleRate) {
+    let rms = 0;
+    for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
+    rms = Math.sqrt(rms / buf.length);
+    if (rms < 0.012) return null;
+
+    const minLag = Math.floor(sampleRate / 500);
+    const maxLag = Math.floor(sampleRate / 70);
+    let bestLag = -1;
+    let bestCorr = 0;
+
+    for (let lag = minLag; lag <= maxLag; lag++) {
+        let corr = 0, norm1 = 0, norm2 = 0;
+        for (let i = 0; i < buf.length - lag; i += 2) {
+            const a = buf[i], b = buf[i + lag];
+            corr += a * b;
+            norm1 += a * a;
+            norm2 += b * b;
+        }
+        const denom = Math.sqrt(norm1 * norm2);
+        const r = denom > 0 ? corr / denom : 0;
+        if (r > bestCorr) { bestCorr = r; bestLag = lag; }
+    }
+    if (bestCorr < 0.62 || bestLag === -1) return null;
+    return sampleRate / bestLag;
+}
+
+function normalizeUserPitchLive() {
+    const valid = userPitchRaw.map(p => p.hz).filter(h => h && h > 70 && h < 500);
+    if (valid.length < 3) { userPitchNorm = []; return; }
+    const sorted = [...valid].sort((a, b) => a - b);
+    const median = sorted[Math.floor(sorted.length / 2)];
+    userPitchNorm = userPitchRaw.map(p => {
+        if (!p.hz) return { t: p.t, st: null };
+        const st = 12 * Math.log2(p.hz / median);
+        if (st < -12 || st > 12) return { t: p.t, st: null };
+        return { t: p.t, st: st };
+    });
+}
+
+function alignUserPitchToStart() {
+    normalizeUserPitchLive();
+    const item = dojoData.items[currentIdx];
+    const firstUser = userPitchNorm.find(p => p.st !== null);
+    const firstNative = item.pitch.find(p => p.st !== null);
+    if (!firstUser || !firstNative) return;
+    const shift = firstUser.t - firstNative.t;
+    userPitchNorm = userPitchNorm.map(p => ({ t: p.t - shift, st: p.st }));
+}
+
+function evaluatePitchMatch() {
+    const item = dojoData.items[currentIdx];
+    const validUser = userPitchNorm.filter(p => p.st !== null);
+    const nativePts = item.pitch;
+    const validNativeCount = nativePts.filter(p => p.st !== null).length;
+    const banner = document.getElementById("score-banner");
+
+    if (validUser.length < 6 || validNativeCount < 5) {
+        document.getElementById("score-val").textContent = "0%";
+        document.getElementById("score-title").textContent = "C Rank · Voice too quiet / short";
+        document.getElementById("score-msg").textContent = "Speak clearly through the whole phrase closer to your mic!";
+        banner.classList.add("show");
+        return;
+    }
+
+    let bestScore = -1;
+    let bestDetail = { mae: 9, corr: 0, coverage: 0, userStd: 0 };
+
+    for (let shift = -0.25; shift <= 0.25; shift += 0.025) {
+        const xs = [], ys = [];
+        let sumErr = 0;
+        for (const u of validUser) {
+            const idx = Math.round((u.t - shift) / 0.02);
+            if (idx >= 0 && idx < nativePts.length && nativePts[idx].st !== null) {
+                const nSt = nativePts[idx].st;
+                xs.push(nSt);
+                ys.push(u.st);
+                sumErr += Math.abs(u.st - nSt);
+            }
+        }
+        if (xs.length < 5) continue;
+        const mae = sumErr / xs.length;
+        const meanX = xs.reduce((a, b) => a + b, 0) / xs.length;
+        const meanY = ys.reduce((a, b) => a + b, 0) / ys.length;
+        let num = 0, denX = 0, denY = 0;
+        for (let i = 0; i < xs.length; i++) {
+            const dx = xs[i] - meanX, dy = ys[i] - meanY;
+            num += dx * dy; denX += dx * dx; denY += dy * dy;
+        }
+        const userStd = Math.sqrt(denY / ys.length);
+        let corr = (denX > 0.01 && denY > 0.01) ? (num / Math.sqrt(denX * denY)) : 0;
+        if (userStd < 0.45) corr *= 0.4;
+
+        const coverage = Math.min(1.0, xs.length / Math.max(8, validNativeCount * 0.72));
+        const pitchScore = Math.max(0, Math.min(100, 100 - mae * 18.5));
+        const shapeScore = Math.max(0, Math.min(100, ((corr + 0.1) / 1.0) * 100));
+        const flowScore  = Math.max(0, Math.min(100, coverage * 100));
+        const total = pitchScore * 0.45 + shapeScore * 0.35 + flowScore * 0.20;
+        if (total > bestScore) {
+            bestScore = total;
+            bestDetail = { mae, corr, coverage, userStd };
+        }
+    }
+
+    const score = bestScore >= 0 ? Math.max(10, Math.min(99, Math.round(bestScore))) : 25;
+    document.getElementById("score-val").textContent = `${score}%`;
+
+    // ベストスコア保存 & 80%以上で自動マスター！
+    const prevBest = bestScores[item.id] || 0;
+    if (score > prevBest) {
+        bestScores[item.id] = score;
+        localStorage.setItem(STORAGE_BEST, JSON.stringify(bestScores));
+    }
+    let autoMasterMsg = "";
+    if (score >= 80 && !masteredSet.has(item.id)) {
+        masteredSet.add(item.id);
+        localStorage.setItem(STORAGE_DONE, JSON.stringify([...masteredSet]));
+        autoMasterMsg = " (✓ Auto-Mastered!)";
+    }
+    updateDoneBtn();
+    renderList();
+    updateProgressUI(true);
+
+    let title = "C Rank · Try Again! 💪";
+    let msg = "Watch the orange curve closely and match the rise & fall.";
+    if (score >= 88) {
+        title = "S Rank · Native-Level! 🌟" + autoMasterMsg;
+        msg = "Superb pitch contour and rhythm — sounds genuinely natural!";
+    } else if (score >= 76) {
+        title = "A Rank · Great Flow! 🔥" + autoMasterMsg;
+        msg = "Very close! Use 'Compare A→B' to fine-tune the peak and ending.";
+    } else if (score >= 60) {
+        title = "B Rank · Good Progress 👍";
+        if (bestDetail.userStd < 0.7) {
+            msg = "A bit flat — exaggerate the ups and downs of the orange hills!";
+        } else if (bestDetail.coverage < 0.75) {
+            msg = "Speak clearly all the way to the end of the phrase.";
+        } else {
+            msg = "Good start! Tap 'Compare A→B' to hear the subtle pitch difference.";
+        }
+    } else {
+        if (bestDetail.corr < 0.25) {
+            msg = "The pitch direction is off — listen again and follow the orange hills!";
+        } else if (bestDetail.coverage < 0.65) {
+            msg = "Too short or quiet — speak the full phrase clearly!";
+        }
+    }
+
+    document.getElementById("score-title").textContent = title;
+    document.getElementById("score-msg").textContent = msg;
+    banner.classList.add("show");
+}
+
+// 自分の録音音声を自動ノーマライズ（最大6倍ブースト）してクリア再生
+async function playUserRecording(onEndedCallback = null) {
+    if (!userAudioBlob) {
+        if (typeof onEndedCallback === "function") onEndedCallback();
+        return;
+    }
+    try {
+        const c = getSharedAudioCtx();
+        const arrayBuf = await userAudioBlob.arrayBuffer();
+        const decoded = await c.decodeAudioData(arrayBuf.slice(0));
+
+        let peak = 0;
+        for (let ch = 0; ch < decoded.numberOfChannels; ch++) {
+            const data = decoded.getChannelData(ch);
+            for (let i = 0; i < data.length; i++) {
+                const v = Math.abs(data[i]);
+                if (v > peak) peak = v;
+            }
+        }
+        const boost = peak > 0.004 ? Math.min(6.0, 0.9 / peak) : 1.0;
+
+        const src = c.createBufferSource();
+        src.buffer = decoded;
+        const gain = c.createGain();
+        gain.gain.value = boost;
+        src.connect(gain);
+        gain.connect(c.destination);
+        src.onended = () => {
+            if (typeof onEndedCallback === "function") onEndedCallback();
+        };
+        src.start(0);
+    } catch (err) {
+        // iOS Safari 等で decodeAudioData が非対応MIMEだった場合のフォールバック
+        if (userAudioUrl) {
+            const a = new Audio(userAudioUrl);
+            a.onended = () => { if (typeof onEndedCallback === "function") onEndedCallback(); };
+            a.play().catch(() => { if (typeof onEndedCallback === "function") onEndedCallback(); });
+        } else if (typeof onEndedCallback === "function") {
+            onEndedCallback();
+        }
+    }
+}
+
+function clearUserPitch() {
+    userPitchRaw = [];
+    userPitchNorm = [];
+    document.getElementById("score-banner").classList.remove("show");
+    drawPitchCanvas();
+}
+
+// ======================================================
+// Canvas ピッチ曲線描画
+// ======================================================
+function drawPitchCanvas(playheadT = null) {
+    if (!dojoData) return;
+    const item = dojoData.items[currentIdx];
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = Math.max(280, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(140, Math.floor(rect.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const W = rect.width;
+    const H = rect.height;
+    const padL = 16, padR = 16, padT = 16, padB = 16;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const dur = Math.max(0.6, item.duration);
+    const minSt = -9, maxSt = 9;
+
+    const isDark = document.body.classList.contains("dark-mode");
+    ctx.clearRect(0, 0, W, H);
+
+    const xOf = t => padL + (t / dur) * plotW;
+    const yOf = st => padT + (1 - (st - minSt) / (maxSt - minSt)) * plotH;
+
+    [-5, 0, 5].forEach(st => {
+        const y = yOf(st);
+        ctx.beginPath();
+        ctx.setLineDash(st === 0 ? [5, 5] : [2, 4]);
+        ctx.strokeStyle = st === 0
+            ? (isDark ? "rgba(148,163,184,0.45)" : "rgba(100,116,139,0.35)")
+            : (isDark ? "rgba(148,163,184,0.18)" : "rgba(148,163,184,0.22)");
+        ctx.lineWidth = 1;
+        ctx.moveTo(padL, y);
+        ctx.lineTo(W - padR, y);
+        ctx.stroke();
+    });
+    ctx.setLineDash([]);
+
+    function drawContour(points, color, width) {
+        ctx.beginPath();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        let drawing = false;
+        let prevT = -999;
+        for (const p of points) {
+            if (p.st === null || p.st === undefined || p.t < -0.05 || p.t > dur + 0.15) {
+                drawing = false;
+                continue;
+            }
+            const x = xOf(Math.max(0, Math.min(dur, p.t)));
+            const y = yOf(Math.max(minSt, Math.min(maxSt, p.st)));
+            if (!drawing || (p.t - prevT) > 0.14) {
+                ctx.moveTo(x, y);
+                drawing = true;
+            } else {
+                ctx.lineTo(x, y);
+            }
+            prevT = p.t;
+        }
+        ctx.stroke();
+    }
+
+    drawContour(item.pitch, "#ff9f43", 4.5);
+    if (userPitchNorm.length > 0) {
+        drawContour(userPitchNorm, "#0ea5e9", 3.4);
+    }
+
+    if (playheadT !== null && playheadT >= 0 && playheadT <= dur) {
+        const px = xOf(playheadT);
+        ctx.beginPath();
+        ctx.strokeStyle = "rgba(230, 126, 34, 0.85)";
+        ctx.lineWidth = 2;
+        ctx.moveTo(px, padT - 4);
+        ctx.lineTo(px, H - padB + 4);
+        ctx.stroke();
+
+        const idx = Math.round(playheadT / 0.02);
+        if (idx >= 0 && idx < item.pitch.length && item.pitch[idx].st !== null) {
+            const py = yOf(item.pitch[idx].st);
+            ctx.beginPath();
+            ctx.fillStyle = "#e67e22";
+            ctx.arc(px, py, 6.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.fillStyle = "#ffffff";
+            ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+}
+
+function resetAllProgress() {
+    if (!confirm("Reset all scores and mastered checkmarks to start fresh?")) return;
+    masteredSet = new Set();
+    bestScores = {};
+    hasShownCelebrate = false;
+    localStorage.removeItem(STORAGE_DONE);
+    localStorage.removeItem(STORAGE_BEST);
+    clearUserPitch();
+    updateDoneBtn();
+    renderList();
+    updateProgressUI(false);
+}
+
+canvas.addEventListener("click", () => togglePlayNative());
+window.addEventListener("resize", () => drawPitchCanvas());
+
+// PC向けキーボードショートカット (Space: 再生 / R: 録音 / ←→: 前後移動)
+window.addEventListener("keydown", (e) => {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    if (e.code === "Space") {
+        e.preventDefault();
+        togglePlayNative();
+    } else if (e.key === "r" || e.key === "R") {
+        e.preventDefault();
+        toggleRecordPractice();
+    } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stepItem(-1);
+    } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stepItem(1);
+    }
+});
+
+initDojo();
+</script>
+</body>
+</html>
