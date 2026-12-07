@@ -717,6 +717,7 @@ const CH = {
   sara:   { jp: 'サラ',   en: 'Sara',   ex: ['normal', 'happy', 'surprised'], oops: 'surprised', yay: 'happy' },
   daiki:  { jp: 'ダイキ', en: 'Daiki', ex: ['normal', 'happy', 'troubled'], oops: 'troubled', yay: 'happy', dir: 'tokimeki2-img/' },
   leo:    { jp: 'レオ', en: 'Leo', ex: ['normal', 'happy', 'surprised'], oops: 'surprised', yay: 'happy', dir: 'tokimeki2-img/' },
+  shinya: { jp: 'シンヤ先生', en: 'Shinya-sensei', ex: ['normal', 'happy', 'surprised'], oops: 'surprised', yay: 'happy' },
   oni:    { jp: 'おにまる', en: 'Onimaru', ex: ['normal', 'hint', 'cheer'], dir: IMG1 }
 };
 const FRIENDS = [
@@ -1529,7 +1530,12 @@ const UIJA = {
 "Your voice": "あなたの声",
 "Female": "女性",
 "Male": "男性",
-"Choose a female or male voice for your lines": "自分のセリフの声を選びます"
+"Choose a female or male voice for your lines": "自分のセリフの声を選びます",
+"Special Event": "特別イベント",
+"Secret Character · Shinya-sensei": "秘密キャラ · シンヤ先生",
+"Thank you for playing Tokimeki 3!": "Tokimeki 3 をクリアしてくれてありがとう！",
+"Want to practice speaking Japanese with Shinya-sensei?": "シンヤ先生と実際に日本語を話してみませんか？",
+"Book a Trial Lesson →": "体験レッスンを予約する →"
 };
 
 function lang() { return SV.settings.lang || 'ja'; }
@@ -1720,7 +1726,7 @@ function dayScreen(d) {
 }
 /* ----- Mid-day save: every line is saved, so you can stop anytime and continue later ----- */
 function snapshot() {
-  if (!RUN) return;
+  if (!RUN || RUN.bonus) return;
   const spr = [...document.querySelectorAll('.spr[data-c]')].filter(e => e.dataset.c !== '_gone').map(e => ({
     c: e.dataset.c, e: ((e.getAttribute('src') || '').match(/_([a-z]+)\.webp$/) || [])[1] || 'normal',
     pos: e.classList.contains('l') ? 'l' : e.classList.contains('r') ? 'r' : 'c' }));
@@ -1745,7 +1751,7 @@ function next() {
   RUN.i++;
   const n = RUN.q[RUN.i];
   clearDock();
-  if (!n) return endDay();
+  if (!n) return RUN.bonus ? endBonus() : endDay();
   switch (n.t) {
     case 'bg': setBg(n.v); return next();
     case 'show': showSprite(n.c, n.e, n.pos); return next();
@@ -1995,7 +2001,7 @@ function renderCalendar() {
     '<div class="friends">' + friends + '</div>' +
     '<div class="stats-row">' + stat('speak') + stat('listen') + stat('read') + '</div>' +
     '<div class="days">' + days + '</div>' +
-    '<div class="btn-row">' + (SV.dayRes[7] ? '<button class="btn small" onclick="renderEnding()">🎬 ' + L('Ending') + '</button>' : '') +
+    '<div class="btn-row">' + (SV.dayRes[7] ? '<button class="btn small" onclick="renderEnding()">🎬 ' + L('Ending') + '</button><button class="btn small" onclick="startShinyaEvent()">✨ ' + L('Special Event') + '</button>' : '') +
     '<button class="btn ghost small" onclick="openCando()">📋 ' + L('Can-do list') + '</button><button class="btn ghost small" onclick="openAlbum()">📷 ' + L('Album') + '</button><button class="btn ghost small" onclick="openSettings()">⚙️ ' + L('Settings') + '</button><button class="btn ghost small" onclick="renderTitle()">⌂ ' + L('Title') + '</button></div></div>');
 }
 function renderDayIntro(n) {
@@ -2087,10 +2093,41 @@ function renderEnding() {
     '<div class="end-stats"><span>⭐ Can-dos: <b>' + t.cleared + ' / ' + t.total + '</b></span><span>★ ' + t.st + ' / ' + t.max + '</span></div>' +
     '<div class="gain">' + hearts + '</div>' +
     '<p class="end-hint">' + mix(L(other)) + '</p>' +
-    '<div class="btn-row"><button class="btn" onclick="openAlbum()">📷 Album</button><button class="btn ghost small" onclick="openCando()">📋 Can-do list</button>' +
-    '<button class="btn ghost small" onclick="renderCalendar()">🗓️ Calendar</button><button class="btn ghost small" onclick="renderName()">✿ New trip</button></div>' +
+    '<div class="btn-row"><button class="btn" onclick="startShinyaEvent()">✨ ' + L('Special Event') + '</button><button class="btn ghost small" onclick="openAlbum()">📷 ' + L('Album') + '</button><button class="btn ghost small" onclick="openCando()">📋 ' + L('Can-do list') + '</button>' +
+    '<button class="btn ghost small" onclick="renderCalendar()">🗓️ ' + L('Calendar') + '</button><button class="btn ghost small" onclick="renderName()">✿ ' + L('New Game') + '</button></div>' +
     '</div></div></div>');
   sfx('clear'); petals(40);
+}
+const SHINYA_EVENT = [
+  BG('station'),
+  N(T('🌸 電車が駅に着いたとき、改札の前で手を振っている人がいました。', '🌸 When your train arrives at the station, someone is waving at the ticket gate.')),
+  SH('shinya', 'normal'),
+  S('shinya', 'normal', '{P}さん、 おつかれさま！ {温泉|おんせん}{旅館|りょかん}での {一|いっ}か{月|げつ}、 ほんとうに よく がんばったね！', 'Welcome back, {P}! You worked so hard during your month at the hot spring inn!'),
+  S('shinya', 'normal', 'ぼくは OHAYO CENTER の シンヤ。 じつは、 ずっと {応援|おうえん}して いたんだよ。', 'I’m Shinya from OHAYO CENTER. Actually, I’ve been cheering for you the whole time.'),
+  S('shinya', 'surprised', '{敬語|けいご}も、 ともだちとの タメ{口|ぐち}も、 {最初|さいしょ}より ずっと {自然|しぜん}に なったね！', 'Both your keigo and your casual Japanese with friends have become so much more natural!'),
+  S('shinya', 'happy', 'よかったら、 {次|つぎ}は オンラインの {体験|たいけん}レッスンで、 ぼくと {一緒|いっしょ}に {日本語|にほんご}を {話|はな}そう！ {待|ま}ってるよ！', 'If you’d like, let’s speak Japanese together in an online trial lesson next time! I’ll be waiting!')
+];
+function startShinyaEvent() {
+  RUN = { day: 0, bonus: 'shinya', q: SHINYA_EVENT.slice(), i: -1, hearts: {}, stats: {}, miss: {}, done: {}, nodeMiss: 0, busy: false };
+  hideSprite(); oni(null); closePanel(); setCG(null);
+  bgm('ending');
+  $('hud').classList.remove('hidden'); $('dock').classList.remove('hidden');
+  $('dateChip').innerHTML = '✨ ' + L('Special Event') + '<small>' + L('Secret Character · Shinya-sensei') + '</small>';
+  setBg('station');
+  next();
+}
+function endBonus() {
+  RUN = null; hudOff(); hideSprite(); oni(null); setBg('station');
+  sfx('clear'); petals(30);
+  LAST_PANEL = endBonus;
+  openPanel('<div class="p-inner"><div class="end-card" style="text-align:center;padding:24px 18px">' +
+    '<img src="' + IMG + 'shinya_happy.webp" alt="Shinya-sensei" style="height:220px;width:auto;margin:0 auto 10px;display:block">' +
+    '<div class="intro-day">✨ ' + L('Secret Character · Shinya-sensei') + '</div>' +
+    '<div class="p-title">' + L('Thank you for playing Tokimeki 3!') + '</div>' +
+    '<p class="end-desc">' + L('Want to practice speaking Japanese with Shinya-sensei?') + '</p>' +
+    '<div class="btn-row"><a class="btn" href="https://ohayocenter.com/#lessons" style="text-decoration:none">🌸 ' + L('Book a Trial Lesson →') + '</a>' +
+    '<button class="btn ghost small" onclick="renderEnding()">← ' + L('Ending') + '</button>' +
+    '<button class="btn ghost small" onclick="renderCalendar()">🗓️ ' + L('Calendar') + '</button></div></div></div>');
 }
 
 /* ----- Modals ----- */
