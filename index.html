@@ -202,14 +202,20 @@
         .btn-bottom:hover i { color: #ffe66d !important; transform: scale(1.2) rotate(5deg); }
 
         /* ====== Profile 関連 ====== */
-        .profile-box { background: #fff; padding: 3.5rem 2rem; border-radius: 30px; box-shadow: var(--shadow); max-width: 900px; margin: 0 auto; }
-        .profile-header { display: flex; flex-wrap: wrap; gap: 2.5rem; align-items: center; justify-content: center; margin-bottom: 3rem; border-bottom: 1px solid #eee; padding-bottom: 2rem; }
-        .profile-image-container { width: 180px; height: 180px; border-radius: 50%; overflow: hidden; border: 4px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.1); background: var(--primary-light); }
+        .profile-box { background: #fff; padding: 2.8rem 2rem; border-radius: 30px; box-shadow: var(--shadow); max-width: 960px; margin: 0 auto; }
+        .profile-top-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2rem; align-items: center; margin-bottom: 2.2rem; }
+        .profile-identity { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.1rem; }
+        .profile-name { font-family: 'Sawarabi Mincho', serif; font-weight: bold; font-size: 1.15rem; color: var(--dark); line-height: 1.35; }
+        .profile-image-container { width: 88px; height: 88px; border-radius: 50%; overflow: hidden; border: 3px solid white; box-shadow: 0 8px 22px rgba(0,0,0,0.12); background: var(--primary-light); flex-shrink: 0; }
         .profile-photo { width: 100%; height: 100%; object-fit: cover; }
-        .exp-item { margin-bottom: 0.8rem; display: flex; gap: 1rem; border-bottom: 1px solid #f9f9f9; padding-bottom: 0.5rem; font-size: 0.9rem; }
-        .exp-year { color: var(--primary); font-weight: bold; min-width: 70px; }
-        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 20px; box-shadow: var(--shadow); margin: 0 auto 3rem auto; max-width: 800px; background: #000; }
+        .exp-item { margin-bottom: 0.55rem; display: flex; gap: 0.85rem; border-bottom: 1px solid #f5f5f5; padding-bottom: 0.45rem; font-size: 0.86rem; line-height: 1.45; }
+        .exp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .exp-year { color: var(--primary); font-weight: bold; min-width: 74px; flex-shrink: 0; }
+        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 18px; box-shadow: var(--shadow); margin: 0; width: 100%; background: #000; }
         .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+        @media (max-width: 768px) {
+            .profile-top-grid { grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 1.8rem; }
+        }
         /* Student Voices */
         .voices-stats { text-align: center; color: #888; font-weight: 600; margin-bottom: 2rem; }
         .voices-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
@@ -487,10 +493,9 @@
             section { margin-bottom: 2.5rem; }
             h2 { margin-bottom: 1.5rem; font-size: 1.55rem; }
 
-            .profile-box { padding: 1.8rem 1rem; border-radius: 20px; }
-            .profile-header { gap: 1.5rem; margin-bottom: 1.8rem; padding-bottom: 1.4rem; }
-            .profile-image-container { width: 136px; height: 136px; }
-            .video-wrapper { margin-bottom: 1.8rem; }
+            .profile-box { padding: 1.6rem 1rem; border-radius: 20px; }
+            .profile-image-container { width: 74px; height: 74px; }
+            .profile-name { font-size: 1.02rem; }
             .profile-story-toggle summary { padding: 0.85rem 1rem; font-size: 0.84rem; }
             .profile-story-body { padding: 1.2rem 1rem 0.6rem; }
 
@@ -721,6 +726,7 @@
         body.dark-mode .profile-story-toggle { background: #1e293b; border-color: #334155; }
         body.dark-mode .guide-toggle-pill { background: #0f172a; border-color: #ff9f43; }
         body.dark-mode .price, body.dark-mode .cal-tz-badge, body.dark-mode .voice-name,
+        body.dark-mode .profile-name,
         body.dark-mode .starter-result-title, body.dark-mode .goal-btn .goal-title,
         body.dark-mode .daily-q, body.dark-mode .update-text a { color: #f8fafc; }
         body.dark-mode .price-approx, body.dark-mode .voice-text, body.dark-mode .unified-card p,
@@ -846,9 +852,20 @@
         .hero-level-card strong { font-size: 0.98rem; }
         .hero-level-card small { font-size: 0.72rem; color: #4b5563; }
         .hero-level-card .hl-go { font-size: 0.7rem; color: #6b7280; }
-        .hero-levels-more { margin-top: 0.8rem; font-size: 0.85rem; font-weight: bold; color: #fff; display: flex; gap: 12px; justify-content: center; }
-        .hero-levels-more { flex-wrap: wrap; row-gap: 4px; }
-        .hero-levels-more a { color: #fff; text-decoration: underline; white-space: nowrap; }
+        .hero-levels-more { margin-top: 0.9rem; display: flex; flex-wrap: wrap; gap: 8px 10px; justify-content: center; }
+        .hero-more-pill {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 7px 15px; border-radius: 50px;
+            background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(6px);
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            color: #fff; text-decoration: none; font-size: 0.84rem; font-weight: 700;
+            white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+        .hero-more-pill:hover, .hero-more-pill:focus-visible {
+            background: rgba(255, 255, 255, 0.96); color: var(--dark);
+            border-color: #fff; transform: translateY(-2px);
+        }
 
         .level-tabs { position: sticky; top: 70px; z-index: 900; display: flex; gap: 6px; overflow-x: auto; margin: 0 0 1.2rem; padding: 0 4px; background: rgba(255,255,255,0.96); backdrop-filter: blur(5px); border-bottom: 1px solid #f1e3d3; box-shadow: 0 4px 12px rgba(44,62,80,0.06); scrollbar-width: none; }
         .level-tabs::-webkit-scrollbar { display: none; }
@@ -867,7 +884,10 @@
             .logo a span { display: inline-block; white-space: normal; max-width: 5.6em; line-height: 1.15; font-size: 0.95rem; vertical-align: middle; }
             nav .logo a { display: inline-flex; align-items: center; gap: 6px; }
             .nav-links .dd-caret { display: none; }
+            .hero-levels { padding: 0; }
             .hero-levels-grid { grid-template-columns: 1fr; gap: 8px; }
+            .hero-levels-more { gap: 6px 7px; }
+            .hero-more-pill { padding: 6px 11px; font-size: 0.76rem; }
             .level-tabs a { padding: 13px 12px 10px; font-size: 0.82rem; }
         }
         .recurring-pack-banner {
@@ -1018,7 +1038,7 @@
                     <li><a href="#section-advanced"><span class="lv-dot" style="background:#e74c3c"></span><span class="lv-name">Advanced</span><span class="lv-sub">N1+</span></a></li>
                     <li><a href="#section-travel"><span class="lv-dot" style="background:#e67e22"></span><span class="lv-name">Travel</span><span class="lv-sub">Trip Japan</span></a></li>
                     <li><a href="#section-games"><span class="lv-dot" style="background:#e84393"></span><span class="lv-name">Games</span><span class="lv-sub">Story &amp; typing RPG</span></a></li>
-                    <li><a href="#section-culture"><span class="lv-dot" style="background:#ff9f43"></span><span class="lv-name">Culture & Fun</span><span class="lv-sub">Audio, idioms, anime</span></a></li>
+                    <li><a href="#section-culture"><span class="lv-dot" style="background:#ff9f43"></span><span class="lv-name">Speaking &amp; Fun</span><span class="lv-sub">Pitch, audio, idioms</span></a></li>
                 </ul>
             </li>
         </ul>
@@ -1029,7 +1049,7 @@
 <header class="hero">
     <p class="hero-subtitle">ENJOY LEARNING JAPANESE</p>
     <h1>OHAYO CENTER<br><span style="font-size: clamp(1.2rem, 3vw, 1.5rem); display: block; margin-top: 5px; font-weight: normal;">Online Japanese Lessons</span></h1>
-    <p class="hero-tagline">Speaking-focused 1-on-1 Lessons + 42 Free Interactive Materials</p>
+    <p class="hero-tagline">Speaking-focused 1-on-1 Lessons + Free Interactive Materials</p>
     <div class="hero-trust-badge">
         <span><i class="fa-solid fa-star"></i><strong>10+ Years</strong> Experience</span>
         <span class="sep">·</span>
@@ -1049,7 +1069,7 @@
             <a class="hero-level-card" href="#section-intermediate"><span class="lv-dot" style="background:#3498db"></span><span class="hl-body"><strong>Intermediate</strong><small>JLPT N4→N2 · Grammar RPG, N3 / N2</small></span><i class="fa-solid fa-chevron-right hl-go" aria-hidden="true"></i></a>
             <a class="hero-level-card" href="#section-advanced"><span class="lv-dot" style="background:#e74c3c"></span><span class="hl-body"><strong>Advanced</strong><small>JLPT N1+ · Kanji challenge, Dojo</small></span><i class="fa-solid fa-chevron-right hl-go" aria-hidden="true"></i></a>
         </div>
-        <p class="hero-levels-more"><a href="#section-travel">Travel</a><span aria-hidden="true">·</span><a href="#section-games">Games</a><span aria-hidden="true">·</span><a href="#section-culture">Culture &amp; Fun</a></p>
+        <div class="hero-levels-more" role="group" aria-label="More study categories"><a class="hero-more-pill" href="#section-travel"><span aria-hidden="true">✈️</span><span>Travel</span></a><a class="hero-more-pill" href="#section-games"><span aria-hidden="true">🎮</span><span>Games</span></a><a class="hero-more-pill" href="#section-culture"><span aria-hidden="true">🎤</span><span>Speaking &amp; Fun</span></a></div>
     </div>
     <div>
         <a href="advanced.html" class="hero-jp-link">🇯🇵 日本語中上級者の方はこちら（N3〜N1・全日本語版） →</a>
@@ -1225,27 +1245,31 @@
     <!-- ================= PROFILE SECTION ================= -->
     <section id="profile">
         <div class="profile-box">
-            <div class="profile-header">
-                <div class="profile-left">
-                    <div class="profile-image-container">
-                        <img src="face.jpeg" alt="Online Japanese Teacher Shinya at OHAYO CENTER" class="profile-photo">
+            <div class="profile-top-grid">
+                <div class="profile-bio-col">
+                    <div class="profile-identity">
+                        <div class="profile-image-container">
+                            <img src="face.jpeg" alt="Online Japanese Teacher Shinya at OHAYO CENTER" class="profile-photo">
+                        </div>
+                        <p class="profile-name">Shinya | OHAYO CENTER</p>
                     </div>
-                    <p style="margin-top: 1.2rem; font-weight: bold; text-align: center;">Shinya | OHAYO CENTER</p>
-                </div>
-                <div class="profile-right">
-                    <div class="exp-item" style="border-bottom: 1px solid #eee; padding-bottom: 8px; margin-bottom: 12px;">
-                        <span class="exp-year" style="font-weight: bold; color: #d9534f;">Experience</span>
-                        <span style="font-weight: bold;">10+ Years & 4,000+ Online Lessons</span>
+                    <div class="profile-right">
+                        <div class="exp-item" style="border-bottom: 1px solid #eee; padding-bottom: 8px; margin-bottom: 10px;">
+                            <span class="exp-year" style="font-weight: bold; color: #d9534f;">Experience</span>
+                            <span style="font-weight: bold;">10+ Years & 4,000+ Online Lessons</span>
+                        </div>
+                        <div class="exp-item"><span class="exp-year">2019-Now</span><span>Founder of OHAYO CENTER</span></div>
+                        <div class="exp-item"><span class="exp-year">2018-19</span><span>High schools in Vietnam</span></div>
+                        <div class="exp-item"><span class="exp-year">2017-18</span><span>Language school in Japan</span></div>
+                        <div class="exp-item"><span class="exp-year">2017</span><span>Japanese Teaching Certificate</span></div>
                     </div>
-                    <div class="exp-item"><span class="exp-year">2019-Now</span><span>Founder of OHAYO CENTER</span></div>
-                    <div class="exp-item"><span class="exp-year">2018-19</span><span>High schools in Vietnam</span></div>
-                    <div class="exp-item"><span class="exp-year">2017-18</span><span>Language school in Japan</span></div>
-                    <div class="exp-item"><span class="exp-year">2017</span><span>Japanese Teaching Certificate</span></div>
                 </div>
-            </div>
 
-            <div class="video-wrapper">
-                <iframe width="560" height="315" src="https://www.youtube.com/embed/WQMTbkMh5U8?si=TBQ6p6BGat42XON3" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <div class="profile-video-col">
+                    <div class="video-wrapper">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/WQMTbkMh5U8?si=TBQ6p6BGat42XON3" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </div>
             </div>
 
             <details class="profile-story-toggle">
@@ -1316,7 +1340,7 @@
         <nav class="level-tabs" id="levelTabs" aria-label="Jump to a level">
             <a href="#section-travel" data-target="section-travel"><span class="lv-dot" style="background:#e67e22"></span>Travel</a>
             <a href="#section-games" data-target="section-games"><span class="lv-dot" style="background:#e84393"></span>Games</a>
-            <a href="#section-culture" data-target="section-culture"><span class="lv-dot" style="background:#ff9f43"></span>Culture & Fun</a>
+            <a href="#section-culture" data-target="section-culture"><span class="lv-dot" style="background:#ff9f43"></span>Speaking &amp; Fun</a>
             <a href="#section-beginner" data-target="section-beginner"><span class="lv-dot" style="background:#2ecc71"></span>Beginner</a>
             <a href="#section-intermediate" data-target="section-intermediate"><span class="lv-dot" style="background:#3498db"></span>Intermediate</a>
             <a href="#section-advanced" data-target="section-advanced"><span class="lv-dot" style="background:#e74c3c"></span>Advanced</a>
@@ -1372,9 +1396,9 @@
                     <span class="goal-sub">Survival phrases</span>
                 </button>
                 <button type="button" class="goal-btn" onclick="pickStarterGoal('culture', this)">
-                    <span class="goal-emoji">🎬</span>
-                    <span class="goal-title">Fun &amp; Culture</span>
-                    <span class="goal-sub">Audio &amp; Idioms</span>
+                    <span class="goal-emoji">🎤</span>
+                    <span class="goal-title">Speaking &amp; Fun</span>
+                    <span class="goal-sub">Pitch, Audio &amp; Idioms</span>
                 </button>
                 <button type="button" class="goal-btn" onclick="pickStarterGoal('beginner', this)">
                     <span class="goal-emoji">🌱</span>
@@ -1393,11 +1417,11 @@
         <!-- レベル別 ポータルカード（Culture → Games → Travel → Beginner → Intermediate → Advanced） -->
         <div class="level-portal-grid">
 
-            <!-- ⭐️ Culture & Fun -->
+            <!-- 🎤 Speaking & Fun -->
             <a href="#section-culture" class="level-card card-culture">
-                <div class="icon-wrap"><i class="fa-solid fa-star"></i></div>
-                <h3>Culture &amp; Fun</h3>
-                <span class="jlpt-badge">Speaking &amp; Audio</span>
+                <div class="icon-wrap"><i class="fa-solid fa-microphone-lines"></i></div>
+                <h3>Speaking &amp; Fun</h3>
+                <span class="jlpt-badge">Pitch · Audio · Slang</span>
                 <ul>
                     <li><i class="fa-solid fa-microphone-lines"></i> Native Reactions Pitch Dojo</li>
                     <li><i class="fa-solid fa-circle-play"></i> Audio Blog (Vol.1–7)</li>
@@ -1505,9 +1529,9 @@
         </details>
 
 
-        <!-- ================= ⭐️ 1. CULTURE & FUN ================= -->
+        <!-- ================= 🎤 1. SPEAKING & FUN ================= -->
         <div id="section-culture" class="level-section" data-section-key="culture">
-            <h2 class="section-title" style="color:var(--primary);"><i class="fa-solid fa-star"></i> Culture &amp; Fun</h2>
+            <h2 class="section-title" style="color:var(--primary);"><i class="fa-solid fa-microphone-lines"></i> Speaking &amp; Fun</h2>
 
             <div class="sub-cat-row">
                 <h4 class="sub-category-title" style="border-color: var(--primary);">Real-Life Japanese, Pitch &amp; Listening</h4>
