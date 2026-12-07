@@ -512,6 +512,35 @@
             animation: pulse 1s infinite;
         }
         .rec-indicator.show { display: inline-flex; }
+        .mic-meter {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            position: absolute;
+            top: 8px;
+            left: 10px;
+            background: rgba(15, 23, 42, 0.72);
+            color: #fff;
+            padding: 4px 9px;
+            border-radius: 999px;
+            font-size: 0.66rem;
+            font-weight: 700;
+        }
+        .mic-meter.show { display: inline-flex; }
+        .mic-bar-track {
+            width: 48px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .mic-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: #22c55e;
+            border-radius: 999px;
+            transition: width 0.06s linear;
+        }
         @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
 
         .countdown-overlay {
@@ -913,6 +942,10 @@
             </div>
             <div class="canvas-wrap">
                 <canvas id="pitchCanvas"></canvas>
+                <div class="mic-meter" id="mic-meter">
+                    <i class="fa-solid fa-microphone"></i>
+                    <div class="mic-bar-track"><div class="mic-bar-fill" id="mic-bar-fill"></div></div>
+                </div>
                 <div class="rec-indicator" id="rec-indicator"><i class="fa-solid fa-circle"></i> SPEAK NOW</div>
                 <div class="countdown-overlay" id="countdown-overlay">
                     <div class="countdown-num" id="countdown-num">3</div>
@@ -1038,8 +1071,10 @@ let bestScores = JSON.parse(localStorage.getItem(STORAGE_BEST) || "{}");
 const canvas = document.getElementById("pitchCanvas");
 const ctx = canvas.getContext("2d");
 
-// 個別 MP3 再生用
-let nativeAudio = new Audio();
+// 個別 MP3 再生用（Web Audio API 統一で iOS Safari のマイク競合を根絶）
+const nativeBufferCache = new Map();
+let nativeSourceNode = null;
+let nativeStartCtxTime = 0;
 let isPlayingNative = false;
 let waitingForRepeatRec = false;
 let playRafId = null;
@@ -1050,6 +1085,7 @@ let isRecording = false;
 let isCountingDown = false;
 let countdownTimer = null;
 let micStream = null;
+let micSourceNode = null;
 let analyser = null;
 let mediaRecorder = null;
 let recordedChunks = [];
@@ -1061,6 +1097,15 @@ let userPitchNorm = [];
 let recRafId = null;
 let isComparingAB = false;
 
+async function ensureAudioCtxRunning() {
+    if (!sharedAudioCtx || sharedAudioCtx.state === "closed") {
+        sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (sharedAudioCtx.state === "suspended") {
+        try { await sharedAudioCtx.resume(); } catch (_) {}
+    }
+    return sharedAudioCtx;
+}
 function getSharedAudioCtx() {
     if (!sharedAudioCtx || sharedAudioCtx.state === "closed") {
         sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1069,6 +1114,16 @@ function getSharedAudioCtx() {
         sharedAudioCtx.resume().catch(() => {});
     }
     return sharedAudioCtx;
+}
+
+async function loadNativeBuffer(url) {
+    if (nativeBufferCache.has(url)) return nativeBufferCache.get(url);
+    const res = await fetch(url);
+    const ab = await res.arrayBuffer();
+    const c = await ensureAudioCtxRunning();
+    const decoded = await c.decodeAudioData(ab.slice(0));
+    nativeBufferCache.set(url, decoded);
+    return decoded;
 }
 
 function toggleDarkMode() {
@@ -1167,10 +1222,6 @@ function selectItem(idx, autoPlay) {
     document.getElementById("sentence-romaji").textContent = item.romaji;
     document.getElementById("sentence-en").textContent = item.en;
     document.getElementById("sentence-tip").innerHTML = `<strong>💡 Tip:</strong> ${item.tip}`;
-
-    nativeAudio.pause();
-    nativeAudio = new Audio(item.audio + "?v=2");
-    nativeAudio.playbackRate = playbackRate;
 
     updateDoneBtn();
     renderList();
@@ -1275,7 +1326,9 @@ function updateProgressUI(triggerPopup = false) {
 
 function setSpeed(rate) {
     playbackRate = rate;
-    nativeAudio.playbackRate = rate;
+    if (nativeSourceNode) {
+        try { nativeSourceNode.playbackRate.value = rate; } catch (_) {}
+    }
     document.querySelectorAll(".speed-pills [data-rate]").forEach(b => {
         b.classList.toggle("active", parseFloat(b.dataset.rate) === rate);
     });
@@ -1293,55 +1346,66 @@ function setRecMode(mode) {
 }
 
 // ======================================================
-// ネイティブ個別 MP3 再生
+// ネイティブ個別 MP3 再生 (Web Audio API 統一・iOS Safari 完全対応)
 // ======================================================
 function togglePlayNative() {
     if (isPlayingNative) stopNativePlayback();
     else playNative();
 }
 
-function playNative(onDoneCallback = null) {
+async function playNative(onDoneCallback = null) {
     if (!dojoData) return;
     const item = dojoData.items[currentIdx];
     stopNativePlayback();
 
-    nativeAudio = new Audio(item.audio + "?v=2");
-    nativeAudio.playbackRate = playbackRate;
+    try {
+        const c = await ensureAudioCtxRunning();
+        const buf = await loadNativeBuffer(item.audio + "?v=2");
+        const src = c.createBufferSource();
+        src.buffer = buf;
+        src.playbackRate.value = playbackRate;
+        src.connect(c.destination);
 
-    nativeAudio.onended = () => {
-        isPlayingNative = false;
-        updatePlayBtn(false);
-        if (playRafId) cancelAnimationFrame(playRafId);
-        drawPitchCanvas();
-        if (typeof onDoneCallback === "function") {
-            onDoneCallback();
-            return;
-        }
-        if (waitingForRepeatRec) {
-            waitingForRepeatRec = false;
-            startCountdownThenRecord();
-        }
-    };
-
-    nativeAudio.play().then(() => {
+        nativeSourceNode = src;
+        nativeStartCtxTime = c.currentTime;
         isPlayingNative = true;
         updatePlayBtn(true);
+
+        src.onended = () => {
+            if (nativeSourceNode !== src) return;
+            nativeSourceNode = null;
+            isPlayingNative = false;
+            updatePlayBtn(false);
+            if (playRafId) cancelAnimationFrame(playRafId);
+            drawPitchCanvas();
+            if (typeof onDoneCallback === "function") {
+                onDoneCallback();
+                return;
+            }
+            if (waitingForRepeatRec) {
+                waitingForRepeatRec = false;
+                startCountdownThenRecord();
+            }
+        };
+
+        src.start(0);
         tickNativePlayhead();
-    }).catch(err => {
+    } catch (err) {
         console.error(err);
         if (waitingForRepeatRec) {
             waitingForRepeatRec = false;
             startCountdownThenRecord();
         }
-    });
+    }
 }
 
 function stopNativePlayback() {
     isPlayingNative = false;
-    try {
-        nativeAudio.pause();
-        nativeAudio.currentTime = 0;
-    } catch (_) {}
+    if (nativeSourceNode) {
+        const s = nativeSourceNode;
+        nativeSourceNode = null;
+        try { s.stop(); } catch (_) {}
+    }
     updatePlayBtn(false);
     if (playRafId) cancelAnimationFrame(playRafId);
     drawPitchCanvas();
@@ -1354,8 +1418,9 @@ function updatePlayBtn(playing) {
 }
 
 function tickNativePlayhead() {
-    if (!isPlayingNative) return;
-    drawPitchCanvas(nativeAudio.currentTime);
+    if (!isPlayingNative || !sharedAudioCtx) return;
+    const elapsed = (sharedAudioCtx.currentTime - nativeStartCtxTime) * playbackRate;
+    drawPitchCanvas(elapsed);
     playRafId = requestAnimationFrame(tickNativePlayhead);
 }
 
@@ -1403,16 +1468,11 @@ async function toggleRecordPractice() {
     if (!dojoData) return;
 
     // iOS Safari 対策：タップ直後にAudioContextを起こしておく
-    getSharedAudioCtx();
+    await ensureAudioCtxRunning();
 
     try {
-        micStream = await navigator.mediaDevices.getUserMedia({
-            audio: {
-                echoCancellation: false,
-                noiseSuppression: true,
-                autoGainControl: true
-            }
-        });
+        // iOS Safari で最も確実にマイク入力が取れるシンプルな指定
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
     } catch (err) {
         alert("マイクの使用が許可されていません。ブラウザの設定でマイクを許可してください。");
         return;
@@ -1499,25 +1559,40 @@ function startCountdownThenRecord() {
     nextStep();
 }
 
-function beginMicCapture() {
+async function beginMicCapture() {
     if (!micStream || !dojoData) return;
     const item = dojoData.items[currentIdx];
 
-    const c = getSharedAudioCtx();
-    const source = c.createMediaStreamSource(micStream);
+    const c = await ensureAudioCtxRunning();
+    if (micSourceNode) {
+        try { micSourceNode.disconnect(); } catch (_) {}
+    }
+    micSourceNode = c.createMediaStreamSource(micStream);
     analyser = c.createAnalyser();
     analyser.fftSize = 2048;
-    source.connect(analyser);
+    micSourceNode.connect(analyser);
 
-    const mime = pickRecorderMimeType();
-    mediaRecorder = mime ? new MediaRecorder(micStream, { mimeType: mime }) : new MediaRecorder(micStream);
-    mediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) recordedChunks.push(e.data); };
-    mediaRecorder.onstop = () => {
-        userAudioBlob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || mime || "audio/webm" });
-        userAudioUrl = URL.createObjectURL(userAudioBlob);
-        setUserAudioBtnsEnabled(true);
-    };
-    mediaRecorder.start();
+    // MediaRecorder は iOS Safari の互換性も考慮して安全に起動
+    try {
+        const mime = pickRecorderMimeType();
+        mediaRecorder = mime ? new MediaRecorder(micStream, { mimeType: mime }) : new MediaRecorder(micStream);
+        mediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) recordedChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+            if (recordedChunks.length > 0) {
+                userAudioBlob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || mime || "audio/mp4" });
+                userAudioUrl = URL.createObjectURL(userAudioBlob);
+                setUserAudioBtnsEnabled(true);
+            }
+        };
+        try {
+            mediaRecorder.start(200);
+        } catch (_) {
+            mediaRecorder.start();
+        }
+    } catch (e) {
+        console.warn("MediaRecorder fallback:", e);
+        mediaRecorder = null;
+    }
 
     isRecording = true;
     const waitStartTime = performance.now();
@@ -1529,23 +1604,33 @@ function beginMicCapture() {
     const ind = document.getElementById("rec-indicator");
     ind.innerHTML = '<i class="fa-solid fa-ear-listen"></i> WAITING FOR VOICE...';
     ind.classList.add("show");
+    document.getElementById("mic-meter").classList.add("show");
+    const barFill = document.getElementById("mic-bar-fill");
 
     const recBtn = document.getElementById("btn-record");
     recBtn.classList.add("recording");
     recBtn.innerHTML = '<i class="fa-solid fa-microphone"></i> <span>Speak Now...</span>';
 
-    const buf = new Float32Array(analyser.fftSize);
+    // 全ブラウザ（iOS Safari含む）100%対応の ByteTimeDomainData を使用
+    const byteBuf = new Uint8Array(analyser.fftSize);
+    const floatBuf = new Float32Array(analyser.fftSize);
+
     function trackMic() {
         if (!isRecording) return;
         const nowMs = performance.now();
-        analyser.getFloatTimeDomainData(buf);
+        analyser.getByteTimeDomainData(byteBuf);
 
-        let rms = 0;
-        for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
-        rms = Math.sqrt(rms / buf.length);
+        let sumSq = 0;
+        for (let i = 0; i < byteBuf.length; i++) {
+            const v = (byteBuf[i] - 128) / 128.0;
+            floatBuf[i] = v;
+            sumSq += v * v;
+        }
+        const rms = Math.sqrt(sumSq / byteBuf.length);
+        barFill.style.width = `${Math.min(100, Math.round(rms * 500))}%`;
 
         if (!voiceStarted) {
-            if (rms >= 0.020) {
+            if (rms >= 0.014) {
                 voiceStarted = true;
                 recStartTime = nowMs;
                 lastVoiceTime = nowMs;
@@ -1562,8 +1647,8 @@ function beginMicCapture() {
         }
 
         const elapsed = ((nowMs - recStartTime) / 1000) * playbackRate + nativeLeadOffset;
-        const hz = detectPitchAutocorrelate(buf, c.sampleRate);
-        if (rms >= 0.015 || hz !== null) {
+        const hz = detectPitchAutocorrelate(floatBuf, c.sampleRate);
+        if (rms >= 0.012 || hz !== null) {
             lastVoiceTime = nowMs;
         }
 
@@ -1589,12 +1674,17 @@ function stopRecordPractice() {
     isCountingDown = false;
     if (countdownTimer) { clearTimeout(countdownTimer); countdownTimer = null; }
     document.getElementById("countdown-overlay").classList.remove("show");
+    document.getElementById("mic-meter").classList.remove("show");
     isRecording = false;
     if (recRafId) cancelAnimationFrame(recRafId);
     stopNativePlayback();
 
     if (mediaRecorder && mediaRecorder.state !== "inactive") {
         try { mediaRecorder.stop(); } catch (_) {}
+    }
+    if (micSourceNode) {
+        try { micSourceNode.disconnect(); } catch (_) {}
+        micSourceNode = null;
     }
     if (micStream) {
         micStream.getTracks().forEach(t => t.stop());
