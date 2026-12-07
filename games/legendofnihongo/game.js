@@ -20,31 +20,68 @@
   const TIME_LIMIT_TYPING = 16.0;
 
   // 5-Stage Fast-Paced retro RPGCampaign (Normal x3 [1-shot] + Mid-Boss [2 hits] + Final Boss [3 hits] = ~8 Qs / 1.5-2 min!)
+  // Stages 1-3 each have 2 encounter patterns so classic monsters (Slime, Goblin, Skeleton, Orc, Sand Worm) also appear!
+  const STAGE_VARIANTS = [
+    [
+      {
+        label: 'SLIME & GOBLIN（スライムとゴブリン）',
+        bg: 'bgPlains', tint: 'rgba(14, 165, 233, 0.06)', isBoss: false, oneShot: true,
+        enemies: [
+          { id: 'slime',  name: 'スライム', hp: 50, cx: 145, gy: 318, h: 138, yOff: 6 },
+          { id: 'goblin', name: 'ゴブリン', hp: 50, cx: 342, gy: 326, h: 162, yOff: 4 }
+        ]
+      },
+      {
+        label: 'FIRE IMP & POISON SHROOM（炎の小悪魔と毒キノコ）',
+        bg: 'bgPlains', tint: 'rgba(14, 165, 233, 0.06)', isBoss: false, oneShot: true,
+        enemies: [
+          { id: 'monFireImp',      name: 'ファイアインプ',     hp: 50, cx: 152, gy: 292, h: 142, yOff: 4 },
+          { id: 'monPoisonShroom', name: 'ポイズンシュルーム', hp: 50, cx: 340, gy: 324, h: 132, yOff: 6 }
+        ]
+      }
+    ],
+    [
+      {
+        label: 'SKELETON & ORC（スケルトンとオーク）',
+        bg: 'bgPlains', tint: 'rgba(15, 23, 42, 0.20)', isBoss: false, oneShot: true,
+        enemies: [
+          { id: 'skeleton', name: 'スケルトン', hp: 50, cx: 152, gy: 316, h: 166, yOff: 2 },
+          { id: 'orc',      name: 'オーク',     hp: 50, cx: 344, gy: 328, h: 184, yOff: 4 }
+        ]
+      },
+      {
+        label: 'ICE WOLF & HARPY（氷狼と蒼翼のハーピー）',
+        bg: 'bgPlains', tint: 'rgba(15, 23, 42, 0.20)', isBoss: false, oneShot: true,
+        enemies: [
+          { id: 'monHarpy',   name: 'ハーピー',     hp: 50, cx: 152, gy: 278, h: 150, yOff: -8 },
+          { id: 'monIceWolf', name: 'アイスウルフ', hp: 50, cx: 342, gy: 324, h: 160, yOff: 4 }
+        ]
+      }
+    ],
+    [
+      {
+        label: 'SAND WORM & MINOTAUR（サンドワームと牛頭鬼）',
+        bg: 'bgPlains', tint: 'rgba(49, 46, 129, 0.28)', isBoss: false, oneShot: true,
+        enemies: [
+          { id: 'monSandWorm', name: 'サンドワーム', hp: 50, cx: 150, gy: 316, h: 178, yOff: 0 },
+          { id: 'monMinotaur', name: 'ミノタウロス', hp: 50, cx: 356, gy: 328, h: 182, yOff: 2 }
+        ]
+      },
+      {
+        label: 'MINOTAUR & GRIFFIN（牛頭鬼と聖獣グリフォン）',
+        bg: 'bgPlains', tint: 'rgba(49, 46, 129, 0.28)', isBoss: false, oneShot: true,
+        enemies: [
+          { id: 'monGriffin',  name: 'グリフォン',   hp: 50, cx: 152, gy: 284, h: 158, yOff: -4 },
+          { id: 'monMinotaur', name: 'ミノタウロス', hp: 50, cx: 352, gy: 326, h: 180, yOff: 2 }
+        ]
+      }
+    ]
+  ];
+
   const FORMATIONS = [
-    {
-      label: 'FIRE IMP & POISON SHROOM（炎の小悪魔と毒キノコ）',
-      bg: 'bgPlains', tint: 'rgba(14, 165, 233, 0.06)', isBoss: false, oneShot: true,
-      enemies: [
-        { id: 'monFireImp',      name: 'ファイアインプ',     hp: 50, cx: 162, gy: 288, h: 128, yOff: 4 },
-        { id: 'monPoisonShroom', name: 'ポイズンシュルーム', hp: 50, cx: 298, gy: 322, h: 118, yOff: 6 }
-      ]
-    },
-    {
-      label: 'ICE WOLF & HARPY（氷狼と蒼翼のハーピー）',
-      bg: 'bgPlains', tint: 'rgba(15, 23, 42, 0.20)', isBoss: false, oneShot: true,
-      enemies: [
-        { id: 'monHarpy',   name: 'ハーピー',     hp: 50, cx: 164, gy: 274, h: 138, yOff: -8 },
-        { id: 'monIceWolf', name: 'アイスウルフ', hp: 50, cx: 296, gy: 322, h: 148, yOff: 4 }
-      ]
-    },
-    {
-      label: 'MINOTAUR & GRIFFIN（牛頭鬼と聖獣グリフォン）',
-      bg: 'bgPlains', tint: 'rgba(49, 46, 129, 0.28)', isBoss: false, oneShot: true,
-      enemies: [
-        { id: 'monGriffin',  name: 'グリフォン',   hp: 50, cx: 164, gy: 280, h: 148, yOff: -4 },
-        { id: 'monMinotaur', name: 'ミノタウロス', hp: 50, cx: 302, gy: 322, h: 168, yOff: 2 }
-      ]
-    },
+    STAGE_VARIANTS[0][0],
+    STAGE_VARIANTS[1][0],
+    STAGE_VARIANTS[2][0],
     {
       label: 'MID-BOSS: CHIMERA & SEA SERPENT（合成魔獣キメラ＆海竜）',
       bossTitle: '合成魔獣キメラ ＆ 海竜サーペント',
@@ -52,8 +89,8 @@
       bossLine: 'キメラ「グルル……ここから先へは、通さぬ！」',
       bg: 'bgBoss', tint: 'rgba(88, 28, 135, 0.24)', isMidBoss: true, isBoss: false, oneShot: false, maxHp: 300,
       enemies: [
-        { id: 'monSeaSerpent', name: '海竜サーペント', hp: 150, cx: 162, gy: 312, h: 224, yOff: -4 },
-        { id: 'monChimera',    name: 'キメラ',         hp: 150, cx: 320, gy: 328, h: 184, yOff: 0 }
+        { id: 'monSeaSerpent', name: '海竜サーペント', hp: 150, cx: 120, gy: 314, h: 236, yOff: -4 },
+        { id: 'monChimera',    name: 'キメラ',         hp: 150, cx: 365, gy: 332, h: 190, yOff: 0 }
       ]
     },
     {
@@ -63,8 +100,8 @@
       bossLine: '紅蓮竜「よくぞここまで来た、小さき勇者たちよ……。だが、旅はここで終わりだ！」',
       bg: 'bgBoss', tint: 'rgba(127, 29, 29, 0.24)', isMidBoss: false, isBoss: true, oneShot: false, maxHp: 450,
       enemies: [
-        { id: 'dragon',          name: '終焉の紅蓮竜', hp: 300, cx: 164, gy: 322, h: 262, yOff: -12 },
-        { id: 'monFallenSeraph', name: '堕天使セラフ', hp: 150, cx: 332, gy: 322, h: 212, yOff: -10 }
+        { id: 'dragon',          name: '終焉の紅蓮竜', hp: 300, cx: 142, gy: 326, h: 258, yOff: -10 },
+        { id: 'monFallenSeraph', name: '堕天使セラフ', hp: 150, cx: 392, gy: 316, h: 196, yOff: -8 }
       ]
     }
   ];
@@ -102,8 +139,8 @@
       bossLine: '魔獣王「グオオオ……覚悟なき者は、ここで砕け散れ！」',
       bg: 'bgBoss', tint: 'rgba(127, 29, 29, 0.22)', isMidBoss: true, isBoss: false, oneShot: false, maxHp: 440,
       enemies: [
-        { id: 'monBeastKing',  name: '魔獣王ガルボロス', hp: 220, cx: 166, gy: 312, h: 204, yOff: 0 },
-        { id: 'monChaosDemon', name: 'カオスデーモン',   hp: 220, cx: 322, gy: 326, h: 206, yOff: -2 }
+        { id: 'monBeastKing',  name: '魔獣王ガルボロス', hp: 220, cx: 146, gy: 316, h: 204, yOff: 0 },
+        { id: 'monChaosDemon', name: 'カオスデーモン',   hp: 220, cx: 394, gy: 330, h: 196, yOff: -2 }
       ]
     },
     {
@@ -113,14 +150,27 @@
       bossLine: '真・紅蓮竜「よくぞ修羅の道を選んだ……全力で迎え撃ってやろう！」',
       bg: 'bgBoss', tint: 'rgba(153, 27, 27, 0.30)', isMidBoss: false, isBoss: true, oneShot: false, maxHp: 640,
       enemies: [
-        { id: 'dragon',          name: '終焉の紅蓮竜', hp: 420, cx: 164, gy: 322, h: 266, yOff: -12 },
-        { id: 'monFallenSeraph', name: '堕天使セラフ', hp: 220, cx: 332, gy: 322, h: 218, yOff: -10 }
+        { id: 'dragon',          name: '終焉の紅蓮竜', hp: 420, cx: 142, gy: 326, h: 262, yOff: -10 },
+        { id: 'monFallenSeraph', name: '堕天使セラフ', hp: 220, cx: 394, gy: 316, h: 198, yOff: -8 }
       ]
     }
   ];
 
+  function buildRunFormations() {
+    if (state.difficulty === 'hard') return HARD_FORMATIONS.slice();
+    return [
+      STAGE_VARIANTS[0][Math.floor(Math.random() * STAGE_VARIANTS[0].length)],
+      STAGE_VARIANTS[1][Math.floor(Math.random() * STAGE_VARIANTS[1].length)],
+      STAGE_VARIANTS[2][Math.floor(Math.random() * STAGE_VARIANTS[2].length)],
+      FORMATIONS[3],
+      FORMATIONS[4]
+    ];
+  }
+
   function getActiveFormation(idx) {
-    const list = state.difficulty === 'hard' ? HARD_FORMATIONS : FORMATIONS;
+    const list = (state.runFormations && state.runFormations.length)
+      ? state.runFormations
+      : (state.difficulty === 'hard' ? HARD_FORMATIONS : FORMATIONS);
     return list[idx % list.length];
   }
 
@@ -280,16 +330,7 @@
       stopBgm();
       currentBgmMode = mode;
 
-      // Update visible HUD BGM tag so player always knows which track is playing!
       const isBossLike = mode === 'boss' || mode === 'midboss';
-      const tag = document.getElementById('hudBgmTag');
-      if (tag) {
-        tag.classList.remove('hidden');
-        tag.classList.toggle('boss', isBossLike);
-        tag.textContent = mode === 'boss'
-          ? '🔥 FINAL BOSS BGM'
-          : (mode === 'midboss' ? '⚔️ MID-BOSS BGM' : (mode === 'hard' ? '🔥 HARD BGM' : (mode === 'title' ? '🎵 TITLE BGM' : '♪ BATTLE BGM')));
-      }
 
       const mp3Path = isBossLike
         ? 'audio/battle-boss.mp3'
@@ -335,8 +376,6 @@
         bgmTimer = null;
       }
       currentBgmMode = null;
-      const tag = document.getElementById('hudBgmTag');
-      if (tag) tag.classList.add('hidden');
     }
 
     return {
@@ -469,22 +508,22 @@
   let lastHeroVoiceTime = 0;
 
   const HERO_VOICE_FILES = {
-    hit1:      'audio/voice-hit1.mp3',
-    hit2:      'audio/voice-hit2.mp3',
-    hit3:      'audio/voice-hit3.mp3',
-    fhit1:     'audio/voice-f-hit1.mp3',
-    fhit2:     'audio/voice-f-hit2.mp3',
-    fhit3:     'audio/voice-f-hit3.mp3',
-    fheal:     'audio/voice-f-heal.mp3',
+    hit1:      'audio/voice-hit1.mp3?v=5',
+    hit2:      'audio/voice-hit2.mp3?v=5',
+    hit3:      'audio/voice-hit3.mp3?v=5',
+    fhit1:     'audio/voice-f-hit1.mp3?v=5',
+    fhit2:     'audio/voice-f-hit2.mp3?v=5',
+    fhit3:     'audio/voice-f-hit3.mp3?v=5',
+    fheal:     'audio/voice-f-heal.mp3?v=5',
     finsight:    'audio/voice-f-insight.mp3',
     fstop:     'audio/voice-f-stop.mp3',
-    fperfect:  'audio/voice-f-perfect.mp3',
+    fperfect:  'audio/voice-f-perfect.mp3?v=5',
     start:     'audio/voice-start.mp3',
     perfect:   'audio/voice-perfect.mp3',
     limit:     'audio/voice-limit.mp3',
     summon:    'audio/voice-summon.mp3',
-    hurt:      'audio/voice-hurt.mp3?v=3',
-    fhurt:     'audio/voice-f-hurt.mp3?v=2',
+    hurt:      'audio/voice-hurt.mp3?v=5',
+    fhurt:     'audio/voice-f-hurt.mp3?v=5',
     levelup:   'audio/voice-levelup.mp3'
   };
 
@@ -1912,6 +1951,7 @@
     playHeroVoice('start', 0);
     const source = getStepQuestionPool();
     state.runQuestions = pickLevelScaledRun(source);
+    state.runFormations = buildRunFormations();
     state.battleIdx = 0;
     initPartyMembers();
     state.score = 0;
@@ -2089,9 +2129,14 @@
     screenBattle.classList.toggle('long-q', (q.dict + q.meaning).length >= 26);
 
     // Reset Typing Panel (always clear lingering typo-shake error border!)
+    typingPanel.classList.remove('is-feedback');
+    btnNextBattle.classList.remove('needs-action');
     typingSlots.classList.remove('typo-shake');
     typingInput.disabled = false;
     typingInput.value = '';
+    typingInput.placeholder = (window.LegendLang && window.LegendLang.get() === 'en')
+      ? 'Type in romaji… (e.g. tabete)'
+      : 'ローマ字で入力… (例: tabete)';
     if (qActionVerb) {
       qActionVerb.textContent = state.playMode === 'typing' ? 'を打て！' : 'を選べ！';
     }
@@ -2357,6 +2402,12 @@
       state.slashUltimate = form.oneShot;
       state.slashTargets = hitTargets;
       RetroAudio.attackHit();
+      const livingParty = state.partyMembers.filter(m => !m.dead);
+      const speaker = livingParty.length ? livingParty[(state.defeated + state.noMissStreak) % livingParty.length] : null;
+      if (speaker) {
+        const pool = speaker.hero.gender === 'f' ? ['fhit1', 'fhit2', 'fhit3'] : ['hit1', 'hit2', 'hit3'];
+        playHeroVoice(pool[(state.battleIdx + state.noMissStreak) % pool.length], 200);
+      }
       triggerFlash('white-flash');
       triggerDamagePopup(isCrit ? `CRIT! ${dmg}` : `${dmg}`, isCrit ? 'crit' : 'enemy');
       hitTargets.forEach(e => {
@@ -2428,6 +2479,15 @@
         : `💥 ミス！ ${victim ? victim.hero.name + 'に' : ''}${missDmg}ダメージ！正解「${q.answer}（${q.romaji}）」${koMsg}`;
       fbExample.textContent = `例文：${q.example}（${q.exampleEn}）`;
       fbTip.textContent = `💡 ${q.tip}`;
+
+      // Clearly switch typing area into "press Enter / click to continue" state
+      typingPanel.classList.add('is-feedback');
+      typingHintTxt.textContent = isTimeout
+        ? '⏰ 時間切れ！ Enterキー またはクリックで次へ'
+        : '💥 ミス！ Enterキー またはクリックで次へ';
+      typingInput.placeholder = (window.LegendLang && window.LegendLang.get() === 'en')
+        ? 'Press Enter or click here to continue ▶'
+        : 'Enterキー または ここをクリックで次へ ▶';
     }
 
     updateStatusAndTacticalUI();
@@ -2440,6 +2500,7 @@
     const isGameOver = state.hp <= 0;
     const isLast = formationCleared && state.battleIdx >= TOTAL_BATTLES - 1;
     btnNextBattle.textContent = isGameOver ? 'リザルトへ ▶' : (!formationCleared ? '次の敵へ追撃 ▶' : (isLast ? '勝利リザルト ▶' : 'つぎのステージ ▶'));
+    btnNextBattle.classList.toggle('needs-action', !isCorrect || isGameOver);
     feedbackWin.classList.remove('hidden');
 
     // Auto-advance on correct answers in 4-choice mode too (1.15s) for snappy mobile flow!
@@ -3082,6 +3143,9 @@
     if (e.target && e.target.closest && e.target.closest('#btnReplayAudio')) return;
     if (state.screen === 'battle' && state.phase === 'feedback') advanceBattle();
   });
+  typingPanel.addEventListener('click', () => {
+    if (state.screen === 'battle' && state.phase === 'feedback') advanceBattle();
+  });
 
   btnLimit.addEventListener('click', () => unleashSpecial('limit'));
   btnSummon.addEventListener('click', () => unleashSpecial('summon'));
@@ -3165,7 +3229,7 @@
     renderPartyPicker();
     preloadAssets();
     try {
-      const res = await fetch('data/questions.json');
+      const res = await fetch('data/questions.json?v=20261208e');
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       state.allQuestions = await res.json();
     } catch (err) {

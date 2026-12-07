@@ -7,8 +7,8 @@
 (() => {
   'use strict';
   const KEY = 'ohayo_legend_n_lang';
-  let lang = 'ja';
-  try { lang = localStorage.getItem(KEY) || 'ja'; } catch (e) { /* storage off */ }
+  let lang = 'en';
+  try { lang = localStorage.getItem(KEY) || 'en'; } catch (e) { /* storage off */ }
 
   /* Exact phrases (after trimming spaces). */
   const EN = {
@@ -57,6 +57,9 @@
     'つぎのステージ ▶': 'Next stage ▶', 'リザルトへ ▶': 'Results ▶', '勝利リザルト ▶': 'Victory results ▶',
     '動詞活用コマンド入力': 'Answer', '⌨️ ローマ字で打て！（ひらがな＋EnterもOK）': '⌨️ Type in romaji! (hiragana + Enter also OK)',
     'ローマ字で入力… (例: tabete)': 'Type in romaji… (e.g. tabete)', 'パーティステータス': 'Party status', '味方3人のHP': 'Party HP',
+    '⏰ 時間切れ！ Enterキー またはクリックで次へ': '⏰ TIME UP! Press Enter or click to continue',
+    '💥 ミス！ Enterキー またはクリックで次へ': '💥 Miss! Press Enter or click to continue',
+    'Enterキー または ここをクリックで次へ ▶': 'Press Enter or click here to continue ▶',
     'SUMMON（ノーミス）': 'SUMMON (no-miss streak)', 'リザルト画面': 'Results', 'BATTLE LOG（クリックで音声再生）': 'BATTLE LOG (tap to listen)',
     'もういちど挑戦する': 'Try again', 'タイトルへ': 'Title', '未挑戦': 'Not tried', 'データ読み込みエラー': 'Could not load data',
     '🏆 ALL CLEAR! 全制覇': '🏆 ALL CLEAR!', '（⚡全体必殺技が解放！）': '(⚡ Special unlocked!)', '（🔥全体守護獣召喚が解放！）': '(🔥 Summon unlocked!)',
@@ -71,6 +74,7 @@
     'ネクロ': 'Necromancer', 'テイマー': 'Tamer',
     'はじまりの草原': 'Meadow of Beginnings', '雷鳴の遺跡': 'Thunder Ruins', '黒鉄の帝国城': 'Iron Empire Castle', '漢字の神殿': 'Kanji Temple',
     '筆の回廊': 'Brush Corridor', '終焉の塔': 'Tower of the End',
+    'スライム': 'Slime', 'ゴブリン': 'Goblin', 'スケルトン': 'Skeleton', 'オーク': 'Orc',
     'ファイアインプ': 'Fire Imp', 'ポイズンシュルーム': 'Poison Shroom', 'ハーピー': 'Harpy', 'アイスウルフ': 'Ice Wolf', 'サンドワーム': 'Sand Worm',
     '機巧蜘蛛': 'Clockwork Spider', 'グリフォン': 'Griffin', 'ミノタウロス': 'Minotaur', '海竜サーペント': 'Sea Serpent', 'キメラ': 'Chimera',
     '溶岩ゴーレム': 'Lava Golem', 'ダークエルフ': 'Dark Elf', 'ヴォイドアイ': 'Void Eye', '死霊レイス': 'Wraith', '吸血鬼卿': 'Vampire Lord',

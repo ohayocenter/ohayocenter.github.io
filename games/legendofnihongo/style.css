@@ -34,9 +34,9 @@ html, body {
 }
 
 .game-shell {
-  max-width: 880px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 10px 12px 24px;
+  padding: 10px 14px 24px;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -143,14 +143,15 @@ html, body {
 
 /* --- Laptop / desktop battle: everything on one screen --- */
 @media (min-width: 601px) {
-  .game-shell:has(#screenBattle.active) { height: 100vh; height: 100dvh; min-height: 0; padding-bottom: 8px; overflow-y: auto; }
+  .game-shell:has(#screenBattle.active) { height: 100vh; height: 100dvh; min-height: 0; padding-top: 6px; padding-bottom: 8px; overflow-y: auto; }
+  .game-shell:has(#screenBattle.active) .top-hud { min-height: 50px; padding: 4px 12px; }
   #screenBattle.active { flex: 1 1 auto; min-height: 0; gap: 8px; }
   #screenBattle .question-win, #screenBattle .tactical-bar, #screenBattle .feedback-win, #screenBattle .bottom-windows { flex: 0 0 auto; }
-  /* the battle picture takes whatever height is left (never below 150px) */
-  #screenBattle .battle-stage { flex: 1 1 0; min-height: 150px; max-height: 362px; }
+  /* the battle picture takes whatever height is left (large & clear on desktop) */
+  #screenBattle .battle-stage { flex: 1 1 0; min-height: 220px; max-height: 460px; }
   #screenBattle #battleCanvas { width: 100%; height: 100%; object-fit: cover; object-position: center 72%; }
   /* compact party window so the answer area stays short */
-  #screenBattle .status-win { gap: 5px; font-size: 0.84rem; }
+  #screenBattle .status-win { gap: 5px; font-size: 0.88rem; }
   #screenBattle .party-hp-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
   #screenBattle .pm-row { padding: 3px 5px; }
   #screenBattle .pm-atk { display: none; }
@@ -191,7 +192,7 @@ html, body {
 }
 
 #titleCanvas {
-  width: min(640px, 100%);
+  width: min(820px, 100%);
   height: auto;
   display: block;
   margin: 0 auto 14px;
@@ -231,17 +232,18 @@ html, body {
 }
 
 .title-menu-win {
-  max-width: 640px;
+  max-width: 820px;
   width: 100%;
   margin: 4px auto 0;
   text-align: center;
-  padding: 16px 18px 14px;
+  padding: 18px 20px 16px;
 }
 
 .title-desc {
   margin: 0 0 16px;
   line-height: 1.75;
-  font-size: 0.96rem;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 1.02rem;
   color: #f1f5f9;
   text-shadow: 1px 1px 0 #000;
 }
@@ -439,11 +441,11 @@ html, body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 28px;
-  height: 34px;
+  min-width: 32px;
+  height: 38px;
   padding: 0 4px;
   border-bottom: 3px solid rgba(148, 163, 184, 0.55);
-  font-size: 1.38rem;
+  font-size: 1.52rem;
   font-weight: 700;
   letter-spacing: 1px;
   color: rgba(148, 163, 184, 0.35);
@@ -464,9 +466,9 @@ html, body {
   color: rgba(125, 211, 252, 0.65);
 }
 .t-slot.compact {
-  min-width: 18px;
-  height: 28px;
-  font-size: 1.04rem;
+  min-width: 20px;
+  height: 30px;
+  font-size: 1.12rem;
   padding: 0 2px;
   letter-spacing: 0;
 }
@@ -485,13 +487,13 @@ html, body {
 .typing-input {
   flex: 1;
   min-width: 0;
-  font-family: inherit;
-  font-size: 1rem;
+  font-family: 'Noto Sans JP', monospace;
+  font-size: 1.12rem;
   color: #ffffff;
   background: rgba(2, 6, 23, 0.8);
   border: 2px solid #93c5fd;
   border-radius: 7px;
-  padding: 8px 12px;
+  padding: 10px 14px;
   outline: none;
 }
 .typing-input:focus {
@@ -499,6 +501,47 @@ html, body {
   box-shadow: 0 0 10px rgba(253, 224, 71, 0.35);
 }
 .typing-input::placeholder { color: #64748b; }
+
+/* Feedback wait state (timeout / miss): make it obvious Enter or click advances */
+.typing-panel.is-feedback {
+  cursor: pointer;
+}
+.typing-panel.is-feedback .typing-hint-txt {
+  color: var(--rpg-gold);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 700;
+}
+.typing-panel.is-feedback .typing-slots {
+  opacity: 0.45;
+  border-color: rgba(248, 113, 113, 0.55);
+}
+.typing-panel.is-feedback .typing-input {
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.22), rgba(180, 83, 9, 0.28));
+  border-color: var(--rpg-gold);
+  text-align: center;
+  font-weight: 700;
+  animation: nextCuePulse 1.2s ease-in-out infinite;
+}
+.typing-panel.is-feedback .typing-input::placeholder {
+  color: #fef08a;
+  opacity: 1;
+}
+#btnNextBattle.needs-action {
+  box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.75), 0 0 14px rgba(253, 224, 71, 0.5);
+  animation: nextCuePulse 1.2s ease-in-out infinite;
+}
+@media (hover: hover) and (pointer: fine) {
+  #btnNextBattle.needs-action::after {
+    content: ' [Enter]';
+    font-size: 0.85em;
+    opacity: 0.92;
+  }
+}
+@keyframes nextCuePulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.22); }
+}
 
 .mode-quick-btn {
   padding: 7px 10px;
@@ -672,7 +715,7 @@ html, body {
   gap: 8px;
   flex-wrap: wrap;
   margin-bottom: 6px;
-  font-size: 0.8rem;
+  font-size: 0.88rem;
 }
 
 .q-stage-badge {
@@ -696,21 +739,22 @@ html, body {
 }
 
 .q-main-line {
-  font-size: clamp(1.04rem, 2.8vw, 1.38rem);
-  line-height: 1.5;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(1.18rem, 2.9vw, 1.62rem);
+  line-height: 1.45;
   text-align: center;
   text-shadow: 2px 2px 0 #000, 0 0 8px rgba(0, 0, 0, 0.7);
 }
 
 .q-verb {
-  font-size: 1.28em;
+  font-size: 1.34em;
   color: #ffffff;
   font-weight: 700;
 }
 
 .q-reading {
-  font-size: 0.82em;
-  color: #bae6fd;
+  font-size: 0.86em;
+  color: #e0f2fe;
   margin-right: 4px;
 }
 
@@ -1132,13 +1176,14 @@ html, body {
 }
 
 .rpg-cmd-btn {
-  font-family: inherit;
-  font-size: clamp(0.98rem, 2.6vw, 1.16rem);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.08rem, 2.6vw, 1.32rem);
   color: #ffffff;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.18));
   border: 2px solid rgba(203, 213, 225, 0.35);
   border-radius: 8px;
-  padding: 13px 12px;
+  padding: 14px 14px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -2075,18 +2120,18 @@ html, body {
 
   /* question: "word の【target】を選べ！" on one line, the meaning in a small line below */
   .q-main-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 4px; }
-  .q-main-line .q-reading { order: 10; flex-basis: 100%; text-align: center; font-size: 0.7rem; line-height: 1.3; margin: 1px 0 0; }
-  #screenBattle.long-q .q-main-line { font-size: 0.86rem; }
-  #screenBattle.long-q .q-verb { font-size: 1.12em; }
+  .q-main-line .q-reading { order: 10; flex-basis: 100%; text-align: center; font-size: 0.82rem; line-height: 1.35; margin: 2px 0 0; }
+  #screenBattle.long-q .q-main-line { font-size: 0.96rem; }
+  #screenBattle.long-q .q-verb { font-size: 1.15em; }
 
   /* short 3-choice answers (kanji) side by side */
   #screenBattle:not(.long-choices) .cmd-grid.choices-3 { grid-template-columns: repeat(3, 1fr); }
-  #screenBattle:not(.long-choices) .cmd-grid.choices-3 .rpg-cmd-btn { padding: 6px 3px !important; font-size: 1rem; }
+  #screenBattle:not(.long-choices) .cmd-grid.choices-3 .rpg-cmd-btn { padding: 7px 4px !important; font-size: 1.12rem; }
   #screenBattle:not(.long-choices) .cmd-grid.choices-3 .cmd-text { white-space: nowrap; }
   #screenBattle:not(.long-choices) .cmd-grid.choices-3 .cursor-hand { display: none; }
   /* long answers (ULTRA sentences): one per row, compact */
   #screenBattle.long-choices .cmd-grid { grid-template-columns: 1fr; gap: 5px; }
-  #screenBattle.long-choices .rpg-cmd-btn { min-height: 38px !important; padding: 5px 8px !important; font-size: 0.8rem; line-height: 1.3; }
+  #screenBattle.long-choices .rpg-cmd-btn { min-height: 40px !important; padding: 6px 10px !important; font-size: 0.9rem; line-height: 1.35; }
 
   /* keyboard open: only what is needed to type */
   .kb-open .q-meta, .kb-open .q-arrow, .kb-open .q-target { display: none; }
@@ -2124,9 +2169,9 @@ html, body {
   #screenBattle.active { flex: 1 1 auto; min-height: 0; }
   #screenBattle .question-win, #screenBattle .cmd-win, #screenBattle .tactical-bar, #screenBattle .status-win { flex: 0 0 auto; }
   /* the picture keeps its wide shape (no heroes cut off at the sides); it only shrinks on short screens */
-  #screenBattle .battle-stage { flex: 0 1 44vw; min-height: 104px; max-height: 44vw; }
+  #screenBattle .battle-stage { flex: 0 1 48vw; min-height: 128px; max-height: 50vw; }
   /* height that is left goes to bigger, easier-to-tap answer buttons */
-  #screenBattle .cmd-win:has(#cmdGrid:not(.hidden)) { flex: 1 1 auto; max-height: 200px; display: flex; flex-direction: column; }
+  #screenBattle .cmd-win:has(#cmdGrid:not(.hidden)) { flex: 1 1 auto; max-height: 224px; display: flex; flex-direction: column; }
   #screenBattle .cmd-win > #cmdGrid { flex: 1 1 auto; align-content: stretch; }
   #screenBattle .cmd-win > #cmdGrid .rpg-cmd-btn { height: auto; }
   #screenBattle .cmd-win > .typing-panel { flex: 0 0 auto; }
