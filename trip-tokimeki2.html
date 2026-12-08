@@ -431,6 +431,12 @@
     .info { margin-top: 26px; display: grid; gap: 14px; }
     .info-card { background: #fff; border-radius: 22px; padding: 18px 20px; border: 2px solid #ffe0cc; box-shadow: 0 6px 18px rgba(180, 90, 40, 0.08); }
     .info-card h2 { margin: 0 0 10px; font-size: 1.15rem; color: var(--dark); }
+    details.info-card { padding: 0; overflow: hidden; }
+    details.info-card > summary { list-style: none; cursor: pointer; padding: 15px 20px; font-size: 1.08rem; font-weight: 800; color: var(--dark); display: flex; align-items: center; justify-content: space-between; gap: 10px; user-select: none; }
+    details.info-card > summary::-webkit-details-marker { display: none; }
+    details.info-card > summary::after { content: '▾'; font-size: 1.05rem; color: var(--primary); transition: transform .2s ease; }
+    details.info-card[open] > summary::after { transform: rotate(180deg); }
+    details.info-card .info-body { padding: 0 20px 18px; }
     .info-card p, .info-card li { font-size: 0.92rem; line-height: 1.7; color: var(--text); }
     .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
     .step { background: var(--primary-light); border-radius: 16px; padding: 12px 14px; }
@@ -569,20 +575,24 @@
 
     <!-- ===== INFO ===== -->
     <section class="info">
-      <div class="info-card">
-        <h2>💓 How to play</h2>
-        <div class="steps">
-          <div class="step"><b>1. Live in Kyoto</b><p>Spend 7 days with a host family. Go to school, visit temples, cook, cheer and celebrate.</p></div>
-          <div class="step"><b>2. Choose the right style</b><p>Polite with your host mother, casual with friends. Pick natural A2–B1 Japanese, read notices and listen.</p></div>
-          <div class="step"><b>3. Grow your 💓</b><p>Good Japanese makes people happy. Their heart grows, and you may see special moments.</p></div>
-          <div class="step"><b>4. Clear Can-dos ⭐</b><p>At the end of each day, check what you can do now, and rate yourself from ★ to ★★★.</p></div>
+      <details class="info-card">
+        <summary>💓 How to play</summary>
+        <div class="info-body">
+          <div class="steps">
+            <div class="step"><b>1. Live in Kyoto</b><p>Spend 7 days with a host family. Go to school, visit temples, cook, cheer and celebrate.</p></div>
+            <div class="step"><b>2. Choose the right style</b><p>Polite with your host mother, casual with friends. Pick natural A2–B1 Japanese, read notices and listen.</p></div>
+            <div class="step"><b>3. Grow your 💓</b><p>Good Japanese makes people happy. Their heart grows, and you may see special moments.</p></div>
+            <div class="step"><b>4. Clear Can-dos ⭐</b><p>At the end of each day, check what you can do now, and rate yourself from ★ to ★★★.</p></div>
+          </div>
+          <p style="margin:12px 0 0;font-size:0.82rem;color:#8a6d55;">🔊 Tap 🔊 to hear any line. New to Tokimeki? Try <a href="trip-tokimeki.html">Tokimeki 7 Days (A1)</a> first: if you finished it in this browser, Haruka will remember you! Turn furigana, romaji and English on or off in ⚙️ Settings. Your progress is saved automatically after every line, so you can stop anytime and continue later (in this browser only).</p>
         </div>
-        <p style="margin:12px 0 0;font-size:0.82rem;color:#8a6d55;">🔊 Tap 🔊 to hear any line. New to Tokimeki? Try <a href="trip-tokimeki.html">Tokimeki 7 Days (A1)</a> first: if you finished it in this browser, Haruka will remember you! Turn furigana, romaji and English on or off in ⚙️ Settings. Your progress is saved automatically after every line, so you can stop anytime and continue later (in this browser only).</p>
-      </div>
-      <div class="info-card">
-        <h2>⭐ What you will be able to do</h2>
-        <div class="info-days" id="infoDays"></div>
-      </div>
+      </details>
+      <details class="info-card">
+        <summary>⭐ What you will be able to do</summary>
+        <div class="info-body">
+          <div class="info-days" id="infoDays"></div>
+        </div>
+      </details>
     </section>
 
     <!-- BOTTOM CTA: Trial Lesson (main) -> Buy Me a Coffee (sub) -->
