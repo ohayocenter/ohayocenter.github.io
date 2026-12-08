@@ -849,6 +849,8 @@
   const typingCombo    = $('typingCombo');
   const typingSlots    = $('typingSlots');
   const typingInput    = $('typingInput');
+  const cmdWin         = $('cmdWin');
+  const choiceNextCue  = $('choiceNextCue');
   const cmdGrid        = $('cmdGrid');
   const btnRetry       = $('btnRetry');
   const btnBackTitle   = $('btnBackTitle');
@@ -1589,6 +1591,13 @@
     btnModeTyping.disabled = choiceOnly;
     typingPanel.classList.toggle('hidden', state.playMode !== 'typing');
     cmdGrid.classList.toggle('hidden', state.playMode !== 'choice');
+    if (state.playMode !== 'choice') {
+      choiceNextCue.classList.add('hidden');
+      cmdWin.classList.remove('is-choice-feedback');
+    } else if (state.phase === 'feedback' && typingPanel.classList.contains('is-feedback')) {
+      choiceNextCue.classList.remove('hidden');
+      cmdWin.classList.add('is-choice-feedback');
+    }
     btnSwitchModeInBattle.disabled = choiceOnly;
     btnSwitchModeInBattle.textContent = choiceOnly
       ? '✍️ 3択専用'
@@ -2130,6 +2139,8 @@
 
     // Reset Typing Panel (always clear lingering typo-shake error border!)
     typingPanel.classList.remove('is-feedback');
+    choiceNextCue.classList.add('hidden');
+    cmdWin.classList.remove('is-choice-feedback');
     btnNextBattle.classList.remove('needs-action');
     typingSlots.classList.remove('typo-shake');
     typingInput.disabled = false;
@@ -2480,7 +2491,7 @@
       fbExample.textContent = `例文：${q.example}（${q.exampleEn}）`;
       fbTip.textContent = `💡 ${q.tip}`;
 
-      // Clearly switch typing area into "press Enter / click to continue" state
+      // Clearly switch typing / choice area into "press Enter / tap to continue" state
       typingPanel.classList.add('is-feedback');
       typingHintTxt.textContent = isTimeout
         ? '⏰ 時間切れ！ Enterキー またはクリックで次へ'
@@ -2488,6 +2499,14 @@
       typingInput.placeholder = (window.LegendLang && window.LegendLang.get() === 'en')
         ? 'Press Enter or click here to continue ▶'
         : 'Enterキー または ここをクリックで次へ ▶';
+
+      choiceNextCue.textContent = isTimeout
+        ? '⏰ 時間切れ！ タップ または Enter で次へ ▶'
+        : '💥 ミス！ タップ または Enter で次へ ▶';
+      if (state.playMode === 'choice') {
+        choiceNextCue.classList.remove('hidden');
+        cmdWin.classList.add('is-choice-feedback');
+      }
     }
 
     updateStatusAndTacticalUI();
@@ -3145,6 +3164,13 @@
   });
   typingPanel.addEventListener('click', () => {
     if (state.screen === 'battle' && state.phase === 'feedback') advanceBattle();
+  });
+  choiceNextCue.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (state.screen === 'battle' && state.phase === 'feedback') advanceBattle();
+  });
+  cmdWin.addEventListener('click', () => {
+    if (state.screen === 'battle' && state.phase === 'feedback' && state.playMode === 'choice') advanceBattle();
   });
 
   btnLimit.addEventListener('click', () => unleashSpecial('limit'));

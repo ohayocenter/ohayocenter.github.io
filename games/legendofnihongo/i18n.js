@@ -60,6 +60,8 @@
     '⏰ 時間切れ！ Enterキー またはクリックで次へ': '⏰ TIME UP! Press Enter or click to continue',
     '💥 ミス！ Enterキー またはクリックで次へ': '💥 Miss! Press Enter or click to continue',
     'Enterキー または ここをクリックで次へ ▶': 'Press Enter or click here to continue ▶',
+    '⏰ 時間切れ！ タップ または Enter で次へ ▶': '⏰ TIME UP! Tap here or press Enter to continue ▶',
+    '💥 ミス！ タップ または Enter で次へ ▶': '💥 Miss! Tap here or press Enter to continue ▶',
     'SUMMON（ノーミス）': 'SUMMON (no-miss streak)', 'リザルト画面': 'Results', 'BATTLE LOG（クリックで音声再生）': 'BATTLE LOG (tap to listen)',
     'もういちど挑戦する': 'Try again', 'タイトルへ': 'Title', '未挑戦': 'Not tried', 'データ読み込みエラー': 'Could not load data',
     '🏆 ALL CLEAR! 全制覇': '🏆 ALL CLEAR!', '（⚡全体必殺技が解放！）': '(⚡ Special unlocked!)', '（🔥全体守護獣召喚が解放！）': '(🔥 Summon unlocked!)',
