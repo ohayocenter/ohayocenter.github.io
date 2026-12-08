@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en" data-i18n-page="shadowing-dojo">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -100,6 +100,7 @@
             gap: 8px;
         }
         .ohayo-nav-icon { width: 26px; height: 26px; border-radius: 6px; object-fit: cover; }
+        .nav-right { display: flex; align-items: center; gap: 10px; }
         .nav-links { list-style: none; display: flex; gap: 1.2rem; align-items: center; }
         .nav-links a {
             text-decoration: none;
@@ -114,6 +115,7 @@
 
         @media (max-width: 600px) {
             nav { padding: 0 3.5%; }
+            .nav-right { gap: 4px; }
             .nav-links { gap: 0.65rem; }
             .logo { font-size: 0.95rem; }
             .ohayo-nav-icon { width: 22px; height: 22px; }
@@ -833,8 +835,37 @@
             border: 1.5px solid var(--border);
         }
         .btn-compare:disabled,
-        .btn-replay-user:disabled { opacity: 0.42; cursor: not-allowed; }
+        .btn-replay-user:disabled,
+        .btn-play-chat:disabled { opacity: 0.42; cursor: not-allowed; }
         .btn-replay-user:not(:disabled):hover { border-color: var(--user-pitch); color: #0284c7; }
+        .btn-play-chat {
+            display: none;
+            width: 100%;
+            margin-bottom: 11px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+        }
+        .btn-play-chat.show { display: inline-flex; }
+        .btn-play-chat:not(:disabled):hover { filter: brightness(1.05); }
+        .btn-full-chat {
+            display: none;
+            width: 100%;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            padding: 12px 18px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            font-family: inherit;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+        }
+        .btn-full-chat.show { display: inline-flex; }
 
         .controls-sub {
             display: flex;
@@ -1006,6 +1037,7 @@
         }
     </style>
 <script src="nav-dropdown.js" defer></script>
+<script src="i18n/site-i18n.js" defer></script>
 </head>
 <body>
 
@@ -1016,17 +1048,19 @@
             <span>OHAYO CENTER</span>
         </a>
     </div>
-    <ul class="nav-links">
-        <li><a href="https://ohayocenter.com/#lessons">LESSONS</a></li>
-        <li><a href="https://ohayocenter.com/#profile">PROFILE</a></li>
-        <li><a href="https://ohayocenter.com/#resources">MATERIAL</a></li>
-        <li><a onclick="toggleDarkMode()" title="Toggle Dark Mode"><i class="fa-solid fa-circle-half-stroke"></i></a></li>
-    </ul>
+    <div class="nav-right" data-lang-switch>
+        <ul class="nav-links">
+            <li><a href="https://ohayocenter.com/#lessons">LESSONS</a></li>
+            <li><a href="https://ohayocenter.com/#profile">PROFILE</a></li>
+            <li><a href="https://ohayocenter.com/#resources">MATERIAL</a></li>
+            <li><a onclick="toggleDarkMode()" title="Toggle Dark Mode"><i class="fa-solid fa-circle-half-stroke"></i></a></li>
+        </ul>
+    </div>
 </nav>
 
 <div class="container">
     <div class="crumb">
-        <a href="index.html">← OHAYO CENTER トップへ戻る</a>
+        <a href="index.html">← Back to OHAYO CENTER</a>
         <span class="beta-pill"><i class="fa-solid fa-wave-square"></i> Real Native Pitch Lab</span>
     </div>
 
@@ -1095,6 +1129,9 @@
                 </div>
             </div>
             <div class="celebrate-actions">
+                <button type="button" class="btn-full-chat" id="btn-full-chat" onclick="playFullMiniChat()">
+                    <i class="fa-solid fa-headphones"></i> <span>Play Our 5-Turn Conversation!</span>
+                </button>
                 <a class="ohayo-cta-btn" style="justify-content:center;" href="https://ohayocenter.com/#lessons">🍫 Use These in a Trial Lesson →</a>
                 <button type="button" class="celebrate-close" onclick="closeCelebrateModal()">Close & Keep Practicing</button>
             </div>
@@ -1130,7 +1167,7 @@
             <div class="context-avatar">🗨️</div>
             <div class="context-body">
                 <div class="context-label" id="context-label">Partner says:</div>
-                <div class="context-jp" id="context-jp">...</div>
+                <div class="context-jp" id="context-jp" data-no-i18n>...</div>
                 <div class="context-en" id="context-en">...</div>
             </div>
             <button type="button" class="context-play-btn" id="btn-play-prompt" onclick="togglePlayPrompt()">
@@ -1139,8 +1176,8 @@
         </div>
 
         <div class="sentence-display" id="sentence-display">
-            <div class="sentence-jp" id="sentence-jp">Loading...</div>
-            <div class="sentence-romaji" id="sentence-romaji"></div>
+            <div class="sentence-jp" id="sentence-jp" data-no-i18n>Loading...</div>
+            <div class="sentence-romaji" id="sentence-romaji" data-no-i18n></div>
             <div class="sentence-en" id="sentence-en"></div>
             <div class="sentence-tip" id="sentence-tip"></div>
         </div>
@@ -1193,6 +1230,9 @@
                 <i class="fa-solid fa-volume-high"></i> <span>My Recording</span>
             </button>
         </div>
+        <button type="button" class="action-btn btn-play-chat" id="btn-play-chat" onclick="playConversationPair()" disabled>
+            <i class="fa-solid fa-comments"></i> <span>Play Conversation (Shinya → You)</span>
+        </button>
 
         <div class="controls-sub">
             <div class="speed-pills">
@@ -1291,6 +1331,10 @@ function getPack() { return PACKS[currentPackId]; }
 let miniChatActive = false;
 let miniChatStep = 0;
 let miniChatScores = [];
+let miniChatBlobs = [];
+let lastFinishedChatData = null;
+let isPlayingConvPair = false;
+let isPlayingFullChat = false;
 
 // 会話シチュエーション（Vol.1 用 相手の一言）
 const CONTEXT_MAP = {
@@ -1540,7 +1584,7 @@ function renderList() {
         btn.innerHTML = `
             <span class="seg-num">${isDone ? "✓" : item.id}</span>
             <div class="seg-main">
-                <div class="seg-jp">${item.jp}</div>
+                <div class="seg-jp" data-no-i18n>${item.jp}</div>
                 <div class="seg-en">${item.en}</div>
             </div>
             ${badgeHtml}
@@ -1579,6 +1623,12 @@ function selectItem(idx, autoPlay) {
 
     const ctxLabel = document.getElementById("context-label");
     const promptBtn = document.getElementById("btn-play-prompt");
+    const playChatBtn = document.getElementById("btn-play-chat");
+    isPlayingConvPair = false;
+    if (playChatBtn) {
+        playChatBtn.classList.toggle("show", !!item.prompt_audio);
+        playChatBtn.innerHTML = '<i class="fa-solid fa-comments"></i> <span>Play Conversation (Shinya → You)</span>';
+    }
     if (item.prompt_jp) {
         ctxLabel.textContent = "Shinya says:";
         document.getElementById("context-jp").textContent = item.prompt_jp;
@@ -1612,6 +1662,8 @@ function selectItem(idx, autoPlay) {
 function setUserAudioBtnsEnabled(enabled) {
     document.getElementById("btn-replay-user").disabled = !enabled;
     document.getElementById("btn-compare").disabled = !enabled;
+    const chatBtn = document.getElementById("btn-play-chat");
+    if (chatBtn) chatBtn.disabled = !enabled;
 }
 
 function stepItem(delta) {
@@ -1673,10 +1725,13 @@ function openCelebrateModal() {
         ? "OHAYO Pitch Master! 🌟"
         : "All 15 Phrases Practiced! 🎉";
     document.getElementById("cel-sub").textContent = `You practiced all ${total} phrases in ${getPack().volTag}! Try using them in a real conversation with Shinya.`;
+    document.getElementById("btn-full-chat").classList.remove("show");
     document.getElementById("celebrate-backdrop").classList.add("show");
 }
 
 function closeCelebrateModal() {
+    isPlayingFullChat = false;
+    stopPromptPlayback();
     document.getElementById("celebrate-backdrop").classList.remove("show");
 }
 
@@ -1776,7 +1831,7 @@ async function playPromptAudio(onDoneCallback = null) {
             }
             if (waitingForReplyRec) {
                 waitingForReplyRec = false;
-                startCountdownThenRecord(true);
+                startCountdownThenRecord();
             }
         };
         src.start(0);
@@ -1784,7 +1839,7 @@ async function playPromptAudio(onDoneCallback = null) {
         console.error(err);
         if (waitingForReplyRec) {
             waitingForReplyRec = false;
-            startCountdownThenRecord(true);
+            startCountdownThenRecord();
         }
     }
 }
@@ -1818,6 +1873,7 @@ function startMiniChat() {
     miniChatActive = true;
     miniChatStep = 0;
     miniChatScores = [];
+    miniChatBlobs = [];
     setRecMode("reply");
     document.getElementById("mini-chat-bar").classList.add("show");
     loadMiniChatStep(0, true);
@@ -1868,13 +1924,116 @@ function advanceMiniChat() {
             ? Math.round(miniChatScores.reduce((a, b) => a + b, 0) / miniChatScores.length)
             : 0;
         const sCount = miniChatScores.filter(v => v >= 88).length;
+        const chatItems = pack.miniChatIds
+            .map(id => dojoData.items.find(x => x.id === id))
+            .filter(Boolean);
+        lastFinishedChatData = {
+            items: chatItems,
+            blobs: miniChatBlobs.slice()
+        };
+        const hasAnyBlob = lastFinishedChatData.blobs.some(b => !!b);
         exitMiniChat(false);
         document.getElementById("cel-avg").textContent = `${avg}%`;
         document.getElementById("cel-s").textContent = `${sCount}`;
         document.getElementById("cel-done").textContent = `${total}/${total}`;
         document.getElementById("cel-title").textContent = "5-Turn Chat Complete! 💬🎉";
-        document.getElementById("cel-sub").textContent = "Awesome flow! You held a natural 5-turn Japanese conversation with Shinya. Ready to try it live in a lesson?";
+        document.getElementById("cel-sub").textContent = "Awesome flow! Listen back to your full 5-turn Japanese conversation with Shinya below!";
+        const fullBtn = document.getElementById("btn-full-chat");
+        fullBtn.classList.toggle("show", hasAnyBlob);
+        fullBtn.innerHTML = '<i class="fa-solid fa-headphones"></i> <span>Play Our 5-Turn Conversation!</span>';
         document.getElementById("celebrate-backdrop").classList.add("show");
+    }
+}
+
+// 先生の呼びかけ音声 → 生徒の録音音声 を会話形式で再生（単体）
+function playConversationPair() {
+    if (!userAudioBlob || isPlayingConvPair) return;
+    const item = dojoData && dojoData.items[currentIdx];
+    if (!item || !item.prompt_audio) return;
+    getSharedAudioCtx();
+    stopNativePlayback();
+    stopPromptPlayback();
+    isPlayingConvPair = true;
+
+    const btn = document.getElementById("btn-play-chat");
+    btn.innerHTML = '<i class="fa-solid fa-volume-high"></i> <span>1. Shinya speaking...</span>';
+
+    playPromptAudio(() => {
+        if (!isPlayingConvPair) return;
+        btn.innerHTML = '<i class="fa-solid fa-microphone-lines"></i> <span>2. Your reply...</span>';
+        setTimeout(() => {
+            if (!isPlayingConvPair) return;
+            playUserRecording(() => {
+                isPlayingConvPair = false;
+                btn.innerHTML = '<i class="fa-solid fa-comments"></i> <span>Play Conversation (Shinya → You)</span>';
+            });
+        }, 350);
+    });
+}
+
+// 5-Turn Mini Chat の通し会話再生（Turn 1〜5: 先生 → 生徒 を連続再生）
+async function playFullMiniChat() {
+    const btn = document.getElementById("btn-full-chat");
+    if (isPlayingFullChat) {
+        isPlayingFullChat = false;
+        stopPromptPlayback();
+        btn.innerHTML = '<i class="fa-solid fa-headphones"></i> <span>Play Our 5-Turn Conversation!</span>';
+        return;
+    }
+    if (!lastFinishedChatData || !lastFinishedChatData.items.length) return;
+    getSharedAudioCtx();
+    stopNativePlayback();
+    stopPromptPlayback();
+    isPlayingFullChat = true;
+
+    const { items, blobs } = lastFinishedChatData;
+    const total = items.length;
+    const waitMs = ms => new Promise(r => setTimeout(r, ms));
+
+    const playUrlPromise = async (url) => {
+        const c = await ensureAudioCtxRunning();
+        const buf = await loadNativeBuffer(url);
+        return new Promise((resolve) => {
+            if (!isPlayingFullChat) { resolve(); return; }
+            const src = c.createBufferSource();
+            src.buffer = buf;
+            src.playbackRate.value = playbackRate;
+            src.connect(c.destination);
+            promptSourceNode = src;
+            src.onended = () => {
+                if (promptSourceNode === src) promptSourceNode = null;
+                resolve();
+            };
+            src.start(0);
+        });
+    };
+
+    const playBlobPromise = (blob) => new Promise((resolve) => {
+        if (!isPlayingFullChat || !blob) { resolve(); return; }
+        playUserRecording(resolve, blob);
+    });
+
+    try {
+        for (let i = 0; i < total; i++) {
+            if (!isPlayingFullChat) break;
+            btn.innerHTML = `<i class="fa-solid fa-stop"></i> <span>Turn ${i + 1}/${total}: Shinya...</span>`;
+            if (items[i].prompt_audio) {
+                await playUrlPromise(items[i].prompt_audio + "?v=1");
+            }
+            if (!isPlayingFullChat) break;
+            await waitMs(320);
+            if (!isPlayingFullChat) break;
+            if (blobs[i]) {
+                btn.innerHTML = `<i class="fa-solid fa-stop"></i> <span>Turn ${i + 1}/${total}: You...</span>`;
+                await playBlobPromise(blobs[i]);
+            }
+            if (i + 1 < total && isPlayingFullChat) await waitMs(520);
+        }
+    } catch (e) {
+        console.error(e);
+    } finally {
+        isPlayingFullChat = false;
+        btn.innerHTML = '<i class="fa-solid fa-headphones"></i> <span>Play Our 5-Turn Conversation!</span>';
     }
 }
 
@@ -2067,7 +2226,7 @@ function playBeep(freq, durSec) {
     } catch (_) {}
 }
 
-function startCountdownThenRecord(quickReply = false) {
+function startCountdownThenRecord() {
     if (!micStream || !dojoData) return;
     isCountingDown = true;
 
@@ -2076,14 +2235,12 @@ function startCountdownThenRecord(quickReply = false) {
     const subEl = document.getElementById("countdown-sub");
     const recBtn = document.getElementById("btn-record");
 
-    const steps = quickReply
-        ? [{ text: "💬", sub: "YOUR TURN — REPLY NOW!", freq: 880 }]
-        : [
-            { text: "3", sub: "GET READY...", freq: 520 },
-            { text: "2", sub: "GET READY...", freq: 520 },
-            { text: "1", sub: "GET READY...", freq: 520 },
-            { text: "🎤", sub: "SPEAK WHENEVER READY!", freq: 880 }
-        ];
+    const steps = [
+        { text: "3", sub: "GET READY...", freq: 520 },
+        { text: "2", sub: "GET READY...", freq: 520 },
+        { text: "1", sub: "GET READY...", freq: 520 },
+        { text: "🎤", sub: "SPEAK WHENEVER READY!", freq: 880 }
+    ];
     let i = 0;
 
     function nextStep() {
@@ -2109,7 +2266,7 @@ function startCountdownThenRecord(quickReply = false) {
                 overlay.classList.remove("show");
                 isCountingDown = false;
                 beginMicCapture();
-            }, quickReply ? 280 : 180);
+            }, 180);
         }
     }
     nextStep();
@@ -2137,6 +2294,9 @@ async function beginMicCapture() {
             if (recordedChunks.length > 0) {
                 userAudioBlob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || mime || "audio/mp4" });
                 userAudioUrl = URL.createObjectURL(userAudioBlob);
+                if (miniChatActive) {
+                    miniChatBlobs[miniChatStep] = userAudioBlob;
+                }
                 setUserAudioBtnsEnabled(true);
             }
         };
@@ -2420,14 +2580,15 @@ function evaluatePitchMatch() {
 }
 
 // 自分の録音音声を自動ノーマライズ（最大6倍ブースト）してクリア再生
-async function playUserRecording(onEndedCallback = null) {
-    if (!userAudioBlob) {
+async function playUserRecording(onEndedCallback = null, overrideBlob = null) {
+    const targetBlob = overrideBlob || userAudioBlob;
+    if (!targetBlob) {
         if (typeof onEndedCallback === "function") onEndedCallback();
         return;
     }
     try {
         const c = getSharedAudioCtx();
-        const arrayBuf = await userAudioBlob.arrayBuffer();
+        const arrayBuf = await targetBlob.arrayBuffer();
         const decoded = await c.decodeAudioData(arrayBuf.slice(0));
 
         let peak = 0;
@@ -2452,10 +2613,17 @@ async function playUserRecording(onEndedCallback = null) {
         src.start(0);
     } catch (err) {
         // iOS Safari 等で decodeAudioData が非対応MIMEだった場合のフォールバック
-        if (userAudioUrl) {
-            const a = new Audio(userAudioUrl);
-            a.onended = () => { if (typeof onEndedCallback === "function") onEndedCallback(); };
-            a.play().catch(() => { if (typeof onEndedCallback === "function") onEndedCallback(); });
+        const fallbackUrl = overrideBlob ? URL.createObjectURL(overrideBlob) : userAudioUrl;
+        if (fallbackUrl) {
+            const a = new Audio(fallbackUrl);
+            a.onended = () => {
+                if (overrideBlob) URL.revokeObjectURL(fallbackUrl);
+                if (typeof onEndedCallback === "function") onEndedCallback();
+            };
+            a.play().catch(() => {
+                if (overrideBlob) URL.revokeObjectURL(fallbackUrl);
+                if (typeof onEndedCallback === "function") onEndedCallback();
+            });
         } else if (typeof onEndedCallback === "function") {
             onEndedCallback();
         }
