@@ -426,6 +426,22 @@
     .sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.2); transition: left 0.2s; }
     .sw.on { background: linear-gradient(135deg, var(--pink), var(--primary)); }
     .sw.on::after { left: 25px; }
+    .set-form { max-width: 720px; padding: 12px 16px; }
+    .set-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px dashed #f1d5c0; }
+    .set-top .lang-row { margin-top: 4px; justify-content: flex-start; gap: 5px; }
+    .set-top .lang-btn { padding: 4px 9px; font-size: 0.76rem; }
+    .set-lbl { font-weight: 800; font-size: 0.82rem; color: var(--dark); }
+    .set-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; }
+    .set-grid .toggle-row { padding: 6px 2px; font-size: 0.85rem; }
+    .set-grid .sw { width: 44px; height: 25px; }
+    .set-grid .sw::after { top: 2.5px; left: 2.5px; width: 20px; height: 20px; }
+    .set-grid .sw.on::after { left: 21.5px; }
+    .set-form .btn-row { margin-top: 10px; }
+    @media (max-width: 600px) {
+      .set-form { padding: 10px 12px; }
+      .set-grid { gap: 0 10px; }
+      .set-grid .toggle-row { font-size: 0.78rem; padding: 5px 0; gap: 6px; }
+    }
 
     /* ===== Info section ===== */
     .info { margin-top: 26px; display: grid; gap: 14px; }
@@ -642,7 +658,8 @@
           <button class="icon-btn" title="Can-do list" aria-label="Can-do list" onclick="openCando()">📋</button>
           <button class="icon-btn" id="musicBtn" title="Music on/off" aria-label="Music on/off" onclick="toggleMusic()">🎵</button>
           <button class="icon-btn" title="Settings" aria-label="Settings" onclick="openSettings()">⚙️</button>
-          <button class="icon-btn" title="Trip calendar" aria-label="Trip calendar" onclick="confirmLeave()">🗓️</button>
+          <button class="icon-btn" title="Save &amp; Calendar" aria-label="Save &amp; Calendar" onclick="confirmLeave()">🗓️</button>
+          <button class="icon-btn" title="Save &amp; Title" aria-label="Save &amp; Title" onclick="confirmTitle()">⌂</button>
         </div>
       </div>
       <div id="dock" class="dock hidden">
@@ -2086,19 +2103,22 @@ function viewPhoto(id) {
     '<div class="btn-row"><button class="btn" onclick="openAlbum()">← Album</button><button class="btn ghost small" onclick="closeModal()">Close</button></div>');
 }
 function openSettings() {
-  const row = (k, t, s) => '<div class="toggle-row"><div>' + t + '<small>' + s + '</small></div><button class="sw' + (SV.settings[k] ? ' on' : '') + '" aria-pressed="' + !!SV.settings[k] + '" onclick="toggleSet(\'' + k + '\',this)" aria-label="' + esc(t) + '"></button></div>';
-  openModal('<div class="p-title">⚙️ Settings</div><div class="form" style="max-width:520px">' +
-    '<div class="toggle-row" style="display:block"><div>🌐 ' + mix(L('Explanation language')) + '<small>' + mix(L('Hints, instructions and story translations')) + '</small></div>' + langRow() + '</div>' +
-    row('furi', 'あ Furigana', 'Show readings above kanji') +
-    row('romaji', 'Aa Romaji', 'Show Japanese in Latin letters') +
-    row('en', '🌐 ' + L('Translations'), L('Show translations of the story')) +
-    row('voice', '🔊 Read every line aloud', 'Plays recorded voices automatically. Tap 🔊 on any line to hear it.') +
-    row('answerVoice', '🗣️ Say the right answer aloud', 'Hear a model pronunciation after you answer') +
-    '<div class="toggle-row" style="display:block"><div>🎙️ ' + mix(L('Your voice')) + '<small>' + mix(L('Choose a female or male voice for your lines')) + '</small></div>' + voiceGenderRow() + '</div>' +
-    row('bgm', '🎵 ' + L('Music'), L('Background music for each scene')) +
-    '<div class="toggle-row"><div>🔉 ' + L('Music volume') + '</div><input type="range" min="0" max="100" value="' + Math.round((SV.settings.bgmVol == null ? 0.5 : SV.settings.bgmVol) * 100) + '" oninput="setBgmVol(this.value)" aria-label="Music volume" style="width:140px;accent-color:#ff6fa5"></div>' +
-    row('sfx', '🔔 Sound effects', 'Small sounds for right and wrong answers') +
-    '<div class="btn-row"><button class="btn" onclick="closeModal(); refreshLine()">' + mix(L('Done')) + '</button><button class="btn ghost small" onclick="resetAll()">↺ Reset all data</button></div></div>');
+  const row = (k, t) => '<div class="toggle-row"><span>' + t + '</span><button class="sw' + (SV.settings[k] ? ' on' : '') + '" aria-pressed="' + !!SV.settings[k] + '" onclick="toggleSet(\'' + k + '\',this)" aria-label="' + esc(t) + '"></button></div>';
+  openModal('<div class="p-title" style="margin-bottom:8px">⚙️ Settings</div><div class="form set-form">' +
+    '<div class="set-top"><div><div class="set-lbl">🌐 ' + mix(L('Explanation language')) + '</div>' + langRow() + '</div>' +
+    '<div><div class="set-lbl">🎙️ ' + mix(L('Your voice')) + '</div>' + voiceGenderRow(true) + '</div></div>' +
+    '<div class="set-grid">' +
+    row('furi', 'あ Furigana') +
+    row('romaji', 'Aa Romaji') +
+    row('en', '🌐 ' + L('Translations')) +
+    row('voice', '🔊 Auto voice') +
+    row('answerVoice', '🗣️ Answer voice') +
+    row('sfx', '🔔 Sound effects') +
+    row('bgm', '🎵 ' + L('Music')) +
+    '<div class="toggle-row"><span>🔉 ' + L('Music volume') + '</span><input type="range" min="0" max="100" value="' + Math.round((SV.settings.bgmVol == null ? 0.5 : SV.settings.bgmVol) * 100) + '" oninput="setBgmVol(this.value)" aria-label="Music volume" style="width:92px;accent-color:#ff6fa5"></div>' +
+    '</div><div class="btn-row"><button class="btn" onclick="closeModal(); refreshLine()">' + mix(L('Done')) + '</button>' +
+    (RUN ? '<button class="btn ghost small" onclick="confirmTitle()">⌂ Save &amp; Title</button>' : '') +
+    '<button class="btn ghost small" onclick="resetAll()">↺ Reset</button></div></div>');
   $('modal').dataset.kind = 'settings';
 }
 function toggleSet(k, el) { SV.settings[k] = !SV.settings[k]; save(); el.classList.toggle('on', SV.settings[k]); el.setAttribute('aria-pressed', SV.settings[k]); if (k === 'bgm') bgmApply(); }
@@ -2124,6 +2144,12 @@ function confirmLeave() {
   if (RUN) { snapshot(); RUN = null; }
   stopVoice();
   renderCalendar();
+}
+function confirmTitle() {
+  if (RUN) { snapshot(); RUN = null; }
+  stopVoice();
+  closeModal();
+  renderTitle();
 }
 
 /* ----- Keyboard ----- */
