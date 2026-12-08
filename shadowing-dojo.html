@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="Master natural Japanese intonation and reactions with OHAYO CENTER Speaking & Pitch Dojo: listen to Shinya's native voice, see the real pitch curve, and overlay your own voice in real time.">
-    <title>OHAYO CENTER - Native Reactions & Pitch Dojo (15 Phrases)</title>
+    <title>OHAYO CENTER - Speaking & Pitch Dojo (Vol.1 & Vol.2)</title>
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="OHAYO CENTER">
-    <meta property="og:title" content="Native Reactions & Pitch Dojo | OHAYO CENTER">
-    <meta property="og:description" content="Practice 15 essential Japanese reactions and everyday phrases with real native pitch curves and live microphone comparison.">
+    <meta property="og:title" content="Speaking & Pitch Dojo | OHAYO CENTER">
+    <meta property="og:description" content="Practice natural Japanese reactions and follow-up conversations with Shinya's native voice, real pitch curves, and 5-turn mini chat challenges.">
     <meta property="og:url" content="https://ohayocenter.com/shadowing-dojo.html">
     <meta property="og:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
     <meta name="twitter:card" content="summary_large_image">
@@ -189,6 +189,159 @@
             color: var(--muted);
             margin-bottom: 1.2rem;
         }
+
+        /* パック切替タブ */
+        .pack-tabs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 1.05rem;
+        }
+        .pack-tab {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 3px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: var(--card);
+            border: 2px solid var(--border);
+            cursor: pointer;
+            font-family: inherit;
+            text-align: left;
+            transition: 0.18s;
+            box-shadow: var(--shadow);
+        }
+        .pack-tab:hover { border-color: var(--primary); transform: translateY(-1px); }
+        .pack-tab.active {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            box-shadow: 0 6px 18px rgba(255, 159, 67, 0.22);
+        }
+        .pack-tab-top {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            width: 100%;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--primary-deep);
+        }
+        .pack-new-badge {
+            background: #ef4444;
+            color: #fff;
+            font-size: 0.6rem;
+            padding: 1px 6px;
+            border-radius: 999px;
+            letter-spacing: 0.04em;
+        }
+        .pack-tab-title {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.3;
+        }
+        .pack-tab-sub {
+            font-size: 0.71rem;
+            color: var(--muted);
+            line-height: 1.3;
+        }
+        @media (max-width: 520px) {
+            .pack-tabs { gap: 7px; }
+            .pack-tab { padding: 10px 11px; }
+            .pack-tab-title { font-size: 0.8rem; }
+        }
+
+        /* ミニ会話チャレンジ バナー＆バー */
+        .mini-chat-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: linear-gradient(135deg, #e0f2fe 0%, #fff5eb 100%);
+            border: 2px solid var(--user-pitch);
+            border-radius: 16px;
+            padding: 13px 16px;
+            margin-bottom: 1.1rem;
+            box-shadow: var(--shadow);
+        }
+        body.dark-mode .mini-chat-banner {
+            background: linear-gradient(135deg, #0c2d42 0%, #2d2218 100%);
+        }
+        .mini-chat-banner.show { display: flex; }
+        .mini-chat-info strong {
+            display: block;
+            font-size: 0.92rem;
+            color: var(--dark);
+        }
+        .mini-chat-info span {
+            font-size: 0.76rem;
+            color: var(--muted);
+        }
+        .mini-chat-start-btn {
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #0ea5e9, #0284c7);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 9px 16px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.28);
+            transition: 0.16s;
+            white-space: nowrap;
+        }
+        .mini-chat-start-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+        .mini-chat-bar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            background: var(--user-pitch-soft);
+            border: 1.5px solid var(--user-pitch);
+            border-radius: 13px;
+            padding: 9px 12px;
+            margin-bottom: 11px;
+        }
+        .mini-chat-bar.show { display: flex; }
+        .mini-chat-progress {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--dark);
+        }
+        .chat-dots { display: flex; gap: 5px; }
+        .chat-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border);
+            transition: 0.2s;
+        }
+        .chat-dot.active { background: var(--user-pitch); transform: scale(1.2); }
+        .chat-dot.done { background: var(--ok); }
+        .mini-chat-actions { display: flex; gap: 6px; align-items: center; }
+        .mini-chat-next-btn {
+            border: none;
+            border-radius: 999px;
+            background: var(--ok);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 6px 13px;
+            cursor: pointer;
+            display: none;
+        }
+        .mini-chat-next-btn.show { display: inline-flex; align-items: center; gap: 4px; }
 
         /* 進捗ヘッダー */
         .progress-card {
@@ -413,6 +566,27 @@
         }
         .context-jp { font-size: 0.88rem; font-weight: 700; color: var(--dark); line-height: 1.45; }
         .context-en { font-size: 0.75rem; color: var(--muted); line-height: 1.35; }
+        .context-play-btn {
+            display: none;
+            align-items: center;
+            gap: 5px;
+            border: 1.5px solid var(--primary);
+            background: var(--card);
+            color: var(--primary-deep);
+            padding: 6px 11px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+            font-family: inherit;
+            flex-shrink: 0;
+            align-self: center;
+            transition: 0.16s;
+            white-space: nowrap;
+        }
+        .context-play-btn.show { display: inline-flex; }
+        .context-play-btn:hover { background: var(--primary-light); }
+        .context-play-btn.playing { background: var(--primary); color: #fff; }
 
         /* フレーズ表示 */
         .sentence-display {
@@ -856,14 +1030,27 @@
         <span class="beta-pill"><i class="fa-solid fa-wave-square"></i> Real Native Pitch Lab</span>
     </div>
 
-    <h1 class="page-title"><i class="fa-solid fa-microphone-lines"></i> NATIVE REACTIONS DOJO</h1>
-    <p class="page-sub">Listen to Shinya's natural Japanese, see the real pitch curve, and speak aloud to compare your intonation!</p>
+    <h1 class="page-title"><i class="fa-solid fa-microphone-lines"></i> SPEAKING &amp; PITCH DOJO</h1>
+    <p class="page-sub">Listen to Shinya's natural Japanese, see the real pitch curve, and reply aloud in real conversations!</p>
+
+    <div class="pack-tabs" role="tablist" aria-label="Dojo Packs">
+        <button type="button" class="pack-tab active" id="tab-vol1" role="tab" onclick="switchPack('vol1')">
+            <span class="pack-tab-top"><span>Vol.1</span><span>15 Phrases</span></span>
+            <span class="pack-tab-title">🗣️ Native Reactions</span>
+            <span class="pack-tab-sub">Essential aizuchi &amp; everyday reactions</span>
+        </button>
+        <button type="button" class="pack-tab" id="tab-vol2" role="tab" onclick="switchPack('vol2')">
+            <span class="pack-tab-top"><span>Vol.2</span><span class="pack-new-badge">NEW</span><span>Voice Chat</span></span>
+            <span class="pack-tab-title">💬 Keep the Chat Going</span>
+            <span class="pack-tab-sub">Reply to Shinya's voice + 5-turn chat</span>
+        </button>
+    </div>
 
     <div class="progress-card">
         <div class="prog-top">
             <div class="ep-badge-title">
-                <span class="vol-tag">Vol.1</span>
-                <span>🗣️ Native Reactions & Everyday Phrases</span>
+                <span class="vol-tag" id="pack-vol-tag">Vol.1</span>
+                <span id="pack-title-text">🗣️ Native Reactions & Everyday Phrases</span>
             </div>
             <div class="prog-stats">
                 <span class="avg-pill" id="avg-score">Avg: --</span>
@@ -872,6 +1059,16 @@
             </div>
         </div>
         <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    </div>
+
+    <div class="mini-chat-banner" id="mini-chat-banner">
+        <div class="mini-chat-info">
+            <strong>💬 5-Turn Mini Conversation Challenge</strong>
+            <span>Listen to Shinya talk about his weekend, coffee &amp; hobbies — reply naturally in 5 turns!</span>
+        </div>
+        <button type="button" class="mini-chat-start-btn" onclick="startMiniChat()">
+            <i class="fa-solid fa-comments"></i> Start 5-Turn Chat
+        </button>
     </div>
 
     <div class="complete-banner" id="complete-banner" onclick="openCelebrateModal()">
@@ -905,6 +1102,17 @@
     </div>
 
     <section class="dojo-stage" aria-label="Speaking Practice Stage">
+        <div class="mini-chat-bar" id="mini-chat-bar">
+            <div class="mini-chat-progress">
+                <span id="mini-chat-step-label">💬 Mini Chat: Turn 1 / 5</span>
+                <div class="chat-dots" id="chat-dots"></div>
+            </div>
+            <div class="mini-chat-actions">
+                <button type="button" class="mini-chat-next-btn" id="mini-chat-next-btn" onclick="advanceMiniChat()">Next Turn ▶</button>
+                <button type="button" class="pill-btn" style="padding:4px 10px;min-height:28px;font-size:0.7rem;" onclick="exitMiniChat()">✕ Exit</button>
+            </div>
+        </div>
+
         <div class="stage-header">
             <div class="stage-badges">
                 <span class="sent-counter" id="sent-counter">Phrase 1 / 15</span>
@@ -921,10 +1129,13 @@
         <div class="context-bubble" id="context-bubble">
             <div class="context-avatar">🗨️</div>
             <div class="context-body">
-                <div class="context-label">Partner says:</div>
+                <div class="context-label" id="context-label">Partner says:</div>
                 <div class="context-jp" id="context-jp">...</div>
                 <div class="context-en" id="context-en">...</div>
             </div>
+            <button type="button" class="context-play-btn" id="btn-play-prompt" onclick="togglePlayPrompt()">
+                <i class="fa-solid fa-volume-high"></i> <span>Hear Shinya</span>
+            </button>
         </div>
 
         <div class="sentence-display" id="sentence-display">
@@ -987,6 +1198,7 @@
             <div class="speed-pills">
                 <span class="mode-label">Mode:</span>
                 <button type="button" class="pill-btn active" id="mode-repeat" onclick="setRecMode('repeat')">Listen→Repeat</button>
+                <button type="button" class="pill-btn" id="mode-reply" style="display:none;" onclick="setRecMode('reply')">💬 Reply to Shinya</button>
                 <button type="button" class="pill-btn" id="mode-direct" onclick="setRecMode('direct')">Record Only</button>
                 <span class="mode-label" style="margin-left:4px;">Speed:</span>
                 <button type="button" class="pill-btn" data-rate="0.8" onclick="setSpeed(0.8)">0.8x</button>
@@ -1037,10 +1249,50 @@
 </footer>
 
 <script>
-const STORAGE_DONE = "ohayo_reactions_dojo_v1";
-const STORAGE_BEST = "ohayo_reactions_best_v1";
+const PACKS = {
+    vol1: {
+        id: "vol1",
+        volTag: "Vol.1",
+        title: "🗣️ Native Reactions & Everyday Phrases",
+        jsonUrl: "reactions-audio/reactions-dojo.json?v=2",
+        storageDone: "ohayo_reactions_dojo_v1",
+        storageBest: "ohayo_reactions_best_v1",
+        hasPromptAudio: false,
+        defaultMode: "repeat",
+        groups: [
+            { key: "Agreeing & Empathy", label: "Agreeing (5)" },
+            { key: "Surprise & Excitement", label: "Surprise (5)" },
+            { key: "Natural Everyday Responses", label: "Everyday (5)" }
+        ]
+    },
+    vol2: {
+        id: "vol2",
+        volTag: "Vol.2",
+        title: "💬 Keep the Conversation Going (Follow-Ups)",
+        jsonUrl: "conversation-audio/conversation-dojo.json?v=1",
+        storageDone: "ohayo_conv_dojo_v2",
+        storageBest: "ohayo_conv_best_v2",
+        hasPromptAudio: true,
+        defaultMode: "reply",
+        miniChatIds: [1, 3, 6, 7, 15],
+        groups: [
+            { key: "Starting & Expanding", label: "Expand (5)" },
+            { key: "Empathy & Deep Dive", label: "Deep Dive (5)" },
+            { key: "Buy Time & Wrap Up", label: "Wrap Up (5)" }
+        ]
+    }
+};
 
-// 会話シチュエーション（相手の一言）
+let currentPackId = "vol1";
+const packDataCache = {};
+function getPack() { return PACKS[currentPackId]; }
+
+// ミニ会話チャレンジ状態 (Vol.2)
+let miniChatActive = false;
+let miniChatStep = 0;
+let miniChatScores = [];
+
+// 会話シチュエーション（Vol.1 用 相手の一言）
 const CONTEXT_MAP = {
     1:  { jp: "実は、東京ディズニーランドは千葉県にあるんですよ。", en: "Actually, Tokyo Disneyland is located in Chiba Prefecture." },
     2:  { jp: "この駅で乗り換えて、3つ目の駅で降りてください。", en: "Transfer at this station and get off at the third stop." },
@@ -1067,8 +1319,8 @@ let showContext = true;
 let showRuby = true;
 let showHelp = true;
 let recMode = "repeat";
-let masteredSet = new Set(JSON.parse(localStorage.getItem(STORAGE_DONE) || "[]"));
-let bestScores = JSON.parse(localStorage.getItem(STORAGE_BEST) || "{}");
+let masteredSet = new Set();
+let bestScores = {};
 
 const canvas = document.getElementById("pitchCanvas");
 const ctx = canvas.getContext("2d");
@@ -1078,7 +1330,10 @@ const nativeBufferCache = new Map();
 let nativeSourceNode = null;
 let nativeStartCtxTime = 0;
 let isPlayingNative = false;
+let isPlayingPrompt = false;
+let promptSourceNode = null;
 let waitingForRepeatRec = false;
+let waitingForReplyRec = false;
 let playRafId = null;
 
 // マイク録音＆ピッチ比較用（iOS Safari / Android Chrome 完全対応）
@@ -1144,16 +1399,19 @@ async function loadNativeBuffer(url) {
 async function preloadAllAudioBuffers() {
     if (!dojoData) return;
     for (const item of dojoData.items) {
-        const url = item.audio + "?v=2";
-        if (!nativeBufferCache.has(url)) {
-            try {
-                const res = await fetch(url);
-                const ab = await res.arrayBuffer();
-                if (sharedAudioCtx && sharedAudioCtx.state === "running") {
-                    const decoded = await sharedAudioCtx.decodeAudioData(ab.slice(0));
-                    nativeBufferCache.set(url, decoded);
-                }
-            } catch (_) {}
+        const urls = [item.audio + "?v=2"];
+        if (item.prompt_audio) urls.push(item.prompt_audio + "?v=1");
+        for (const url of urls) {
+            if (!nativeBufferCache.has(url)) {
+                try {
+                    const res = await fetch(url);
+                    const ab = await res.arrayBuffer();
+                    if (sharedAudioCtx && sharedAudioCtx.state === "running") {
+                        const decoded = await sharedAudioCtx.decodeAudioData(ab.slice(0));
+                        nativeBufferCache.set(url, decoded);
+                    }
+                } catch (_) {}
+            }
         }
     }
 }
@@ -1174,18 +1432,76 @@ try {
     }
 } catch (_) {}
 
-async function initDojo() {
+function buildFilterButtons() {
+    const pack = getPack();
+    const row = document.getElementById("filter-row");
+    row.innerHTML = "";
+    const allBtn = document.createElement("button");
+    allBtn.type = "button";
+    allBtn.className = "pill-btn" + (activeFilter === "All" ? " active" : "");
+    allBtn.textContent = `All (${dojoData ? dojoData.items.length : 15})`;
+    allBtn.onclick = () => setFilter("All");
+    row.appendChild(allBtn);
+
+    pack.groups.forEach(g => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pill-btn" + (activeFilter === g.key ? " active" : "");
+        b.dataset.group = g.key;
+        b.textContent = g.label;
+        b.onclick = () => setFilter(g.key);
+        row.appendChild(b);
+    });
+}
+
+async function switchPack(packId) {
+    if (!PACKS[packId]) packId = "vol1";
+    stopNativePlayback();
+    stopPromptPlayback();
+    if (isRecording || waitingForRepeatRec || waitingForReplyRec || isCountingDown) stopRecordPractice();
+    exitMiniChat(false);
+
+    currentPackId = packId;
+    const pack = getPack();
+    activeFilter = "All";
+    hasShownCelebrate = false;
+
+    document.getElementById("tab-vol1").classList.toggle("active", packId === "vol1");
+    document.getElementById("tab-vol2").classList.toggle("active", packId === "vol2");
+    document.getElementById("pack-vol-tag").textContent = pack.volTag;
+    document.getElementById("pack-title-text").textContent = pack.title;
+    document.getElementById("mini-chat-banner").classList.toggle("show", !!pack.miniChatIds);
+
+    const replyModeBtn = document.getElementById("mode-reply");
+    replyModeBtn.style.display = pack.hasPromptAudio ? "" : "none";
+    setRecMode(pack.defaultMode || "repeat");
+
+    masteredSet = new Set(JSON.parse(localStorage.getItem(pack.storageDone) || "[]"));
+    bestScores = JSON.parse(localStorage.getItem(pack.storageBest) || "{}");
+
     try {
-        const res = await fetch("reactions-audio/reactions-dojo.json?v=2");
-        if (!res.ok) throw new Error("Failed to load reactions-dojo.json");
-        dojoData = await res.json();
+        if (!packDataCache[packId]) {
+            document.getElementById("sentence-jp").textContent = "Loading...";
+            const res = await fetch(pack.jsonUrl);
+            if (!res.ok) throw new Error("Failed to load " + pack.jsonUrl);
+            packDataCache[packId] = await res.json();
+        }
+        dojoData = packDataCache[packId];
+        buildFilterButtons();
         renderList();
         selectItem(0, false);
-        updateProgressUI();
+        updateProgressUI(false);
     } catch (err) {
         document.getElementById("sentence-jp").textContent = "データの読み込みに失敗しました。";
         console.error(err);
     }
+}
+
+async function initDojo() {
+    const params = new URLSearchParams(window.location.search);
+    const p = params.get("pack");
+    const initial = (p === "2" || p === "vol2") ? "vol2" : "vol1";
+    await switchPack(initial);
 }
 
 function rankMeta(score) {
@@ -1198,7 +1514,8 @@ function rankMeta(score) {
 function setFilter(group) {
     activeFilter = group;
     document.querySelectorAll("#filter-row .pill-btn").forEach(b => {
-        b.classList.toggle("active", b.textContent.startsWith(group.split(" ")[0]));
+        const g = b.dataset.group || "All";
+        b.classList.toggle("active", g === group);
     });
     renderList();
 }
@@ -1243,7 +1560,8 @@ function renderList() {
 
 function selectItem(idx, autoPlay) {
     stopNativePlayback();
-    if (isRecording || waitingForRepeatRec || isCountingDown) stopRecordPractice();
+    stopPromptPlayback();
+    if (isRecording || waitingForRepeatRec || waitingForReplyRec || isCountingDown) stopRecordPractice();
     isComparingAB = false;
 
     currentIdx = Math.max(0, Math.min(dojoData.items.length - 1, idx));
@@ -1259,10 +1577,21 @@ function selectItem(idx, autoPlay) {
     document.getElementById("sent-counter").textContent = `Phrase ${item.id} / ${dojoData.items.length}`;
     document.getElementById("group-tag").textContent = item.group;
 
-    const ctxObj = CONTEXT_MAP[item.id];
-    if (ctxObj) {
-        document.getElementById("context-jp").textContent = ctxObj.jp;
-        document.getElementById("context-en").textContent = ctxObj.en;
+    const ctxLabel = document.getElementById("context-label");
+    const promptBtn = document.getElementById("btn-play-prompt");
+    if (item.prompt_jp) {
+        ctxLabel.textContent = "Shinya says:";
+        document.getElementById("context-jp").textContent = item.prompt_jp;
+        document.getElementById("context-en").textContent = item.prompt_en || "";
+        promptBtn.classList.toggle("show", !!item.prompt_audio);
+    } else {
+        ctxLabel.textContent = "Partner says:";
+        const ctxObj = CONTEXT_MAP[item.id];
+        if (ctxObj) {
+            document.getElementById("context-jp").textContent = ctxObj.jp;
+            document.getElementById("context-en").textContent = ctxObj.en;
+        }
+        promptBtn.classList.remove("show");
     }
 
     document.getElementById("sentence-jp").innerHTML = item.ruby;
@@ -1274,7 +1603,10 @@ function selectItem(idx, autoPlay) {
     renderList();
     drawPitchCanvas();
 
-    if (autoPlay) playNative();
+    if (autoPlay) {
+        if (recMode === "reply" && item.prompt_audio) playPromptAudio();
+        else playNative();
+    }
 }
 
 function setUserAudioBtnsEnabled(enabled) {
@@ -1312,7 +1644,7 @@ function toggleDone() {
     const id = dojoData.items[currentIdx].id;
     if (masteredSet.has(id)) masteredSet.delete(id);
     else masteredSet.add(id);
-    localStorage.setItem(STORAGE_DONE, JSON.stringify([...masteredSet]));
+    localStorage.setItem(getPack().storageDone, JSON.stringify([...masteredSet]));
     updateDoneBtn();
     renderList();
     updateProgressUI(true);
@@ -1340,6 +1672,7 @@ function openCelebrateModal() {
     document.getElementById("cel-title").textContent = masteredSet.size >= total
         ? "OHAYO Pitch Master! 🌟"
         : "All 15 Phrases Practiced! 🎉";
+    document.getElementById("cel-sub").textContent = `You practiced all ${total} phrases in ${getPack().volTag}! Try using them in a real conversation with Shinya.`;
     document.getElementById("celebrate-backdrop").classList.add("show");
 }
 
@@ -1377,19 +1710,184 @@ function setSpeed(rate) {
     if (nativeSourceNode) {
         try { nativeSourceNode.playbackRate.value = rate; } catch (_) {}
     }
+    if (promptSourceNode) {
+        try { promptSourceNode.playbackRate.value = rate; } catch (_) {}
+    }
     document.querySelectorAll(".speed-pills [data-rate]").forEach(b => {
         b.classList.toggle("active", parseFloat(b.dataset.rate) === rate);
     });
 }
 
+function getRecBtnIdleHtml() {
+    if (recMode === "reply") return '<i class="fa-solid fa-comments"></i> <span>Reply to Shinya</span>';
+    if (recMode === "repeat") return '<i class="fa-solid fa-microphone"></i> <span>Listen → Repeat</span>';
+    return '<i class="fa-solid fa-microphone"></i> <span>Record Now</span>';
+}
+
 function setRecMode(mode) {
     recMode = mode;
     document.getElementById("mode-repeat").classList.toggle("active", mode === "repeat");
+    document.getElementById("mode-reply").classList.toggle("active", mode === "reply");
     document.getElementById("mode-direct").classList.toggle("active", mode === "direct");
-    if (!isRecording && !waitingForRepeatRec && !isCountingDown) {
-        document.getElementById("btn-record").innerHTML = mode === "repeat"
-            ? '<i class="fa-solid fa-microphone"></i> <span>Listen → Repeat</span>'
-            : '<i class="fa-solid fa-microphone"></i> <span>Record Now</span>';
+    if (!isRecording && !waitingForRepeatRec && !waitingForReplyRec && !isCountingDown) {
+        document.getElementById("btn-record").innerHTML = getRecBtnIdleHtml();
+    }
+}
+
+// ======================================================
+// 先生の呼びかけ音声再生 (Vol.2 会話キャッチボール用)
+// ======================================================
+function togglePlayPrompt() {
+    unlockIOSAudio();
+    if (isPlayingPrompt) stopPromptPlayback();
+    else playPromptAudio();
+}
+
+async function playPromptAudio(onDoneCallback = null) {
+    if (!dojoData) return;
+    const item = dojoData.items[currentIdx];
+    if (!item.prompt_audio) {
+        if (typeof onDoneCallback === "function") onDoneCallback();
+        return;
+    }
+    stopNativePlayback();
+    stopPromptPlayback();
+
+    try {
+        const c = await ensureAudioCtxRunning();
+        const buf = await loadNativeBuffer(item.prompt_audio + "?v=1");
+        const src = c.createBufferSource();
+        src.buffer = buf;
+        src.playbackRate.value = playbackRate;
+        src.connect(c.destination);
+
+        promptSourceNode = src;
+        isPlayingPrompt = true;
+        updatePromptBtn(true);
+
+        src.onended = () => {
+            if (promptSourceNode !== src) return;
+            promptSourceNode = null;
+            isPlayingPrompt = false;
+            updatePromptBtn(false);
+            if (typeof onDoneCallback === "function") {
+                onDoneCallback();
+                return;
+            }
+            if (waitingForReplyRec) {
+                waitingForReplyRec = false;
+                startCountdownThenRecord(true);
+            }
+        };
+        src.start(0);
+    } catch (err) {
+        console.error(err);
+        if (waitingForReplyRec) {
+            waitingForReplyRec = false;
+            startCountdownThenRecord(true);
+        }
+    }
+}
+
+function stopPromptPlayback() {
+    isPlayingPrompt = false;
+    if (promptSourceNode) {
+        const s = promptSourceNode;
+        promptSourceNode = null;
+        try { s.stop(); } catch (_) {}
+    }
+    updatePromptBtn(false);
+}
+
+function updatePromptBtn(playing) {
+    const btn = document.getElementById("btn-play-prompt");
+    if (!btn) return;
+    btn.classList.toggle("playing", playing);
+    btn.innerHTML = playing
+        ? '<i class="fa-solid fa-stop"></i> <span>Shinya...</span>'
+        : '<i class="fa-solid fa-volume-high"></i> <span>Hear Shinya</span>';
+}
+
+// ======================================================
+// 5-Turn Mini Conversation Challenge (Vol.2)
+// ======================================================
+function startMiniChat() {
+    const pack = getPack();
+    if (!pack.miniChatIds || !dojoData) return;
+    unlockIOSAudio();
+    miniChatActive = true;
+    miniChatStep = 0;
+    miniChatScores = [];
+    setRecMode("reply");
+    document.getElementById("mini-chat-bar").classList.add("show");
+    loadMiniChatStep(0, true);
+    const stage = document.querySelector(".dojo-stage");
+    if (stage) stage.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function loadMiniChatStep(stepIdx, autoStartReply = false) {
+    const pack = getPack();
+    const ids = pack.miniChatIds;
+    miniChatStep = stepIdx;
+    const targetId = ids[stepIdx];
+    const itemIdx = dojoData.items.findIndex(x => x.id === targetId);
+    if (itemIdx >= 0) {
+        selectItem(itemIdx, false);
+    }
+    renderMiniChatBar(false);
+    if (autoStartReply) {
+        toggleRecordPractice();
+    }
+}
+
+function renderMiniChatBar(canAdvance) {
+    const pack = getPack();
+    if (!miniChatActive || !pack.miniChatIds) return;
+    const total = pack.miniChatIds.length;
+    document.getElementById("mini-chat-step-label").textContent = `💬 Mini Chat: Turn ${miniChatStep + 1} / ${total}`;
+    const dotsEl = document.getElementById("chat-dots");
+    dotsEl.innerHTML = "";
+    for (let i = 0; i < total; i++) {
+        const d = document.createElement("span");
+        d.className = "chat-dot" + (i < miniChatStep || (i === miniChatStep && canAdvance) ? " done" : (i === miniChatStep ? " active" : ""));
+        dotsEl.appendChild(d);
+    }
+    const nextBtn = document.getElementById("mini-chat-next-btn");
+    nextBtn.classList.toggle("show", !!canAdvance);
+    nextBtn.textContent = miniChatStep + 1 >= total ? "Finish Chat 🏆" : `Next Turn (${miniChatStep + 2}/${total}) ▶`;
+}
+
+function advanceMiniChat() {
+    const pack = getPack();
+    if (!miniChatActive || !pack.miniChatIds) return;
+    const total = pack.miniChatIds.length;
+    if (miniChatStep + 1 < total) {
+        loadMiniChatStep(miniChatStep + 1, true);
+    } else {
+        const avg = miniChatScores.length
+            ? Math.round(miniChatScores.reduce((a, b) => a + b, 0) / miniChatScores.length)
+            : 0;
+        const sCount = miniChatScores.filter(v => v >= 88).length;
+        exitMiniChat(false);
+        document.getElementById("cel-avg").textContent = `${avg}%`;
+        document.getElementById("cel-s").textContent = `${sCount}`;
+        document.getElementById("cel-done").textContent = `${total}/${total}`;
+        document.getElementById("cel-title").textContent = "5-Turn Chat Complete! 💬🎉";
+        document.getElementById("cel-sub").textContent = "Awesome flow! You held a natural 5-turn Japanese conversation with Shinya. Ready to try it live in a lesson?";
+        document.getElementById("celebrate-backdrop").classList.add("show");
+    }
+}
+
+function exitMiniChat(resetRecBtn = true) {
+    miniChatActive = false;
+    miniChatStep = 0;
+    miniChatScores = [];
+    const bar = document.getElementById("mini-chat-bar");
+    if (bar) bar.classList.remove("show");
+    const nextBtn = document.getElementById("mini-chat-next-btn");
+    if (nextBtn) nextBtn.classList.remove("show");
+    if (resetRecBtn && !isRecording && !waitingForRepeatRec && !waitingForReplyRec && !isCountingDown) {
+        document.getElementById("btn-record").innerHTML = getRecBtnIdleHtml();
     }
 }
 
@@ -1406,6 +1904,7 @@ async function playNative(onDoneCallback = null) {
     if (!dojoData) return;
     const item = dojoData.items[currentIdx];
     stopNativePlayback();
+    stopPromptPlayback();
 
     try {
         const c = await ensureAudioCtxRunning();
@@ -1510,7 +2009,7 @@ function pickRecorderMimeType() {
 }
 
 async function toggleRecordPractice() {
-    if (isRecording || waitingForRepeatRec || isCountingDown) {
+    if (isRecording || waitingForRepeatRec || waitingForReplyRec || isCountingDown) {
         stopRecordPractice();
         return;
     }
@@ -1538,12 +2037,17 @@ async function toggleRecordPractice() {
     const recBtn = document.getElementById("btn-record");
     recBtn.classList.add("recording");
 
-    if (recMode === "repeat") {
+    const item = dojoData.items[currentIdx];
+    if (recMode === "reply" && item.prompt_audio) {
+        waitingForReplyRec = true;
+        recBtn.innerHTML = '<i class="fa-solid fa-ear-listen"></i> <span>Shinya speaking...</span>';
+        playPromptAudio();
+    } else if (recMode === "repeat") {
         waitingForRepeatRec = true;
         recBtn.innerHTML = '<i class="fa-solid fa-ear-listen"></i> <span>Listening...</span>';
         playNative();
     } else {
-        startCountdownThenRecord();
+        startCountdownThenRecord(false);
     }
 }
 
@@ -1563,7 +2067,7 @@ function playBeep(freq, durSec) {
     } catch (_) {}
 }
 
-function startCountdownThenRecord() {
+function startCountdownThenRecord(quickReply = false) {
     if (!micStream || !dojoData) return;
     isCountingDown = true;
 
@@ -1572,12 +2076,14 @@ function startCountdownThenRecord() {
     const subEl = document.getElementById("countdown-sub");
     const recBtn = document.getElementById("btn-record");
 
-    const steps = [
-        { text: "3", sub: "GET READY...", freq: 520 },
-        { text: "2", sub: "GET READY...", freq: 520 },
-        { text: "1", sub: "GET READY...", freq: 520 },
-        { text: "🎤", sub: "SPEAK WHENEVER READY!", freq: 880 }
-    ];
+    const steps = quickReply
+        ? [{ text: "💬", sub: "YOUR TURN — REPLY NOW!", freq: 880 }]
+        : [
+            { text: "3", sub: "GET READY...", freq: 520 },
+            { text: "2", sub: "GET READY...", freq: 520 },
+            { text: "1", sub: "GET READY...", freq: 520 },
+            { text: "🎤", sub: "SPEAK WHENEVER READY!", freq: 880 }
+        ];
     let i = 0;
 
     function nextStep() {
@@ -1585,14 +2091,15 @@ function startCountdownThenRecord() {
         const st = steps[i];
         numEl.textContent = st.text;
         subEl.textContent = st.sub;
-        recBtn.innerHTML = i < 3
+        const isLast = i === steps.length - 1;
+        recBtn.innerHTML = !isLast
             ? `<i class="fa-solid fa-hourglass-half"></i> <span>${st.text}...</span>`
             : `<i class="fa-solid fa-microphone"></i> <span>SPEAK NOW!</span>`;
         numEl.style.animation = "none";
         void numEl.offsetWidth;
         numEl.style.animation = "popIn 0.32s ease";
         overlay.classList.add("show");
-        playBeep(st.freq, i === 3 ? 0.1 : 0.08);
+        playBeep(st.freq, isLast ? 0.1 : 0.08);
 
         i++;
         if (i < steps.length) {
@@ -1602,7 +2109,7 @@ function startCountdownThenRecord() {
                 overlay.classList.remove("show");
                 isCountingDown = false;
                 beginMicCapture();
-            }, 180);
+            }, quickReply ? 280 : 180);
         }
     }
     nextStep();
@@ -1720,6 +2227,7 @@ async function beginMicCapture() {
 function stopRecordPractice() {
     const wasRecording = isRecording;
     waitingForRepeatRec = false;
+    waitingForReplyRec = false;
     isCountingDown = false;
     if (countdownTimer) { clearTimeout(countdownTimer); countdownTimer = null; }
     document.getElementById("countdown-overlay").classList.remove("show");
@@ -1727,6 +2235,7 @@ function stopRecordPractice() {
     isRecording = false;
     if (recRafId) cancelAnimationFrame(recRafId);
     stopNativePlayback();
+    stopPromptPlayback();
 
     if (mediaRecorder && mediaRecorder.state !== "inactive") {
         try { mediaRecorder.stop(); } catch (_) {}
@@ -1743,9 +2252,7 @@ function stopRecordPractice() {
     document.getElementById("rec-indicator").classList.remove("show");
     const recBtn = document.getElementById("btn-record");
     recBtn.classList.remove("recording");
-    recBtn.innerHTML = recMode === "repeat"
-        ? '<i class="fa-solid fa-microphone"></i> <span>Listen → Repeat</span>'
-        : '<i class="fa-solid fa-microphone"></i> <span>Record Now</span>';
+    recBtn.innerHTML = getRecBtnIdleHtml();
 
     if (wasRecording) {
         alignUserPitchToStart();
@@ -1862,20 +2369,25 @@ function evaluatePitchMatch() {
     document.getElementById("score-val").textContent = `${score}%`;
 
     // ベストスコア保存 & 80%以上で自動マスター！
+    const pack = getPack();
     const prevBest = bestScores[item.id] || 0;
     if (score > prevBest) {
         bestScores[item.id] = score;
-        localStorage.setItem(STORAGE_BEST, JSON.stringify(bestScores));
+        localStorage.setItem(pack.storageBest, JSON.stringify(bestScores));
     }
     let autoMasterMsg = "";
     if (score >= 80 && !masteredSet.has(item.id)) {
         masteredSet.add(item.id);
-        localStorage.setItem(STORAGE_DONE, JSON.stringify([...masteredSet]));
+        localStorage.setItem(pack.storageDone, JSON.stringify([...masteredSet]));
         autoMasterMsg = " (✓ Auto-Mastered!)";
+    }
+    if (miniChatActive) {
+        miniChatScores[miniChatStep] = score;
+        renderMiniChatBar(true);
     }
     updateDoneBtn();
     renderList();
-    updateProgressUI(true);
+    updateProgressUI(!miniChatActive);
 
     let title = "C Rank · Try Again! 💪";
     let msg = "Watch the orange curve closely and match the rise & fall.";
@@ -2053,12 +2565,13 @@ function drawPitchCanvas(playheadT = null) {
 }
 
 function resetAllProgress() {
-    if (!confirm("Reset all scores and mastered checkmarks to start fresh?")) return;
+    const pack = getPack();
+    if (!confirm(`Reset all scores and mastered checkmarks for ${pack.volTag}?`)) return;
     masteredSet = new Set();
     bestScores = {};
     hasShownCelebrate = false;
-    localStorage.removeItem(STORAGE_DONE);
-    localStorage.removeItem(STORAGE_BEST);
+    localStorage.removeItem(pack.storageDone);
+    localStorage.removeItem(pack.storageBest);
     clearUserPitch();
     updateDoneBtn();
     renderList();
