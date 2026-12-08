@@ -1877,6 +1877,8 @@ function renderEnding() {
   RUN = null; hudOff(); hideSprite(); oni(null); setBg('platform');
   const type = endingType(), E = ENDINGS[type], t = starTotals();
   if (!SV.album[E.img]) { SV.album[E.img] = true; }
+  if (type === 'best') { SV.album[ENDINGS.good.img] = true; SV.album[ENDINGS.again.img] = true; }
+  else if (type === 'good') { SV.album[ENDINGS.again.img] = true; }
   SV.ending = type; save();
   setTimeout(() => bgm('ending'), 0);
   const hearts = FRIENDS.map(f => esc(CH[f.c].en) + ' 💓' + heartOf(f.c)).join(' · ');
@@ -1911,6 +1913,8 @@ function openCando() {
     '<div class="btn-row"><button class="btn" onclick="closeModal()">Close</button></div>');
 }
 function openAlbum() {
+  if (SV.album[ENDINGS.best.img]) { SV.album[ENDINGS.good.img] = true; SV.album[ENDINGS.again.img] = true; }
+  else if (SV.album[ENDINGS.good.img]) { SV.album[ENDINGS.again.img] = true; }
   const items = ALBUM.map(([id, name, how]) => SV.album[id]
     ? '<button class="alb on" onclick="viewPhoto(\'' + id + '\')"><img src="' + IMG + id + '.webp" alt="' + esc(name) + '" loading="lazy"><span>' + mix(L(name)) + '</span></button>'
     : '<div class="alb"><div class="alb-lock">🔒</div><span>???</span><small>' + mix(L(how)) + '</small></div>').join('');
