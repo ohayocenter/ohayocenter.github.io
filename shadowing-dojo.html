@@ -2416,8 +2416,8 @@ function stopRecordPractice() {
 
     if (wasRecording) {
         alignUserPitchToStart();
-        drawPitchCanvas();
         evaluatePitchMatch();
+        drawPitchCanvas();
     }
 }
 
@@ -2427,10 +2427,11 @@ function detectPitchAutocorrelate(buf, sampleRate) {
     rms = Math.sqrt(rms / buf.length);
     if (rms < 0.012) return null;
 
-    const minLag = Math.floor(sampleRate / 500);
-    const maxLag = Math.floor(sampleRate / 70);
-    let bestLag = -1;
-    let bestCorr = 0;
+    const minLag = Math.floor(sampleRate / 480);
+    const maxLag = Math.floor(sampleRate / 75);
+    const len = maxLag - minLag + 1;
+    const corrs = new Float32Array(len);
+    let maxCorr = 0;
 
     for (let lag = minLag; lag <= maxLag; lag++) {
         let corr = 0, norm1 = 0, norm2 = 0;
@@ -2442,9 +2443,27 @@ function detectPitchAutocorrelate(buf, sampleRate) {
         }
         const denom = Math.sqrt(norm1 * norm2);
         const r = denom > 0 ? corr / denom : 0;
-        if (r > bestCorr) { bestCorr = r; bestLag = lag; }
+        corrs[lag - minLag] = r;
+        if (r > maxCorr) maxCorr = r;
     }
-    if (bestCorr < 0.62 || bestLag === -1) return null;
+    if (maxCorr < 0.60) return null;
+
+    // 1オクターブ下（2倍周期）への誤検出を防ぐため、最大相関の88%を超える最初の局所ピークを優先
+    const peakThresh = maxCorr * 0.88;
+    let bestLag = -1;
+    for (let k = 1; k < len - 1; k++) {
+        if (corrs[k] >= peakThresh && corrs[k] >= corrs[k - 1] && corrs[k] >= corrs[k + 1]) {
+            bestLag = minLag + k;
+            break;
+        }
+    }
+    if (bestLag === -1) {
+        let bestK = 0;
+        for (let k = 1; k < len; k++) {
+            if (corrs[k] > corrs[bestK]) bestK = k;
+        }
+        bestLag = minLag + bestK;
+    }
     return sampleRate / bestLag;
 }
 
@@ -2461,8 +2480,23 @@ function normalizeUserPitchLive() {
     });
 }
 
+function smoothUserPitchArray(arr) {
+    const out = arr.map(p => ({ t: p.t, st: p.st }));
+    for (let i = 1; i < arr.length - 1; i++) {
+        const a = arr[i - 1].st, b = arr[i].st, c = arr[i + 1].st;
+        if (b !== null && a !== null && c !== null) {
+            const tri = [a, b, c].sort((x, y) => x - y);
+            out[i].st = tri[1];
+        } else if (b !== null && a === null && c === null) {
+            out[i].st = null;
+        }
+    }
+    return out;
+}
+
 function alignUserPitchToStart() {
     normalizeUserPitchLive();
+    userPitchNorm = smoothUserPitchArray(userPitchNorm);
     const item = dojoData.items[currentIdx];
     const firstUser = userPitchNorm.find(p => p.st !== null);
     const firstNative = item.pitch.find(p => p.st !== null);
@@ -2471,11 +2505,35 @@ function alignUserPitchToStart() {
     userPitchNorm = userPitchNorm.map(p => ({ t: p.t - shift, st: p.st }));
 }
 
+function computeDtwMae(seqA, seqB) {
+    const n = seqA.length, m = seqB.length;
+    if (n < 4 || m < 4) return 6.0;
+    const band = Math.max(8, Math.ceil(Math.max(n, m) * 0.30));
+    const INF = 1e9;
+    let prev = new Float32Array(m + 1).fill(INF);
+    let curr = new Float32Array(m + 1).fill(INF);
+    prev[0] = 0;
+    for (let i = 1; i <= n; i++) {
+        curr.fill(INF);
+        const jCenter = Math.round((i / n) * m);
+        const jStart = Math.max(1, jCenter - band);
+        const jEnd = Math.min(m, jCenter + band);
+        for (let j = jStart; j <= jEnd; j++) {
+            const cost = Math.abs(seqA[i - 1] - seqB[j - 1]);
+            const bestPrev = Math.min(prev[j], curr[j - 1], prev[j - 1]);
+            curr[j] = cost + bestPrev;
+        }
+        const tmp = prev; prev = curr; curr = tmp;
+    }
+    return prev[m] / Math.max(n, m);
+}
+
 function evaluatePitchMatch() {
     const item = dojoData.items[currentIdx];
     const validUser = userPitchNorm.filter(p => p.st !== null);
     const nativePts = item.pitch;
-    const validNativeCount = nativePts.filter(p => p.st !== null).length;
+    const validNative = nativePts.filter(p => p.st !== null);
+    const validNativeCount = validNative.length;
     const banner = document.getElementById("score-banner");
 
     if (validUser.length < 6 || validNativeCount < 5) {
@@ -2486,43 +2544,77 @@ function evaluatePitchMatch() {
         return;
     }
 
+    const firstN = validNative[0].t;
+    const lastN = validNative[validNative.length - 1].t;
+    const nativeSpan = Math.max(0.25, lastN - firstN);
+    const firstU = validUser[0].t;
+    const lastU = validUser[validUser.length - 1].t;
+    const userSpan = Math.max(0.25, lastU - firstU);
+
+    // 話速の自然な違いを補正するため、伸縮率(scale)と平行移動(shift)を2次元探索
+    const baseScale = Math.max(0.75, Math.min(1.30, nativeSpan / userSpan));
+    const scaleCandidates = [
+        baseScale * 0.90, baseScale * 0.95, baseScale, baseScale * 1.05, baseScale * 1.10, 1.0
+    ];
+
     let bestScore = -1;
+    let bestTransform = { scale: 1.0, shift: 0.0 };
     let bestDetail = { mae: 9, corr: 0, coverage: 0, userStd: 0 };
 
-    for (let shift = -0.25; shift <= 0.25; shift += 0.025) {
-        const xs = [], ys = [];
-        let sumErr = 0;
-        for (const u of validUser) {
-            const idx = Math.round((u.t - shift) / 0.02);
-            if (idx >= 0 && idx < nativePts.length && nativePts[idx].st !== null) {
-                const nSt = nativePts[idx].st;
-                xs.push(nSt);
-                ys.push(u.st);
-                sumErr += Math.abs(u.st - nSt);
+    // 有声列のDTWによるポーズ差・話速差に強い輪郭誤差も算出
+    const dtwMae = computeDtwMae(validNative.map(p => p.st), validUser.map(p => p.st));
+
+    for (const sc of scaleCandidates) {
+        for (let shift = -0.24; shift <= 0.24; shift += 0.03) {
+            const xs = [], ys = [];
+            let sumErr = 0;
+            for (const u of validUser) {
+                const mappedT = firstN + (u.t - firstU) * sc + shift;
+                const idx = Math.round(mappedT / 0.02);
+                if (idx >= 0 && idx < nativePts.length && nativePts[idx].st !== null) {
+                    const nSt = nativePts[idx].st;
+                    xs.push(nSt);
+                    ys.push(u.st);
+                    sumErr += Math.abs(u.st - nSt);
+                }
+            }
+            if (xs.length < 5) continue;
+            const rawMae = sumErr / xs.length;
+            const effMae = Math.min(rawMae, (rawMae + dtwMae) * 0.5);
+
+            const meanX = xs.reduce((a, b) => a + b, 0) / xs.length;
+            const meanY = ys.reduce((a, b) => a + b, 0) / ys.length;
+            let num = 0, denX = 0, denY = 0;
+            for (let i = 0; i < xs.length; i++) {
+                const dx = xs[i] - meanX, dy = ys[i] - meanY;
+                num += dx * dy; denX += dx * dx; denY += dy * dy;
+            }
+            const userStd = Math.sqrt(denY / ys.length);
+            let corr = (denX > 0.01 && denY > 0.01) ? (num / Math.sqrt(denX * denY)) : 0;
+            if (userStd < 0.45) corr *= 0.4;
+
+            const spanRatio = Math.min(1.0, userSpan / (nativeSpan * 0.72));
+            const matchRatio = Math.min(1.0, xs.length / Math.max(6, validNativeCount * 0.58));
+            const coverage = Math.min(1.0, spanRatio * 0.45 + matchRatio * 0.55);
+
+            const pitchScore = Math.max(0, Math.min(100, 100 - Math.max(0, effMae - 0.35) * 14.5));
+            const shapeScore = Math.max(0, Math.min(100, ((corr + 0.15) / 0.95) * 100));
+            const flowScore  = Math.max(0, Math.min(100, coverage * 100));
+            const total = pitchScore * 0.45 + shapeScore * 0.35 + flowScore * 0.20;
+            if (total > bestScore) {
+                bestScore = total;
+                bestTransform = { scale: sc, shift: shift };
+                bestDetail = { mae: effMae, corr, coverage, userStd };
             }
         }
-        if (xs.length < 5) continue;
-        const mae = sumErr / xs.length;
-        const meanX = xs.reduce((a, b) => a + b, 0) / xs.length;
-        const meanY = ys.reduce((a, b) => a + b, 0) / ys.length;
-        let num = 0, denX = 0, denY = 0;
-        for (let i = 0; i < xs.length; i++) {
-            const dx = xs[i] - meanX, dy = ys[i] - meanY;
-            num += dx * dy; denX += dx * dx; denY += dy * dy;
-        }
-        const userStd = Math.sqrt(denY / ys.length);
-        let corr = (denX > 0.01 && denY > 0.01) ? (num / Math.sqrt(denX * denY)) : 0;
-        if (userStd < 0.45) corr *= 0.4;
+    }
 
-        const coverage = Math.min(1.0, xs.length / Math.max(8, validNativeCount * 0.72));
-        const pitchScore = Math.max(0, Math.min(100, 100 - mae * 18.5));
-        const shapeScore = Math.max(0, Math.min(100, ((corr + 0.1) / 1.0) * 100));
-        const flowScore  = Math.max(0, Math.min(100, coverage * 100));
-        const total = pitchScore * 0.45 + shapeScore * 0.35 + flowScore * 0.20;
-        if (total > bestScore) {
-            bestScore = total;
-            bestDetail = { mae, corr, coverage, userStd };
-        }
+    // 見つかった最適な時間軸に青い曲線もピタッと揃えて表示
+    if (bestScore >= 0) {
+        userPitchNorm = userPitchNorm.map(p => ({
+            t: firstN + (p.t - firstU) * bestTransform.scale + bestTransform.shift,
+            st: p.st
+        }));
     }
 
     const score = bestScore >= 0 ? Math.max(10, Math.min(99, Math.round(bestScore))) : 25;
