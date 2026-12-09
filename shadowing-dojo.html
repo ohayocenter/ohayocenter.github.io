@@ -784,6 +784,23 @@
         }
         .score-text strong { display: block; font-size: 0.9rem; color: var(--dark); }
         .score-text span { font-size: 0.76rem; color: var(--muted); line-height: 1.4; display: block; }
+        .score-heard {
+            margin-top: 4px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--dark);
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 3px 8px;
+            display: none;
+            width: fit-content;
+            max-width: 100%;
+            word-break: break-word;
+        }
+        .score-heard.show { display: inline-block; }
+        .score-heard.bad { border-color: rgba(239, 68, 68, 0.55); color: #dc2626; }
+        .score-heard.good { border-color: rgba(16, 185, 129, 0.55); color: #059669; }
 
         /* メインボタン（スマホでも押しやすい2×2グリッド） */
         .controls-main {
@@ -1211,6 +1228,7 @@
                 <div class="score-text">
                     <strong id="score-title">Pitch Match</strong>
                     <span id="score-msg">Compare your blue curve with Shinya's orange curve!</span>
+                    <div class="score-heard" id="score-heard" data-no-i18n></div>
                 </div>
             </div>
             <button type="button" class="pill-btn" onclick="clearUserPitch()">Clear</button>
@@ -1397,6 +1415,132 @@ let userPitchRaw = [];
 let userPitchNorm = [];
 let recRafId = null;
 let isComparingAB = false;
+
+// 日本語音声認識（発話内容の厳格チェック用：Chrome / Edge / Safari 対応）
+let speechRec = null;
+let speechRecRunning = false;
+let speechRecFinal = "";
+let speechRecInterim = "";
+let speechRecHadError = false;
+let speechRecSupported = false;
+let speechEvalTimer = null;
+
+function startJapaneseSpeechRec() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    speechRecFinal = "";
+    speechRecInterim = "";
+    speechRecHadError = false;
+    speechRecSupported = !!SR;
+    if (!SR) return;
+    try {
+        if (speechRec) { try { speechRec.abort(); } catch (_) {} }
+        const rec = new SR();
+        rec.lang = "ja-JP";
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.maxAlternatives = 3;
+        rec.onresult = (e) => {
+            let fin = "";
+            let intr = "";
+            for (let i = 0; i < e.results.length; i++) {
+                const res = e.results[i];
+                const txt = res[0] ? res[0].transcript : "";
+                if (res.isFinal) fin += txt;
+                else intr += txt;
+            }
+            speechRecFinal = fin;
+            speechRecInterim = intr;
+        };
+        rec.onerror = (e) => {
+            // 'no-speech' は普通に無音・適当な音だったケースなのでエラー扱いしない
+            if (e && e.error !== "no-speech" && e.error !== "aborted") {
+                speechRecHadError = true;
+            }
+        };
+        rec.onend = () => {
+            speechRecRunning = false;
+        };
+        speechRec = rec;
+        speechRecRunning = true;
+        rec.start();
+    } catch (_) {
+        speechRecHadError = true;
+        speechRecRunning = false;
+    }
+}
+
+function stopJapaneseSpeechRec(onReady) {
+    if (speechEvalTimer) { clearTimeout(speechEvalTimer); speechEvalTimer = null; }
+    if (!speechRec || !speechRecRunning) {
+        onReady();
+        return;
+    }
+    let called = false;
+    const finish = () => {
+        if (called) return;
+        called = true;
+        if (speechEvalTimer) { clearTimeout(speechEvalTimer); speechEvalTimer = null; }
+        onReady();
+    };
+    const prevOnEnd = speechRec.onend;
+    speechRec.onend = () => {
+        speechRecRunning = false;
+        if (prevOnEnd) prevOnEnd();
+        finish();
+    };
+    try { speechRec.stop(); } catch (_) { finish(); return; }
+    speechEvalTimer = setTimeout(finish, 650);
+}
+
+function normalizeJaText(str) {
+    if (!str) return "";
+    return str
+        .replace(/[\s\u3000、。！？!?,.\-ー〜~…・「」『』（）()]/g, "")
+        .replace(/[\u30A1-\u30F6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60))
+        .toLowerCase();
+}
+
+function rubyToKana(rubyHtml) {
+    if (!rubyHtml) return "";
+    const tmp = document.createElement("div");
+    tmp.innerHTML = rubyHtml;
+    tmp.querySelectorAll("ruby").forEach(rb => {
+        const rts = [...rb.querySelectorAll("rt")].map(x => x.textContent).join("");
+        if (rts) rb.replaceWith(rts);
+    });
+    return tmp.textContent || "";
+}
+
+function levenshteinDist(a, b) {
+    const m = a.length, n = b.length;
+    if (m === 0) return n;
+    if (n === 0) return m;
+    let prev = new Int32Array(n + 1);
+    let curr = new Int32Array(n + 1);
+    for (let j = 0; j <= n; j++) prev[j] = j;
+    for (let i = 1; i <= m; i++) {
+        curr[0] = i;
+        for (let j = 1; j <= n; j++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+        }
+        const tmp = prev; prev = curr; curr = tmp;
+    }
+    return prev[n];
+}
+
+function computeWordSimilarity(heardRaw, item) {
+    const heard = normalizeJaText(heardRaw);
+    if (!heard) return 0;
+    const t1 = normalizeJaText(item.jp);
+    const t2 = normalizeJaText(rubyToKana(item.ruby));
+    const sim = (a, b) => {
+        if (!a || !b) return 0;
+        const dist = levenshteinDist(a, b);
+        return Math.max(0, 1 - dist / Math.max(a.length, b.length));
+    };
+    return Math.round(Math.max(sim(heard, t1), sim(heard, t2)) * 100);
+}
 
 async function ensureAudioCtxRunning() {
     if (!sharedAudioCtx || sharedAudioCtx.state === "closed") {
@@ -2311,6 +2455,7 @@ async function beginMicCapture() {
     }
 
     isRecording = true;
+    startJapaneseSpeechRec();
     const waitStartTime = performance.now();
     let voiceStarted = false;
     let lastVoiceTime = 0;
@@ -2415,9 +2560,14 @@ function stopRecordPractice() {
     recBtn.innerHTML = getRecBtnIdleHtml();
 
     if (wasRecording) {
-        alignUserPitchToStart();
-        evaluatePitchMatch();
-        drawPitchCanvas();
+        stopJapaneseSpeechRec(() => {
+            alignUserPitchToStart();
+            evaluatePitchMatch();
+            drawPitchCanvas();
+        });
+    } else if (speechRec && speechRecRunning) {
+        try { speechRec.abort(); } catch (_) {}
+        speechRecRunning = false;
     }
 }
 
@@ -2536,6 +2686,9 @@ function evaluatePitchMatch() {
     const validNativeCount = validNative.length;
     const banner = document.getElementById("score-banner");
 
+    const heardEl = document.getElementById("score-heard");
+    if (heardEl) { heardEl.className = "score-heard"; heardEl.textContent = ""; }
+
     if (validUser.length < 6 || validNativeCount < 5) {
         document.getElementById("score-val").textContent = "0%";
         document.getElementById("score-title").textContent = "C Rank · Voice too quiet / short";
@@ -2552,35 +2705,40 @@ function evaluatePitchMatch() {
     const userSpan = Math.max(0.25, lastU - firstU);
 
     // 話速の自然な違いを補正するため、伸縮率(scale)と平行移動(shift)を2次元探索
-    const baseScale = Math.max(0.75, Math.min(1.30, nativeSpan / userSpan));
+    const baseScale = Math.max(0.75, Math.min(1.28, nativeSpan / userSpan));
     const scaleCandidates = [
-        baseScale * 0.90, baseScale * 0.95, baseScale, baseScale * 1.05, baseScale * 1.10, 1.0
+        baseScale * 0.92, baseScale * 0.96, baseScale, baseScale * 1.04, baseScale * 1.08, 1.0
     ];
 
     let bestScore = -1;
     let bestTransform = { scale: 1.0, shift: 0.0 };
-    let bestDetail = { mae: 9, corr: 0, coverage: 0, userStd: 0 };
+    let bestDetail = { mae: 9, corr: 0, coverage: 0, userStd: 0, voicingMatch: 0 };
 
-    // 有声列のDTWによるポーズ差・話速差に強い輪郭誤差も算出
+    // 有声列のDTWによる輪郭誤差
     const dtwMae = computeDtwMae(validNative.map(p => p.st), validUser.map(p => p.st));
 
     for (const sc of scaleCandidates) {
-        for (let shift = -0.24; shift <= 0.24; shift += 0.03) {
+        for (let shift = -0.22; shift <= 0.22; shift += 0.03) {
             const xs = [], ys = [];
             let sumErr = 0;
+            let unvoicedPenalty = 0;
             for (const u of validUser) {
                 const mappedT = firstN + (u.t - firstU) * sc + shift;
                 const idx = Math.round(mappedT / 0.02);
-                if (idx >= 0 && idx < nativePts.length && nativePts[idx].st !== null) {
-                    const nSt = nativePts[idx].st;
-                    xs.push(nSt);
-                    ys.push(u.st);
-                    sumErr += Math.abs(u.st - nSt);
+                if (idx >= 0 && idx < nativePts.length) {
+                    if (nativePts[idx].st !== null) {
+                        const nSt = nativePts[idx].st;
+                        xs.push(nSt);
+                        ys.push(u.st);
+                        sumErr += Math.abs(u.st - nSt);
+                    } else {
+                        unvoicedPenalty++;
+                    }
                 }
             }
             if (xs.length < 5) continue;
             const rawMae = sumErr / xs.length;
-            const effMae = Math.min(rawMae, (rawMae + dtwMae) * 0.5);
+            const effMae = rawMae * 0.70 + dtwMae * 0.30;
 
             const meanX = xs.reduce((a, b) => a + b, 0) / xs.length;
             const meanY = ys.reduce((a, b) => a + b, 0) / ys.length;
@@ -2591,20 +2749,26 @@ function evaluatePitchMatch() {
             }
             const userStd = Math.sqrt(denY / ys.length);
             let corr = (denX > 0.01 && denY > 0.01) ? (num / Math.sqrt(denX * denY)) : 0;
-            if (userStd < 0.45) corr *= 0.4;
+            if (userStd < 0.50) corr *= 0.35;
 
-            const spanRatio = Math.min(1.0, userSpan / (nativeSpan * 0.72));
-            const matchRatio = Math.min(1.0, xs.length / Math.max(6, validNativeCount * 0.58));
-            const coverage = Math.min(1.0, spanRatio * 0.45 + matchRatio * 0.55);
+            const spanRatio = Math.min(1.0, userSpan / (nativeSpan * 0.78));
+            const matchRatio = Math.min(1.0, xs.length / Math.max(6, validNativeCount * 0.68));
+            // お手本が無音（ポーズ・無声子音）の箇所でずっと声を出していると減点
+            const voicingMatch = xs.length / Math.max(1, xs.length + unvoicedPenalty * 0.75);
+            const coverage = Math.min(1.0, spanRatio * 0.30 + matchRatio * 0.40 + voicingMatch * 0.30);
 
-            const pitchScore = Math.max(0, Math.min(100, 100 - Math.max(0, effMae - 0.35) * 14.5));
-            const shapeScore = Math.max(0, Math.min(100, ((corr + 0.15) / 0.95) * 100));
+            const pitchScore = Math.max(0, Math.min(100, 100 - Math.max(0, effMae - 0.25) * 20));
+            const shapeScore = Math.max(0, Math.min(100, (corr / 0.88) * 100));
             const flowScore  = Math.max(0, Math.min(100, coverage * 100));
-            const total = pitchScore * 0.45 + shapeScore * 0.35 + flowScore * 0.20;
-            if (total > bestScore) {
-                bestScore = total;
+            let acousticTotal = pitchScore * 0.45 + shapeScore * 0.35 + flowScore * 0.20;
+
+            if (corr < 0.40) acousticTotal = Math.min(acousticTotal, 65);
+            else if (corr < 0.55) acousticTotal = Math.min(acousticTotal, 82);
+
+            if (acousticTotal > bestScore) {
+                bestScore = acousticTotal;
                 bestTransform = { scale: sc, shift: shift };
-                bestDetail = { mae: effMae, corr, coverage, userStd };
+                bestDetail = { mae: effMae, corr, coverage, userStd, voicingMatch, pitchScore, shapeScore, flowScore };
             }
         }
     }
@@ -2617,7 +2781,43 @@ function evaluatePitchMatch() {
         }));
     }
 
-    const score = bestScore >= 0 ? Math.max(10, Math.min(100, Math.round(bestScore))) : 25;
+    // 日本語音声認識による発話内容（言葉の一致度）の厳格チェック
+    const heardRaw = (speechRecFinal + " " + speechRecInterim).trim();
+    let finalTotal = bestScore >= 0 ? bestScore : 25;
+    let wordScore = null;
+    let wordMismatchReason = "";
+
+    if (speechRecSupported && !speechRecHadError) {
+        if (heardRaw.length > 0) {
+            wordScore = computeWordSimilarity(heardRaw, item);
+            finalTotal = wordScore * 0.42 + (bestDetail.pitchScore || 0) * 0.28 + (bestDetail.shapeScore || 0) * 0.20 + (bestDetail.flowScore || 0) * 0.10;
+            if (wordScore < 45) {
+                finalTotal = Math.min(finalTotal, 50);
+                wordMismatchReason = "words_off";
+            } else if (wordScore < 65) {
+                finalTotal = Math.min(finalTotal, 72);
+                wordMismatchReason = "words_partial";
+            } else if (wordScore < 80) {
+                finalTotal = Math.min(finalTotal, 85);
+            }
+            if (bestDetail.corr < 0.45) finalTotal = Math.min(finalTotal, 74);
+
+            if (heardEl) {
+                heardEl.textContent = `🗣️ Heard: 「${heardRaw}」 · Words ${wordScore}%`;
+                heardEl.className = "score-heard show " + (wordScore >= 75 ? "good" : "bad");
+            }
+        } else {
+            // 認識エンジンは動いたのに日本語として聞き取れなかった（ハミング・適当な音・不明瞭）
+            finalTotal = Math.min(finalTotal * 0.72, 52);
+            wordMismatchReason = "no_words";
+            if (heardEl) {
+                heardEl.textContent = "🗣️ Heard: (Not recognized as Japanese words)";
+                heardEl.className = "score-heard show bad";
+            }
+        }
+    }
+
+    const score = Math.max(10, Math.min(100, Math.round(finalTotal)));
     document.getElementById("score-val").textContent = `${score}%`;
 
     // ベストスコア保存 & 80%以上で自動マスター！
@@ -2645,16 +2845,18 @@ function evaluatePitchMatch() {
     let msg = "Watch the orange curve closely and match the rise & fall.";
     if (score === 100) {
         title = "S Rank · 100% Perfect! 👑" + autoMasterMsg;
-        msg = "Flawless native pitch and rhythm — absolute perfection!";
+        msg = "Flawless Japanese words, pitch, and rhythm — absolute perfection!";
     } else if (score >= 88) {
         title = "S Rank · Native-Level! 🌟" + autoMasterMsg;
-        msg = "Superb pitch contour and rhythm — sounds genuinely natural!";
+        msg = "Superb pronunciation, pitch contour, and rhythm — genuinely natural!";
     } else if (score >= 76) {
         title = "A Rank · Great Flow! 🔥" + autoMasterMsg;
         msg = "Very close! Use 'Compare A→B' to fine-tune the peak and ending.";
     } else if (score >= 60) {
         title = "B Rank · Good Progress 👍";
-        if (bestDetail.userStd < 0.7) {
+        if (wordMismatchReason === "words_partial") {
+            msg = "Some Japanese words were unclear — pronounce each syllable clearly!";
+        } else if (bestDetail.userStd < 0.7) {
             msg = "A bit flat — exaggerate the ups and downs of the orange hills!";
         } else if (bestDetail.coverage < 0.75) {
             msg = "Speak clearly all the way to the end of the phrase.";
@@ -2662,7 +2864,11 @@ function evaluatePitchMatch() {
             msg = "Good start! Tap 'Compare A→B' to hear the subtle pitch difference.";
         }
     } else {
-        if (bestDetail.corr < 0.25) {
+        if (wordMismatchReason === "no_words") {
+            msg = "Couldn't recognize clear Japanese words — speak the full phrase clearly!";
+        } else if (wordMismatchReason === "words_off") {
+            msg = "The Japanese words didn't match the phrase — read carefully and try again!";
+        } else if (bestDetail.corr < 0.35) {
             msg = "The pitch direction is off — listen again and follow the orange hills!";
         } else if (bestDetail.coverage < 0.65) {
             msg = "Too short or quiet — speak the full phrase clearly!";
