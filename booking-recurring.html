@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Recurring Lesson Booking (5–10 Pack) | OHAYO CENTER</title>
-  <meta name="description" content="Book 5 to 10 weekly Japanese lessons at once at OHAYO CENTER. Pick your day, time, and lesson length — automatically synced with Google Calendar.">
+  <title>Lesson Booking (Single or Weekly Pack) | OHAYO CENTER</title>
+  <meta name="description" content="Book 1 Japanese lesson at a time or reserve 5–10 weekly lessons at once at OHAYO CENTER. Shown in your local time and automatically synced with Google Calendar.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OHAYO CENTER">
-  <meta property="og:title" content="Recurring Lesson Booking (5–10 Pack) | OHAYO CENTER">
-  <meta property="og:description" content="Book 5 to 10 weekly Japanese lessons in one step at OHAYO CENTER.">
+  <meta property="og:title" content="Lesson Booking (Single or Weekly Pack) | OHAYO CENTER">
+  <meta property="og:description" content="Book 1 lesson or reserve a 5–10 weekly pack at OHAYO CENTER — shown in your local time.">
   <meta property="og:url" content="https://ohayocenter.com/booking-recurring.html">
   <meta property="og:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Recurring Lesson Booking | OHAYO CENTER">
-  <meta name="twitter:description" content="Book 5 to 10 weekly Japanese lessons in one step at OHAYO CENTER.">
+  <meta name="twitter:title" content="Lesson Booking (Single or Weekly Pack) | OHAYO CENTER">
+  <meta name="twitter:description" content="Book 1 lesson or reserve a 5–10 weekly pack at OHAYO CENTER — shown in your local time.">
   <meta name="twitter:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
   <link rel="icon" href="icon.png" type="image/png">
   <link rel="apple-touch-icon" href="icon.png">
@@ -673,6 +673,16 @@
       border-radius: 999px;
       font-size: 0.78rem;
     }
+    .manage-credit-pill.has-credit {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #166534;
+      font-weight: 800;
+    }
+    .manage-credit-pill.zero-credit {
+      opacity: 0.58;
+      font-weight: 500;
+    }
     .manage-list {
       list-style: none;
       display: flex;
@@ -1060,6 +1070,7 @@
         manageLoading: 'Loading your upcoming lessons...',
         manageNone: 'No upcoming lessons found for this email address.',
         manageBalanceLabel: 'Paid balance:',
+        manageCreditPill: (min, n) => `${min} min: ${n} lesson${n === 1 ? '' : 's'} left`,
         btnReschedule: '🔄 Reschedule', btnCancelLesson: '❌ Cancel',
         btnConfirmReschedule: 'Save New Time',
         locked24h: '🔒 Within 24h',
@@ -1152,6 +1163,7 @@
         manageLoading: 'ご予約一覧を読み込んでいます...',
         manageNone: 'このメールアドレスの今後のご予約は見つかりませんでした。',
         manageBalanceLabel: 'お支払い済み残数：',
+        manageCreditPill: (min, n) => `${min}分：あと${n}回`,
         btnReschedule: '🔄 振替', btnCancelLesson: '❌ キャンセル',
         btnConfirmReschedule: 'この日時へ振替する',
         locked24h: '🔒 24時間以内のため変更不可',
@@ -1244,6 +1256,7 @@
         manageLoading: '正在載入你嘅預約...',
         manageNone: '搵唔到呢個電郵嘅未來預約。',
         manageBalanceLabel: '已付餘額：',
+        manageCreditPill: (min, n) => `${min}分鐘：剩餘 ${n} 堂`,
         btnReschedule: '🔄 改期', btnCancelLesson: '❌ 取消',
         btnConfirmReschedule: '確認改期',
         locked24h: '🔒 24小時內不可更改',
@@ -1336,6 +1349,7 @@
         manageLoading: '正在加载您的预约...',
         manageNone: '未找到该邮箱的未来预约。',
         manageBalanceLabel: '已付余额：',
+        manageCreditPill: (min, n) => `${min}分钟：剩余 ${n} 节`,
         btnReschedule: '🔄 改期', btnCancelLesson: '❌ 取消',
         btnConfirmReschedule: '确认改期',
         locked24h: '🔒 24小时内不可更改',
@@ -1428,6 +1442,7 @@
         manageLoading: 'Chargement de vos cours...',
         manageNone: 'Aucun cours à venir trouvé pour cet e-mail.',
         manageBalanceLabel: 'Solde payé :',
+        manageCreditPill: (min, n) => `${min} min : ${n} cours restant${n > 1 ? 's' : ''}`,
         btnReschedule: '🔄 Reporter', btnCancelLesson: '❌ Annuler',
         btnConfirmReschedule: 'Enregistrer',
         locked24h: '🔒 Moins de 24 h',
@@ -1520,6 +1535,7 @@
         manageLoading: 'Cargando tus clases...',
         manageNone: 'No se encontraron clases próximas para este correo.',
         manageBalanceLabel: 'Saldo pagado:',
+        manageCreditPill: (min, n) => `${min} min: ${n} clase${n === 1 ? '' : 's'} restante${n === 1 ? '' : 's'}`,
         btnReschedule: '🔄 Reprogramar', btnCancelLesson: '❌ Cancelar',
         btnConfirmReschedule: 'Guardar nuevo horario',
         locked24h: '🔒 Menos de 24 h',
@@ -1612,6 +1628,7 @@
         manageLoading: 'Carregando suas aulas...',
         manageNone: 'Nenhuma aula futura encontrada para este e-mail.',
         manageBalanceLabel: 'Saldo pago:',
+        manageCreditPill: (min, n) => `${min} min: ${n} aula${n === 1 ? '' : 's'} restante${n === 1 ? '' : 's'}`,
         btnReschedule: '🔄 Remarcar', btnCancelLesson: '❌ Cancelar',
         btnConfirmReschedule: 'Salvar novo horário',
         locked24h: '🔒 Menos de 24 h',
@@ -2605,11 +2622,17 @@
         return;
       }
       const c = manageLastCredits;
+      const fmtPill = T().manageCreditPill || ((min, n) => `${min} min: ${n} lesson${n === 1 ? '' : 's'} left`);
+      const pill = min => {
+        const n = Number(c[min] || 0);
+        const cls = n > 0 ? 'has-credit' : 'zero-credit';
+        return `<span class="manage-credit-pill ${cls}">${fmtPill(min, n)}</span>`;
+      };
       manageCreditsEl.innerHTML = `
         <span>💳 ${T().manageBalanceLabel}</span>
-        <span class="manage-credit-pill">30 min: ${c[30] || 0}</span>
-        <span class="manage-credit-pill">45 min: ${c[45] || 0}</span>
-        <span class="manage-credit-pill">60 min: ${c[60] || 0}</span>
+        ${pill(30)}
+        ${pill(45)}
+        ${pill(60)}
       `;
       manageCreditsEl.className = 'manage-credits show';
     }
