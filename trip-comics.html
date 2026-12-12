@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-i18n-page="trip-comics">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -22,33 +22,47 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 :root{--primary:#ff9f43;--primary-deep:#e67e22;--primary-light:#fff5eb;--bg:#f4f6f8;--card:#fff;--surface:#f8fafc;--dark:#2c3e50;--text:#374151;--muted:#64748b;--border:#e5e7eb;--ok:#10b981;--ink:#1f2937;--shadow:0 8px 25px rgba(0,0,0,.06)}
-body.dark-mode{--bg:#16181d;--card:#22262e;--surface:#1b1f26;--dark:#f8fafc;--text:#e2e8f0;--muted:#94a3b8;--border:#334155;--primary-light:#33271c;--ink:#e2e8f0}
+body.dark-mode{--bg:#0f172a;--card:#1e293b;--surface:#172033;--dark:#f8fafc;--text:#e2e8f0;--muted:#94a3b8;--border:#334155;--primary-light:#33271c;--ink:#e2e8f0}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 body{font-family:'Noto Sans JP',sans-serif;color:var(--text);background:var(--bg);line-height:1.8;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 button{font-family:inherit}
 :focus-visible{outline:3px solid var(--primary);outline-offset:2px}
-nav{background:rgba(255,255,255,.95);backdrop-filter:blur(6px);padding:0 5%;height:70px;position:fixed;width:100%;top:0;left:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-body.dark-mode nav{background:rgba(34,38,46,.95)}
-.logo a{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:'Sawarabi Mincho',serif;font-size:1.3rem;color:var(--dark);white-space:nowrap}
-.ohayo-nav-icon{width:32px;height:32px;border-radius:50%}
-.nav-links{list-style:none;display:flex;gap:1.2rem;align-items:center}
-.nav-links a{text-decoration:none;color:var(--dark);font-weight:500;font-size:.8rem;letter-spacing:1px;white-space:nowrap;cursor:pointer}
-.nav-links a:hover{color:var(--primary)}
-@media(max-width:600px){.logo a{font-size:1rem}.ohayo-nav-icon{width:26px;height:26px}.nav-links{gap:.6rem}.nav-links a{font-size:.62rem;letter-spacing:0}}
+nav{background:rgba(255,255,255,.95);backdrop-filter:blur(5px);padding:0 5%;height:70px;position:fixed;width:100%;top:0;left:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+body.dark-mode nav{background:rgba(15,23,42,.95);border-bottom:1px solid #334155}
+.logo{font-family:'Sawarabi Mincho',serif;font-weight:bold;color:var(--dark);font-size:1.2rem;white-space:nowrap}
+.logo a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none;color:inherit}
+.ohayo-nav-icon{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid #ff9f43;flex-shrink:0;display:block}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.nav-links{list-style:none;display:flex;gap:1.2rem}
+.nav-links a{text-decoration:none;color:var(--dark);font-weight:500;font-size:.8rem;letter-spacing:1px;position:relative;padding-bottom:5px}
+.nav-links a::after{content:'';position:absolute;width:0;height:2px;bottom:0;left:0;background-color:var(--primary);transition:width .3s ease}
+.nav-links a:hover::after{width:100%}
+.theme-btn{border:1.5px solid #e5e7eb;background:#fff;color:var(--dark);width:34px;height:34px;border-radius:50%;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:.92rem;flex-shrink:0;transition:.2s}
+.theme-btn:hover{border-color:var(--primary);transform:scale(1.06)}
+body.dark-mode .theme-btn{background:#1e293b;border-color:#334155;color:#f8fafc}
+@media(max-width:600px){nav{padding:0 15px}.logo a span{display:inline-block;white-space:normal;max-width:5.6em;line-height:1.15;font-size:.95rem;vertical-align:middle}.nav-right{gap:.5rem}.logo{font-size:.96rem}.logo a{gap:6px}.ohayo-nav-icon{width:24px;height:24px}.nav-links{gap:.65rem}.nav-links a{font-size:.7rem;letter-spacing:.4px}.theme-btn{width:30px;height:30px;font-size:.82rem}}
+@media(max-width:430px){nav{padding:0 10px}.logo{flex-shrink:0}.nav-right{gap:.3rem}.nav-links{gap:.45rem}.nav-links a{font-size:.66rem;letter-spacing:0}.theme-btn{width:28px;height:28px;font-size:.78rem}nav .lang-switch{margin:0}nav .lang-switch .ls-btn{width:28px;height:28px}}
+@media(max-width:420px){.logo{font-size:.92rem!important}.logo a{gap:5px}.ohayo-nav-icon{width:22px;height:22px}}
+@media(max-width:370px){.logo a span{font-size:.82rem}.nav-right{gap:.25rem}.nav-links{gap:.35rem}.nav-links a{font-size:.6rem}}
+@media(max-width:340px){.logo a span{font-size:.78rem}.nav-right{gap:.2rem}.nav-links{gap:.28rem}.nav-links a{font-size:.58rem}.theme-btn,nav .lang-switch .ls-btn{width:26px;height:26px}}
 .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
 </style>
+<script src="nav-dropdown.js" defer></script>
+<script src="i18n/site-i18n.js" defer></script>
 </head>
 <body>
 
 <nav>
   <div class="logo"><a href="https://ohayocenter.com/"><img class="ohayo-nav-icon" src="icon.png" alt=""><span>OHAYO CENTER</span></a></div>
-  <ul class="nav-links">
-    <li><a href="https://ohayocenter.com/#lessons">LESSONS</a></li>
-    <li><a href="https://ohayocenter.com/#profile">PROFILE</a></li>
-    <li><a href="https://ohayocenter.com/#resources">MATERIAL</a></li>
-    <li><a onclick="toggleDarkMode()" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="fa-solid fa-circle-half-stroke"></i></a></li>
-  </ul>
+  <div class="nav-right" data-lang-switch>
+    <ul class="nav-links">
+      <li><a href="https://ohayocenter.com/#lessons">LESSONS</a></li>
+      <li><a href="https://ohayocenter.com/#profile">PROFILE</a></li>
+      <li><a href="https://ohayocenter.com/#resources">MATERIAL</a></li>
+    </ul>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+  </div>
 </nav>
 
 <style>
@@ -120,7 +134,7 @@ body.dark-mode .latest{background:var(--card)}
 .noimg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:var(--primary)}
 @media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
 </style>
-<main class="wrap">
+<main class="wrap" data-no-i18n>
   <section id="list" aria-label="Episodes">
     <div class="toolbar">
       <div class="pills" id="pills"></div>
@@ -400,8 +414,9 @@ $("say-btn").onclick = () => speak(.95);
 $("slow-btn").onclick = () => speak(.6);
 window.addEventListener("hashchange", route);
 
-window.toggleDarkMode = () => { document.body.classList.toggle("dark-mode"); try { localStorage.setItem("ohayo_theme", document.body.classList.contains("dark-mode") ? "dark" : "light"); } catch(e){} };
-try { if(localStorage.getItem("ohayo_theme")==="dark") document.body.classList.add("dark-mode"); } catch(e){}
+const applyTheme = dark => { document.body.classList.toggle("dark-mode", dark); $("themeBtn").textContent = dark ? "☀️" : "🌙"; };
+try { applyTheme(localStorage.getItem("ohayo_theme") === "dark"); } catch(e){ applyTheme(false); }
+$("themeBtn").onclick = () => { const d = !document.body.classList.contains("dark-mode"); applyTheme(d); try { localStorage.setItem("ohayo_theme", d ? "dark" : "light"); } catch(e){} };
 
 fetch("trip-comics-data.json", {cache:"no-cache"}).then(r => r.json()).then(data => {
   all = data.sort((a,b) => a.no - b.no);
