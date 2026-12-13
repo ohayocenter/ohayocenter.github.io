@@ -48,6 +48,7 @@
 
 ## 4. コンテンツ追加時のチェックポイント
 - **新しい教材ページを追加したとき**:
+  - `material-template.html` をコピーして作る。上のヘッダー（ロゴ／LESSONS・PROFILE・MATERIAL▾／🌐／🌙）と下の「次の教材 → 体験レッスン → Buy Me a Coffee」は `site-common.css` と `site-common.js` の共通の形を使い、ページごとに書き換えない。
   - `index.html` の該当カテゴリ（Culture & Fun / Travel / Beginner / Intermediate / Advanced）にカードを追加するか確認する。
   - 必要に応じて `index.html` の **What's New（`.update-board`）** の先頭に更新情報を追記する（日付形式: `YYYY.MMM.DD` 例: `2026.NOV.22`）。
 - **Audio Blog を追加したとき**:

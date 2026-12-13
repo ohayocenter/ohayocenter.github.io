@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Recurring Lesson Booking (5–10 Pack) | OHAYO CENTER</title>
-  <meta name="description" content="Book 5 to 10 weekly Japanese lessons at once at OHAYO CENTER. Pick your day, time, and lesson length — automatically synced with Google Calendar.">
+  <title>Lesson Booking (Single or Weekly Pack) | OHAYO CENTER</title>
+  <meta name="description" content="Book 1 Japanese lesson at a time or reserve 5–10 weekly lessons at once at OHAYO CENTER. Shown in your local time and automatically synced with Google Calendar.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OHAYO CENTER">
-  <meta property="og:title" content="Recurring Lesson Booking (5–10 Pack) | OHAYO CENTER">
-  <meta property="og:description" content="Book 5 to 10 weekly Japanese lessons in one step at OHAYO CENTER.">
+  <meta property="og:title" content="Lesson Booking (Single or Weekly Pack) | OHAYO CENTER">
+  <meta property="og:description" content="Book 1 lesson or reserve a 5–10 weekly pack at OHAYO CENTER — shown in your local time.">
   <meta property="og:url" content="https://ohayocenter.com/booking-recurring.html">
   <meta property="og:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Recurring Lesson Booking | OHAYO CENTER">
-  <meta name="twitter:description" content="Book 5 to 10 weekly Japanese lessons in one step at OHAYO CENTER.">
+  <meta name="twitter:title" content="Lesson Booking (Single or Weekly Pack) | OHAYO CENTER">
+  <meta name="twitter:description" content="Book 1 lesson or reserve a 5–10 weekly pack at OHAYO CENTER — shown in your local time.">
   <meta name="twitter:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
   <link rel="icon" href="icon.png" type="image/png">
   <link rel="apple-touch-icon" href="icon.png">
@@ -673,6 +673,16 @@
       border-radius: 999px;
       font-size: 0.78rem;
     }
+    .manage-credit-pill.has-credit {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #166534;
+      font-weight: 800;
+    }
+    .manage-credit-pill.zero-credit {
+      opacity: 0.58;
+      font-weight: 500;
+    }
     .manage-list {
       list-style: none;
       display: flex;
@@ -773,17 +783,54 @@
 
     @media (max-width: 600px) {
       header.site-header { padding: 0 10px; gap: 6px; }
-      .logo { font-size: 0.88rem; gap: 5px; }
+      .logo { font-size: 0.85rem; gap: 5px; flex-shrink: 0; }
+      .logo span { display: inline-block; white-space: normal; max-width: 5.6em; line-height: 1.12; }
       .logo img { width: 22px; height: 22px; }
-      .nav-links { gap: 8px; }
-      .nav-links a { font-size: 0.7rem; letter-spacing: 0.2px; }
+      .nav-links { gap: 7px; }
+      .nav-links a { font-size: 0.68rem; letter-spacing: 0.1px; }
       .card { padding: 20px 15px; border-radius: 18px; }
       .form-grid { grid-template-columns: 1fr; }
       .pill-group { gap: 7px; }
       .pill-btn { padding: 10px 6px; font-size: 0.84rem; }
     }
+
+    /* --- Theme toggle & Dark mode (synced with ohayo_theme) --- */
+    .theme-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid #e5e7eb; background: #fff; color: var(--dark);
+      font-size: 0.92rem; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+      flex-shrink: 0;
+    }
+    .theme-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+    body.dark-mode {
+      --dark: #f8fafc;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary-light: rgba(255, 159, 67, 0.16);
+      background: linear-gradient(180deg, #0f172a 0%, #111827 50%, #0f172a 100%);
+      color: #e2e8f0;
+    }
+    body.dark-mode header.site-header { background: rgba(15, 23, 42, 0.96); border-bottom-color: #334155; }
+    body.dark-mode .logo, body.dark-mode .nav-links a { color: #f8fafc; }
+    body.dark-mode .theme-btn { background: #1e293b; border-color: #334155; color: #f8fafc; }
+    body.dark-mode .card, body.dark-mode .summary-card, body.dark-mode .mode-tabs { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+    body.dark-mode .pill-btn, body.dark-mode .lang-btn, body.dark-mode .slot-btn, body.dark-mode input, body.dark-mode select, body.dark-mode textarea {
+      background: #0f172a; border-color: #334155; color: #f8fafc;
+    }
+    body.dark-mode .pill-btn.active, body.dark-mode .lang-btn.active, body.dark-mode .slot-btn.active {
+      background: var(--primary); border-color: var(--primary); color: #fff;
+    }
+    body.dark-mode .mode-tab { color: #cbd5e1; }
+    body.dark-mode .mode-tab.active { background: #0f172a; color: #ffbe76; }
+    @media (max-width: 600px) {
+      .theme-btn { width: 30px; height: 30px; font-size: 0.82rem; }
+    }
   </style>
 <script src="i18n/lang-carry.js"></script>
+<script src="nav-dropdown.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -795,6 +842,7 @@
       <a href="index.html#lessons">LESSONS</a>
       <a href="index.html#profile">PROFILE</a>
       <a href="index.html#resources">MATERIAL</a>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
     </nav>
   </header>
 
@@ -935,7 +983,7 @@
             <input type="text" id="studentName" name="name" autocomplete="name" placeholder="e.g. Alex Smith" required>
           </div>
           <div class="field">
-            <label for="studentEmail" data-i18n="emailLabel">Email (for Google Calendar invites) *</label>
+            <label for="studentEmail" data-i18n="emailLabel">Email (same as your Stripe payment) *</label>
             <input type="email" id="studentEmail" name="email" autocomplete="email" placeholder="e.g. alex@example.com" required>
           </div>
           <div class="field full">
@@ -1022,6 +1070,7 @@
         manageLoading: 'Loading your upcoming lessons...',
         manageNone: 'No upcoming lessons found for this email address.',
         manageBalanceLabel: 'Paid balance:',
+        manageCreditPill: (min, n) => `${min} min: ${n} lesson${n === 1 ? '' : 's'} left`,
         btnReschedule: '🔄 Reschedule', btnCancelLesson: '❌ Cancel',
         btnConfirmReschedule: 'Save New Time',
         locked24h: '🔒 Within 24h',
@@ -1052,7 +1101,7 @@
         autoSkipDesc: "If one week is already booked on the teacher's calendar, automatically move to the next open week so you get all 5–10 lessons.",
         sec4: '4. Your Details',
         nameLabel: 'Name *', namePh: 'e.g. Alex Smith',
-        emailLabel: 'Email (for Google Calendar invites) *', emailPh: 'e.g. alex@example.com',
+        emailLabel: 'Email (same as your Stripe payment) *', emailPh: 'e.g. alex@example.com',
         noteLabel: 'Note (Optional)', notePh: 'e.g. 10-lesson pack, JLPT N4 prep',
         btnCheck: '🔍 Check Availability',
         previewTitle: '📋 Proposed Weekly Schedule',
@@ -1114,6 +1163,7 @@
         manageLoading: 'ご予約一覧を読み込んでいます...',
         manageNone: 'このメールアドレスの今後のご予約は見つかりませんでした。',
         manageBalanceLabel: 'お支払い済み残数：',
+        manageCreditPill: (min, n) => `${min}分：あと${n}回`,
         btnReschedule: '🔄 振替', btnCancelLesson: '❌ キャンセル',
         btnConfirmReschedule: 'この日時へ振替する',
         locked24h: '🔒 24時間以内のため変更不可',
@@ -1144,7 +1194,7 @@
         autoSkipDesc: '途中の週にすでに別の予定が入っている場合、自動で次の空き週へスライドして全5〜10回分を確保します。',
         sec4: '4. お名前・メールアドレス',
         nameLabel: 'お名前 *', namePh: '例：Alex Smith / 田中太郎',
-        emailLabel: 'メールアドレス（カレンダー招待送付先） *', emailPh: '例：alex@example.com',
+        emailLabel: 'メールアドレス（Stripe決済時と同じもの） *', emailPh: '例：alex@example.com',
         noteLabel: 'ご要望・メモ（任意）', notePh: '例：10回パック、JLPT N4対策',
         btnCheck: '🔍 空き状況を確認する',
         previewTitle: '📋 予約予定リスト',
@@ -1206,6 +1256,7 @@
         manageLoading: '正在載入你嘅預約...',
         manageNone: '搵唔到呢個電郵嘅未來預約。',
         manageBalanceLabel: '已付餘額：',
+        manageCreditPill: (min, n) => `${min}分鐘：剩餘 ${n} 堂`,
         btnReschedule: '🔄 改期', btnCancelLesson: '❌ 取消',
         btnConfirmReschedule: '確認改期',
         locked24h: '🔒 24小時內不可更改',
@@ -1236,7 +1287,7 @@
         autoSkipDesc: '如果其中一星期老師已經有其他預約，系統會自動跳去下一個有空位嘅星期，確保約齊 5–10 堂。',
         sec4: '4. 聯絡資料',
         nameLabel: '姓名 *', namePh: '例如：Alex Chan',
-        emailLabel: '電郵地址（接收 Google 日曆邀請） *', emailPh: '例如：alex@example.com',
+        emailLabel: '電郵地址（須與 Stripe 付款電郵相同） *', emailPh: '例如：alex@example.com',
         noteLabel: '備註（選填）', notePh: '例如：10 堂套票、JLPT N4 準備',
         btnCheck: '🔍 查詢空位情況',
         previewTitle: '📋 預計上課時間表',
@@ -1298,6 +1349,7 @@
         manageLoading: '正在加载您的预约...',
         manageNone: '未找到该邮箱的未来预约。',
         manageBalanceLabel: '已付余额：',
+        manageCreditPill: (min, n) => `${min}分钟：剩余 ${n} 节`,
         btnReschedule: '🔄 改期', btnCancelLesson: '❌ 取消',
         btnConfirmReschedule: '确认改期',
         locked24h: '🔒 24小时内不可更改',
@@ -1328,7 +1380,7 @@
         autoSkipDesc: '如果其中一周老师已有其他预约，系统会自动顺延至下一个空闲周，确保约满 5–10 节课。',
         sec4: '4. 联系信息',
         nameLabel: '姓名 *', namePh: '例如：Alex Wang',
-        emailLabel: '电子邮箱（接收 Google 日历邀请） *', emailPh: '例如：alex@example.com',
+        emailLabel: '电子邮箱（需与 Stripe 付款邮箱一致） *', emailPh: '例如：alex@example.com',
         noteLabel: '备注（选填）', notePh: '例如：10 节课时包、JLPT N4 备考',
         btnCheck: '🔍 查询空闲时间',
         previewTitle: '📋 预计上课日程',
@@ -1390,6 +1442,7 @@
         manageLoading: 'Chargement de vos cours...',
         manageNone: 'Aucun cours à venir trouvé pour cet e-mail.',
         manageBalanceLabel: 'Solde payé :',
+        manageCreditPill: (min, n) => `${min} min : ${n} cours restant${n > 1 ? 's' : ''}`,
         btnReschedule: '🔄 Reporter', btnCancelLesson: '❌ Annuler',
         btnConfirmReschedule: 'Enregistrer',
         locked24h: '🔒 Moins de 24 h',
@@ -1420,7 +1473,7 @@
         autoSkipDesc: "Si une semaine est déjà prise dans l'agenda du professeur, passe automatiquement à la semaine suivante disponible.",
         sec4: '4. Vos coordonnées',
         nameLabel: 'Nom *', namePh: 'ex. Camille Martin',
-        emailLabel: 'E-mail (pour les invitations Google Agenda) *', emailPh: 'ex. camille@example.com',
+        emailLabel: 'E-mail (identique à votre paiement Stripe) *', emailPh: 'ex. camille@example.com',
         noteLabel: 'Remarque (facultatif)', notePh: 'ex. Pack 10 cours, préparation JLPT N4',
         btnCheck: '🔍 Vérifier les disponibilités',
         previewTitle: '📋 Planning hebdomadaire proposé',
@@ -1482,6 +1535,7 @@
         manageLoading: 'Cargando tus clases...',
         manageNone: 'No se encontraron clases próximas para este correo.',
         manageBalanceLabel: 'Saldo pagado:',
+        manageCreditPill: (min, n) => `${min} min: ${n} clase${n === 1 ? '' : 's'} restante${n === 1 ? '' : 's'}`,
         btnReschedule: '🔄 Reprogramar', btnCancelLesson: '❌ Cancelar',
         btnConfirmReschedule: 'Guardar nuevo horario',
         locked24h: '🔒 Menos de 24 h',
@@ -1512,7 +1566,7 @@
         autoSkipDesc: 'Si alguna semana ya está reservada en el calendario del profesor, pasa automáticamente a la siguiente semana libre.',
         sec4: '4. Tus datos',
         nameLabel: 'Nombre *', namePh: 'ej. Carlos López',
-        emailLabel: 'Correo (para invitaciones de Google Calendar) *', emailPh: 'ej. carlos@example.com',
+        emailLabel: 'Correo (el mismo usado en Stripe) *', emailPh: 'ej. carlos@example.com',
         noteLabel: 'Nota (Opcional)', notePh: 'ej. Pack de 10 clases, preparación JLPT N4',
         btnCheck: '🔍 Comprobar disponibilidad',
         previewTitle: '📋 Calendario semanal propuesto',
@@ -1574,6 +1628,7 @@
         manageLoading: 'Carregando suas aulas...',
         manageNone: 'Nenhuma aula futura encontrada para este e-mail.',
         manageBalanceLabel: 'Saldo pago:',
+        manageCreditPill: (min, n) => `${min} min: ${n} aula${n === 1 ? '' : 's'} restante${n === 1 ? '' : 's'}`,
         btnReschedule: '🔄 Remarcar', btnCancelLesson: '❌ Cancelar',
         btnConfirmReschedule: 'Salvar novo horário',
         locked24h: '🔒 Menos de 24 h',
@@ -1604,7 +1659,7 @@
         autoSkipDesc: 'Se alguma semana já estiver ocupada na agenda do professor, avança automaticamente para a próxima semana livre.',
         sec4: '4. Seus dados',
         nameLabel: 'Nome *', namePh: 'ex. Lucas Silva',
-        emailLabel: 'E-mail (para convites do Google Agenda) *', emailPh: 'ex. lucas@example.com',
+        emailLabel: 'E-mail (o mesmo usado no Stripe) *', emailPh: 'ex. lucas@example.com',
         noteLabel: 'Observação (Opcional)', notePh: 'ex. Pacote de 10 aulas, foco em JLPT N4',
         btnCheck: '🔍 Verificar disponibilidade',
         previewTitle: '📋 Cronograma semanal proposto',
@@ -2567,11 +2622,17 @@
         return;
       }
       const c = manageLastCredits;
+      const fmtPill = T().manageCreditPill || ((min, n) => `${min} min: ${n} lesson${n === 1 ? '' : 's'} left`);
+      const pill = min => {
+        const n = Number(c[min] || 0);
+        const cls = n > 0 ? 'has-credit' : 'zero-credit';
+        return `<span class="manage-credit-pill ${cls}">${fmtPill(min, n)}</span>`;
+      };
       manageCreditsEl.innerHTML = `
         <span>💳 ${T().manageBalanceLabel}</span>
-        <span class="manage-credit-pill">30 min: ${c[30] || 0}</span>
-        <span class="manage-credit-pill">45 min: ${c[45] || 0}</span>
-        <span class="manage-credit-pill">60 min: ${c[60] || 0}</span>
+        ${pill(30)}
+        ${pill(45)}
+        ${pill(60)}
       `;
       manageCreditsEl.className = 'manage-credits show';
     }
@@ -2755,6 +2816,21 @@
     if ((URL_PARAMS.get('tab') || '').toLowerCase() === 'manage') {
       switchModeTab('manage');
       if (manageEmailEl && manageEmailEl.value) loadMyBookings(false);
+    }
+
+    // Dark mode sync (ohayo_theme)
+    const themeBtn = document.getElementById('themeBtn');
+    function applyTheme(isDark) {
+      document.body.classList.toggle('dark-mode', isDark);
+      if (themeBtn) themeBtn.textContent = isDark ? '☀️' : '🌙';
+    }
+    try { applyTheme(localStorage.getItem('ohayo_theme') === 'dark'); } catch (_) {}
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const next = !document.body.classList.contains('dark-mode');
+        applyTheme(next);
+        try { localStorage.setItem('ohayo_theme', next ? 'dark' : 'light'); } catch (_) {}
+      });
     }
   })();
   </script>
