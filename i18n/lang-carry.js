@@ -158,6 +158,8 @@
       var s = TO_SITE[pageCode];
       if (!s) return;
       try { localStorage.setItem(KEY, s); } catch (e) { /* storage off */ }
+      // Let shared parts (e.g. the MATERIAL menu) relabel without a reload.
+      try { document.dispatchEvent(new CustomEvent('ohayo:lang', { detail: s })); } catch (e) { /* old browser */ }
     },
     mountHeaderSwitch: mountHeaderSwitch
   };
