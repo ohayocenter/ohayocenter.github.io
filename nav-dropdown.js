@@ -45,7 +45,8 @@
 
   function getLang() {
     try {
-      var l = localStorage.getItem('ohayo_lang') || '';
+      // Site language is saved as "ohayo_site_lang" (i18n/lang-carry.js, i18n/site-i18n.js).
+      var l = localStorage.getItem('ohayo_site_lang') || localStorage.getItem('ohayo_lang') || '';
       if (I18N[l]) return l;
     } catch (e) {}
     return 'en';
@@ -145,7 +146,14 @@
       parent.insertBefore(container, targetLink);
       container.appendChild(targetLink);
     }
-    container.appendChild(buildMenu());
+    var menu = buildMenu();
+    container.appendChild(menu);
+    // Relabel the menu when the site language changes on this page.
+    document.addEventListener('ohayo:lang', function () {
+      var fresh = buildMenu();
+      if (menu.parentNode) menu.parentNode.replaceChild(fresh, menu);
+      menu = fresh;
+    });
   }
 
   if (document.readyState === 'loading') {

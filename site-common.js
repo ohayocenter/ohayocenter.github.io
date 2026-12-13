@@ -9,6 +9,9 @@
                                        "ohayo_theme" (shared by every page).
    - data-ohayo-theme="toggleTheme" → the page has its own dark mode; the
                                        button calls window.toggleTheme().
+   - data-ohayo-theme="page"        → the page's own script handles the click
+                                       (it finds the button by its id); this
+                                       script only keeps the icon right.
    The icon shows 🌙 in light mode and ☀️ in dark mode, whichever way the
    page changed it (body.dark-mode or body[data-theme="dark"]).
    ========================================================================== */
@@ -48,6 +51,7 @@
     (function (btn) {
       var fnName = btn.getAttribute('data-ohayo-theme') || '';
       if (fnName) pageManaged = true;
+      if (fnName === 'page') return;
       btn.addEventListener('click', function () {
         var fn = fnName ? window[fnName] : null;
         if (typeof fn === 'function') fn(); else defaultToggle();
