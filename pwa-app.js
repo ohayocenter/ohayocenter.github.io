@@ -41,7 +41,7 @@
     /* Bottom Tab Bar (App mode only) */
     'body.ohayo-app-mode { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important; }',
     '.ohayo-app-tabbar {',
-    '  position: fixed; left: 0; right: 0; bottom: 0; z-index: 9998;',
+    '  position: fixed; top: auto; left: 0; right: 0; bottom: 0; height: auto; z-index: 9998;',
     '  display: grid; grid-template-columns: repeat(4, 1fr); align-items: center;',
     '  background: rgba(255, 255, 255, 0.96);',
     '  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);',
@@ -155,9 +155,10 @@
     var isHome = (path === '/' || path === '/index.html');
     var hash = location.hash || '';
 
-    var bar = document.createElement('nav');
+    var bar = document.createElement('div');
     bar.id = 'ohayoAppTabbar';
     bar.className = 'ohayo-app-tabbar';
+    bar.setAttribute('role', 'navigation');
     bar.setAttribute('aria-label', 'App navigation');
     bar.innerHTML =
       '<button type="button" class="ohayo-app-tab" id="ohayoAppBack">' +
