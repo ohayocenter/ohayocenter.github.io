@@ -885,6 +885,93 @@
         body.dark-mode .mat-fav-pill { background: #1e293b; border-color: #475569; color: #f8fafc; }
         body.dark-mode .fav-star-btn, body.dark-mode .mat-search-star { background: #0f172a; border-color: #334155; color: #64748b; }
         body.dark-mode .fav-star-btn.is-fav, body.dark-mode .mat-search-star.is-fav { background: rgba(245, 158, 11, 0.22); border-color: #f59e0b; color: #fbbf24; }
+
+        /* ====== italki-style Message Modal ====== */
+        .msg-modal-bg {
+            display: none; position: fixed; inset: 0; z-index: 10050;
+            background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+            align-items: center; justify-content: center; padding: 16px;
+        }
+        .msg-modal-bg.open { display: flex; }
+        .msg-modal {
+            background: #fff; color: var(--dark); width: 100%; max-width: 440px; max-height: 90vh;
+            overflow-y: auto; border-radius: 24px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
+            text-align: left; animation: slideUp 0.25s ease-out;
+        }
+        .msg-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 16px 18px; background: linear-gradient(135deg, #fff5eb 0%, #ffe8cc 100%);
+            border-bottom: 1px solid #ffd8b3;
+        }
+        .msg-head-left { display: flex; align-items: center; gap: 11px; }
+        .msg-avatar {
+            width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+            border: 2px solid var(--primary); flex-shrink: 0; background: #fff;
+        }
+        .msg-title { font-size: 1rem; font-weight: 800; color: var(--dark); line-height: 1.25; }
+        .msg-status {
+            display: inline-flex; align-items: center; gap: 5px;
+            font-size: 0.72rem; font-weight: 600; color: #16a34a; margin-top: 2px;
+        }
+        .msg-status-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; display: inline-block; }
+        .msg-close {
+            width: 32px; height: 32px; border-radius: 50%; border: none;
+            background: rgba(255, 255, 255, 0.8); color: #64748b; font-size: 1rem; font-weight: 700;
+            cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .msg-close:hover { background: #fff; color: var(--dark); }
+        .msg-body { padding: 16px 18px 20px; }
+        .msg-bubble {
+            background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px 16px 16px 16px;
+            padding: 10px 13px; font-size: 0.82rem; color: #475569; line-height: 1.5; margin-bottom: 14px;
+        }
+        .msg-field { margin-bottom: 12px; }
+        .msg-label { display: block; font-size: 0.76rem; font-weight: 800; color: #475569; margin-bottom: 5px; }
+        .msg-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .msg-chip {
+            border: 1.5px solid #e2e8f0; background: #fff; color: #475569;
+            padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+            cursor: pointer; font-family: inherit; transition: 0.15s;
+        }
+        .msg-chip:hover { border-color: var(--primary); color: #d35400; }
+        .msg-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .msg-input, .msg-textarea {
+            width: 100%; border: 1.5px solid #e2e8f0; border-radius: 12px;
+            padding: 10px 12px; font-size: 0.88rem; font-family: inherit; color: var(--dark);
+            background: #fff; outline: none; transition: border-color 0.15s;
+        }
+        .msg-input:focus, .msg-textarea:focus { border-color: var(--primary); }
+        .msg-textarea { min-height: 92px; resize: vertical; line-height: 1.55; }
+        .msg-submit {
+            width: 100%; border: none; background: var(--primary); color: #fff;
+            font-size: 0.92rem; font-weight: 800; padding: 12px; border-radius: 999px;
+            cursor: pointer; font-family: inherit; box-shadow: 0 5px 16px rgba(255, 159, 67, 0.36);
+            transition: 0.15s; margin-top: 4px;
+        }
+        .msg-submit:hover { background: #e67e22; transform: translateY(-1px); }
+        .msg-submit:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+        .msg-note { font-size: 0.72rem; color: #94a3b8; text-align: center; margin-top: 10px; line-height: 1.45; }
+        .msg-result {
+            display: none; text-align: center; padding: 14px 8px 6px;
+        }
+        .msg-result.show { display: block; }
+        .msg-result-ico { font-size: 2.3rem; margin-bottom: 8px; }
+        .msg-result h4 { font-size: 1.05rem; color: var(--dark); margin-bottom: 6px; }
+        .msg-result p { font-size: 0.84rem; color: #64748b; line-height: 1.55; margin-bottom: 14px; }
+        .msg-hp { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; pointer-events: none; }
+
+        /* Dark Mode for Message Modal */
+        body.dark-mode .msg-modal { background: #1e293b; color: #f8fafc; }
+        body.dark-mode .msg-head { background: linear-gradient(135deg, #2b2319 0%, #3a2a1b 100%); border-bottom-color: #92400e; }
+        body.dark-mode .msg-title { color: #f8fafc; }
+        body.dark-mode .msg-close { background: rgba(15, 23, 42, 0.6); color: #cbd5e1; }
+        body.dark-mode .msg-bubble { background: #0f172a; border-color: #334155; color: #cbd5e1; }
+        body.dark-mode .msg-label { color: #cbd5e1; }
+        body.dark-mode .msg-chip { background: #0f172a; border-color: #334155; color: #cbd5e1; }
+        body.dark-mode .msg-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+        body.dark-mode .msg-input, body.dark-mode .msg-textarea { background: #0f172a; border-color: #334155; color: #f8fafc; }
+        body.dark-mode .msg-result h4 { color: #f8fafc; }
+        body.dark-mode .msg-result p { color: #94a3b8; }
         body.dark-mode h2[style*="border-top"] { border-top-color: #334155 !important; }
 
         /* --- N3-N1 All-Japanese Dojo Entry (Hero Link + Study Material Banner) --- */
@@ -1338,7 +1425,7 @@
                             <li><strong>App used:</strong> Google Meet (no installation required)</li>
                             <li><strong>Textbooks:</strong> Not required — free original materials provided</li>
                             <li><strong>Cancel / Reschedule:</strong> Free up to 24 hours before class</li>
-                            <li><strong>Questions?</strong> Feel free to message me anytime on <a href="https://www.instagram.com/ohayo_center" target="_blank" rel="noopener noreferrer" style="color: #E4405F; font-weight: bold;">Instagram DM (@ohayo_center)</a>!</li>
+                            <li><strong>Questions?</strong> Feel free to <a href="#contact" data-open-contact style="color: var(--primary); font-weight: bold;">send me a quick message here</a> or DM on <a href="https://www.instagram.com/ohayo_center" target="_blank" rel="noopener noreferrer" style="color: #E4405F; font-weight: bold;">Instagram (@ohayo_center)</a>!</li>
                         </ul>
                     </div>
                 </div>
@@ -2237,6 +2324,13 @@
         <h2 style="border-top: 1px solid #ccc; padding-top: 3rem; margin-top: 4rem;">Links & Support</h2>
         <p style="text-align: center; color: #777; margin-bottom: 2rem;">Lesson purchases &amp; booking are in the <a href="#lessons" style="color: var(--primary); font-weight: bold;">Lesson Course</a> section above.</p>
         <div class="unified-grid">
+            <a href="#contact" class="unified-card" data-open-contact>
+                <i class="fa-regular fa-comment-dots main-icon" style="color: var(--primary);"></i>
+                <h3>Message Shinya Sensei</h3>
+                <p>Have a question before booking?<br>Send a quick message directly<br>from this site.</p>
+                <div class="btn-bottom" style="color:var(--primary); border:1px solid var(--primary);">SEND A MESSAGE</div>
+            </a>
+
             <a href="https://www.instagram.com/ohayo_center" class="unified-card" target="_blank" rel="noopener noreferrer">
                 <i class="fa-brands fa-instagram main-icon" style="color: #E4405F;"></i>
                 <h3>Contact / Instagram</h3>
@@ -2284,6 +2378,59 @@
         </div>
     </div>
     <button type="button" class="ohayo-pwa-install-btn" data-ohayo-install>Add to Home Screen</button>
+</div>
+
+<div id="contactModal" class="msg-modal-bg" role="dialog" aria-modal="true" aria-labelledby="msgModalTitle">
+    <div class="msg-modal">
+        <div class="msg-head">
+            <div class="msg-head-left">
+                <img class="msg-avatar" src="icon-512.png" alt="Shinya Sensei">
+                <div>
+                    <div class="msg-title" id="msgModalTitle">Message Shinya Sensei</div>
+                    <div class="msg-status"><span class="msg-status-dot"></span> Usually replies within 24h</div>
+                </div>
+            </div>
+            <button type="button" class="msg-close" id="msgModalClose" aria-label="Close">✕</button>
+        </div>
+        <div class="msg-body">
+            <div class="msg-bubble">
+                Hi! 👋 Feel free to ask anything about trial lessons, your Japanese level, or schedule — in English or Japanese!
+            </div>
+            <form id="contactForm" novalidate>
+                <input type="text" name="website" class="msg-hp" tabindex="-1" autocomplete="off">
+                <div class="msg-field">
+                    <label class="msg-label">Topic</label>
+                    <div class="msg-chips" id="msgTopicChips">
+                        <button type="button" class="msg-chip active" data-topic="Trial Lesson">🌱 Trial Lesson</button>
+                        <button type="button" class="msg-chip" data-topic="Beginner">🔰 Beginner</button>
+                        <button type="button" class="msg-chip" data-topic="Intermediate / Advanced">💬 N3–N1</button>
+                        <button type="button" class="msg-chip" data-topic="Booking / Schedule">📅 Schedule</button>
+                        <button type="button" class="msg-chip" data-topic="Other">❓ Other</button>
+                    </div>
+                </div>
+                <div class="msg-field">
+                    <label class="msg-label" for="msgName">Your Name</label>
+                    <input type="text" id="msgName" class="msg-input" placeholder="e.g. Alex" required>
+                </div>
+                <div class="msg-field">
+                    <label class="msg-label" for="msgEmail">Your Email (for reply)</label>
+                    <input type="email" id="msgEmail" class="msg-input" placeholder="e.g. alex@example.com" required>
+                </div>
+                <div class="msg-field">
+                    <label class="msg-label" for="msgText">Message</label>
+                    <textarea id="msgText" class="msg-textarea" placeholder="Hi Shinya Sensei! I'm around N4 level and would love to practice speaking..." required></textarea>
+                </div>
+                <button type="submit" class="msg-submit" id="msgSubmitBtn">Send Message →</button>
+                <p class="msg-note">🔒 Your email is only used to reply to your message.</p>
+            </form>
+            <div class="msg-result" id="msgResult">
+                <div class="msg-result-ico">🍙✨</div>
+                <h4 id="msgResultTitle">Message Sent!</h4>
+                <p id="msgResultDesc">Thank you! Shinya Sensei will reply to your email soon.</p>
+                <button type="button" class="msg-submit" id="msgResultOk">Close</button>
+            </div>
+        </div>
+    </div>
 </div>
 
 <footer>
@@ -3330,6 +3477,109 @@
     });
 
     renderFavs();
+})();
+</script>
+
+<script>
+/* ====== italki-style Contact Message Modal (GAS ready) ====== */
+(function () {
+    'use strict';
+    // Set your deployed Google Apps Script Web App URL here when ready:
+    var CONTACT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwm8gjKNjJpHlx8lvFUyzraATAxeKY_pJdMEznJXGhqDvgFlbUL3UNvnuBldgF1QT0R/exec';
+
+    var modal = document.getElementById('contactModal');
+    var form = document.getElementById('contactForm');
+    var resultBox = document.getElementById('msgResult');
+    var resultTitle = document.getElementById('msgResultTitle');
+    var resultDesc = document.getElementById('msgResultDesc');
+    var submitBtn = document.getElementById('msgSubmitBtn');
+    var selectedTopic = 'Trial Lesson';
+
+    if (!modal || !form) return;
+
+    function openModal(e) {
+        if (e) e.preventDefault();
+        form.style.display = 'block';
+        resultBox.classList.remove('show');
+        modal.classList.add('open');
+        setTimeout(function () {
+            var nameEl = document.getElementById('msgName');
+            if (nameEl) nameEl.focus();
+        }, 120);
+    }
+
+    function closeModal() {
+        modal.classList.remove('open');
+    }
+
+    document.querySelectorAll('[data-open-contact]').forEach(function (el) {
+        el.addEventListener('click', openModal);
+    });
+    document.getElementById('msgModalClose').addEventListener('click', closeModal);
+    document.getElementById('msgResultOk').addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+
+    document.querySelectorAll('#msgTopicChips .msg-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+            document.querySelectorAll('#msgTopicChips .msg-chip').forEach(function (c) { c.classList.remove('active'); });
+            chip.classList.add('active');
+            selectedTopic = chip.getAttribute('data-topic') || 'Other';
+        });
+    });
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (form.website && form.website.value) return; // Honeypot spam trap
+
+        var name = (document.getElementById('msgName').value || '').trim();
+        var email = (document.getElementById('msgEmail').value || '').trim();
+        var message = (document.getElementById('msgText').value || '').trim();
+
+        if (!name || !email || email.indexOf('@') === -1 || !message) {
+            alert('Please enter your name, a valid email address, and your message.');
+            return;
+        }
+
+        // Preview mode when GAS URL is not yet connected
+        if (!CONTACT_GAS_URL) {
+            form.style.display = 'none';
+            resultTitle.textContent = 'Preview Mode (OK!)';
+            resultDesc.textContent = 'GAS連携前のプレビュー確認です。本番接続後は「' + selectedTopic + ' / ' + name + ' (' + email + ')」の内容がそのまま先生のGmailに届きます！';
+            resultBox.classList.add('show');
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        fetch(CONTACT_GAS_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+                topic: selectedTopic,
+                name: name,
+                email: email,
+                message: message
+            })
+        }).then(function () {
+            form.reset();
+            form.style.display = 'none';
+            resultTitle.textContent = 'Message Sent!';
+            resultDesc.textContent = 'Thank you, ' + name + '! Shinya Sensei will reply to ' + email + ' soon.';
+            resultBox.classList.add('show');
+        }).catch(function () {
+            alert('Could not send right now. Please try again or message @ohayo_center on Instagram.');
+        }).finally(function () {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send Message →';
+        });
+    });
 })();
 </script>
 </body>
