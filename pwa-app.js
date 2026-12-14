@@ -39,28 +39,28 @@
   style.id = 'ohayo-pwa-style';
   style.textContent = [
     /* Bottom Tab Bar (App mode only) */
-    'body.ohayo-app-mode { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important; }',
+    'body.ohayo-app-mode { padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important; }',
     '.ohayo-app-tabbar {',
     '  position: fixed; top: auto; left: 0; right: 0; bottom: 0; height: auto; z-index: 9998;',
     '  display: grid; grid-template-columns: repeat(4, 1fr); align-items: center;',
-    '  background: rgba(255, 255, 255, 0.96);',
+    '  background: rgba(255, 255, 255, 0.97);',
     '  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);',
-    '  border-top: 1px solid rgba(44, 62, 80, 0.12);',
-    '  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.06);',
-    '  padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));',
+    '  border-top: 1px solid rgba(44, 62, 80, 0.1);',
+    '  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.05);',
+    '  padding: 8px 6px max(14px, calc(8px + env(safe-area-inset-bottom, 0px)));',
     '  font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;',
     '}',
     'body.dark-mode .ohayo-app-tabbar, body[data-theme="dark"] .ohayo-app-tabbar {',
-    '  background: rgba(15, 23, 42, 0.95); border-top-color: rgba(148, 163, 184, 0.2);',
+    '  background: rgba(15, 23, 42, 0.96); border-top-color: rgba(148, 163, 184, 0.18);',
     '}',
     '.ohayo-app-tab {',
-    '  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;',
+    '  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;',
     '  background: none; border: none; text-decoration: none; cursor: pointer;',
-    '  color: #64748b; font-size: 0.68rem; font-weight: 700; padding: 4px 2px; line-height: 1.2;',
-    '  -webkit-tap-highlight-color: transparent;',
+    '  color: #64748b; font-size: 0.66rem; font-weight: 700; padding: 2px; line-height: 1.15;',
+    '  letter-spacing: 0.02em; -webkit-tap-highlight-color: transparent;',
     '}',
     'body.dark-mode .ohayo-app-tab, body[data-theme="dark"] .ohayo-app-tab { color: #94a3b8; }',
-    '.ohayo-app-tab .ohayo-tab-ico { font-size: 1.15rem; line-height: 1.1; }',
+    '.ohayo-app-tab svg { width: 21px; height: 21px; display: block; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }',
     '.ohayo-app-tab.is-active, .ohayo-app-tab:active { color: #e67e22; }',
     'body.dark-mode .ohayo-app-tab.is-active, body[data-theme="dark"] .ohayo-app-tab.is-active { color: #ff9f43; }',
 
@@ -163,7 +163,7 @@
 
     var path = location.pathname.replace(/\/+$/, '') || '/';
     var isHome = (path === '/' || path === '/index.html');
-    var hash = location.hash || '';
+    var isBooking = (path === '/booking-recurring.html');
 
     var bar = document.createElement('div');
     bar.id = 'ohayoAppTabbar';
@@ -172,27 +172,58 @@
     bar.setAttribute('aria-label', 'App navigation');
     bar.innerHTML =
       '<button type="button" class="ohayo-app-tab" id="ohayoAppBack">' +
-        '<span class="ohayo-tab-ico">←</span><span>Back</span>' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>' +
+        '<span>Back</span>' +
       '</button>' +
-      '<a class="ohayo-app-tab" data-app-tab="home" href="/index.html">' +
-        '<span class="ohayo-tab-ico">🏠</span><span>Home</span>' +
-      '</a>' +
       '<a class="ohayo-app-tab" data-app-tab="study" href="/index.html#resources">' +
-        '<span class="ohayo-tab-ico">📚</span><span>Study</span>' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22V5.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5a2.5 2.5 0 0 1 2.5 2V5.5z"/></svg>' +
+        '<span>Study</span>' +
       '</a>' +
-      '<a class="ohayo-app-tab" data-app-tab="lessons" href="/index.html#lessons">' +
-        '<span class="ohayo-tab-ico">📅</span><span>Lessons</span>' +
+      '<a class="ohayo-app-tab" data-app-tab="search" id="ohayoAppSearch" href="/index.html#matSearchInput">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
+        '<span>Search</span>' +
+      '</a>' +
+      '<a class="ohayo-app-tab" data-app-tab="lessons" href="/booking-recurring.html">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>' +
+        '<span>Lessons</span>' +
       '</a>';
 
     document.body.appendChild(bar);
 
+    function focusSearchBox() {
+      var inp = document.getElementById('matSearchInput');
+      if (!inp) return false;
+      inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(function () { inp.focus(); }, 250);
+      return true;
+    }
+
+    var searchTab = document.getElementById('ohayoAppSearch');
+    if (searchTab) {
+      searchTab.addEventListener('click', function (e) {
+        if (isHome && focusSearchBox()) {
+          e.preventDefault();
+          if (location.hash !== '#matSearchInput') {
+            try { history.replaceState(null, '', '#matSearchInput'); } catch (err) {}
+          }
+          syncActiveTab();
+        }
+      });
+    }
+
+    if (isHome && location.hash === '#matSearchInput') {
+      setTimeout(focusSearchBox, 300);
+    }
+
     function syncActiveTab() {
       var h = location.hash || '';
       var activeKey = 'study';
-      if (isHome) {
-        if (h === '#lessons') activeKey = 'lessons';
-        else if (h === '#resources' || h.indexOf('#section-') === 0) activeKey = 'study';
-        else activeKey = 'home';
+      if (isBooking) {
+        activeKey = 'lessons';
+      } else if (isHome) {
+        if (h === '#matSearchInput') activeKey = 'search';
+        else if (h === '#lessons') activeKey = 'lessons';
+        else activeKey = 'study';
       }
       var links = bar.querySelectorAll('[data-app-tab]');
       for (var i = 0; i < links.length; i++) {
