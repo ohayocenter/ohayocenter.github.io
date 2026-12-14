@@ -1,0 +1,3068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Japan Travel Manga Interactive Book Vol.1 | OHAYO CENTER</title>
+<meta name="description" content="Learn real travel Japanese with 10 funny 4-panel comics, native audio, bilingual English & Easy Japanese notes, full comic dialogue script, interactive quiz, and 10 illustrated Japan travel survival guides.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OHAYO CENTER">
+<meta property="og:title" content="Japan Travel Manga — Interactive Digital Book Vol.1 | OHAYO CENTER">
+<meta property="og:description" content="10 travel comedy comics + 10 illustrated survival guides + audio + bilingual EN/JP notes + printable PDF. Preview episodes 1-2 free!">
+<meta property="og:url" content="https://ohayocenter.com/trip-comics-book-vol1.html">
+<meta property="og:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Japan Travel Manga — Interactive Digital Book Vol.1 | OHAYO CENTER">
+<meta name="twitter:description" content="10 travel comedy comics + 6 illustrated survival guides + audio + bilingual EN/JP notes + PDF.">
+<meta name="twitter:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
+<link rel="icon" href="icon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon.png" sizes="192x192">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Sawarabi+Mincho&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --primary: #ff9f43;
+  --primary-deep: #e67e22;
+  --primary-light: #fff5eb;
+  --dark: #2c3e50;
+  --text: #374151;
+  --muted: #64748b;
+  --paper: #fffdf8;
+  --paper-edge: #f3eadb;
+  --desk: #ece6dc;
+  --border: #e7dfd1;
+  --ok: #10b981;
+  --star: #f59e0b;
+  --shadow-book: 0 22px 50px rgba(44, 62, 80, 0.22), 0 4px 12px rgba(44, 62, 80, 0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at 20% 20%, #f5efe6 0%, #e6ded2 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+button { font-family: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+/* ===== Top Reader Bar ===== */
+.reader-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 253, 248, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.brand-mini {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--dark);
+}
+.brand-mini img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+}
+.brand-mini .title-group {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.brand-mini .b-name {
+  font-family: 'Sawarabi Mincho', serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.brand-mini .b-sub {
+  font-size: 0.7rem;
+  color: var(--primary-deep);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.bar-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--dark);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+.tool-btn:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+.tool-btn.active {
+  background: var(--dark);
+  border-color: var(--dark);
+  color: #fff;
+}
+.tool-btn.star-btn.has-items {
+  border-color: var(--star);
+  color: #b45309;
+  background: #fffbeb;
+}
+.badge-count {
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.68rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  min-width: 18px;
+  text-align: center;
+}
+
+/* Language Toggle Pill */
+.lang-toggle {
+  display: inline-flex;
+  background: #f1ece3;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+.lang-opt {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  transition: all 0.16s ease;
+}
+.lang-opt.on {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(230, 126, 34, 0.3);
+}
+
+/* Furigana (Ruby) Styling */
+ruby { ruby-position: over; }
+rt {
+  font-size: 0.52em;
+  font-weight: 700;
+  color: var(--primary-deep);
+  letter-spacing: 0.02em;
+}
+.hide-furigana rt { display: none; }
+
+/* Lock / Paywall Overlay inside Spread */
+.spread.is-locked .page {
+  filter: blur(7px);
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.55;
+}
+.lock-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at center, rgba(255, 253, 248, 0.72) 0%, rgba(44, 62, 80, 0.36) 100%);
+}
+.lock-card {
+  background: #fff;
+  border: 2.5px solid var(--primary);
+  border-radius: 22px;
+  max-width: 470px;
+  width: 100%;
+  padding: 28px 26px 24px;
+  text-align: center;
+  box-shadow: 0 22px 55px rgba(44, 62, 80, 0.28);
+}
+.lock-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  margin-bottom: 10px;
+  border: 2px solid #ffd5ab;
+}
+.lock-card h3 {
+  font-family: 'Sawarabi Mincho', serif;
+  font-size: 1.35rem;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+.lock-card p.lock-desc {
+  font-size: 0.86rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.btn-buy {
+  width: 100%;
+  background: linear-gradient(135deg, #ff9f43, #e67e22);
+  color: #fff;
+  border: none;
+  padding: 13px 18px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 8px 20px rgba(230, 126, 34, 0.35);
+  margin-bottom: 14px;
+}
+.btn-buy:hover { filter: brightness(1.04); }
+.lock-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.lock-divider::before, .lock-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.key-form {
+  display: flex;
+  gap: 8px;
+}
+.key-input {
+  flex: 1;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--dark);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.key-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+.key-submit {
+  background: var(--dark);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+.key-msg {
+  font-size: 0.78rem;
+  margin-top: 8px;
+  min-height: 18px;
+  font-weight: 700;
+}
+.key-msg.err { color: #dc2626; }
+.key-msg.ok { color: var(--ok); }
+.demo-key-hint {
+  margin-top: 10px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  background: #f8fafc;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+.unlock-pill {
+  border: 1.5px solid #a7f3d0;
+  background: #ecfdf5;
+  color: #065f46;
+}
+.lock-pill {
+  border: 1.5px solid #ffd5ab;
+  background: var(--primary-light);
+  color: var(--primary-deep);
+}
+
+/* Visual Guide (Bonus Illustrated Cheat Sheets) */
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+.guide-card {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 12px rgba(44, 62, 80, 0.05);
+}
+.guide-card img {
+  width: 100%;
+  aspect-ratio: 412 / 335;
+  object-fit: cover;
+  display: block;
+  border-bottom: 1.5px solid var(--border);
+  cursor: zoom-in;
+}
+.guide-body {
+  padding: 14px 15px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.guide-title {
+  font-family: 'Sawarabi Mincho', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--dark);
+}
+.guide-desc {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.word-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+.word-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--primary-light);
+  border: 1px solid #ffd5ab;
+  color: var(--dark);
+  border-radius: 10px;
+  padding: 5px 9px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: all 0.15s;
+}
+.word-chip:hover {
+  border-color: var(--primary);
+  background: #ffebd6;
+  transform: translateY(-1px);
+}
+.word-chip .wc-en {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.word-chip.warn {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+/* Locked Bonus Card */
+.guide-card.is-locked-card {
+  position: relative;
+  cursor: pointer;
+}
+.guide-card.is-locked-card img,
+.guide-card.is-locked-card .guide-body {
+  filter: blur(5px);
+  opacity: 0.55;
+  pointer-events: none;
+  user-select: none;
+}
+.card-lock-badge {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(44, 62, 80, 0.22);
+  padding: 16px;
+  text-align: center;
+}
+.card-lock-pill {
+  background: #fff;
+  color: var(--dark);
+  border: 2px solid var(--primary);
+  border-radius: 16px;
+  padding: 12px 16px;
+  box-shadow: 0 10px 26px rgba(44, 62, 80, 0.22);
+  max-width: 240px;
+}
+.card-lock-pill i {
+  color: var(--primary-deep);
+  font-size: 1.15rem;
+  margin-bottom: 4px;
+}
+.card-lock-pill .cl-title {
+  font-weight: 900;
+  font-size: 0.88rem;
+  color: var(--dark);
+}
+.card-lock-pill .cl-sub {
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.playlist-track.locked-track {
+  opacity: 0.55;
+  background: #f8fafc;
+}
+
+/* ===== Main Stage ===== */
+.stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px 28px;
+  position: relative;
+}
+
+/* ===== Book Container ===== */
+.book-shell {
+  width: 100%;
+  max-width: 1040px;
+  position: relative;
+}
+
+/* Cover View — Illustrated Hardcover Book */
+.cover-card {
+  max-width: 460px;
+  aspect-ratio: 3 / 4.05;
+  margin: 4px auto;
+  background-color: #ff9f43;
+  background-image:
+    linear-gradient(180deg, rgba(168, 72, 0, 0.42) 0%, rgba(168, 72, 0, 0.08) 32%, rgba(20, 30, 48, 0.0) 52%, rgba(20, 30, 48, 0.86) 84%, rgba(20, 30, 48, 0.95) 100%),
+    url('trip-comics-img/book-vol1-cover.webp');
+  background-size: cover;
+  background-position: center top;
+  border-radius: 6px 20px 20px 6px;
+  box-shadow:
+    -9px 0 0 #b85a08,
+    -13px 10px 28px rgba(44, 62, 80, 0.32),
+    0 24px 55px rgba(44, 62, 80, 0.28),
+    inset 14px 0 24px rgba(0, 0, 0, 0.22);
+  color: #fff;
+  padding: 26px 26px 22px 34px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.cover-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 14px;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.28);
+  box-shadow: -2px 0 6px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+.cover-top, .cover-bottom { position: relative; z-index: 2; }
+.cover-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(44, 62, 80, 0.88);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.cover-title {
+  font-size: clamp(1.9rem, 4.4vw, 2.55rem);
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 4px;
+  text-shadow: 0 3px 14px rgba(90, 35, 0, 0.55);
+}
+.cover-jp {
+  font-family: 'Sawarabi Mincho', serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(90, 35, 0, 0.5);
+}
+.cover-obi {
+  background: rgba(255, 253, 248, 0.94);
+  color: var(--dark);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+  border-left: 5px solid var(--primary);
+}
+.cover-obi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+.cover-obi-grid div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cover-obi-grid i { color: var(--primary-deep); width: 14px; text-align: center; }
+.cover-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.btn-open {
+  background: linear-gradient(135deg, #ff9f43, #e67e22);
+  color: #fff;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 999px;
+  font-size: 0.98rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  box-shadow: 0 8px 20px rgba(230, 126, 34, 0.45);
+  transition: transform 0.15s ease;
+}
+.btn-open:hover { transform: translateY(-2px); }
+.btn-resume {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.cover-footer {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  opacity: 0.9;
+}
+
+/* Audio Companion / Podcast Panel */
+.podcast-hero {
+  background: linear-gradient(135deg, #2c3e50 0%, #3b5268 100%);
+  color: #fff;
+  border-radius: 16px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.podcast-hero h3 { font-size: 1.2rem; margin-bottom: 4px; }
+.podcast-hero p { font-size: 0.85rem; opacity: 0.9; max-width: 500px; line-height: 1.55; }
+.playlist-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+}
+.playlist-track.playing-now {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+/* ===== Open Book Spread ===== */
+.spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--paper);
+  border-radius: 14px;
+  box-shadow:
+    0 1px 0 #e6dccb,
+    0 5px 0 -2px #f6efe2,
+    0 6px 0 -1px #dfd3be,
+    0 10px 0 -4px #f2e9d8,
+    var(--shadow-book);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  min-height: 640px;
+  animation: pageIn 0.28s ease;
+}
+
+@keyframes pageIn {
+  from { opacity: 0.45; transform: scale(0.992); }
+  to { opacity: 1; transform: scale(1); }
+}
+.spread.flip-next { animation: flipNext 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+.spread.flip-prev { animation: flipPrev 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+
+@keyframes flipNext {
+  from { opacity: 0.3; transform: translateX(18px) rotateY(-4deg); }
+  to { opacity: 1; transform: translateX(0) rotateY(0); }
+}
+@keyframes flipPrev {
+  from { opacity: 0.3; transform: translateX(-18px) rotateY(4deg); }
+  to { opacity: 1; transform: translateX(0) rotateY(0); }
+}
+
+/* Center spine shadow */
+.spread::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 36px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, rgba(44,62,80,0) 0%, rgba(44,62,80,0.08) 46%, rgba(44,62,80,0.14) 50%, rgba(44,62,80,0.07) 54%, rgba(44,62,80,0) 100%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.page {
+  padding: 24px 28px 20px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.page-left {
+  background: linear-gradient(90deg, #fffdf8 92%, #f8f2e7 100%);
+  align-items: center;
+  justify-content: center;
+}
+.page-right {
+  background: linear-gradient(270deg, #fffdf8 92%, #f8f2e7 100%);
+  justify-content: space-between;
+}
+
+.page-num {
+  position: absolute;
+  bottom: 10px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.page-left .page-num { left: 22px; }
+.page-right .page-num { right: 22px; }
+
+/* Comic Image Container */
+.comic-frame {
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--dark);
+  box-shadow: 0 6px 18px rgba(44, 62, 80, 0.12);
+  background: #fff;
+  cursor: zoom-in;
+}
+.comic-frame img {
+  width: 100%;
+  height: auto;
+  max-height: 580px;
+  object-fit: contain;
+  display: block;
+}
+.zoom-hint {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(44, 62, 80, 0.78);
+  color: #fff;
+  font-size: 0.68rem;
+  padding: 4px 8px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+/* Right Page Study Content */
+.ep-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.ep-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ep-badge {
+  background: var(--dark);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.tag-pill {
+  background: var(--primary-light);
+  color: var(--primary-deep);
+  border: 1px solid #ffd5ab;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.ep-title-jp {
+  font-family: 'Sawarabi Mincho', serif;
+  font-size: 1.45rem;
+  color: var(--dark);
+  line-height: 1.3;
+  margin-bottom: 2px;
+}
+.ep-title-en {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+/* Key Phrase Box */
+.phrase-box {
+  background: var(--primary-light);
+  border: 2px solid #ffcf9e;
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  margin-bottom: 16px;
+  position: relative;
+}
+.phrase-label {
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--primary-deep);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.phrase-jp {
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: var(--dark);
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.reveal-line {
+  margin-top: 6px;
+  font-size: 0.94rem;
+  transition: all 0.2s ease;
+}
+.reveal-line.romaji {
+  color: var(--primary-deep);
+  font-weight: 700;
+}
+.reveal-line.meaning {
+  color: var(--dark);
+  font-weight: 600;
+}
+.reveal-line.masked {
+  filter: blur(6px);
+  user-select: none;
+  cursor: pointer;
+  background: rgba(255, 159, 67, 0.14);
+  border-radius: 6px;
+  padding: 2px 6px;
+  display: inline-block;
+}
+.reveal-line.masked:hover { filter: blur(3px); }
+
+.mask-hint {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 6px;
+  display: none;
+}
+.mask-hint.show { display: block; }
+
+/* Audio & Action Row */
+.phrase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(230, 126, 34, 0.25);
+  transition: transform 0.12s, background 0.15s;
+}
+.audio-btn:hover { background: var(--primary-deep); transform: translateY(-1px); }
+.audio-btn.speaking {
+  background: var(--dark);
+  animation: pulse 0.9s infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 159, 67, 0.6); }
+  50% { box-shadow: 0 0 0 8px rgba(255, 159, 67, 0); }
+}
+.audio-btn.slow {
+  background: #fff;
+  color: var(--primary-deep);
+  border: 1.5px solid var(--primary);
+  box-shadow: none;
+}
+.audio-btn.slow:hover { background: #fff0e0; }
+
+.sub-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--dark);
+  padding: 8px 13px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: all 0.15s;
+}
+.sub-action-btn:hover { border-color: var(--primary); }
+.sub-action-btn.saved {
+  background: #fffbeb;
+  border-color: var(--star);
+  color: #b45309;
+}
+
+/* Teacher Note */
+.note-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+.note-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+.note-text {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+/* Comic Dialogue Script (Collapsible) */
+.script-box {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.script-box summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 14px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #faf7f2;
+}
+.script-box summary::-webkit-details-marker { display: none; }
+.script-box summary::after {
+  content: "▾";
+  font-size: 0.9rem;
+  color: var(--primary-deep);
+  transition: transform 0.2s;
+}
+.script-box[open] summary::after { transform: rotate(180deg); }
+.script-list {
+  padding: 10px 14px 12px;
+  display: grid;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+}
+.script-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.script-num {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary-deep);
+  font-size: 0.72rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+.script-say-btn {
+  border: none;
+  background: transparent;
+  color: var(--primary-deep);
+  padding: 2px 4px;
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+.script-jp { font-weight: 700; color: var(--dark); }
+.script-en { color: var(--muted); font-size: 0.76rem; }
+
+/* Study Toggle Pills inside page */
+.study-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  margin-bottom: 18px;
+}
+.switch-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.mini-toggle {
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.mini-toggle.on {
+  border-color: var(--dark);
+  color: var(--dark);
+  background: #f8fafc;
+}
+.got-it-btn {
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.got-it-btn.done {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+}
+
+/* ===== Bottom Navigation Bar ===== */
+.pager-bar {
+  width: 100%;
+  max-width: 1040px;
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.nav-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  color: var(--dark);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(44, 62, 80, 0.06);
+  transition: all 0.15s;
+}
+.nav-arrow:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+.nav-arrow:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.progress-center {
+  flex: 1;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.progress-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--dark);
+}
+.progress-track {
+  width: 100%;
+  height: 7px;
+  background: rgba(44, 62, 80, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--primary-deep));
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+/* ===== Single-Panel Special Views (TOC / Phrasebook / Quiz) ===== */
+.book-panel {
+  background: var(--paper);
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-book);
+  padding: 28px 30px;
+  min-height: 580px;
+  animation: pageIn 0.25s ease;
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--primary-light);
+  margin-bottom: 18px;
+}
+.panel-head h2 {
+  font-family: 'Sawarabi Mincho', serif;
+  font-size: 1.5rem;
+  color: var(--dark);
+}
+
+/* TOC Grid */
+.toc-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.toc-pill {
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.toc-pill.on {
+  background: var(--dark);
+  border-color: var(--dark);
+  color: #fff;
+}
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+.toc-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  text-align: left;
+  transition: all 0.15s;
+}
+.toc-item:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(44, 62, 80, 0.08);
+}
+.toc-item img {
+  width: 68px;
+  height: 54px;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border-radius: 8px;
+  border: 1.5px solid var(--dark);
+  flex-shrink: 0;
+}
+.toc-info { min-width: 0; flex: 1; }
+.toc-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--primary-deep);
+}
+.toc-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.toc-phrase {
+  font-size: 0.75rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* My Phrasebook */
+.saved-list {
+  display: grid;
+  gap: 12px;
+}
+.saved-row {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.saved-jp {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--dark);
+}
+.saved-sub {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.empty-state {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--muted);
+}
+.empty-state i {
+  font-size: 2.4rem;
+  color: #e5d5be;
+  margin-bottom: 12px;
+}
+
+/* Quiz */
+.quiz-box {
+  max-width: 620px;
+  margin: 10px auto;
+}
+.quiz-situation {
+  background: var(--primary-light);
+  border: 2px solid #ffd5ab;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.quiz-q-label {
+  font-size: 0.74rem;
+  font-weight: 900;
+  color: var(--primary-deep);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.quiz-prompt {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.5;
+}
+.quiz-options {
+  display: grid;
+  gap: 10px;
+}
+.quiz-opt {
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--dark);
+  transition: all 0.15s;
+}
+.quiz-opt:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+.quiz-opt.correct {
+  border-color: var(--ok);
+  background: #ecfdf5;
+  color: #065f46;
+}
+.quiz-opt.wrong {
+  border-color: #ef4444;
+  background: #fef2f2;
+  color: #991b1b;
+}
+.quiz-feedback {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  display: none;
+}
+.quiz-feedback.show { display: block; }
+
+/* ===== Modals (Show to Local / Zoom) ===== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(4px);
+  z-index: 500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.modal-backdrop.open { display: flex; }
+
+.flash-card-modal {
+  background: #fff;
+  border-radius: 24px;
+  max-width: 680px;
+  width: 100%;
+  padding: 36px 28px;
+  text-align: center;
+  position: relative;
+  border: 4px solid var(--primary);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.flash-card-modal .fc-badge {
+  display: inline-block;
+  background: var(--primary-light);
+  color: var(--primary-deep);
+  font-size: 0.78rem;
+  font-weight: 900;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+.flash-card-modal .fc-jp {
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 900;
+  color: var(--dark);
+  line-height: 1.35;
+  margin-bottom: 12px;
+}
+.flash-card-modal .fc-romaji {
+  font-size: 1.05rem;
+  color: var(--primary-deep);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.flash-card-modal .fc-en {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #f1f5f9;
+  color: var(--dark);
+  font-size: 1.1rem;
+}
+
+.zoom-modal img {
+  max-width: 94vw;
+  max-height: 90vh;
+  border-radius: 12px;
+  border: 3px solid #fff;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Floating Side Page-Turn Buttons (Desktop convenience) */
+.side-turn {
+  position: fixed;
+  top: 52%;
+  transform: translateY(-50%);
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--dark);
+  box-shadow: 0 6px 18px rgba(44, 62, 80, 0.14);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: all 0.15s ease;
+}
+.side-turn:hover:not(:disabled) {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  transform: translateY(-50%) scale(1.06);
+}
+.side-turn:disabled { opacity: 0.28; cursor: not-allowed; }
+.side-turn.prev { left: 14px; }
+.side-turn.next { right: 14px; }
+@media (min-width: 1150px) {
+  .side-turn.show-side { display: inline-flex; }
+}
+
+/* ===== Responsive (Mobile / Tablet) ===== */
+@media (max-width: 860px) {
+  .spread {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .spread::after { display: none; }
+  .page { padding: 18px 16px 26px; }
+  .page-left {
+    background: var(--paper);
+    border-bottom: 1px dashed var(--border);
+  }
+  .page-right { background: var(--paper); }
+  .comic-frame { max-width: 360px; }
+  .ep-title-jp { font-size: 1.25rem; }
+  .phrase-jp { font-size: 1.35rem; }
+  .pager-bar { flex-wrap: wrap; }
+  .progress-center { order: -1; flex-basis: 100%; max-width: 100%; margin-bottom: 4px; }
+}
+
+@media (max-width: 520px) {
+  .reader-bar { padding: 8px 12px; }
+  .tool-btn span.hide-xs { display: none; }
+  .cover-card { padding: 26px 20px 24px 26px; }
+  .cover-features { grid-template-columns: 1fr; }
+}
+
+/* ===== Print / PDF Export Layout ===== */
+.print-book { display: none; }
+@media print {
+  body { background: #fff; }
+  .reader-bar, .stage, .modal-backdrop, .book-footer-cta, .side-turn { display: none !important; }
+  .print-book { display: block !important; }
+  .print-cover {
+    page-break-after: always;
+    text-align: center;
+    padding: 24px 30px;
+    border: 5px solid #ff9f43;
+    border-radius: 16px;
+  }
+  .print-cover img {
+    max-height: 155mm;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    border: 2px solid #2c3e50;
+  }
+  .print-cover h1 { font-size: 2.2rem; color: #2c3e50; margin-bottom: 6px; }
+  .print-cover p { font-size: 1.05rem; color: #555; }
+  .print-ep {
+    page-break-after: always;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+    padding-top: 10px;
+  }
+  .print-ep img {
+    width: 100%;
+    max-height: 230mm;
+    object-fit: contain;
+    border: 1.5px solid #2c3e50;
+    border-radius: 8px;
+  }
+  .print-ep h2 { font-size: 1.3rem; color: #2c3e50; margin-bottom: 4px; }
+  .print-ep .p-en { color: #666; font-size: 0.9rem; margin-bottom: 14px; }
+  .print-ep .p-box {
+    background: #fff5eb;
+    border: 1.5px solid #ff9f43;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .print-ep .p-jp { font-size: 1.4rem; font-weight: 900; color: #2c3e50; }
+  .print-ep .p-romaji { color: #e67e22; font-weight: 700; margin-top: 4px; }
+  .print-ep .p-mean { font-weight: 700; margin-top: 4px; }
+  .print-ep .p-note { font-size: 0.9rem; line-height: 1.6; color: #333; }
+  .print-script { margin-top: 10px; font-size: 0.8rem; line-height: 1.5; color: #444; border-top: 1px dashed #ddd; padding-top: 8px; }
+  .print-guides-page { page-break-before: always; }
+  .print-guides-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+  .print-guide-item { border: 1px solid #ddd; border-radius: 8px; padding: 8px; break-inside: avoid; }
+  .print-guide-item img { width: 100%; height: auto; border-radius: 6px; margin-bottom: 6px; }
+  .print-guide-item h4 { font-size: 0.9rem; color: #2c3e50; margin-bottom: 3px; }
+  .print-guide-item p { font-size: 0.76rem; color: #555; line-height: 1.45; }
+}
+
+/* Unlock Welcome Toast Banner */
+.welcome-banner {
+  max-width: 1040px;
+  width: 100%;
+  margin: 0 auto 14px;
+  background: linear-gradient(135deg, #ecfdf5 0%, #fffbeb 100%);
+  border: 2px solid #10b981;
+  border-radius: 16px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.14);
+}
+.welcome-banner .wb-title {
+  font-weight: 900;
+  color: #065f46;
+  font-size: 0.95rem;
+}
+.welcome-banner .wb-sub {
+  font-size: 0.8rem;
+  color: #374151;
+  margin-top: 2px;
+}
+</style>
+</head>
+<body>
+
+<header class="reader-bar">
+  <a href="trip-comics.html" class="brand-mini" title="Back to OHAYO CENTER">
+    <img src="icon.png" alt="OHAYO CENTER">
+    <div class="title-group">
+      <span class="b-name">OHAYO CENTER</span>
+      <span class="b-sub">INTERACTIVE BOOK • VOL.1</span>
+    </div>
+  </a>
+
+  <div class="bar-controls">
+    <div class="lang-toggle" role="group" aria-label="Book Language">
+      <button type="button" class="lang-opt on" id="langEnBtn">EN</button>
+      <button type="button" class="lang-opt" id="langJaBtn">やさしい日本語</button>
+    </div>
+    <button type="button" class="tool-btn" id="btnCover" title="Book Cover">
+      <i class="fa-solid fa-book"></i> <span class="hide-xs" id="lblCover">Cover</span>
+    </button>
+    <button type="button" class="tool-btn" id="btnToc" title="Table of Contents">
+      <i class="fa-solid fa-list"></i> <span class="hide-xs" id="lblToc">Contents</span>
+    </button>
+    <button type="button" class="tool-btn star-btn" id="btnSaved" title="My Travel Phrasebook">
+      <i class="fa-solid fa-star"></i> <span class="hide-xs" id="lblSaved">My Phrases</span>
+      <span class="badge-count" id="savedCount">0</span>
+    </button>
+    <button type="button" class="tool-btn" id="btnGuide" title="Bonus Illustrated Survival Guide">
+      <i class="fa-solid fa-images"></i> <span class="hide-xs" id="lblGuide">Guide</span>
+    </button>
+    <button type="button" class="tool-btn" id="btnAudio" title="Audio Companion & Continuous Listen">
+      <i class="fa-solid fa-headphones"></i> <span class="hide-xs" id="lblAudio">Audio</span>
+    </button>
+    <button type="button" class="tool-btn" id="btnQuiz" title="Quick Travel Quiz">
+      <i class="fa-solid fa-circle-question"></i> <span class="hide-xs" id="lblQuiz">Quiz</span>
+    </button>
+    <button type="button" class="tool-btn" id="btnPrint" title="Save as PDF / Print Book">
+      <i class="fa-solid fa-file-pdf"></i> <span class="hide-xs">PDF</span>
+    </button>
+    <button type="button" class="tool-btn lock-pill" id="btnLockStatus" title="Toggle Free Preview / Unlocked Mode (Demo)">
+      <i class="fa-solid fa-lock"></i> <span class="hide-xs" id="lblLockStatus">Free (3)</span>
+    </button>
+  </div>
+</header>
+
+<main class="stage">
+  <div id="welcomeSlot" style="width:100%;max-width:1040px;"></div>
+  <div class="book-shell" id="bookShell"></div>
+
+  <div class="pager-bar" id="pagerBar" style="display:none;">
+    <button type="button" class="nav-arrow" id="prevBtn">
+      <i class="fa-solid fa-chevron-left"></i> Prev
+    </button>
+
+    <div class="progress-center">
+      <div class="progress-label" id="progressLabel">Episode 1 / 15</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <button type="button" class="nav-arrow" id="nextBtn">
+      Next <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+</main>
+
+<button type="button" class="side-turn prev" id="sidePrevBtn" aria-label="Previous Episode"><i class="fa-solid fa-chevron-left"></i></button>
+<button type="button" class="side-turn next" id="sideNextBtn" aria-label="Next Episode"><i class="fa-solid fa-chevron-right"></i></button>
+
+<!-- Footer CTA: Trial Lesson (Primary) + Buy Me a Coffee (Secondary) -->
+<footer class="book-footer-cta" style="max-width:1040px;width:100%;margin:8px auto 28px;padding:0 16px;">
+  <div style="background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 6px 20px rgba(44,62,80,0.06);">
+    <div>
+      <div style="font-size:0.74rem;font-weight:900;color:var(--primary-deep);letter-spacing:0.06em;">PRACTICE WITH A NATIVE TEACHER</div>
+      <div style="font-family:'Sawarabi Mincho',serif;font-size:1.12rem;font-weight:700;color:var(--dark);margin:2px 0;">Want to practice these travel phrases out loud before your trip?</div>
+      <div style="font-size:0.82rem;color:var(--muted);">Book a relaxed 1-on-1 online Japanese trial lesson at OHAYO CENTER.</div>
+    </div>
+    <a href="https://ohayocenter.com/#lessons" style="background:var(--primary);color:#fff;text-decoration:none;padding:11px 20px;border-radius:999px;font-weight:800;font-size:0.86rem;white-space:nowrap;box-shadow:0 4px 12px rgba(230,126,34,0.28);">
+      <i class="fa-solid fa-calendar-check"></i> Book a Trial Lesson
+    </a>
+  </div>
+  <div id="bmcRow" style="text-align:center;margin-top:12px;font-size:0.78rem;color:var(--muted);">
+    Enjoying OHAYO CENTER? <a href="https://buymeacoffee.com/ohayocenter" target="_blank" rel="noopener" style="color:var(--primary-deep);font-weight:700;text-decoration:none;">☕ Buy me a coffee</a> &nbsp;•&nbsp; <a href="https://ohayocenter.com/" style="color:var(--muted);text-decoration:none;">ohayocenter.com</a>
+  </div>
+</footer>
+
+<!-- Show to Local Modal -->
+<div class="modal-backdrop" id="localModal" role="dialog" aria-modal="true" aria-label="Show to Local Card">
+  <div class="flash-card-modal">
+    <button type="button" class="modal-close" id="closeLocalModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <div class="fc-badge"><i class="fa-solid fa-hand-point-up"></i> POINT &amp; SHOW IN JAPAN</div>
+    <div class="fc-jp" id="fcJp"></div>
+    <div class="fc-romaji" id="fcRomaji"></div>
+    <div class="fc-en" id="fcEn"></div>
+    <button type="button" class="audio-btn" id="fcAudioBtn">
+      <i class="fa-solid fa-volume-high"></i> Play Japanese Audio
+    </button>
+  </div>
+</div>
+
+<!-- Comic Zoom Modal -->
+<div class="modal-backdrop zoom-modal" id="zoomModal" role="dialog" aria-modal="true" aria-label="Zoomed Comic">
+  <img id="zoomImg" src="" alt="Zoomed 4-panel comic">
+</div>
+
+<!-- Print / PDF Book Container -->
+<section class="print-book" id="printBook"></section>
+
+<script>
+// Fallback embedded data (Episodes 1-15 with images) so it works even when opened locally via file://
+const FALLBACK_EPISODES = [
+  {
+    no: 1, title: "空港でドキドキ！", en: "Nervous at the Airport", tag: "Airport",
+    phrase: "すみません、このホテルは…",
+    phraseRuby: "すみません、このホテルは…",
+    romaji: "Sumimasen, kono hoteru wa...",
+    literal: "Excuse me, this hotel…?", meaning: "Where is this hotel?",
+    note: "When you are looking for your destination in Japan, this simple phrase is super useful! Just show your hotel reservation screen or a map and ask a local. You might find out it is closer than you think!",
+    noteJa: "ホテルや<ruby>行<rt>い</rt></ruby>きたい<ruby>場所<rt>ばしょ</rt></ruby>がわからないときに<ruby>使<rt>つか</rt></ruby>います。スマホの<ruby>地図<rt>ちず</rt></ruby>や<ruby>予約<rt>よやく</rt></ruby>の<ruby>画面<rt>がめん</rt></ruby>を<ruby>見<rt>み</rt></ruby>せながら<ruby>聞<rt>き</rt></ruby>くと、すぐに<ruby>伝<rt>つた</rt></ruby>わりますよ！",
+    img: "trip-comics-img/001.webp", thumb: "trip-comics-img/001-thumb.webp"
+  },
+  {
+    no: 2, title: "ホテルでチェックイン！", en: "Hotel Check-in in Japan", tag: "Hotel",
+    phrase: "チェックインをお願いします！",
+    phraseRuby: "チェックインをお<ruby>願<rt>ねが</rt></ruby>いします！",
+    romaji: "Chekkuin o onegai shimasu!",
+    literal: "Check-in, please!", meaning: "",
+    note: "Arriving at your hotel in Japan? Use this essential phrase at the front desk to start your check-in smoothly. Just make sure your passport is easy to find!",
+    noteJa: "ホテルに<ruby>着<rt>つ</rt></ruby>いたら、フロントでこのフレーズを<ruby>言<rt>い</rt></ruby>いましょう。<ruby>日本<rt>にほん</rt></ruby>ではパスポートを<ruby>見<rt>み</rt></ruby>せることが<ruby>多<rt>おお</rt></ruby>いので、すぐ<ruby>出<rt>だ</rt></ruby>せるようにしておくと<ruby>安心<rt>あんしん</rt></ruby>です。",
+    img: "trip-comics-img/002.webp", thumb: "trip-comics-img/002-thumb.webp"
+  },
+  {
+    no: 3, title: "駅＆コンビニの洗礼！", en: "Station & Konbini Panic in Japan", tag: "Train",
+    phrase: "はい、お願いします！",
+    phraseRuby: "はい、お<ruby>願<rt>ねが</rt></ruby>いします！",
+    romaji: "Hai, onegai shimasu!",
+    literal: "Yes, please!", meaning: "",
+    note: "When shopping or ordering food in Japan, this polite phrase is essential whenever someone offers to heat your food or help you. However, Japanese convenience store clerks ask several quick questions at the register, so listen carefully before saying yes to everything!",
+    noteJa: "コンビニで「お<ruby>弁当<rt>べんとう</rt></ruby>を<ruby>温<rt>あたた</rt></ruby>めますか？」「<ruby>袋<rt>ふくろ</rt></ruby>はいりますか？」と<ruby>聞<rt>き</rt></ruby>かれたときに<ruby>使<rt>つか</rt></ruby>えるていねいな<ruby>返事<rt>へんじ</rt></ruby>です。ただ、<ruby>店員<rt>てんいん</rt></ruby>さんが<ruby>早口<rt>はやくち</rt></ruby>のこともあるので、よく<ruby>聞<rt>き</rt></ruby>いてから<ruby>答<rt>こた</rt></ruby>えましょう！",
+    img: "trip-comics-img/003-book.webp", thumb: "trip-comics-img/003-thumb.webp"
+  },
+  {
+    no: 4, title: "街のレストランでドキドキ注文！", en: "Order food like a local in Japan", tag: "Food",
+    phrase: "おすすめは何ですか？",
+    phraseRuby: "おすすめは<ruby>何<rt>なん</rt></ruby>ですか？",
+    romaji: "Osusume wa nan desu ka?",
+    literal: "What do you recommend?", meaning: "",
+    note: "Not sure what to pick from the menu? Use this useful phrase to ask restaurant staff for their top dishes!",
+    noteJa: "メニューがたくさんあって<ruby>迷<rt>まよ</rt></ruby>ったときに<ruby>大活躍<rt>だいかつやく</rt></ruby>するフレーズです。お<ruby>店<rt>みせ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>一番人気<rt>いちばんにんき</rt></ruby>の<ruby>料理<rt>りょうり</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてもらいましょう！",
+    img: "trip-comics-img/004.webp", thumb: "trip-comics-img/004-thumb.webp"
+  },
+  {
+    no: 5, title: "食券機の前で大渋滞！", en: "Ordering Ramen in Japan!", tag: "Food",
+    phrase: "おすすめはどれですか？",
+    phraseRuby: "おすすめはどれですか？",
+    romaji: "Osusume wa dore desu ka?",
+    literal: "Which one do you recommend?", meaning: "",
+    note: "Japanese ramen ticket machines can be overwhelming with so many buttons! When you are not sure what to choose, use this phrase to ask the staff for their recommendation.",
+    noteJa: "ラーメン<ruby>屋<rt>や</rt></ruby>の<ruby>食券機<rt>しょっけんき</rt></ruby>はボタンがいっぱいで<ruby>迷<rt>まよ</rt></ruby>いますよね。「どれですか？」と<ruby>聞<rt>き</rt></ruby>くと、どのボタンを<ruby>押<rt>お</rt></ruby>せばいいか<ruby>教<rt>おし</rt></ruby>えてくれます。",
+    img: "trip-comics-img/005.webp", thumb: "trip-comics-img/005-thumb.webp"
+  },
+  {
+    no: 6, title: "ドラッグストアで爆買い！", en: "Shopping in Japan", tag: "Shopping",
+    phrase: "免税、できますか？",
+    phraseRuby: "<ruby>免税<rt>めんぜい</rt></ruby>、できますか？",
+    romaji: "Menzei, dekimasu ka?",
+    literal: "Can I get tax-free?", meaning: "",
+    note: "Use this phrase at drugstores or department stores in Japan and show your passport at the register. New since Nov 1, 2026: you pay the tax-included price first. The consumption tax is refunded after customs at the airport confirms you are taking the items out of Japan (within 90 days of purchase).",
+    noteJa: "ドラッグストアやデパートでお<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>をするとき、レジでパスポートを<ruby>見<rt>み</rt></ruby>せながら<ruby>聞<rt>き</rt></ruby>いてみましょう。2026年11月からは、<ruby>一度<rt>いちど</rt></ruby><ruby>税込<rt>ぜいこみ</rt></ruby>で<ruby>払<rt>はら</rt></ruby>い、<ruby>帰国時<rt>きこくじ</rt></ruby>に<ruby>空港<rt>くうこう</rt></ruby>で<ruby>税金<rt>ぜいきん</rt></ruby>がもどるしくみになりました。",
+    img: "trip-comics-img/006.webp", thumb: "trip-comics-img/006-thumb.webp"
+  },
+  {
+    no: 7, title: "おみくじの結果は…？", en: "Bad fortune at a shrine?", tag: "Culture",
+    phrase: "結んでおけば大丈夫！",
+    phraseRuby: "<ruby>結<rt>むす</rt></ruby>んでおけば<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>！",
+    romaji: "Musunde okeba daijoubu!",
+    literal: "If I tie it here, it'll be fine!", meaning: "",
+    note: "Got bad luck on your shrine omikuji? Don't worry! In Japan, tying a bad fortune slip to the shrine rack leaves the bad luck behind.",
+    noteJa: "<ruby>神社<rt>じんじゃ</rt></ruby>のおみくじで「<ruby>凶<rt>きょう</rt></ruby>（わるい<ruby>運<rt>うん</rt></ruby>）」が<ruby>出<rt>で</rt></ruby>ても<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>！<ruby>神社<rt>じんじゃ</rt></ruby>の<ruby>決<rt>き</rt></ruby>まった<ruby>場所<rt>ばしょ</rt></ruby>に<ruby>結<rt>むす</rt></ruby>んでおくと、わるい<ruby>運<rt>うん</rt></ruby>を<ruby>置<rt>お</rt></ruby>いていけると<ruby>言<rt>い</rt></ruby>われています。",
+    img: "trip-comics-img/007.webp", thumb: "trip-comics-img/007-thumb.webp"
+  },
+  {
+    no: 8, title: "旅最大のピンチ!?", en: "Where is the police box?", tag: "Trouble",
+    phrase: "交番はどこですか？",
+    phraseRuby: "<ruby>交番<rt>こうばん</rt></ruby>はどこですか？",
+    romaji: "Koban wa doko desu ka?",
+    literal: "Where is the police box?", meaning: "",
+    note: "Lost something while traveling in Japan? Head to the nearest 'Koban' (police box). People in Japan often turn in lost items, so don't panic and ask a local for directions!",
+    noteJa: "<ruby>旅行中<rt>りょこうちゅう</rt></ruby>に<ruby>財布<rt>さいふ</rt></ruby>やスマホをなくしたら、あわてずに<ruby>近<rt>ちか</rt></ruby>くの「<ruby>交番<rt>こうばん</rt></ruby>」へ<ruby>行<rt>い</rt></ruby>きましょう。<ruby>日本<rt>にほん</rt></ruby>では<ruby>落<rt>お</rt></ruby>とし<ruby>物<rt>もの</rt></ruby>が<ruby>交番<rt>こうばん</rt></ruby>に<ruby>届<rt>とど</rt></ruby>くことがとても<ruby>多<rt>おお</rt></ruby>いです。",
+    img: "trip-comics-img/008.webp", thumb: "trip-comics-img/008-thumb.webp"
+  },
+  {
+    no: 9, title: "スーツケースが閉まらない！", en: "When your suitcase won't close", tag: "Shopping",
+    phrase: "閉まらない！",
+    phraseRuby: "<ruby>閉<rt>し</rt></ruby>まらない！",
+    romaji: "Shimaranai!",
+    literal: "It won't close!", meaning: "",
+    note: "Did you buy too many souvenirs in Japan? Use this phrase when your suitcase, bag, or drawer refuses to shut. It is an essential expression every traveler needs when packing to return home!",
+    noteJa: "おみやげを<ruby>買<rt>か</rt></ruby>いすぎてスーツケースやカバンが<ruby>閉<rt>し</rt></ruby>まらないときに<ruby>使<rt>つか</rt></ruby>います。<ruby>帰国<rt>きこく</rt></ruby>の<ruby>前日<rt>ぜんじつ</rt></ruby>に<ruby>必<rt>かなら</rt></ruby>ず<ruby>言<rt>い</rt></ruby>いたくなるフレーズです！",
+    img: "trip-comics-img/009.webp", thumb: "trip-comics-img/009-thumb.webp"
+  },
+  {
+    no: 10, title: "帰国の日、ちょっと成長した私", en: "To the airport, please!", tag: "Taxi",
+    phrase: "空港までお願いします！",
+    phraseRuby: "<ruby>空港<rt>くうこう</rt></ruby>までお<ruby>願<rt>ねが</rt></ruby>いします！",
+    romaji: "Kūkō made onegaishimasu!",
+    literal: "To the airport, please!", meaning: "",
+    note: "Heading to the airport by taxi? Just say '[Destination] made onegaishimasu' to easily tell the driver where you want to go. Perfect for your travel adventures in Japan!",
+    noteJa: "タクシーで<ruby>行<rt>い</rt></ruby>きたい<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>伝<rt>つた</rt></ruby>えるときは、「〜までお<ruby>願<rt>ねが</rt></ruby>いします」が<ruby>基本<rt>きほん</rt></ruby>です。<ruby>駅名<rt>えきめい</rt></ruby>やホテル<ruby>名<rt>めい</rt></ruby>に<ruby>変<rt>か</rt></ruby>えてどんどん<ruby>使<rt>つか</rt></ruby>いましょう！",
+    img: "trip-comics-img/010.webp", thumb: "trip-comics-img/010-thumb.webp"
+  },
+  {
+    no: 11, title: "タクシーの自動ドア", en: "Japanese Taxi Automatic Door!", tag: "Taxi",
+    phrase: "ホテルまでお願いします！",
+    phraseRuby: "ホテルまでお<ruby>願<rt>ねが</rt></ruby>いします！",
+    romaji: "Hoteru made onegaishimasu!",
+    literal: "To the hotel, please!", meaning: "",
+    note: "In Japan, taxi rear doors open and close automatically, so you don't need to touch them. Simply tell your driver where you want to go using '[Destination] made onegaishimasu!'",
+    noteJa: "<ruby>日本<rt>にほん</rt></ruby>のタクシーのうしろのドアは<ruby>自動<rt>じどう</rt></ruby>で<ruby>開<rt>あ</rt></ruby>け<ruby>閉<rt>し</rt></ruby>めされます。<ruby>自分<rt>じぶん</rt></ruby>で<ruby>触<rt>さわ</rt></ruby>らなくてOK！<ruby>乗<rt>の</rt></ruby>ったら「ホテルまでお<ruby>願<rt>ねが</rt></ruby>いします」と<ruby>言<rt>い</rt></ruby>いましょう。",
+    img: "trip-comics-img/011.webp", thumb: "trip-comics-img/011-thumb.webp"
+  },
+  {
+    no: 12, title: "Suicaのチャージどこ？", en: "Where to charge your IC card in Japan", tag: "Train",
+    phrase: "チャージはどこでできますか？",
+    phraseRuby: "チャージはどこでできますか？",
+    romaji: "Chāji wa doko de dekimasu ka?",
+    literal: "Where can I charge it?", meaning: "",
+    note: "When your Suica or Pasmo card runs out of money and the ticket machines look overwhelming, ask the station staff with this handy question! You'll be back on your way in no time.",
+    noteJa: "SuicaやPASMOにお<ruby>金<rt>かね</rt></ruby>を<ruby>入<rt>い</rt></ruby>れることを、<ruby>日本<rt>にほん</rt></ruby>では「チャージ」と<ruby>言<rt>い</rt></ruby>います。<ruby>券売機<rt>けんばいき</rt></ruby>がわからないときは<ruby>駅員<rt>えきいん</rt></ruby>さんにこう<ruby>聞<rt>き</rt></ruby>きましょう。",
+    img: "trip-comics-img/012.webp", thumb: "trip-comics-img/012-thumb.webp"
+  },
+  {
+    no: 13, title: "乗り換え迷路！", en: "Lost in Tokyo Station?", tag: "Train",
+    phrase: "山手線はどこですか？",
+    phraseRuby: "<ruby>山手線<rt>やまのてせん</rt></ruby>はどこですか？",
+    romaji: "Yamanote-sen wa doko desu ka?",
+    literal: "Where is the Yamanote Line?", meaning: "",
+    note: "Japanese train stations can feel like a giant maze with crowds and signs everywhere. Use \"[Train Line/Place] + wa doko desu ka?\" whenever you need directions from station staff.",
+    noteJa: "<ruby>東京駅<rt>とうきょうえき</rt></ruby>や<ruby>新宿駅<rt>しんじゅくえき</rt></ruby>はとても<ruby>広<rt>ひろ</rt></ruby>くて<ruby>迷路<rt>めいろ</rt></ruby>みたいです。「〜はどこですか？」と<ruby>聞<rt>き</rt></ruby>けば、<ruby>駅員<rt>えきいん</rt></ruby>さんが<ruby>親切<rt>しんせつ</rt></ruby>に<ruby>教<rt>おし</rt></ruby>えてくれます。",
+    img: "trip-comics-img/013.webp", thumb: "trip-comics-img/013-thumb.webp"
+  },
+  {
+    no: 14, title: "満員電車で降りられない！", en: "Can't Get Off the Train", tag: "Train",
+    phrase: "すみません、降ります！",
+    phraseRuby: "すみません、<ruby>降<rt>お</rt></ruby>ります！",
+    romaji: "Sumimasen, orimasu!",
+    literal: "Excuse me! I'm getting off!", meaning: "",
+    note: "Trains in Japan can get super crowded during rush hour. When you need to get off at your stop, use this phrase loudly and clearly so people make way for you!",
+    noteJa: "<ruby>満員電車<rt>まんいんでんしゃ</rt></ruby>で<ruby>自分<rt>じぶん</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いたのに<ruby>出<rt>で</rt></ruby>られないときは、はっきりとした<ruby>声<rt>こえ</rt></ruby>でこう<ruby>言<rt>い</rt></ruby>いましょう。まわりの<ruby>人<rt>ひと</rt></ruby>が<ruby>道<rt>みち</rt></ruby>をあけてくれます。",
+    img: "trip-comics-img/014.webp", thumb: "trip-comics-img/014-thumb.webp"
+  },
+  {
+    no: 15, title: "改札でピンポーン！", en: "When the Ticket Gate Beeps!", tag: "Train",
+    phrase: "チャージしてきます。",
+    phraseRuby: "チャージしてきます。",
+    romaji: "Chāji shite kimasu.",
+    literal: "I'll go charge it.", meaning: "",
+    note: "Ever had the train gate close on you in Japan? If your transit card doesn't have enough balance, say this phrase to the station staff before stepping back to reload it at the ticket machine. In Japan, adding money to an IC card is called \"charge\" (チャージ)!",
+    noteJa: "<ruby>改札<rt>かいさつ</rt></ruby>でカードのお<ruby>金<rt>かね</rt></ruby>が<ruby>足<rt>た</rt></ruby>りなくて「ピンポーン！」と<ruby>止<rt>と</rt></ruby>まっても<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>。<ruby>駅員<rt>えきいん</rt></ruby>さんにこう<ruby>伝<rt>つた</rt></ruby>えて、<ruby>精算機<rt>せいさんき</rt></ruby>でチャージしてきましょう。",
+    img: "trip-comics-img/015.webp", thumb: "trip-comics-img/015-thumb.webp"
+  }
+];
+
+const COMIC_DIALOGUES = {
+  1: [
+    { jp: 'よし！日本語で聞くぞ！', ruby: 'よし！<ruby>日本語<rt>にほんご</rt></ruby>で<ruby>聞<rt>き</rt></ruby>くぞ！', en: "Alright! I'll ask in Japanese!" },
+    { jp: 'すみません、このホテルは…', ruby: 'すみません、このホテルは…', en: 'Excuse me, this hotel...' },
+    { jp: 'あ、目の前ですよ！', ruby: 'あ、<ruby>目<rt>め</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>ですよ！', en: "Oh, it's right in front of you!" },
+    { jp: 'えっ！？タクシーの練習したのに…！', ruby: 'えっ！？タクシーの<ruby>練習<rt>れんしゅう</rt></ruby>したのに…！', en: 'What?! Even though I practiced my taxi Japanese...!' }
+  ],
+  2: [
+    { jp: '予約しています。チェックインをお願いします！', ruby: '<ruby>予約<rt>よやく</rt></ruby>しています。チェックインをお<ruby>願<rt>ねが</rt></ruby>いします！', en: 'I have a reservation. Check-in, please!' },
+    { jp: 'パスポートをお願いします。はい、パスポートですね', ruby: 'パスポートをお<ruby>願<rt>ねが</rt></ruby>いします。／ はい、パスポートですね', en: 'Your passport, please. / Sure, my passport...' },
+    { jp: 'あれ！？どこだっけ！？', ruby: 'あれ！？どこだっけ！？', en: 'Huh?! Where did I put it?!' },
+    { jp: 'かっこよく決めるはずが…', ruby: 'かっこよく<ruby>決<rt>き</rt></ruby>めるはずが…', en: 'I was supposed to look so cool...' }
+  ],
+  3: [
+    { jp: 'すみません、渋谷にはどう行けばいいですか？', ruby: 'すみません、<ruby>渋谷<rt>しぶや</rt></ruby>にはどう<ruby>行<rt>い</rt></ruby>けばいいですか？', en: 'Excuse me, how do I get to Shibuya?' },
+    { jp: 'あたためますか？はい、お願いします！', ruby: 'あたためますか？ ／ はい、お<ruby>願<rt>ねが</rt></ruby>いします！', en: 'Would you like it heated? / Yes, please!' },
+    { jp: 'お箸は？袋はご入用ですか？お分けしますか？', ruby: 'お<ruby>箸<rt>はし</rt></ruby>は？<ruby>袋<rt>ふくろ</rt></ruby>はご<ruby>入用<rt>にゅうよう</rt></ruby>ですか？お<ruby>分<rt>わ</rt></ruby>けしますか？', en: 'Chopsticks? Need a bag? Separate bags?' },
+    { jp: '全部はいって言っちゃった…', ruby: '<ruby>全部<rt>ぜんぶ</rt></ruby>『はい』って<ruby>言<rt>い</rt></ruby>っちゃった…', en: "I ended up saying 'yes' to everything..." }
+  ],
+  4: [
+    { jp: 'すみません、1人です！', ruby: 'すみません、<ruby>1人<rt>ひとり</rt></ruby>です！', en: 'Excuse me, table for one!' },
+    { jp: 'おすすめは何ですか？', ruby: 'おすすめは<ruby>何<rt>なん</rt></ruby>ですか？', en: 'What do you recommend?' },
+    { jp: 'これ！一番人気！', ruby: 'これ！<ruby>一番人気<rt>いちばんにんき</rt></ruby>！', en: 'This one! Our #1 most popular dish!' },
+    { jp: 'ごちそうさまでした…お腹パンパン', ruby: 'ごちそうさまでした…（お<ruby>腹<rt>なか</rt></ruby>パンパン）', en: "Thank you for the meal... (I'm stuffed!)" }
+  ],
+  5: [
+    { jp: '今日はラーメン！', ruby: '<ruby>今日<rt>きょう</rt></ruby>はラーメン！', en: 'Ramen today!' },
+    { jp: 'えっと…どれ？', ruby: 'えっと…どれ？', en: 'Uhh... which one?' },
+    { jp: 'ポチポチポチ！', ruby: 'ポチポチポチ！', en: '(Panic-pressing buttons!)' },
+    { jp: '昨日も山盛りだったのに…！', ruby: '<ruby>昨日<rt>きのう</rt></ruby>も<ruby>山盛<rt>やまも</rt></ruby>りだったのに…！', en: "Yesterday's meal was a mountain too...!" }
+  ],
+  6: [
+    { jp: '胃薬、ありますか？', ruby: '<ruby>胃薬<rt>いぐすり</rt></ruby>、ありますか？', en: 'Do you have stomach medicine?' },
+    { jp: 'かわいい！', ruby: 'かわいい！', en: 'So cute!' },
+    { jp: '免税、できますか？あと300円で5,000円です！', ruby: '<ruby>免税<rt>めんぜい</rt></ruby>、できますか？ ／ あと300<ruby>円<rt>えん</rt></ruby>で5,000<ruby>円<rt>えん</rt></ruby>です！', en: 'Can I get tax-free? / Just 300 yen more to reach 5,000 yen!' },
+    { jp: '胃薬、買いに来ただけなのに…', ruby: '<ruby>胃薬<rt>いぐすり</rt></ruby>、<ruby>買<rt>か</rt></ruby>いに<ruby>来<rt>き</rt></ruby>ただけなのに…', en: 'I only came to buy stomach medicine...' }
+  ],
+  7: [
+    { jp: 'これからは気をつけます…', ruby: 'これからは<ruby>気<rt>き</rt></ruby>をつけます…', en: "I'll be more careful from now on..." },
+    { jp: '大吉、来い！', ruby: '<ruby>大吉<rt>だいきち</rt></ruby>、<ruby>来<rt>こ</rt></ruby>い！', en: 'Come on, Great Blessing!' },
+    { jp: 'ガーン！凶…', ruby: 'ガーン！（おみくじ：<ruby>凶<rt>きょう</rt></ruby>）', en: 'Oh no! (Bad Luck!)' },
+    { jp: '結んでおけば大丈夫！', ruby: '<ruby>結<rt>むす</rt></ruby>んでおけば<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>！', en: "If I tie it here, it'll be fine!" }
+  ],
+  8: [
+    { jp: '財布がない！', ruby: '<ruby>財布<rt>さいふ</rt></ruby>がない！', en: 'My wallet is gone!' },
+    { jp: 'すみません！交番はどこですか？', ruby: 'すみません！<ruby>交番<rt>こうばん</rt></ruby>はどこですか？', en: 'Excuse me! Where is the police box?' },
+    { jp: 'ぼくの財布だ！', ruby: 'ぼくの<ruby>財布<rt>さいふ</rt></ruby>だ！', en: "That's my wallet!" },
+    { jp: 'おみくじの通りだ！', ruby: 'おみくじの<ruby>通<rt>とお</rt></ruby>りだ！', en: 'Just like the fortune slip said!' }
+  ],
+  9: [
+    { jp: 'よし、詰めるぞ！', ruby: 'よし、<ruby>詰<rt>つ</rt></ruby>めるぞ！', en: 'Alright, time to pack!' },
+    { jp: '閉まらない…！', ruby: '<ruby>閉<rt>し</rt></ruby>まらない…！', en: "It won't close...!" },
+    { jp: 'そうだ…着ればいい！', ruby: 'そうだ…<ruby>着<rt>き</rt></ruby>ればいい！', en: 'Wait... I can just wear it all!' },
+    { jp: 'あつい…', ruby: 'あつい…', en: 'So hot...' }
+  ],
+  10: [
+    { jp: 'チェックアウトをお願いします。', ruby: 'チェックアウトをお<ruby>願<rt>ねが</rt></ruby>いします。', en: 'Check-out, please.' },
+    { jp: '空港までお願いします！やっと言えた！', ruby: '<ruby>空港<rt>くうこう</rt></ruby>までお<ruby>願<rt>ねが</rt></ruby>いします！（やっと<ruby>言<rt>い</rt></ruby>えた！）', en: 'To the airport, please! (I finally said it!)' },
+    { jp: '日本語、上手ですね！', ruby: '<ruby>日本語<rt>にほんご</rt></ruby>、<ruby>上手<rt>じょうず</rt></ruby>ですね！', en: 'Your Japanese is really good!' },
+    { jp: 'ありがとうございました！また来ます！', ruby: 'ありがとうございました！また<ruby>来<rt>き</rt></ruby>ます！', en: "Thank you so much! I'll come again!" }
+  ]
+};
+
+const VISUAL_GUIDES = [
+  {
+    id: 1,
+    img: 'trip-comics-img/guide-1.webp',
+    titleEn: 'Shop Signs & Entrances',
+    titleJa: 'お店の看板・のれん',
+    descEn: 'When the curtain (noren) is hanging outside, the shop is OPEN! Tap any sign to hear it.',
+    descJa: 'お店の<ruby>外<rt>そと</rt></ruby>に「のれん」が<ruby>出<rt>で</rt></ruby>ていたら<ruby>営業中<rt>えいぎょうちゅう</rt></ruby>のサイン！タップすると<ruby>音<rt>おと</rt></ruby>が<ruby>鳴<rt>な</rt></ruby>ります。',
+    words: [
+      { jp: '営業中', ruby: '<ruby>営業中<rt>えいぎょうちゅう</rt></ruby>', en: 'Open' },
+      { jp: '準備中', ruby: '<ruby>準備中<rt>じゅんびちゅう</rt></ruby>', en: 'Closed' },
+      { jp: '入口', ruby: '<ruby>入口<rt>いりぐち</rt></ruby>', en: 'Entrance' },
+      { jp: '出口', ruby: '<ruby>出口<rt>でぐち</rt></ruby>', en: 'Exit' },
+      { jp: '満席', ruby: '<ruby>満席<rt>まんせき</rt></ruby>', en: 'Full' }
+    ]
+  },
+  {
+    id: 2,
+    img: 'trip-comics-img/guide-2.webp',
+    titleEn: 'Konbini Register Words',
+    titleJa: 'コンビニのレジでよく聞く言葉',
+    descEn: 'Clerks ask quick questions at checkout! Recognize these 4 essentials.',
+    descJa: 'レジで<ruby>店員<rt>てんいん</rt></ruby>さんによく<ruby>聞<rt>き</rt></ruby>かれる4つの<ruby>言葉<rt>ことば</rt></ruby>です。',
+    words: [
+      { jp: '温めますか', ruby: '<ruby>温<rt>あたた</rt></ruby>めますか', en: 'Heat it?' },
+      { jp: '袋', ruby: '<ruby>袋<rt>ふくろ</rt></ruby>', en: 'Bag' },
+      { jp: 'お箸', ruby: 'お<ruby>箸<rt>はし</rt></ruby>', en: 'Chopsticks' },
+      { jp: '現金のみ', ruby: '<ruby>現金<rt>げんきん</rt></ruby>のみ', en: 'Cash only' }
+    ]
+  },
+  {
+    id: 3,
+    img: 'trip-comics-img/guide-3.webp',
+    titleEn: 'Japanese Toilet Buttons',
+    titleJa: '日本のトイレのボタン',
+    descEn: 'Don’t panic at the button panel! Watch out for the red bell (emergency call).',
+    descJa: 'ボタンがいっぱいでも<ruby>安心<rt>あんしん</rt></ruby>！<ruby>赤<rt>あか</rt></ruby>いベルは<ruby>緊急<rt>きんきゅう</rt></ruby>ボタンなので<ruby>注意<rt>ちゅうい</rt></ruby>！',
+    words: [
+      { jp: '流す', ruby: '<ruby>流<rt>なが</rt></ruby>す (大/小)', en: 'Flush' },
+      { jp: '止', ruby: '<ruby>止<rt>とめ</rt></ruby>', en: 'Stop' },
+      { jp: 'おしり', ruby: 'おしり / ビデ', en: 'Spray' },
+      { jp: '音姫', ruby: '<ruby>音姫<rt>おとひめ</rt></ruby>', en: 'Sound' },
+      { jp: '呼出', ruby: '<ruby>呼出<rt>よびだし</rt></ruby> ⚠', en: 'Emergency!', warn: true }
+    ]
+  },
+  {
+    id: 4,
+    img: 'trip-comics-img/guide-4.webp',
+    titleEn: 'Onsen & Public Bath',
+    titleJa: '温泉・銭湯のマーク',
+    descEn: 'Blue curtain = Men, Red curtain = Women. Always wash before entering the tub!',
+    descJa: '<ruby>青<rt>あお</rt></ruby>は<ruby>男湯<rt>おとこゆ</rt></ruby>、<ruby>赤<rt>あか</rt></ruby>は<ruby>女湯<rt>おんなゆ</rt></ruby>。<ruby>入<rt>はい</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に<ruby>体<rt>からだ</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>いましょう！',
+    words: [
+      { jp: '温泉', ruby: '♨ <ruby>温泉<rt>おんせん</rt></ruby>', en: 'Hot spring' },
+      { jp: '男湯', ruby: '<ruby>男湯<rt>おとこゆ</rt></ruby>', en: 'Men (Blue)' },
+      { jp: '女湯', ruby: '<ruby>女湯<rt>おんなゆ</rt></ruby>', en: 'Women (Red)' },
+      { jp: 'かけ湯', ruby: 'かけ<ruby>湯<rt>ゆ</rt></ruby>', en: 'Rinse first' }
+    ]
+  },
+  {
+    id: 5,
+    img: 'trip-comics-img/guide-5.webp',
+    titleEn: 'Koban & Helpful Spots',
+    titleJa: '交番・こまったときのマーク',
+    descEn: 'Lost your wallet or phone? Look for the gold emblem at a neighborhood Koban!',
+    descJa: '<ruby>道<rt>みち</rt></ruby>に<ruby>迷<rt>まよ</rt></ruby>ったときや<ruby>落<rt>お</rt></ruby>とし<ruby>物<rt>もの</rt></ruby>のときは<ruby>交番<rt>こうばん</rt></ruby>へ！',
+    words: [
+      { jp: '交番', ruby: '<ruby>交番<rt>こうばん</rt></ruby>', en: 'Police box' },
+      { jp: '落とし物', ruby: '<ruby>落<rt>お</rt></ruby>とし<ruby>物<rt>もの</rt></ruby>', en: 'Lost item' },
+      { jp: '郵便局', ruby: '〒 <ruby>郵便局<rt>ゆうびんきょく</rt></ruby>', en: 'Post office' },
+      { jp: '非常口', ruby: '<ruby>非常口<rt>ひじょうぐち</rt></ruby>', en: 'Emergency exit' }
+    ]
+  },
+  {
+    id: 6,
+    img: 'trip-comics-img/guide-6.webp',
+    titleEn: 'Train Gate & IC Card',
+    titleJa: '電車の改札・ICカード',
+    descEn: 'Tap your Suica/PASMO on the glowing blue pad. Low balance? Say “Chāji”!',
+    descJa: '<ruby>青<rt>あお</rt></ruby>く<ruby>光<rt>ひか</rt></ruby>る<ruby>場所<rt>ばしょ</rt></ruby>にカードをタッチ！お<ruby>金<rt>かね</rt></ruby>を<ruby>入<rt>い</rt></ruby>れるのは「チャージ」。',
+    words: [
+      { jp: '改札', ruby: '<ruby>改札<rt>かいさつ</rt></ruby>', en: 'Ticket gate' },
+      { jp: 'チャージ', ruby: 'チャージ', en: 'Top up' },
+      { jp: 'のりば', ruby: 'のりば', en: 'Platform' },
+      { jp: '優先席', ruby: '<ruby>優先席<rt>ゆうせんせき</rt></ruby>', en: 'Priority seat' }
+    ]
+  },
+  {
+    id: 7,
+    img: 'trip-comics-img/guide-7.webp',
+    titleEn: 'Ramen Ticket Machine',
+    titleJa: 'ラーメンの食券機＆注文',
+    descEn: 'Buy your ticket first, then hand it to the staff! You can choose noodle firmness too.',
+    descJa: 'まず<ruby>食券<rt>しょっけん</rt></ruby>を<ruby>買<rt>か</rt></ruby>って<ruby>店員<rt>てんいん</rt></ruby>さんに<ruby>渡<rt>わた</rt></ruby>します。<ruby>麺<rt>めん</rt></ruby>のかたさも<ruby>選<rt>えら</rt></ruby>べますよ！',
+    words: [
+      { jp: '食券', ruby: '<ruby>食券<rt>しょっけん</rt></ruby>', en: 'Meal ticket' },
+      { jp: 'かため', ruby: 'かため', en: 'Firm noodles' },
+      { jp: '大盛', ruby: '<ruby>大盛<rt>おおもり</rt></ruby>', en: 'Large size' },
+      { jp: '替玉', ruby: '<ruby>替玉<rt>かえだま</rt></ruby>', en: 'Extra noodles' }
+    ]
+  },
+  {
+    id: 8,
+    img: 'trip-comics-img/guide-8.webp',
+    titleEn: 'Drugstore & Tax-Free',
+    titleJa: 'ドラッグストア＆免税',
+    descEn: 'Show your passport at the register for tax-free shopping (over ¥5,000).',
+    descJa: '5,000<ruby>円以上<rt>えんいじょう</rt></ruby>のお<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>ならレジでパスポートを<ruby>見<rt>み</rt></ruby>せて<ruby>免税<rt>めんぜい</rt></ruby>に！',
+    words: [
+      { jp: '免税', ruby: '<ruby>免税<rt>めんぜい</rt></ruby>', en: 'Tax-free' },
+      { jp: '胃薬', ruby: '<ruby>胃薬<rt>いぐすり</rt></ruby>', en: 'Stomach med' },
+      { jp: '風邪薬', ruby: '<ruby>風邪薬<rt>かぜぐすり</rt></ruby>', en: 'Cold med' },
+      { jp: '割引', ruby: '<ruby>割引<rt>わりびき</rt></ruby>', en: 'Discount' }
+    ]
+  },
+  {
+    id: 9,
+    img: 'trip-comics-img/guide-9.webp',
+    titleEn: 'Shrine & Omikuji Fortune',
+    titleJa: '神社のお参り＆おみくじ',
+    descEn: 'Draw a fortune slip! Great luck? Keep it. Bad luck (凶)? Tie it to the rack!',
+    descJa: 'おみくじで「<ruby>凶<rt>きょう</rt></ruby>」が<ruby>出<rt>で</rt></ruby>ても、<ruby>神社<rt>じんじゃ</rt></ruby>に<ruby>結<rt>むす</rt></ruby>んでおけば<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>！',
+    words: [
+      { jp: '神社', ruby: '<ruby>神社<rt>じんじゃ</rt></ruby>', en: 'Shrine' },
+      { jp: 'おみくじ', ruby: 'おみくじ', en: 'Fortune slip' },
+      { jp: '大吉', ruby: '<ruby>大吉<rt>だいきち</rt></ruby>', en: 'Great luck' },
+      { jp: '凶', ruby: '<ruby>凶<rt>きょう</rt></ruby>', en: 'Bad luck' }
+    ]
+  },
+  {
+    id: 10,
+    img: 'trip-comics-img/guide-10.webp',
+    titleEn: 'Japanese Taxi & Auto Door',
+    titleJa: 'タクシーの自動ドア＆ランプ',
+    descEn: 'Don’t touch the rear door—it opens automatically! Red lamp on the dash means vacant.',
+    descJa: 'うしろのドアは<ruby>自動<rt>じどう</rt></ruby>で<ruby>開<rt>あ</rt></ruby>きます。<ruby>赤<rt>あか</rt></ruby>い「<ruby>空車<rt>くうしゃ</rt></ruby>」ランプが<ruby>乗<rt>の</rt></ruby>れるサイン！',
+    words: [
+      { jp: '空車', ruby: '<ruby>空車<rt>くうしゃ</rt></ruby>', en: 'Vacant (Red)' },
+      { jp: '賃走', ruby: '<ruby>賃走<rt>ちんそう</rt></ruby>', en: 'Occupied' },
+      { jp: '自動ドア', ruby: '<ruby>自動<rt>じどう</rt></ruby>ドア', en: 'Auto door' },
+      { jp: '領収書', ruby: '<ruby>領収書<rt>りょうしゅうしょ</rt></ruby>', en: 'Receipt' }
+    ]
+  }
+];
+
+const UI_TEXT = {
+  en: {
+    cover: 'Cover', contents: 'Contents', saved: 'My Phrases', guide: 'Visual Guide', audio: 'Audio', quiz: 'Quiz',
+    keyPhrase: 'Key Travel Phrase', listen: 'Listen', slow: 'Slow', showLocal: 'Show to Local',
+    tipHead: "Sensei's Travel Tip", furigana: 'Furigana', romaji: 'Romaji', english: 'English',
+    save: 'Save', savedDone: 'Saved', markLearned: 'Mark as Learned', mastered: 'Mastered!',
+    openBook: 'Open Book (Episode 1)', resume: 'Resume',
+    prev: 'Prev', next: 'Next', backToRead: 'Back to Reading',
+    tocTitle: 'Table of Contents', savedTitle: 'My Travel Phrasebook',
+    audioTitle: 'Flight Audio Companion', quizTitle: 'Quick Travel Quiz',
+    peekHint: 'Tap blurred text to peek!', zoom: 'Zoom'
+  },
+  ja: {
+    cover: '表紙', contents: '目次', saved: 'お気に入り', guide: 'イラスト図鑑', audio: '聞き流し', quiz: 'クイズ',
+    keyPhrase: 'きょうの旅行フレーズ', listen: 'きく', slow: 'ゆっくり', showLocal: '見せるカード',
+    tipHead: '先生のひとことメモ（やさしい日本語）', furigana: 'ふりがな', romaji: 'ローマ字', english: '英語訳',
+    save: '保存', savedDone: '保存ずみ', markLearned: 'おぼえた！', mastered: 'クリア！',
+    openBook: '本をひらく（第1話から）', resume: 'つづきから読む',
+    prev: 'まえへ', next: 'つぎへ', backToRead: '本にもどる',
+    tocTitle: 'もくじ（全エピソード）', savedTitle: 'マイ・フレーズ帳',
+    audioTitle: '飛行機＆移動中 聞き流しモード', quizTitle: '旅行日本語ミニクイズ',
+    peekHint: 'ぼかした文字をタップすると見られます！', zoom: '拡大'
+  }
+};
+
+const FREE_LIMIT = 2; // Vol.1 (10 episodes): Episodes 1-2 free preview; Episode 3+ requires Access Key
+const VALID_KEYS = ['OHAYO-VOL1', 'OHAYO-VIP'];
+const STRIPE_PAYMENT_LINK = 'https://buy.stripe.com/3cI3cueBMen82M75fPbjW0a'; // Stripe Payment Link ($5, Apple Pay enabled)
+
+const STORE_KEY = 'ohayo_travel_book_vol1_v1';
+
+const state = {
+  episodes: [...FALLBACK_EPISODES],
+  lang: 'en', // 'en' | 'ja'
+  view: 'cover', // 'cover' | 'episode' | 'toc' | 'saved' | 'audio' | 'quiz'
+  index: 0,
+  tocFilter: 'All',
+  unlocked: false,
+  justUnlockedKey: '',
+  showFurigana: true,
+  showRomaji: true,
+  showEnglish: true,
+  savedNos: [],
+  doneNos: [],
+  lastIndex: 0,
+  quiz: { question: null, options: [], answered: false, score: 0, total: 0 }
+};
+
+function isLockedEp(ep) {
+  return !state.unlocked && ep.no > FREE_LIMIT;
+}
+
+function t(key) {
+  return (UI_TEXT[state.lang] && UI_TEXT[state.lang][key]) || UI_TEXT.en[key] || key;
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (data.lang === 'en' || data.lang === 'ja') state.lang = data.lang;
+    if (typeof data.unlocked === 'boolean') state.unlocked = data.unlocked;
+    if (Array.isArray(data.savedNos)) state.savedNos = data.savedNos;
+    if (Array.isArray(data.doneNos)) state.doneNos = data.doneNos;
+    if (typeof data.lastIndex === 'number') state.lastIndex = data.lastIndex;
+    if (typeof data.showFurigana === 'boolean') state.showFurigana = data.showFurigana;
+    if (typeof data.showRomaji === 'boolean') state.showRomaji = data.showRomaji;
+    if (typeof data.showEnglish === 'boolean') state.showEnglish = data.showEnglish;
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      lang: state.lang,
+      unlocked: state.unlocked,
+      savedNos: state.savedNos,
+      doneNos: state.doneNos,
+      lastIndex: state.lastIndex,
+      showFurigana: state.showFurigana,
+      showRomaji: state.showRomaji,
+      showEnglish: state.showEnglish
+    }));
+  } catch (e) {}
+}
+
+function getMeaning(ep) {
+  return ep.meaning || ep.literal || '';
+}
+
+function escapeHtml(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// ===== Native MP3 Audio Player (100% reliable across all devices) =====
+let activeAudio = null;
+
+function epAudioUrl(ep) {
+  if (typeof ep === 'string') return ep;
+  if (ep && ep.audio) return ep.audio;
+  if (ep && ep.no) return `trip-comics-audio/ep${String(ep.no).padStart(2, '0')}.mp3`;
+  return '';
+}
+
+function speakJapanese(epOrUrl, rate = 1.0, btnEl = null) {
+  if (activeAudio) {
+    activeAudio.pause();
+    activeAudio = null;
+  }
+  document.querySelectorAll('.speaking').forEach(b => b.classList.remove('speaking'));
+
+  const url = epAudioUrl(epOrUrl);
+  if (!url) return;
+  const audio = new Audio(url);
+  audio.playbackRate = rate;
+  activeAudio = audio;
+  if (btnEl) btnEl.classList.add('speaking');
+  const clear = () => { if (btnEl) btnEl.classList.remove('speaking'); };
+  audio.onended = clear;
+  audio.onerror = clear;
+  audio.play().catch(clear);
+}
+
+// ===== Update Header Active States =====
+function updateHeader() {
+  document.getElementById('langEnBtn').classList.toggle('on', state.lang === 'en');
+  document.getElementById('langJaBtn').classList.toggle('on', state.lang === 'ja');
+  document.getElementById('lblCover').textContent = t('cover');
+  document.getElementById('lblToc').textContent = t('contents');
+  document.getElementById('lblSaved').textContent = t('saved');
+  document.getElementById('lblGuide').textContent = t('guide');
+  document.getElementById('lblAudio').textContent = t('audio');
+  document.getElementById('lblQuiz').textContent = t('quiz');
+  document.body.classList.toggle('hide-furigana', !state.showFurigana);
+
+  const lockBtn = document.getElementById('btnLockStatus');
+  const bmcRow = document.getElementById('bmcRow');
+  if (bmcRow) bmcRow.style.display = state.unlocked ? 'none' : 'block';
+
+  const welcomeSlot = document.getElementById('welcomeSlot');
+  if (welcomeSlot) {
+    if (state.justUnlockedKey) {
+      const isJa = state.lang === 'ja';
+      welcomeSlot.innerHTML = `
+        <div class="welcome-banner">
+          <div>
+            <div class="wb-title">🎉 ${isJa ? 'フル版 Vol.1 がアンロックされました！ありがとうございます！' : 'Thank you! Vol.1 Full Edition is now Unlocked!'}</div>
+            <div class="wb-sub">${isJa
+              ? `全10話・イラスト図鑑10枚・全音声・PDFが使い放題です。別の端末でも開けるよう、アクセスキー <strong>${escapeHtml(state.justUnlockedKey)}</strong> をメモしておくと安心です。`
+              : `All 10 comics, 10 visual guides, full audio &amp; printable PDF are ready. Save your key <strong>${escapeHtml(state.justUnlockedKey)}</strong> to unlock on another device anytime.`}</div>
+          </div>
+          <button type="button" class="tool-btn" id="dismissWelcomeBtn"><i class="fa-solid fa-xmark"></i> ${isJa ? '閉じる' : 'Dismiss'}</button>
+        </div>
+      `;
+      document.getElementById('dismissWelcomeBtn').onclick = () => {
+        state.justUnlockedKey = '';
+        updateHeader();
+      };
+    } else {
+      welcomeSlot.innerHTML = '';
+    }
+  }
+  if (state.unlocked) {
+    lockBtn.classList.remove('lock-pill');
+    lockBtn.classList.add('unlock-pill');
+    lockBtn.innerHTML = `<i class="fa-solid fa-lock-open"></i> <span class="hide-xs">${state.lang === 'ja' ? '全話開放中' : 'Unlocked'}</span>`;
+  } else {
+    lockBtn.classList.remove('unlock-pill');
+    lockBtn.classList.add('lock-pill');
+    lockBtn.innerHTML = `<i class="fa-solid fa-lock"></i> <span class="hide-xs">${state.lang === 'ja' ? `無料(${FREE_LIMIT}話)` : `Free (${FREE_LIMIT})`}</span>`;
+  }
+
+  document.getElementById('savedCount').textContent = state.savedNos.length;
+  const savedBtn = document.getElementById('btnSaved');
+  savedBtn.classList.toggle('has-items', state.savedNos.length > 0);
+
+  ['btnCover', 'btnToc', 'btnSaved', 'btnGuide', 'btnAudio', 'btnQuiz'].forEach(id => {
+    document.getElementById(id).classList.remove('active');
+  });
+  if (state.view === 'cover') document.getElementById('btnCover').classList.add('active');
+  if (state.view === 'toc') document.getElementById('btnToc').classList.add('active');
+  if (state.view === 'saved') document.getElementById('btnSaved').classList.add('active');
+  if (state.view === 'guide') document.getElementById('btnGuide').classList.add('active');
+  if (state.view === 'audio') document.getElementById('btnAudio').classList.add('active');
+  if (state.view === 'quiz') document.getElementById('btnQuiz').classList.add('active');
+
+  const pager = document.getElementById('pagerBar');
+  const sidePrev = document.getElementById('sidePrevBtn');
+  const sideNext = document.getElementById('sideNextBtn');
+  if (state.view === 'episode') {
+    pager.style.display = 'flex';
+    const total = state.episodes.length;
+    const atStart = state.index <= 0;
+    const atEnd = state.index >= total - 1;
+    document.getElementById('prevBtn').disabled = atStart;
+    document.getElementById('nextBtn').disabled = atEnd;
+    sidePrev.disabled = atStart;
+    sideNext.disabled = atEnd;
+    sidePrev.classList.add('show-side');
+    sideNext.classList.add('show-side');
+    document.getElementById('prevBtn').innerHTML = `<i class="fa-solid fa-chevron-left"></i> ${t('prev')}`;
+    document.getElementById('nextBtn').innerHTML = `${t('next')} <i class="fa-solid fa-chevron-right"></i>`;
+    document.getElementById('progressLabel').textContent = state.lang === 'ja'
+      ? `第${state.index + 1}話 / 全${total}話  •  おぼえた ${state.doneNos.length}/${total}`
+      : `Episode ${state.index + 1} / ${total}  •  Completed ${state.doneNos.length}/${total}`;
+    document.getElementById('progressFill').style.width =
+      `${((state.index + 1) / total) * 100}%`;
+  } else {
+    pager.style.display = 'none';
+    sidePrev.classList.remove('show-side');
+    sideNext.classList.remove('show-side');
+  }
+}
+
+// ===== Render Views =====
+function render(flipDir = '') {
+  const shell = document.getElementById('bookShell');
+  updateHeader();
+
+  if (state.view === 'cover') {
+    const resumeEp = state.episodes[state.lastIndex];
+    const showResume = state.lastIndex > 0 && resumeEp;
+    shell.innerHTML = `
+      <div class="cover-card">
+        <div class="cover-top">
+          <div class="cover-badge"><i class="fa-solid fa-sparkles"></i> OHAYO CENTER • INTERACTIVE EDITION</div>
+          <h1 class="cover-title">Japan Travel Manga</h1>
+          <p class="cover-jp">マンガで学ぶ！旅行日本語フレーズブック Vol.1</p>
+        </div>
+
+        <div class="cover-bottom">
+          <div class="cover-obi">
+            <div class="cover-obi-grid">
+              <div><i class="fa-solid fa-book-open"></i> ${state.episodes.length} 4-Panel Comics</div>
+              <div><i class="fa-solid fa-images"></i> ${VISUAL_GUIDES.length} Visual Guides</div>
+              <div><i class="fa-solid fa-volume-high"></i> Native Audio &amp; Script</div>
+              <div><i class="fa-solid fa-star"></i> Phrasebook, Quiz &amp; PDF</div>
+            </div>
+          </div>
+
+          <div class="cover-actions">
+            <button type="button" class="btn-open" id="openBookBtn">
+              <i class="fa-solid fa-book-open"></i> ${t('openBook')}
+            </button>
+            ${showResume ? `
+              <button type="button" class="btn-resume" id="resumeBookBtn">
+                <i class="fa-solid fa-bookmark"></i> ${t('resume')} (EP.${resumeEp.no}: ${escapeHtml(resumeEp.title)})
+              </button>
+            ` : ''}
+          </div>
+
+          <div class="cover-footer">
+            <span>ohayocenter.com</span>
+            <span>Progress: ${state.doneNos.length} / ${state.episodes.length}</span>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('openBookBtn').onclick = () => openEpisode(0);
+    const resumeBtn = document.getElementById('resumeBookBtn');
+    if (resumeBtn) resumeBtn.onclick = () => openEpisode(state.lastIndex);
+    return;
+  }
+
+  if (state.view === 'episode') {
+    const ep = state.episodes[state.index];
+    const locked = isLockedEp(ep);
+    const isSaved = state.savedNos.includes(ep.no);
+    const isDone = state.doneNos.includes(ep.no);
+    const meaning = getMeaning(ep);
+    const leftPageNum = state.index * 2 + 1;
+    const rightPageNum = state.index * 2 + 2;
+    const animClass = flipDir === 'next' ? 'flip-next' : flipDir === 'prev' ? 'flip-prev' : '';
+    const isJa = state.lang === 'ja';
+
+    shell.innerHTML = `
+      <div class="spread ${animClass} ${locked ? 'is-locked' : ''}" id="spreadArea">
+        ${locked ? `
+          <div class="lock-overlay">
+            <div class="lock-card">
+              <div class="lock-icon"><i class="fa-solid fa-key"></i></div>
+              <h3>${isJa ? `第${ep.no}話からはフル版限定です` : `Unlock Episode ${ep.no} &amp; All Full Episodes`}</h3>
+              <p class="lock-desc">
+                ${isJa
+                  ? `無料プレビューは第${FREE_LIMIT}話までです。フル版（全話＋PDF＋聞き流し音声）を購入するか、生徒さん専用の「鍵」を入力してください。`
+                  : `You've finished the ${FREE_LIMIT}-episode free preview! Get the Full Edition (all episodes + bilingual PDF + audio) or enter your student/buyer access key below.`}
+              </p>
+              <button type="button" class="btn-buy" id="demoBuyBtn">
+                <i class="fa-brands fa-apple-pay" style="font-size:1.35rem;"></i>
+                ${isJa ? 'Vol.1 フル版を購入 — $5（Stripe / Apple Pay）' : 'Unlock Vol.1 Full Edition — $5 (Stripe / Apple Pay)'}
+              </button>
+              <div style="font-size:0.72rem;color:var(--muted);margin:-8px 0 12px;">
+                <i class="fa-solid fa-shield-halved" style="color:var(--ok);"></i>
+                ${isJa ? '10話＋イラスト図鑑10枚＋セリフ全文＋音声＋PDF • 買い切り $5' : '10 Comics + 10 Visual Guides + Script + Audio + PDF • One-time $5'}
+              </div>
+
+              <div class="lock-divider">${isJa ? 'または 鍵（アクセスコード）を入力' : 'OR ENTER ACCESS KEY (STUDENTS & BUYERS)'}</div>
+
+              <form class="key-form" id="keyForm">
+                <input type="text" class="key-input" id="keyInput" placeholder="${isJa ? 'アクセスキーを入力' : 'Enter access key'}" autocomplete="off" />
+                <button type="submit" class="key-submit">${isJa ? 'ひらく' : 'Unlock'}</button>
+              </form>
+              <div class="key-msg" id="keyMsg"></div>
+            </div>
+          </div>
+        ` : ''}
+        <div class="page page-left">
+          <div class="comic-frame" id="comicFrame" title="Click to zoom">
+            <img src="${ep.img}" alt="Episode ${ep.no}: ${escapeHtml(ep.title)}">
+            <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> ${t('zoom')}</span>
+          </div>
+          <span class="page-num">p. ${leftPageNum}</span>
+        </div>
+
+        <div class="page page-right">
+          <div>
+            <div class="ep-header">
+              <div class="ep-meta-left">
+                <span class="ep-badge">${state.lang === 'ja' ? `第${ep.no}話` : `EPISODE ${String(ep.no).padStart(2, '0')}`}</span>
+                <span class="tag-pill"><i class="fa-solid fa-tag"></i> ${escapeHtml(ep.tag)}</span>
+              </div>
+              <button type="button" class="sub-action-btn ${isSaved ? 'saved' : ''}" id="toggleSaveBtn">
+                <i class="fa-${isSaved ? 'solid' : 'regular'} fa-star"></i>
+                ${isSaved ? t('savedDone') : t('save')}
+              </button>
+            </div>
+
+            <h2 class="ep-title-jp">${escapeHtml(ep.title)}</h2>
+            <p class="ep-title-en">${escapeHtml(ep.en)}</p>
+
+            <div class="phrase-box">
+              <div class="phrase-label">
+                <span><i class="fa-solid fa-comment-dots"></i> ${t('keyPhrase')}</span>
+              </div>
+              <div class="phrase-jp">${ep.phraseRuby || escapeHtml(ep.phrase)}</div>
+
+              <div class="reveal-line romaji ${state.showRomaji ? '' : 'masked'}" id="romajiLine" title="Click to peek">
+                ${escapeHtml(ep.romaji)}
+              </div>
+              <div class="reveal-line meaning ${state.showEnglish ? '' : 'masked'}" id="meaningLine" title="Click to peek">
+                “${escapeHtml(meaning)}”
+              </div>
+              <div class="mask-hint ${(!state.showRomaji || !state.showEnglish) ? 'show' : ''}">
+                <i class="fa-regular fa-hand-pointer"></i> ${t('peekHint')}
+              </div>
+
+              <div class="phrase-actions">
+                <button type="button" class="audio-btn" id="playNormalBtn">
+                  <i class="fa-solid fa-volume-high"></i> ${t('listen')}
+                </button>
+                <button type="button" class="audio-btn slow" id="playSlowBtn">
+                  <i class="fa-solid fa-gauge-simple"></i> ${t('slow')}
+                </button>
+                <button type="button" class="sub-action-btn" id="showLocalBtn" title="Show big Japanese text to local staff">
+                  <i class="fa-solid fa-mobile-screen"></i> ${t('showLocal')}
+                </button>
+              </div>
+            </div>
+
+            <div class="note-card">
+              <div class="note-head">
+                <i class="fa-solid fa-lightbulb" style="color:var(--primary)"></i>
+                ${t('tipHead')}
+              </div>
+              <p class="note-text">${state.lang === 'ja' && ep.noteJa ? ep.noteJa : escapeHtml(ep.note)}</p>
+            </div>
+
+            ${COMIC_DIALOGUES[ep.no] ? `
+              <details class="script-box">
+                <summary>
+                  <span><i class="fa-solid fa-comments" style="color:var(--primary);margin-right:6px;"></i>${isJa ? 'マンガのセリフ全文（①〜④コマ・音声つき）' : 'Comic Dialogue Script (Panels 1–4 + Audio)'}</span>
+                </summary>
+                <div class="script-list">
+                  ${COMIC_DIALOGUES[ep.no].map((line, idx) => `
+                    <div class="script-row">
+                      <span class="script-num">${idx + 1}</span>
+                      <div style="flex:1;">
+                        <div class="script-jp">${line.ruby}</div>
+                        <div class="script-en">${escapeHtml(line.en)}</div>
+                      </div>
+                      <button type="button" class="script-say-btn" data-line-audio="trip-comics-audio/ep${String(ep.no).padStart(2, '0')}-${idx + 1}.mp3" title="Listen">
+                        <i class="fa-solid fa-volume-high"></i>
+                      </button>
+                    </div>
+                  `).join('')}
+                </div>
+              </details>
+            ` : ''}
+          </div>
+
+          <div class="study-switches">
+            <div class="switch-group">
+              <button type="button" class="mini-toggle ${state.showFurigana ? 'on' : ''}" id="toggleFurigana">
+                <i class="fa-solid fa-${state.showFurigana ? 'eye' : 'eye-slash'}"></i> ${t('furigana')}
+              </button>
+              <button type="button" class="mini-toggle ${state.showRomaji ? 'on' : ''}" id="toggleRomaji">
+                <i class="fa-solid fa-${state.showRomaji ? 'eye' : 'eye-slash'}"></i> ${t('romaji')}
+              </button>
+              <button type="button" class="mini-toggle ${state.showEnglish ? 'on' : ''}" id="toggleEnglish">
+                <i class="fa-solid fa-${state.showEnglish ? 'eye' : 'eye-slash'}"></i> ${t('english')}
+              </button>
+            </div>
+
+            <button type="button" class="got-it-btn ${isDone ? 'done' : ''}" id="toggleDoneBtn">
+              <i class="fa-solid fa-check"></i> ${isDone ? t('mastered') : t('markLearned')}
+            </button>
+          </div>
+
+          <span class="page-num">p. ${rightPageNum}</span>
+        </div>
+      </div>
+    `;
+
+    // Bind lock gate if locked
+    if (locked) {
+      document.getElementById('demoBuyBtn').onclick = () => {
+        if (STRIPE_PAYMENT_LINK) {
+          window.open(STRIPE_PAYMENT_LINK, '_blank', 'noopener');
+          return;
+        }
+        const msg = document.getElementById('keyMsg');
+        msg.className = 'key-msg ok';
+        msg.textContent = isJa
+          ? '※本番ではここに既存の Stripe Payment Link（Apple Pay対応）を設定します！今は下の鍵「OHAYO」で解放を試せます。'
+          : 'In production, this opens your Stripe Payment Link (Apple Pay / Card)! Try key "OHAYO" below to test.';
+      };
+      document.getElementById('keyForm').onsubmit = (ev) => {
+        ev.preventDefault();
+        const val = (document.getElementById('keyInput').value || '').trim().toUpperCase();
+        const msg = document.getElementById('keyMsg');
+        if (VALID_KEYS.includes(val)) {
+          state.unlocked = true;
+          state.justUnlockedKey = val;
+          saveState();
+          render();
+        } else {
+          msg.className = 'key-msg err';
+          msg.textContent = isJa ? 'キーが正しくありません。大文字・ハイフンをご確認ください。' : 'Invalid access key. Please check your key and try again.';
+        }
+      };
+    }
+
+    // Bind episode actions
+    document.getElementById('playNormalBtn').onclick = (e) => speakJapanese(ep, 1.0, e.currentTarget);
+    document.getElementById('playSlowBtn').onclick = (e) => speakJapanese(ep, 0.7, e.currentTarget);
+    document.getElementById('toggleSaveBtn').onclick = () => {
+      if (state.savedNos.includes(ep.no)) {
+        state.savedNos = state.savedNos.filter(n => n !== ep.no);
+      } else {
+        state.savedNos.push(ep.no);
+      }
+      saveState();
+      render();
+    };
+    document.getElementById('toggleDoneBtn').onclick = () => {
+      if (state.doneNos.includes(ep.no)) {
+        state.doneNos = state.doneNos.filter(n => n !== ep.no);
+      } else {
+        state.doneNos.push(ep.no);
+      }
+      saveState();
+      render();
+    };
+    document.getElementById('toggleFurigana').onclick = () => {
+      state.showFurigana = !state.showFurigana;
+      saveState();
+      render();
+    };
+    document.getElementById('toggleRomaji').onclick = () => {
+      state.showRomaji = !state.showRomaji;
+      saveState();
+      render();
+    };
+    document.getElementById('toggleEnglish').onclick = () => {
+      state.showEnglish = !state.showEnglish;
+      saveState();
+      render();
+    };
+    document.getElementById('romajiLine').onclick = (e) => e.currentTarget.classList.toggle('masked');
+    document.getElementById('meaningLine').onclick = (e) => e.currentTarget.classList.toggle('masked');
+    document.getElementById('showLocalBtn').onclick = () => openLocalModal(ep);
+    document.getElementById('comicFrame').onclick = () => openZoomModal(ep.img);
+    shell.querySelectorAll('[data-line-audio]').forEach(btn => {
+      btn.onclick = (e) => speakJapanese(btn.dataset.lineAudio, 1.0, e.currentTarget);
+    });
+
+    bindSwipe(document.getElementById('spreadArea'));
+    return;
+  }
+
+  if (state.view === 'toc') {
+    const tags = ['All', ...new Set(state.episodes.map(e => e.tag))];
+    const filtered = state.tocFilter === 'All'
+      ? state.episodes
+      : state.episodes.filter(e => e.tag === state.tocFilter);
+
+    shell.innerHTML = `
+      <div class="book-panel">
+        <div class="panel-head">
+          <h2><i class="fa-solid fa-list" style="color:var(--primary)"></i> Table of Contents</h2>
+          <button type="button" class="tool-btn" id="backToReadBtn">
+            <i class="fa-solid fa-book-open"></i> Back to Reading
+          </button>
+        </div>
+
+        <div class="toc-filters">
+          ${tags.map(t => `
+            <button type="button" class="toc-pill ${state.tocFilter === t ? 'on' : ''}" data-tag="${escapeHtml(t)}">
+              ${escapeHtml(t)}
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="toc-grid">
+          ${filtered.map(ep => {
+            const idx = state.episodes.findIndex(x => x.no === ep.no);
+            const done = state.doneNos.includes(ep.no);
+            const saved = state.savedNos.includes(ep.no);
+            return `
+              <button type="button" class="toc-item" data-idx="${idx}">
+                <img src="${ep.thumb}" alt="Ep ${ep.no}">
+                <div class="toc-info">
+                  <div class="toc-top">
+                    <span>EP.${String(ep.no).padStart(2, '0')}</span>
+                    <span>• ${escapeHtml(ep.tag)}</span>
+                    ${isLockedEp(ep) ? '<span style="color:var(--muted)"><i class="fa-solid fa-lock"></i></span>' : (state.unlocked ? '' : '<span style="color:var(--ok)">FREE</span>')}
+                    ${done ? '<span style="color:var(--ok)"><i class="fa-solid fa-circle-check"></i></span>' : ''}
+                    ${saved ? '<span style="color:var(--star)"><i class="fa-solid fa-star"></i></span>' : ''}
+                  </div>
+                  <div class="toc-title">${escapeHtml(ep.title)}</div>
+                  <div class="toc-phrase">${escapeHtml(ep.phrase)}</div>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+
+    document.getElementById('backToReadBtn').onclick = () => openEpisode(state.lastIndex);
+    shell.querySelectorAll('.toc-pill').forEach(btn => {
+      btn.onclick = () => { state.tocFilter = btn.dataset.tag; render(); };
+    });
+    shell.querySelectorAll('.toc-item').forEach(btn => {
+      btn.onclick = () => openEpisode(Number(btn.dataset.idx));
+    });
+    return;
+  }
+
+  if (state.view === 'saved') {
+    const items = state.episodes.filter(ep => state.savedNos.includes(ep.no));
+    shell.innerHTML = `
+      <div class="book-panel">
+        <div class="panel-head">
+          <h2><i class="fa-solid fa-star" style="color:var(--star)"></i> My Travel Phrasebook</h2>
+          <button type="button" class="tool-btn" id="backToReadBtn">
+            <i class="fa-solid fa-book-open"></i> Back to Reading
+          </button>
+        </div>
+
+        ${items.length === 0 ? `
+          <div class="empty-state">
+            <i class="fa-regular fa-star"></i>
+            <h3>No phrases saved yet</h3>
+            <p style="margin-top:6px;">Tap the <strong>Save</strong> button on any episode to build your personal Japan travel cheat sheet!</p>
+          </div>
+        ` : `
+          <div class="saved-list">
+            ${items.map(ep => `
+              <div class="saved-row">
+                <div>
+                  <div style="font-size:0.72rem;font-weight:700;color:var(--primary-deep);">EP.${ep.no} • ${escapeHtml(ep.tag)}</div>
+                  <div class="saved-jp">${escapeHtml(ep.phrase)}</div>
+                  <div class="saved-sub">${escapeHtml(ep.romaji)} — “${escapeHtml(getMeaning(ep))}”</div>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="audio-btn" data-speak="${ep.no}"><i class="fa-solid fa-volume-high"></i></button>
+                  <button type="button" class="sub-action-btn" data-local="${ep.no}"><i class="fa-solid fa-mobile-screen"></i> Show</button>
+                  <button type="button" class="sub-action-btn" data-jump="${ep.no}"><i class="fa-solid fa-book-open"></i> Comic</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `}
+      </div>
+    `;
+
+    document.getElementById('backToReadBtn').onclick = () => openEpisode(state.lastIndex);
+    shell.querySelectorAll('[data-speak]').forEach(btn => {
+      btn.onclick = (e) => {
+        const ep = state.episodes.find(x => x.no === Number(btn.dataset.speak));
+        if (ep) speakJapanese(ep, 1.0, e.currentTarget);
+      };
+    });
+    shell.querySelectorAll('[data-local]').forEach(btn => {
+      btn.onclick = () => {
+        const ep = state.episodes.find(x => x.no === Number(btn.dataset.local));
+        if (ep) openLocalModal(ep);
+      };
+    });
+    shell.querySelectorAll('[data-jump]').forEach(btn => {
+      btn.onclick = () => {
+        const idx = state.episodes.findIndex(x => x.no === Number(btn.dataset.jump));
+        if (idx >= 0) openEpisode(idx);
+      };
+    });
+    return;
+  }
+
+  if (state.view === 'guide') {
+    const isJa = state.lang === 'ja';
+    const FREE_GUIDES = 2;
+    shell.innerHTML = `
+      <div class="book-panel">
+        <div class="panel-head">
+          <h2><i class="fa-solid fa-images" style="color:var(--primary)"></i> ${isJa ? '巻末特典：日本旅行ビジュアル図鑑' : 'Bonus: Japan Travel Visual Guide'}</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="tool-btn" id="viewFullSheetBtn">
+              <i class="fa-solid fa-${state.unlocked ? 'expand' : 'lock'}"></i> ${isJa ? '1枚ポスターで見る' : 'Full Poster Sheet'}
+            </button>
+            <button type="button" class="tool-btn" id="backToReadBtn">
+              <i class="fa-solid fa-book-open"></i> ${t('backToRead')}
+            </button>
+          </div>
+        </div>
+
+        <p style="font-size:0.86rem;color:var(--muted);margin-bottom:16px;">
+          ${isJa
+            ? `旅行中に街でよく見る看板・トイレ・温泉・改札をイラストでまとめました。<strong>単語ボタンをタップすると日本語の音声が鳴ります！</strong>${state.unlocked ? '' : `（無料版では最初の${FREE_GUIDES}シーンをお試しいただけます）`}`
+            : `Essential Japanese signs, toilet buttons, onsen, and train icons illustrated for quick reference. <strong>Tap any Japanese word chip to hear its pronunciation!</strong>${state.unlocked ? '' : ` (First ${FREE_GUIDES} guides free to preview)`}`}
+        </p>
+
+        <div class="guide-grid">
+          ${VISUAL_GUIDES.map((g, i) => {
+            const lockedCard = !state.unlocked && i >= FREE_GUIDES;
+            return `
+            <div class="guide-card ${lockedCard ? 'is-locked-card' : ''}" ${lockedCard ? 'data-unlock-trigger="1"' : ''}>
+              <img src="${g.img}" alt="${escapeHtml(g.titleEn)}" ${lockedCard ? '' : `data-zoom="${g.img}"`}>
+              <div class="guide-body">
+                <div class="guide-title">${isJa ? g.titleJa : g.titleEn}</div>
+                <div class="guide-desc">${isJa ? g.descJa : g.descEn}</div>
+                <div class="word-chips">
+                  ${g.words.map((w, wi) => `
+                    <button type="button" class="word-chip ${w.warn ? 'warn' : ''}" data-word-audio="trip-comics-audio/g${String(g.id).padStart(2, '0')}-${wi + 1}.mp3">
+                      <i class="fa-solid fa-volume-high" style="font-size:0.7rem;color:var(--primary-deep);"></i>
+                      <span>${w.ruby}</span>
+                      <span class="wc-en">${escapeHtml(w.en)}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+              ${lockedCard ? `
+                <div class="card-lock-badge">
+                  <div class="card-lock-pill">
+                    <div><i class="fa-solid fa-lock"></i></div>
+                    <div class="cl-title">${isJa ? g.titleJa : g.titleEn}</div>
+                    <div class="cl-sub">${isJa ? 'フル版・鍵入力でひらく' : 'Unlock in Full Edition'}</div>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+
+    document.getElementById('backToReadBtn').onclick = () => openEpisode(state.lastIndex);
+    document.getElementById('viewFullSheetBtn').onclick = () => {
+      if (!state.unlocked) { openEpisode(FREE_LIMIT); return; }
+      openZoomModal('trip-comics-img/guide-sheet-vol1.webp');
+    };
+    shell.querySelectorAll('[data-unlock-trigger]').forEach(card => {
+      card.onclick = () => openEpisode(FREE_LIMIT);
+    });
+    shell.querySelectorAll('[data-zoom]').forEach(img => {
+      img.onclick = () => openZoomModal(img.dataset.zoom);
+    });
+    shell.querySelectorAll('[data-word-audio]').forEach(btn => {
+      btn.onclick = (e) => speakJapanese(btn.dataset.wordAudio, 1.0, e.currentTarget);
+    });
+    return;
+  }
+
+  if (state.view === 'audio') {
+    const isJa = state.lang === 'ja';
+    const playableCount = state.unlocked ? state.episodes.length : FREE_LIMIT;
+    shell.innerHTML = `
+      <div class="book-panel">
+        <div class="panel-head">
+          <h2><i class="fa-solid fa-headphones" style="color:var(--primary)"></i> ${t('audioTitle')}</h2>
+          <button type="button" class="tool-btn" id="backToReadBtn">
+            <i class="fa-solid fa-book-open"></i> ${t('backToRead')}
+          </button>
+        </div>
+
+        <div class="podcast-hero">
+          <div>
+            <h3><i class="fa-solid fa-plane-departure" style="color:var(--primary)"></i> ${isJa ? 'ハンズフリー旅行フレーズ聞き流し' : 'Hands-Free Travel Review Mode'}</h3>
+            <p>${isJa
+              ? (state.unlocked
+                  ? `全${state.episodes.length}話のキーフレーズを「英語 → 日本語」で連続再生します。本番では NotebookLM の旅行ポッドキャスト音声もここに収録できます！`
+                  : `無料プレビューでは最初の${FREE_LIMIT}話をお試しいただけます。フル版では全話連続再生＋NotebookLM旅行ポッドキャストが解放されます！`)
+              : (state.unlocked
+                  ? `Listen to all ${state.episodes.length} key phrases back-to-back on your flight or train in Japan. In the full edition, you can also embed a <strong>NotebookLM Audio Overview podcast</strong> right here!`
+                  : `Preview the first ${FREE_LIMIT} tracks free! Unlock the Full Edition for all ${state.episodes.length} tracks + the bonus NotebookLM travel podcast.`)}</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="audio-btn" id="playAllBtn">
+              <i class="fa-solid fa-play"></i> ${isJa ? `連続再生 (${playableCount}話)` : `Play (${playableCount} Tracks)`}
+            </button>
+            <button type="button" class="sub-action-btn" id="stopAllBtn">
+              <i class="fa-solid fa-stop"></i> ${isJa ? '停止' : 'Stop'}
+            </button>
+          </div>
+        </div>
+
+        <div id="playlistWrap">
+          ${state.episodes.map((ep, i) => {
+            const lockedTrack = isLockedEp(ep);
+            return `
+            <div class="playlist-track ${lockedTrack ? 'locked-track' : ''}" id="track-${i}">
+              <div>
+                <div style="font-size:0.72rem;font-weight:700;color:var(--primary-deep);">TRACK ${String(i + 1).padStart(2, '0')} • ${escapeHtml(ep.tag)}</div>
+                <div style="font-weight:900;color:var(--dark);font-size:1rem;">${lockedTrack ? (isJa ? 'フル版で解放' : 'Locked in Free Preview') : escapeHtml(ep.phrase)}</div>
+                <div style="font-size:0.8rem;color:var(--muted);">${lockedTrack ? escapeHtml(ep.en) : `${escapeHtml(ep.romaji)} — “${escapeHtml(getMeaning(ep))}”`}</div>
+              </div>
+              ${lockedTrack
+                ? `<button type="button" class="sub-action-btn" data-unlock-audio="1"><i class="fa-solid fa-lock"></i> ${isJa ? 'ひらく' : 'Unlock'}</button>`
+                : `<button type="button" class="audio-btn" data-track="${i}"><i class="fa-solid fa-volume-high"></i></button>`}
+            </div>
+          `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+
+    document.getElementById('backToReadBtn').onclick = () => { stopAutoPlay(); openEpisode(state.lastIndex); };
+    document.getElementById('playAllBtn').onclick = () => startAutoPlay(0);
+    document.getElementById('stopAllBtn').onclick = () => stopAutoPlay();
+    shell.querySelectorAll('[data-unlock-audio]').forEach(btn => {
+      btn.onclick = () => { stopAutoPlay(); openEpisode(FREE_LIMIT); };
+    });
+    shell.querySelectorAll('[data-track]').forEach(btn => {
+      btn.onclick = (e) => {
+        stopAutoPlay();
+        const ep = state.episodes[Number(btn.dataset.track)];
+        if (ep) speakJapanese(ep, 1.0, e.currentTarget);
+      };
+    });
+    return;
+  }
+
+  if (state.view === 'quiz') {
+    if (!state.quiz.question) nextQuizQuestion();
+    const q = state.quiz.question;
+    shell.innerHTML = `
+      <div class="book-panel">
+        <div class="panel-head">
+          <h2><i class="fa-solid fa-circle-question" style="color:var(--primary)"></i> Quick Travel Quiz</h2>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:0.84rem;font-weight:700;color:var(--dark);">Score: ${state.quiz.score} / ${state.quiz.total}</span>
+            <button type="button" class="tool-btn" id="backToReadBtn">
+              <i class="fa-solid fa-book-open"></i> Back to Reading
+            </button>
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-situation">
+            <div class="quiz-q-label">Situation (${escapeHtml(q.tag)})</div>
+            <div class="quiz-prompt">How do you say: <strong>“${escapeHtml(getMeaning(q))}”</strong> ?</div>
+          </div>
+
+          <div class="quiz-options" id="quizOptions">
+            ${state.quiz.options.map((opt, i) => `
+              <button type="button" class="quiz-opt" data-no="${opt.no}">
+                ${i + 1}. ${escapeHtml(opt.phrase)}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="quiz-feedback" id="quizFeedback"></div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('backToReadBtn').onclick = () => openEpisode(state.lastIndex);
+    shell.querySelectorAll('.quiz-opt').forEach(btn => {
+      btn.onclick = () => handleQuizAnswer(Number(btn.dataset.no), btn);
+    });
+  }
+}
+
+function nextQuizQuestion() {
+  const pool = state.unlocked ? [...state.episodes] : state.episodes.slice(0, FREE_LIMIT);
+  const answer = pool[Math.floor(Math.random() * pool.length)];
+  const distractors = state.episodes
+    .filter(e => e.no !== answer.no)
+    .sort(() => Math.random() - 0.5)
+    .slice(0, 3);
+  const options = [answer, ...distractors].sort(() => Math.random() - 0.5);
+  state.quiz.question = answer;
+  state.quiz.options = options;
+  state.quiz.answered = false;
+}
+
+function handleQuizAnswer(chosenNo, clickedBtn) {
+  if (state.quiz.answered) return;
+  state.quiz.answered = true;
+  state.quiz.total += 1;
+  const q = state.quiz.question;
+  const isCorrect = chosenNo === q.no;
+  if (isCorrect) state.quiz.score += 1;
+
+  document.querySelectorAll('.quiz-opt').forEach(b => {
+    b.disabled = true;
+    const no = Number(b.dataset.no);
+    if (no === q.no) b.classList.add('correct');
+    else if (b === clickedBtn) b.classList.add('wrong');
+  });
+
+  speakJapanese(q, 1.0);
+
+  const isJa = state.lang === 'ja';
+  const fb = document.getElementById('quizFeedback');
+  fb.classList.add('show');
+  fb.innerHTML = `
+    <div style="font-weight:900;font-size:1rem;color:${isCorrect ? 'var(--ok)' : '#dc2626'};margin-bottom:6px;">
+      ${isCorrect
+        ? (isJa ? '🎉 正解！すばらしい！' : '🎉 Correct! Great job!')
+        : (isJa ? '💡 おしい！正解のフレーズはこちら：' : '💡 Good try! The right phrase is:')}
+    </div>
+    <div style="font-weight:700;color:var(--dark);">${q.phraseRuby || escapeHtml(q.phrase)} <span style="color:var(--primary-deep);">(${escapeHtml(q.romaji)})</span></div>
+    <div style="font-size:0.84rem;color:var(--muted);margin:6px 0 12px;">${isJa ? `第${q.no}話：${escapeHtml(q.title)}` : `From Episode ${q.no}: ${escapeHtml(q.title)}`}</div>
+    <button type="button" class="audio-btn" id="nextQuizBtn">${isJa ? 'つぎの問題へ' : 'Next Question'} <i class="fa-solid fa-arrow-right"></i></button>
+  `;
+  document.getElementById('nextQuizBtn').onclick = () => {
+    nextQuizQuestion();
+    render();
+  };
+}
+
+function openEpisode(idx, flipDir = '') {
+  state.index = Math.max(0, Math.min(state.episodes.length - 1, idx));
+  state.lastIndex = state.index;
+  state.view = 'episode';
+  saveState();
+  render(flipDir);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ===== Modals =====
+function openLocalModal(ep) {
+  document.getElementById('fcJp').textContent = ep.phrase;
+  document.getElementById('fcRomaji').textContent = ep.romaji;
+  document.getElementById('fcEn').textContent = `“${getMeaning(ep)}”`;
+  document.getElementById('fcAudioBtn').onclick = (e) => speakJapanese(ep, 1.0, e.currentTarget);
+  document.getElementById('localModal').classList.add('open');
+}
+
+function openZoomModal(src) {
+  document.getElementById('zoomImg').src = src;
+  document.getElementById('zoomModal').classList.add('open');
+}
+
+// ===== Swipe Support =====
+function bindSwipe(el) {
+  if (!el) return;
+  let startX = 0;
+  let startY = 0;
+  el.addEventListener('touchstart', e => {
+    startX = e.changedTouches[0].clientX;
+    startY = e.changedTouches[0].clientY;
+  }, { passive: true });
+  el.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0 && state.index < state.episodes.length - 1) openEpisode(state.index + 1, 'next');
+      if (dx > 0 && state.index > 0) openEpisode(state.index - 1, 'prev');
+    }
+  }, { passive: true });
+}
+
+// ===== Continuous Flight Audio Mode (Real MP3 Playlist) =====
+let autoPlayTimer = null;
+let autoPlaying = false;
+
+function stopAutoPlay() {
+  autoPlaying = false;
+  if (autoPlayTimer) { clearTimeout(autoPlayTimer); autoPlayTimer = null; }
+  if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+  document.querySelectorAll('.playlist-track.playing-now').forEach(el => el.classList.remove('playing-now'));
+}
+
+function startAutoPlay(idx) {
+  stopAutoPlay();
+  autoPlaying = true;
+  const maxLen = state.unlocked ? state.episodes.length : FREE_LIMIT;
+  const playStep = (i) => {
+    if (!autoPlaying || i >= maxLen) { stopAutoPlay(); return; }
+    document.querySelectorAll('.playlist-track.playing-now').forEach(el => el.classList.remove('playing-now'));
+    const row = document.getElementById(`track-${i}`);
+    if (row) { row.classList.add('playing-now'); row.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+
+    const ep = state.episodes[i];
+    const audio = new Audio(epAudioUrl(ep));
+    audio.playbackRate = 0.95;
+    activeAudio = audio;
+    audio.onended = () => {
+      if (!autoPlaying) return;
+      autoPlayTimer = setTimeout(() => playStep(i + 1), 1000);
+    };
+    audio.onerror = () => {
+      if (!autoPlaying) return;
+      autoPlayTimer = setTimeout(() => playStep(i + 1), 500);
+    };
+    audio.play().catch(() => stopAutoPlay());
+  };
+  playStep(idx);
+}
+
+// ===== Print / PDF Generator (Bilingual + Full Script + 10 Visual Guides) =====
+function buildPrintBook() {
+  const isJa = state.lang === 'ja';
+  const container = document.getElementById('printBook');
+  container.innerHTML = `
+    <div class="print-cover">
+      <img src="trip-comics-img/book-vol1-cover.webp" alt="Book Cover">
+      <h1>Japan Travel Manga — Vol.1</h1>
+      <p style="font-family:'Sawarabi Mincho',serif;font-size:1.25rem;margin-bottom:8px;">マンガで学ぶ！旅行日本語フレーズブック Vol.1</p>
+      <p>OHAYO CENTER — ${state.episodes.length} Travel Comics + ${VISUAL_GUIDES.length} Visual Survival Guides</p>
+    </div>
+    ${state.episodes.map(ep => `
+      <div class="print-ep">
+        <img src="${ep.img}" alt="Ep ${ep.no}">
+        <div>
+          <div style="font-size:0.8rem;font-weight:700;color:#e67e22;">EPISODE ${String(ep.no).padStart(2, '0')} • ${escapeHtml(ep.tag)}</div>
+          <h2>${escapeHtml(ep.title)}</h2>
+          <div class="p-en">${escapeHtml(ep.en)}</div>
+          <div class="p-box">
+            <div class="p-jp">${isJa && ep.phraseRuby ? ep.phraseRuby : escapeHtml(ep.phrase)}</div>
+            <div class="p-romaji">${escapeHtml(ep.romaji)}</div>
+            <div class="p-mean">“${escapeHtml(getMeaning(ep))}”</div>
+          </div>
+          <p class="p-note"><strong>${isJa ? '先生のひとことメモ：' : 'Travel Tip:'}</strong> ${isJa && ep.noteJa ? ep.noteJa : escapeHtml(ep.note)}</p>
+          ${COMIC_DIALOGUES[ep.no] ? `
+            <div class="print-script">
+              <strong>${isJa ? 'セリフ全文：' : 'Comic Dialogue:'}</strong><br>
+              ${COMIC_DIALOGUES[ep.no].map((l, i) => `${i + 1}. ${isJa ? l.ruby : escapeHtml(l.jp)} — ${escapeHtml(l.en)}`).join('<br>')}
+            </div>
+          ` : ''}
+        </div>
+      </div>
+    `).join('')}
+    <div class="print-guides-page">
+      <h2 style="font-family:'Sawarabi Mincho',serif;color:#2c3e50;border-bottom:3px solid #ff9f43;padding-bottom:4px;">
+        ${isJa ? '巻末特典：日本旅行ビジュアル図鑑（全10シーン）' : 'Bonus: Japan Travel Visual Survival Guides (10 Scenes)'}
+      </h2>
+      <div class="print-guides-grid">
+        ${VISUAL_GUIDES.map(g => `
+          <div class="print-guide-item">
+            <img src="${g.img}" alt="${escapeHtml(g.titleEn)}">
+            <h4>${isJa ? g.titleJa : g.titleEn}</h4>
+            <p>${g.words.map(w => `<strong>${isJa ? w.ruby : escapeHtml(w.jp)}</strong> (${escapeHtml(w.en)})`).join(' / ')}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// ===== Global Events =====
+document.getElementById('langEnBtn').onclick = () => {
+  state.lang = 'en';
+  state.showRomaji = true;
+  state.showEnglish = true;
+  saveState();
+  render();
+};
+document.getElementById('langJaBtn').onclick = () => {
+  state.lang = 'ja';
+  state.showFurigana = true;
+  state.showRomaji = false;
+  state.showEnglish = false;
+  saveState();
+  render();
+};
+document.getElementById('btnCover').onclick = () => { stopAutoPlay(); state.view = 'cover'; render(); };
+document.getElementById('btnToc').onclick = () => { stopAutoPlay(); state.view = 'toc'; render(); };
+document.getElementById('btnSaved').onclick = () => { stopAutoPlay(); state.view = 'saved'; render(); };
+document.getElementById('btnGuide').onclick = () => { stopAutoPlay(); state.view = 'guide'; render(); };
+document.getElementById('btnAudio').onclick = () => { stopAutoPlay(); state.view = 'audio'; render(); };
+document.getElementById('btnQuiz').onclick = () => { stopAutoPlay(); state.view = 'quiz'; nextQuizQuestion(); render(); };
+document.getElementById('btnPrint').onclick = () => {
+  if (!state.unlocked) { openEpisode(FREE_LIMIT); return; }
+  buildPrintBook();
+  window.print();
+};
+document.getElementById('btnLockStatus').onclick = () => {
+  if (!state.unlocked) openEpisode(FREE_LIMIT);
+};
+
+document.getElementById('prevBtn').onclick = () => {
+  if (state.index > 0) openEpisode(state.index - 1, 'prev');
+};
+document.getElementById('nextBtn').onclick = () => {
+  if (state.index < state.episodes.length - 1) openEpisode(state.index + 1, 'next');
+};
+document.getElementById('sidePrevBtn').onclick = () => {
+  if (state.index > 0) openEpisode(state.index - 1, 'prev');
+};
+document.getElementById('sideNextBtn').onclick = () => {
+  if (state.index < state.episodes.length - 1) openEpisode(state.index + 1, 'next');
+};
+
+document.getElementById('closeLocalModal').onclick = () => document.getElementById('localModal').classList.remove('open');
+document.getElementById('localModal').onclick = (e) => {
+  if (e.target.id === 'localModal') e.currentTarget.classList.remove('open');
+};
+document.getElementById('zoomModal').onclick = (e) => e.currentTarget.classList.remove('open');
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.getElementById('localModal').classList.remove('open');
+    document.getElementById('zoomModal').classList.remove('open');
+  }
+  if (state.view !== 'episode') return;
+  if (e.key === 'ArrowRight' && state.index < state.episodes.length - 1) openEpisode(state.index + 1, 'next');
+  if (e.key === 'ArrowLeft' && state.index > 0) openEpisode(state.index - 1, 'prev');
+});
+
+// Initialize
+loadState();
+// Auto-unlock via Stripe redirect URL (e.g. ?key=OHAYO-VOL1) and immediately clean key from URL bar
+try {
+  const urlKey = (new URLSearchParams(window.location.search).get('key') || '').trim().toUpperCase();
+  if (VALID_KEYS.includes(urlKey)) {
+    state.unlocked = true;
+    state.justUnlockedKey = urlKey;
+    saveState();
+    window.history.replaceState({}, '', window.location.pathname);
+  }
+} catch (e) {}
+
+// Try loading live JSON when served over HTTP(S), merging furigana & Easy Japanese notes (Vol.1 = first 10 episodes)
+fetch('trip-comics-data.json')
+  .then(r => r.ok ? r.json() : null)
+  .then(data => {
+    if (Array.isArray(data)) {
+      const extraMap = new Map(FALLBACK_EPISODES.map(e => [e.no, e]));
+      const withImg = data.filter(ep => ep.img).slice(0, 10).map(ep => {
+        const extra = extraMap.get(ep.no) || {};
+        return {
+          ...ep,
+          img: ep.no === 3 ? 'trip-comics-img/003-book.webp' : ep.img,
+          phraseRuby: ep.phraseRuby || extra.phraseRuby,
+          noteJa: ep.noteJa || extra.noteJa
+        };
+      });
+      if (withImg.length > 0) state.episodes = withImg;
+    }
+    render();
+  })
+  .catch(() => {
+    state.episodes = FALLBACK_EPISODES.slice(0, 10);
+    render();
+  });
+</script>
+</body>
+</html>
