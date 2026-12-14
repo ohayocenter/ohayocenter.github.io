@@ -1,5 +1,5 @@
 /* OHAYO CENTER — Lightweight Network-First Service Worker for PWA */
-const CACHE_NAME = 'ohayo-pwa-v1';
+const CACHE_NAME = 'ohayo-pwa-v2';
 const CORE_ASSETS = [
   '/',
   '/index.html',

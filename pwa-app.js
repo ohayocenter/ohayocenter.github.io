@@ -82,6 +82,11 @@
     '  box-shadow: 0 4px 12px rgba(255, 159, 67, 0.35); transition: 0.15s; font-family: inherit;',
     '}',
     '.ohayo-pwa-install-btn:hover { background: #e67e22; transform: translateY(-1px); }',
+    'body.dark-mode .ohayo-pwa-banner, body[data-theme="dark"] .ohayo-pwa-banner {',
+    '  background: linear-gradient(135deg, #2b2319 0%, #382a1c 100%); border-color: #d97706;',
+    '}',
+    'body.dark-mode .ohayo-pwa-banner-title, body[data-theme="dark"] .ohayo-pwa-banner-title { color: #f8fafc; }',
+    'body.dark-mode .ohayo-pwa-banner-sub, body[data-theme="dark"] .ohayo-pwa-banner-sub { color: #cbd5e1; }',
     'body.ohayo-app-mode .ohayo-pwa-banner { display: none !important; }',
 
     /* Install Guide Modal */
@@ -107,6 +112,11 @@
     '  width: 100%; border: none; background: #ff9f43; color: #fff; font-weight: 800;',
     '  font-size: 0.88rem; padding: 10px; border-radius: 999px; cursor: pointer; font-family: inherit;',
     '}',
+    'body.dark-mode .ohayo-pwa-modal, body[data-theme="dark"] .ohayo-pwa-modal { background: #1e293b; color: #f8fafc; }',
+    'body.dark-mode .ohayo-pwa-modal h3, body[data-theme="dark"] .ohayo-pwa-modal h3 { color: #f8fafc; }',
+    'body.dark-mode .ohayo-pwa-modal p.sub, body[data-theme="dark"] .ohayo-pwa-modal p.sub { color: #94a3b8; }',
+    'body.dark-mode .ohayo-pwa-steps, body[data-theme="dark"] .ohayo-pwa-steps { background: #0f172a; border-color: #475569; }',
+    'body.dark-mode .ohayo-pwa-steps ol, body[data-theme="dark"] .ohayo-pwa-steps ol { color: #e2e8f0; }',
     '@media (max-width: 600px) {',
     '  .ohayo-pwa-banner { margin: 14px 12px 22px; padding: 14px; }',
     '  .ohayo-pwa-install-btn { width: 100%; }',
@@ -164,17 +174,33 @@
       '<button type="button" class="ohayo-app-tab" id="ohayoAppBack">' +
         '<span class="ohayo-tab-ico">←</span><span>Back</span>' +
       '</button>' +
-      '<a class="ohayo-app-tab' + (isHome && !hash ? ' is-active' : '') + '" href="/index.html">' +
+      '<a class="ohayo-app-tab" data-app-tab="home" href="/index.html">' +
         '<span class="ohayo-tab-ico">🏠</span><span>Home</span>' +
       '</a>' +
-      '<a class="ohayo-app-tab' + (!isHome || hash === '#resources' ? ' is-active' : '') + '" href="/index.html#resources">' +
+      '<a class="ohayo-app-tab" data-app-tab="study" href="/index.html#resources">' +
         '<span class="ohayo-tab-ico">📚</span><span>Study</span>' +
       '</a>' +
-      '<a class="ohayo-app-tab' + (hash === '#lessons' ? ' is-active' : '') + '" href="/index.html#lessons">' +
+      '<a class="ohayo-app-tab" data-app-tab="lessons" href="/index.html#lessons">' +
         '<span class="ohayo-tab-ico">📅</span><span>Lessons</span>' +
       '</a>';
 
     document.body.appendChild(bar);
+
+    function syncActiveTab() {
+      var h = location.hash || '';
+      var activeKey = 'study';
+      if (isHome) {
+        if (h === '#lessons') activeKey = 'lessons';
+        else if (h === '#resources' || h.indexOf('#section-') === 0) activeKey = 'study';
+        else activeKey = 'home';
+      }
+      var links = bar.querySelectorAll('[data-app-tab]');
+      for (var i = 0; i < links.length; i++) {
+        links[i].classList.toggle('is-active', links[i].getAttribute('data-app-tab') === activeKey);
+      }
+    }
+    syncActiveTab();
+    window.addEventListener('hashchange', syncActiveTab);
 
     var backBtn = document.getElementById('ohayoAppBack');
     if (backBtn) {

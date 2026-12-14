@@ -1474,7 +1474,7 @@
         <div class="mat-search-wrap" role="search">
             <div class="mat-search-box">
                 <i class="fa-solid fa-magnifying-glass mat-search-ico" aria-hidden="true"></i>
-                <input type="search" id="matSearchInput" class="mat-search-input"
+                <input type="text" inputmode="search" id="matSearchInput" class="mat-search-input"
                        placeholder="Search materials (e.g. te-form, て, pitch, 敬語, N3, kanji...)"
                        autocomplete="off" aria-label="Search study materials">
                 <button type="button" id="matSearchClear" class="mat-search-clear" aria-label="Clear search">✕</button>
@@ -3127,6 +3127,10 @@
         'N1-2.html': 'jlpt n1 kanji vocabulary advanced 漢字 かんじ 語彙 ごい 上級 200'
     };
 
+    function escHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
     function normalizeText(str) {
         if (!str) return '';
         return str
@@ -3219,8 +3223,8 @@
         favList.innerHTML = validFavs.map(function (m) {
             var item = cardMap[m];
             return '<span class="mat-fav-pill">' +
-                '<a href="' + item.href + '" style="text-decoration:none;color:inherit;">⭐ ' + item.title + '</a>' +
-                '<button type="button" class="mat-fav-remove" data-unfav="' + m + '" aria-label="Remove favorite">✕</button>' +
+                '<a href="' + escHtml(item.href) + '" style="text-decoration:none;color:inherit;">⭐ ' + escHtml(item.title) + '</a>' +
+                '<button type="button" class="mat-fav-remove" data-unfav="' + escHtml(m) + '" aria-label="Remove favorite">✕</button>' +
             '</span>';
         }).join('');
         favList.querySelectorAll('[data-unfav]').forEach(function (btn) {
@@ -3278,12 +3282,12 @@
             '<div class="mat-search-grid">' +
             hits.map(function (h) {
                 var isFav = favs.indexOf(h.mat) !== -1;
-                return '<a class="mat-search-item" href="' + h.href + '">' +
+                return '<a class="mat-search-item" href="' + escHtml(h.href) + '">' +
                     '<div class="mat-search-item-info">' +
-                        '<div class="mat-search-item-title">' + h.title + '</div>' +
-                        (h.desc ? '<div class="mat-search-item-sub">' + h.desc + '</div>' : '') +
+                        '<div class="mat-search-item-title">' + escHtml(h.title) + '</div>' +
+                        (h.desc ? '<div class="mat-search-item-sub">' + escHtml(h.desc) + '</div>' : '') +
                     '</div>' +
-                    '<button type="button" class="mat-search-star' + (isFav ? ' is-fav' : '') + '" data-sfav="' + h.mat + '" aria-label="Pin favorite"><i class="fa-solid fa-star"></i></button>' +
+                    '<button type="button" class="mat-search-star' + (isFav ? ' is-fav' : '') + '" data-sfav="' + escHtml(h.mat) + '" aria-label="Pin favorite"><i class="fa-solid fa-star"></i></button>' +
                 '</a>';
             }).join('') +
             '</div>';
