@@ -110,7 +110,37 @@
     '@media (max-width: 600px) {',
     '  .ohayo-pwa-banner { margin: 14px 12px 22px; padding: 14px; }',
     '  .ohayo-pwa-install-btn { width: 100%; }',
-    '}'
+    '}',
+
+    /* Floating compact "Add App" pill on index.html (auto-hides in app mode or after dismiss/install) */
+    '.ohayo-pwa-float {',
+    '  position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 9990;',
+    '  display: inline-flex; align-items: center; gap: 6px;',
+    '  background: rgba(255, 255, 255, 0.95); border: 1.5px solid #ffbd7a; border-radius: 999px;',
+    '  padding: 5px 8px 5px 6px; box-shadow: 0 6px 20px rgba(44, 62, 80, 0.16);',
+    '  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);',
+    '  font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;',
+    '  animation: ohayoFloatIn 0.35s ease-out;',
+    '}',
+    '@keyframes ohayoFloatIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }',
+    '.ohayo-pwa-float-btn {',
+    '  display: inline-flex; align-items: center; gap: 7px; border: none; background: none;',
+    '  padding: 0 4px 0 0; cursor: pointer; font-family: inherit; color: #2c3e50;',
+    '  font-size: 0.78rem; font-weight: 800; white-space: nowrap;',
+    '}',
+    '.ohayo-pwa-float-btn img { width: 26px; height: 26px; border-radius: 7px; display: block; box-shadow: 0 2px 5px rgba(0,0,0,0.12); }',
+    '.ohayo-pwa-float-x {',
+    '  border: none; background: #f1f5f9; color: #64748b; width: 20px; height: 20px; border-radius: 50%;',
+    '  display: inline-flex; align-items: center; justify-content: center; font-size: 0.68rem;',
+    '  cursor: pointer; padding: 0; line-height: 1; flex-shrink: 0;',
+    '}',
+    '.ohayo-pwa-float-x:hover { background: #e2e8f0; color: #2c3e50; }',
+    'body.dark-mode .ohayo-pwa-float, body[data-theme="dark"] .ohayo-pwa-float {',
+    '  background: rgba(30, 41, 59, 0.95); border-color: #ff9f43;',
+    '}',
+    'body.dark-mode .ohayo-pwa-float-btn, body[data-theme="dark"] .ohayo-pwa-float-btn { color: #f8fafc; }',
+    'body.dark-mode .ohayo-pwa-float-x, body[data-theme="dark"] .ohayo-pwa-float-x { background: #334155; color: #cbd5e1; }',
+    'body.ohayo-app-mode .ohayo-pwa-float { display: none !important; }'
   ].join('\n');
   document.head.appendChild(style);
 
@@ -157,11 +187,18 @@
     }
   }
 
-  // 4. Android beforeinstallprompt + iPhone/Android Install Guide Modal
+  // 4. Android beforeinstallprompt + iPhone/Android Install Guide Modal + Floating Pill
+  var DISMISS_KEY = 'ohayo_pwa_float_hide_v1';
   var deferredPrompt = null;
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferredPrompt = e;
+  });
+  window.addEventListener('appinstalled', function () {
+    deferredPrompt = null;
+    try { localStorage.setItem(DISMISS_KEY, '1'); } catch (e) {}
+    var fl = document.getElementById('ohayoPwaFloat');
+    if (fl) fl.remove();
   });
 
   function ensureModal() {
@@ -236,9 +273,35 @@
     }
   }
 
+  function mountFloatingPill() {
+    if (isStandalone()) return;
+    var path = location.pathname.replace(/\/+$/, '') || '/';
+    if (path !== '/' && path !== '/index.html') return;
+    try { if (localStorage.getItem(DISMISS_KEY) === '1') return; } catch (e) {}
+    if (document.getElementById('ohayoPwaFloat')) return;
+
+    var wrap = document.createElement('div');
+    wrap.id = 'ohayoPwaFloat';
+    wrap.className = 'ohayo-pwa-float';
+    wrap.innerHTML =
+      '<button type="button" class="ohayo-pwa-float-btn" id="ohayoPwaFloatOpen" aria-label="Add OHAYO CENTER as an App">' +
+        '<img src="/icon-512.png" alt="">' +
+        '<span>Add App</span>' +
+      '</button>' +
+      '<button type="button" class="ohayo-pwa-float-x" id="ohayoPwaFloatClose" aria-label="Dismiss">✕</button>';
+
+    document.body.appendChild(wrap);
+    document.getElementById('ohayoPwaFloatOpen').addEventListener('click', triggerInstall);
+    document.getElementById('ohayoPwaFloatClose').addEventListener('click', function () {
+      try { localStorage.setItem(DISMISS_KEY, '1'); } catch (e) {}
+      wrap.remove();
+    });
+  }
+
   function init() {
     mountAppTabBar();
     bindInstallButtons();
+    mountFloatingPill();
   }
 
   if (document.readyState === 'loading') {
