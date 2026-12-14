@@ -70,4 +70,12 @@
     new MutationObserver(paint).observe(body, { attributes: true, attributeFilter: ['class', 'data-theme'] });
   }
   paint();
+
+  // Load shared PWA app shell (standalone bottom tab bar + service worker)
+  if (!window.__ohayoPwaLoaded) {
+    var pwaScript = document.createElement('script');
+    pwaScript.src = 'pwa-app.js';
+    pwaScript.defer = true;
+    document.head.appendChild(pwaScript);
+  }
 })();
