@@ -11,7 +11,7 @@
 - **重要ファイル・レイアウト方針**:
   - `CNAME`（独自ドメイン設定: `ohayocenter.com`）は **絶対に削除・変更しない**。
   - `index.html` の **Lesson Course（料金・決済・予約）は既存生徒がすぐ使えるようトップ上部に固定**し、予約リンク・支払いリンク・特定商取引法に基づく表記・プライバシーポリシーなどは明示的な指示がない限り変更しない。
-  - 教材ページの下部では **体験レッスン案内を主役** にし、**Buy Me a Coffee は脇役としてその下に残す**。
+  - 教材ページの下部では **体験レッスン案内を主役** にし、**応援リンク（Stripe Payment Link）は脇役としてその下に残す**。
 
 ---
 
@@ -48,7 +48,7 @@
 
 ## 4. コンテンツ追加時のチェックポイント
 - **新しい教材ページを追加したとき**:
-  - `material-template.html` をコピーして作る。上のヘッダー（ロゴ／LESSONS・PROFILE・MATERIAL▾／🌐／🌙）と下の「次の教材 → 体験レッスン → Buy Me a Coffee」は `site-common.css` と `site-common.js` の共通の形を使い、ページごとに書き換えない。
+  - `material-template.html` をコピーして作る。上のヘッダー（ロゴ／LESSONS・PROFILE・MATERIAL▾／🌐／🌙）と下の「次の教材 → 体験レッスン → 応援リンク（Stripe）」は `site-common.css` と `site-common.js` の共通の形を使い、ページごとに書き換えない。
   - `index.html` の該当カテゴリ（Culture & Fun / Travel / Beginner / Intermediate / Advanced）にカードを追加するか確認する。
   - 必要に応じて `index.html` の **What's New（`.update-board`）** の先頭に更新情報を追記する（日付形式: `YYYY.MMM.DD` 例: `2026.NOV.22`）。
 - **Audio Blog を追加したとき**:
