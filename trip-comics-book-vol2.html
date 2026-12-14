@@ -1963,7 +1963,19 @@ const UI_TEXT = {
 };
 
 const FREE_LIMIT = 2; // Vol.2 (Ep.11-20): first 2 episodes (Ep.11-12) free preview
-const VALID_KEYS = ['OHAYO-VOL1', 'OHAYO-VOL2', 'OHAYO-ALL', 'OHAYO-VIP'];
+const VALID_KEY_HASHES = [
+  'aa51ba0abc39a4d7cf2502af73c266006d9a4cd046450413ea1ab7b8499be5b8',
+  'fb0c8727c0792bd5799f9c2c1494cf789c9b5bb63619f40e4bbfc5eebc513a07',
+  '7dc07c2211f61fc300e9e6496b3a568f5a2fff934e1fb921266c1a83c500ee7d',
+  '505807a9e31426c11577e86cc81b45da38b2727bce1f3eeb54588cd15ce975bc'
+];
+async function verifyAccessKey(rawKey) {
+  const norm = (rawKey || '').trim().toUpperCase();
+  if (!norm || !window.crypto || !window.crypto.subtle) return false;
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('ohayo::' + norm));
+  const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  return VALID_KEY_HASHES.includes(hex);
+}
 const STRIPE_PAYMENT_LINK = 'https://buy.stripe.com/3cI3cueBMen82M75fPbjW0a'; // All-Access Pass Stripe Link ($5 Early Bird)
 const GLOBAL_UNLOCK_KEY = 'ohayo_books_all_unlocked_v1';
 
@@ -2372,11 +2384,11 @@ function render(flipDir = '') {
           ? '※本番ではここに既存の Stripe Payment Link（Apple Pay対応）を設定します！今は下の鍵「OHAYO」で解放を試せます。'
           : 'In production, this opens your Stripe Payment Link (Apple Pay / Card)! Try key "OHAYO" below to test.';
       };
-      document.getElementById('keyForm').onsubmit = (ev) => {
+      document.getElementById('keyForm').onsubmit = async (ev) => {
         ev.preventDefault();
         const val = (document.getElementById('keyInput').value || '').trim().toUpperCase();
         const msg = document.getElementById('keyMsg');
-        if (VALID_KEYS.includes(val)) {
+        if (await verifyAccessKey(val)) {
           state.unlocked = true;
           state.justUnlockedKey = val;
           saveState();
@@ -2981,16 +2993,19 @@ document.addEventListener('keydown', e => {
 
 // Initialize
 loadState();
-// Auto-unlock via Stripe redirect URL (e.g. ?key=OHAYO-VOL1) and immediately clean key from URL bar
-try {
-  const urlKey = (new URLSearchParams(window.location.search).get('key') || '').trim().toUpperCase();
-  if (VALID_KEYS.includes(urlKey)) {
-    state.unlocked = true;
-    state.justUnlockedKey = urlKey;
-    saveState();
-    window.history.replaceState({}, '', window.location.pathname);
-  }
-} catch (e) {}
+// Auto-unlock via Stripe redirect URL and immediately clean key from URL bar
+(async () => {
+  try {
+    const urlKey = (new URLSearchParams(window.location.search).get('key') || '').trim().toUpperCase();
+    if (urlKey && await verifyAccessKey(urlKey)) {
+      state.unlocked = true;
+      state.justUnlockedKey = urlKey;
+      saveState();
+      window.history.replaceState({}, '', window.location.pathname);
+      render();
+    }
+  } catch (e) {}
+})();
 
 // Vol.2 uses its built-in Episodes 11-20 dataset directly
 render();
