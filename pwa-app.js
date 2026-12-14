@@ -178,7 +178,7 @@
     if (isIOS()) {
       stepsHtml =
         '<ol>' +
-          '<li>Tap the <strong>Share</strong> button (<strong>□↑</strong>) at the bottom of Safari.<br><small>Safari下部の「共有（□↑）」をタップ</small></li>' +
+          '<li>Tap the <strong>Share</strong> button (<strong>□↑</strong>) — at the <strong>bottom in Safari</strong> or <strong>top right in Chrome</strong>.<br><small>Safariは画面下部、Chromeは右上の「共有（□↑）」をタップ</small></li>' +
           '<li>Scroll down and tap <strong>Add to Home Screen</strong>.<br><small>「ホーム画面に追加」をタップ</small></li>' +
           '<li>Tap <strong>Add</strong> at the top right.<br><small>右上の「追加」をタップして完了！</small></li>' +
         '</ol>';
@@ -192,7 +192,7 @@
     } else {
       stepsHtml =
         '<ol>' +
-          '<li><strong>iPhone (Safari):</strong> Tap <strong>Share (□↑)</strong> → <strong>Add to Home Screen</strong>.</li>' +
+          '<li><strong>iPhone (Safari / Chrome):</strong> Tap <strong>Share (□↑)</strong> → <strong>Add to Home Screen</strong>.</li>' +
           '<li><strong>Android (Chrome):</strong> Tap <strong>Menu (⋮)</strong> → <strong>Install app / Add to Home screen</strong>.</li>' +
           '<li>Open <strong>OHAYO CENTER</strong> from your home screen like a native app!</li>' +
         '</ol>';

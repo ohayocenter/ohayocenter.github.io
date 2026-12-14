@@ -763,6 +763,128 @@
         body.dark-mode .package-price { background: rgba(255, 159, 67, 0.2); color: #ffbe76; }
         body.dark-mode .profile-box p, body.dark-mode #resources > p { color: #cbd5e1 !important; }
         body.dark-mode .profile-box [style*="border-top"], body.dark-mode .profile-box [style*="border-bottom"] { border-color: #334155 !important; }
+
+        /* ====== Compact Material Search & Pinned Favorites ====== */
+        .mat-search-wrap {
+            max-width: 680px; margin: 0.7rem auto 0.9rem; position: relative;
+        }
+        .mat-search-box {
+            display: flex; align-items: center; gap: 8px;
+            background: #fff; border: 1.5px solid #e2e8f0; border-radius: 999px;
+            padding: 6px 12px 6px 14px; box-shadow: 0 3px 12px rgba(44, 62, 80, 0.05);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .mat-search-box:focus-within {
+            border-color: var(--primary); box-shadow: 0 4px 16px rgba(255, 159, 67, 0.2);
+        }
+        .mat-search-ico { color: #94a3b8; font-size: 0.92rem; flex-shrink: 0; }
+        .mat-search-input {
+            flex: 1; border: none; outline: none; background: transparent;
+            font-size: 0.9rem; font-family: inherit; color: var(--dark); min-width: 0;
+        }
+        .mat-search-input::placeholder { color: #94a3b8; font-size: 0.84rem; }
+        .mat-search-clear {
+            display: none; border: none; background: #f1f5f9; color: #64748b;
+            width: 24px; height: 24px; border-radius: 50%; cursor: pointer;
+            font-size: 0.82rem; font-weight: 700; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .mat-search-clear.show { display: inline-flex; }
+        .mat-search-clear:hover { background: #e2e8f0; color: var(--dark); }
+
+        .mat-search-results {
+            display: none; margin: 0.6rem auto 1.4rem;
+            background: #fff; border: 1.5px solid #ffbd7a; border-radius: 20px;
+            padding: 14px 16px 16px; box-shadow: 0 8px 24px rgba(255, 159, 67, 0.12);
+        }
+        .mat-search-results.open { display: block; }
+        .mat-search-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            margin-bottom: 10px; font-size: 0.82rem; font-weight: 700; color: #64748b;
+        }
+        .mat-search-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px;
+        }
+        .mat-search-item {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            background: #fdfaf6; border: 1.5px solid #ebe4db; border-radius: 14px;
+            padding: 10px 12px; text-decoration: none; color: var(--dark); transition: 0.15s;
+        }
+        .mat-search-item:hover { border-color: var(--primary); transform: translateY(-1px); background: #fff5eb; }
+        .mat-search-item-info { min-width: 0; flex: 1; }
+        .mat-search-item-title { font-size: 0.86rem; font-weight: 800; color: var(--dark); line-height: 1.3; }
+        .mat-search-item-sub { font-size: 0.72rem; color: #64748b; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .mat-search-empty { text-align: center; padding: 14px 8px; font-size: 0.85rem; color: #64748b; }
+
+        /* Hide long sections while actively searching so results appear right at the top */
+        #resources.is-searching .my-progress-bar,
+        #resources.is-searching .daily-card,
+        #resources.is-searching .starter-quiz,
+        #resources.is-searching .level-portal-grid,
+        #resources.is-searching .level-section,
+        #resources.is-searching .update-board { display: none !important; }
+
+        /* Pinned Favorites Shelf (hidden when empty = 0 height) */
+        .mat-fav-shelf {
+            display: none; margin: 0 auto 1.1rem; padding: 10px 14px;
+            background: linear-gradient(135deg, #fffaf0 0%, #fff3df 100%);
+            border: 1.5px solid #ffd599; border-radius: 16px;
+        }
+        .mat-fav-shelf.has-favs { display: block; }
+        .mat-fav-head {
+            display: flex; align-items: center; justify-content: space-between;
+            font-size: 0.78rem; font-weight: 800; color: #d35400; margin-bottom: 8px;
+        }
+        .mat-fav-list {
+            display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px;
+            -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+        }
+        .mat-fav-pill {
+            display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+            background: #fff; border: 1.5px solid #ffd599; border-radius: 999px;
+            padding: 5px 8px 5px 12px; font-size: 0.8rem; font-weight: 700; color: var(--dark);
+            text-decoration: none; transition: 0.15s; box-shadow: 0 2px 6px rgba(255, 159, 67, 0.1);
+        }
+        .mat-fav-pill:hover { border-color: var(--primary); background: #fff5eb; }
+        .mat-fav-remove {
+            border: none; background: transparent; color: #94a3b8; cursor: pointer;
+            font-size: 0.78rem; padding: 0 3px; line-height: 1; border-radius: 50%;
+        }
+        .mat-fav-remove:hover { color: #e74c3c; }
+
+        /* Star Button on each study card (placed neatly below .done-stamp) */
+        .fav-star-btn {
+            position: absolute; top: 38px; right: 11px; z-index: 3;
+            width: 26px; height: 26px; border-radius: 50%;
+            border: 1.5px solid #e0e4e8; background: #fff; color: #cbd5e1;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 0.78rem; cursor: pointer; transition: 0.18s; padding: 0;
+        }
+        .fav-star-btn:hover { border-color: #f59e0b; color: #f59e0b; transform: scale(1.08); }
+        .fav-star-btn.is-fav {
+            background: #fffbeb; border-color: #f59e0b; color: #f59e0b;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.25);
+        }
+        .mat-search-star {
+            border: 1.5px solid #e2e8f0; background: #fff; color: #cbd5e1;
+            width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 0.8rem; cursor: pointer; transition: 0.15s;
+        }
+        .mat-search-star.is-fav { background: #fffbeb; border-color: #f59e0b; color: #f59e0b; }
+
+        /* Dark Mode for Search & Favorites */
+        body.dark-mode .mat-search-box { background: #1e293b; border-color: #334155; }
+        body.dark-mode .mat-search-input { color: #f8fafc; }
+        body.dark-mode .mat-search-clear { background: #334155; color: #cbd5e1; }
+        body.dark-mode .mat-search-results { background: #1e293b; border-color: #ff9f43; }
+        body.dark-mode .mat-search-item { background: #0f172a; border-color: #334155; color: #f8fafc; }
+        body.dark-mode .mat-search-item:hover { background: #263244; border-color: #ff9f43; }
+        body.dark-mode .mat-search-item-title { color: #f8fafc; }
+        body.dark-mode .mat-fav-shelf { background: linear-gradient(135deg, #2b2319 0%, #33271a 100%); border-color: #d97706; }
+        body.dark-mode .mat-fav-head { color: #ffbe76; }
+        body.dark-mode .mat-fav-pill { background: #1e293b; border-color: #475569; color: #f8fafc; }
+        body.dark-mode .fav-star-btn, body.dark-mode .mat-search-star { background: #0f172a; border-color: #334155; color: #64748b; }
+        body.dark-mode .fav-star-btn.is-fav, body.dark-mode .mat-search-star.is-fav { background: rgba(245, 158, 11, 0.22); border-color: #f59e0b; color: #fbbf24; }
         body.dark-mode h2[style*="border-top"] { border-top-color: #334155 !important; }
 
         /* --- N3-N1 All-Japanese Dojo Entry (Hero Link + Study Material Banner) --- */
@@ -1347,6 +1469,27 @@
             <a href="#section-intermediate" data-target="section-intermediate"><span class="lv-dot" style="background:#3498db"></span>Intermediate</a>
             <a href="#section-advanced" data-target="section-advanced"><span class="lv-dot" style="background:#e74c3c"></span>Advanced</a>
         </nav>
+
+        <!-- 🔍 コンパクト教材検索（英語・ローマ字・ひらがな・漢字対応） -->
+        <div class="mat-search-wrap" role="search">
+            <div class="mat-search-box">
+                <i class="fa-solid fa-magnifying-glass mat-search-ico" aria-hidden="true"></i>
+                <input type="search" id="matSearchInput" class="mat-search-input"
+                       placeholder="Search materials (e.g. te-form, て, pitch, 敬語, N3, kanji...)"
+                       autocomplete="off" aria-label="Search study materials">
+                <button type="button" id="matSearchClear" class="mat-search-clear" aria-label="Clear search">✕</button>
+            </div>
+        </div>
+        <div id="matSearchResults" class="mat-search-results" aria-live="polite"></div>
+
+        <!-- ⭐ お気に入り（ピン留め）棚：1つ以上登録したときだけ表示 -->
+        <div id="matFavShelf" class="mat-fav-shelf" aria-label="Pinned favorite materials">
+            <div class="mat-fav-head">
+                <span>⭐ My Pinned Materials</span>
+                <span id="matFavCount">0</span>
+            </div>
+            <div id="matFavList" class="mat-fav-list"></div>
+        </div>
 
         <!-- 学習進捗 & 連続ストリーク & 続きから再開バー -->
         <div class="my-progress-bar">
@@ -2919,6 +3062,270 @@
         }, { rootMargin: '-150px 0px -60% 0px' });
         Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
     } catch (e) {}
+})();
+</script>
+
+<script>
+/* ====== Multi-script Material Search (EN / Romaji / Hiragana / Katakana / Kanji) & Pinned Favorites ====== */
+(function () {
+    'use strict';
+    var FAV_KEY = 'ohayo_study_favs_v1';
+
+    // Japanese / Romaji / English search aliases per material
+    var MAT_KEYWORDS = {
+        'shadowing-dojo.html': 'pitch accent shadowing speaking reaction 発音 はつおん ピッチ ぴっち アクセント あくせんと シャドーイング しゃどーいんぐ 会話 かいわ スピーキング 話す はなす 相槌 あいづち',
+        'audioblog.html': 'audio blog podcast listening オーディオ ブログ ポッドキャスト ぽっどきゃすと 聞く きく リスニング 音声 おんせい ラジオ',
+        'idioms.html': 'idioms slang 慣用句 かんようく スラング すらんぐ 表現 ひょうげん ことわざ',
+        'onomato.html': 'onomatopoeia mimetic オノマトペ おのまとぺ 擬音語 擬態語 ぎおんご ぎたいご どきどき わくわく',
+        'anime1.html': 'anime manga アニメ あにめ タイトル 漫画 まんが',
+        'games/legendofnihongo/': 'game rpg typing legend nihongo ゲーム げーむ タイピング たいぴんぐ 漢字 かんじ かな ローマ字',
+        'trip-tokimeki.html': 'game story tokimeki romance travel ゲーム げーむ ときめき ストーリー 旅行 りょこう',
+        'trip-tokimeki2.html': 'game story tokimeki kyoto kansai ゲーム げーむ ときめき 京都 きょうと 関西弁 かんさいべん',
+        'trip-tokimeki3.html': 'game story tokimeki onsen keigo casual kansai ゲーム げーむ ときめき 温泉 おんせん 旅館 りょかん 敬語 けいご 関西弁 かんさいべん',
+        'trip-listen.html': 'travel listen trip japan airport hotel restaurant 旅行 りょこう リスニング 聞く きく 空港 ほてる レストラン 観光',
+        'trip-flashcards.html': 'travel flashcards phrases trip japan 旅行 りょこう フラッシュカード 単語 フレーズ 観光',
+        'trip-quiz.html': 'travel quiz trip japan 旅行 りょこう クイズ テスト 観光',
+        'trip-comics.html': 'travel manga comic 4-panel comedy 旅行 りょこう 漫画 まんが マンガ コミック 4コマ',
+        'hiragana-nazori.html': 'hiragana write trace stroke ひらがな 平仮名 書く かく なぞり 書き順 初心者 しょしんしゃ',
+        'Hiragana.html': 'hiragana read quiz ひらがな 平仮名 読む よむ 初心者 しょしんしゃ',
+        'hiraganatype.html': 'hiragana type typing game ひらがな 平仮名 タイピング たいぴんぐ 入力 げーむ',
+        'katakana-nazori.html': 'katakana write trace stroke カタカナ かたかな 片仮名 書く かく なぞり 書き順',
+        'Katakana1.html': 'katakana read quiz カタカナ かたかな 片仮名 読む よむ',
+        'Katakana1-2.html': 'katakana menu food cafe restaurant カタカナ かたかな メニュー めにゅー 食べ物 カフェ レストラン',
+        'katakanatype.html': 'katakana type typing game カタカナ かたかな タイピング たいぴんぐ 入力',
+        'matching.html': 'kana matching hiragana katakana game かな 仮名 ひらがな かたかな マッチング 神経衰弱 ゲーム',
+        'adj.html': 'adjective i-adj na-adj 形容詞 けいようし い形容詞 な形容詞 単語 200',
+        'teform.html': 'te-form teform te verb conjugation て て形 てけい 活用 かつよう 動詞 どうし 300',
+        'plainform.html': 'plain form dictionary ta-form nai-form casual verb conjugation 普通形 ふつうけい 辞書形 じしょけい た形 ない形 動詞 どうし 活用 300',
+        'Grammar1-1.html': 'n5 grammar sentence beginner 文法 ぶんぽう 文 ぶん 初級 しょきゅう',
+        'Grammar1-2.html': 'n5 grammar sentence beginner 文法 ぶんぽう 文 ぶん 初級 しょきゅう',
+        'Grammar2-1.html': 'n4 grammar sentence 文法 ぶんぽう 文 ぶん 初中級',
+        'Grammar2-2.html': 'n4 grammar sentence 文法 ぶんぽう 文 ぶん 初中級',
+        'conditional1.html': 'n4 conditional tara ba to nara 条件 じょうけん たら ば と なら 文法 ぶんぽう',
+        'Kanji-N4-5.html': 'n5 n4 kanji core 300 漢字 かんじ 初級 単語',
+        'N4-5verb1-1.html': 'n5 n4 kanji verb 漢字 かんじ 動詞 どうし',
+        'N4-5adj1-1.html': 'n5 n4 kanji adjective 漢字 かんじ 形容詞 けいようし',
+        'N4-5noun1-1.html': 'n5 n4 kanji noun 漢字 かんじ 名詞 めいし',
+        'A1-1.html': 'marugoto a1 beginner まるごと マルゴト 初級',
+        'A1-2.html': 'marugoto a1 beginner まるごと マルゴト 初級',
+        'A2.html': 'marugoto a2 elementary まるごと マルゴト 初中級',
+        'grammar-quest.html': 'n4 n3 grammar quest rpg game 文法 ぶんぽう クエスト くえすと ゲーム げーむ',
+        'grammar-quest-n3.html': 'n3 grammar quest rpg game 文法 ぶんぽう クエスト くえすと ゲーム げーむ 中級',
+        'grammar-quest-n2.html': 'n2 grammar quest rpg game 文法 ぶんぽう クエスト くえすと ゲーム げーむ 中上級',
+        'Grammar3-1.html': 'n3 grammar sentence drill 文法 ぶんぽう ドリル 中級',
+        'n3-grammar.html': 'jlpt n3 grammar 文法 ぶんぽう 中級 84',
+        'n2-grammar.html': 'jlpt n2 grammar 文法 ぶんぽう 中上級 120',
+        'N3-1.html': 'n3 reading daily life cooking 読解 どっかい 読む よむ 日常 料理 りょうり',
+        'N3-2.html': 'n3 reading travel leisure 読解 どっかい 読む よむ 旅行 りょこう レジャー',
+        'N3-3.html': 'n3 reading work commuting business 読解 どっかい 読む よむ 仕事 しごと 通勤 ビジネス',
+        'Kanji3-1.html': 'n3 kanji 漢字 かんじ 中級',
+        'Kanji3-2.html': 'n3 kanji 漢字 かんじ 中級',
+        'N3verb1-1.html': 'n3 kanji verb 漢字 かんじ 動詞 どうし 100',
+        'N3noun1-1.html': 'n3 kanji noun 漢字 かんじ 名詞 めいし 100',
+        'discussion.html': 'discussion debate speaking talk free talk topic ディスカッション でぃすかっしょん 議論 ぎろん 討論 とうろん 会話 かいわ 話す はなす フリートーク お題 50',
+        'N1-1.html': 'jlpt n1 kanji vocabulary advanced 漢字 かんじ 語彙 ごい 上級 200',
+        'N1-2.html': 'jlpt n1 kanji vocabulary advanced 漢字 かんじ 語彙 ごい 上級 200'
+    };
+
+    function normalizeText(str) {
+        if (!str) return '';
+        return str
+            .toLowerCase()
+            // Full-width ASCII -> Half-width
+            .replace(/[！-～]/g, function (s) { return String.fromCharCode(s.charCodeAt(0) - 0xFEE0); })
+            // Katakana -> Hiragana so カタカナ and ひらがな always match each other
+            .replace(/[\u30a1-\u30f6]/g, function (s) { return String.fromCharCode(s.charCodeAt(0) - 0x60); })
+            .replace(/[\u3000\s]+/g, ' ')
+            .trim();
+    }
+
+    function loadFavs() {
+        try {
+            var arr = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+            return Array.isArray(arr) ? arr : [];
+        } catch (e) { return []; }
+    }
+    function saveFavs(arr) {
+        try { localStorage.setItem(FAV_KEY, JSON.stringify(arr)); } catch (e) {}
+    }
+
+    var favs = loadFavs();
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.unified-card[data-mat]'));
+    var cardMap = {};
+    var searchIndex = [];
+
+    cards.forEach(function (card) {
+        var mat = card.dataset.mat;
+        var title = card.dataset.title || (card.querySelector('h3') ? card.querySelector('h3').textContent.trim() : mat);
+        var href = card.getAttribute('href') || mat;
+        var desc = card.querySelector('p') ? card.querySelector('p').textContent.replace(/\s+/g, ' ').trim() : '';
+        var kw = MAT_KEYWORDS[mat] || '';
+        cardMap[mat] = { mat: mat, title: title, href: href, desc: desc, card: card };
+        searchIndex.push({
+            mat: mat,
+            title: title,
+            href: href,
+            desc: desc,
+            haystack: normalizeText(title + ' ' + desc + ' ' + mat + ' ' + kw)
+        });
+
+        // Inject compact Star button below .done-stamp
+        if (!card.querySelector('.fav-star-btn')) {
+            var star = document.createElement('button');
+            star.type = 'button';
+            star.className = 'fav-star-btn';
+            star.setAttribute('aria-label', 'Pin to favorites');
+            star.innerHTML = '<i class="fa-solid fa-star"></i>';
+            star.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                toggleFav(mat);
+            });
+            card.appendChild(star);
+        }
+    });
+
+    function toggleFav(mat) {
+        var idx = favs.indexOf(mat);
+        if (idx === -1) favs.unshift(mat);
+        else favs.splice(idx, 1);
+        saveFavs(favs);
+        renderFavs();
+        if (inputEl && inputEl.value.trim()) renderSearch(inputEl.value);
+    }
+
+    var favShelf = document.getElementById('matFavShelf');
+    var favList = document.getElementById('matFavList');
+    var favCount = document.getElementById('matFavCount');
+
+    function renderFavs() {
+        // Sync star buttons on all cards
+        cards.forEach(function (card) {
+            var btn = card.querySelector('.fav-star-btn');
+            if (!btn) return;
+            var on = favs.indexOf(card.dataset.mat) !== -1;
+            btn.classList.toggle('is-fav', on);
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+
+        var validFavs = favs.filter(function (m) { return !!cardMap[m]; });
+        if (!favShelf || !favList) return;
+        favShelf.classList.toggle('has-favs', validFavs.length > 0);
+        if (favCount) favCount.textContent = validFavs.length + ' pinned';
+        if (!validFavs.length) {
+            favList.innerHTML = '';
+            return;
+        }
+        favList.innerHTML = validFavs.map(function (m) {
+            var item = cardMap[m];
+            return '<span class="mat-fav-pill">' +
+                '<a href="' + item.href + '" style="text-decoration:none;color:inherit;">⭐ ' + item.title + '</a>' +
+                '<button type="button" class="mat-fav-remove" data-unfav="' + m + '" aria-label="Remove favorite">✕</button>' +
+            '</span>';
+        }).join('');
+        favList.querySelectorAll('[data-unfav]').forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                toggleFav(btn.getAttribute('data-unfav'));
+            });
+        });
+    }
+
+    // Search UI
+    var resourcesEl = document.getElementById('resources');
+    var inputEl = document.getElementById('matSearchInput');
+    var clearBtn = document.getElementById('matSearchClear');
+    var resultsEl = document.getElementById('matSearchResults');
+
+    function renderSearch(rawQuery) {
+        var q = normalizeText(rawQuery);
+        if (clearBtn) clearBtn.classList.toggle('show', rawQuery.length > 0);
+        if (!q) {
+            if (resourcesEl) resourcesEl.classList.remove('is-searching');
+            if (resultsEl) { resultsEl.classList.remove('open'); resultsEl.innerHTML = ''; }
+            return;
+        }
+        var tokens = q.split(' ').filter(Boolean);
+        var hits = searchIndex.filter(function (item) {
+            return tokens.every(function (tok) { return item.haystack.indexOf(tok) !== -1; });
+        }).sort(function (a, b) {
+            // Prioritize exact token match (e.g. "て" -> Te-Form first)
+            var aScore = 0, bScore = 0;
+            var aWords = a.haystack.split(' ');
+            var bWords = b.haystack.split(' ');
+            tokens.forEach(function (tok) {
+                if (aWords.indexOf(tok) !== -1) aScore += 3;
+                else if (aWords.some(function (w) { return w.indexOf(tok) === 0; })) aScore += 1;
+                if (bWords.indexOf(tok) !== -1) bScore += 3;
+                else if (bWords.some(function (w) { return w.indexOf(tok) === 0; })) bScore += 1;
+            });
+            return bScore - aScore;
+        });
+
+        if (resourcesEl) resourcesEl.classList.add('is-searching');
+        if (!resultsEl) return;
+        resultsEl.classList.add('open');
+
+        if (!hits.length) {
+            resultsEl.innerHTML =
+                '<div class="mat-search-head"><span>0 matches</span></div>' +
+                '<div class="mat-search-empty">No matching materials found. Try <strong>te</strong>, <strong>て</strong>, <strong>pitch</strong>, <strong>敬語</strong>, <strong>N3</strong>, or <strong>kanji</strong>.</div>';
+            return;
+        }
+
+        resultsEl.innerHTML =
+            '<div class="mat-search-head"><span>🔍 ' + hits.length + ' material' + (hits.length > 1 ? 's' : '') + ' found</span><span>Tap ⭐ to pin</span></div>' +
+            '<div class="mat-search-grid">' +
+            hits.map(function (h) {
+                var isFav = favs.indexOf(h.mat) !== -1;
+                return '<a class="mat-search-item" href="' + h.href + '">' +
+                    '<div class="mat-search-item-info">' +
+                        '<div class="mat-search-item-title">' + h.title + '</div>' +
+                        (h.desc ? '<div class="mat-search-item-sub">' + h.desc + '</div>' : '') +
+                    '</div>' +
+                    '<button type="button" class="mat-search-star' + (isFav ? ' is-fav' : '') + '" data-sfav="' + h.mat + '" aria-label="Pin favorite"><i class="fa-solid fa-star"></i></button>' +
+                '</a>';
+            }).join('') +
+            '</div>';
+
+        resultsEl.querySelectorAll('[data-sfav]').forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                toggleFav(btn.getAttribute('data-sfav'));
+            });
+        });
+    }
+
+    if (inputEl) {
+        inputEl.addEventListener('input', function () { renderSearch(inputEl.value); });
+        inputEl.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                inputEl.value = '';
+                renderSearch('');
+                inputEl.blur();
+            }
+        });
+    }
+    if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+            inputEl.value = '';
+            renderSearch('');
+            inputEl.focus();
+        });
+    }
+
+    // If user clicks a level tab while searching, exit search mode smoothly
+    document.querySelectorAll('#levelTabs a').forEach(function (a) {
+        a.addEventListener('click', function () {
+            if (inputEl && inputEl.value) {
+                inputEl.value = '';
+                renderSearch('');
+            }
+        });
+    });
+
+    renderFavs();
 })();
 </script>
 </body>
