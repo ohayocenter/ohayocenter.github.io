@@ -295,7 +295,7 @@ body.dark-mode .theme-btn { background: #1e293b; border-color: #334155; color: #
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 28px;
-  align-items: start;
+  align-items: stretch;
   position: relative;
   z-index: 2;
   padding-bottom: 18px;
@@ -405,20 +405,33 @@ body.dark-mode .theme-btn { background: #1e293b; border-color: #334155; color: #
 
 .book-caption {
   margin-top: 16px;
+  width: 100%;
   max-width: 260px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
+/* Same-height title band (2 lines) so descriptions and buttons line up on every volume */
 .book-caption h3 {
   font-family: 'Sawarabi Mincho', serif;
   font-size: 1.05rem;
+  line-height: 1.45;
+  min-height: 2.9em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: var(--dark);
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 .book-caption p {
   font-size: 0.8rem;
   color: var(--muted);
   line-height: 1.5;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
+  flex: 1;
 }
+.open-btn, .soon-btn { margin-top: auto; }
 .open-btn {
   display: inline-flex;
   align-items: center;
@@ -439,9 +452,9 @@ body.dark-mode .theme-btn { background: #1e293b; border-color: #334155; color: #
   gap: 6px;
   background: #e2e8f0;
   color: #64748b;
-  padding: 8px 16px;
+  padding: 9px 18px;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 700;
 }
 
@@ -496,6 +509,8 @@ body.dark-mode .soon-btn {
   .books-grid { grid-template-columns: 1fr; gap: 34px; }
   .wood-ledge { display: none; }
   .book-3d { max-width: 260px; }
+  .book-caption h3 { min-height: 0; }
+  .book-caption p { flex: none; }
 }
 </style>
 </head>
