@@ -38,8 +38,11 @@
   - 本文文字: `#444`（`--text`）
 - **フォント**: Google Fonts の `Noto Sans JP`（本文）と `Sawarabi Mincho`（ロゴ・見出し）を使用。
 - **ファビコン**: すべてのページで共通の `icon.png` を指定する（`rel="icon"`, `rel="apple-touch-icon"`, `sizes="192x192"`）。
-- **上部ナビゲーション**:
-  - `OHAYO CENTER` ロゴ＋ `LESSONS` / `PROFILE` / `MATERIAL` へのリンクを上部固定（高さ `70px`）で配置する。
+- **上部ナビゲーション（新規ページ作成時は必ず共通仕様で統一すること）**:
+  - `index.html` / `trip-comics.html` 等と **完全に同じ共通ヘッダー** を使用する。
+  - `<head>` に `nav-dropdown.js`（`defer`）、`i18n/site-i18n.js`（`defer`）、`site-common.css` を必ず読み込む。
+  - `<nav class="ohayo-site-nav" aria-label="Main navigation">` を上部固定（高さ `70px`）で配置し、`OHAYO CENTER` ロゴ＋ `.nav-right`（`data-lang-switch` 属性付き：多言語翻訳スイッチ自動挿入）内に `LESSONS` / `PROFILE` / `MATERIAL` とダークモード切替ボタン（`<button type="button" class="theme-btn" id="themeBtn" data-ohayo-theme="page" aria-label="Toggle dark mode">🌙</button>`）を置き、直後に `<script src="site-common.js"></script>` を読み込む。
+  - `body.dark-mode` 用の配色変数・スタイルも必ず用意し、ダークモード切替時に文字やカードが読めなくならないようにする。
   - モバイル表示（幅 `600px` 以下）でも文字が折り返されたり横スクロールが発生したりしないようにする。
 - **SNS共有設定（OGP / Twitter Card）**:
   - 新規ページ作成・大幅更新時は `og:type`, `og:site_name`（`OHAYO CENTER`）, `og:title`, `og:description`, `og:url`（`https://ohayocenter.com/<ファイル名>`）, `og:image`（標準は `https://ohayocenter.com/og-image-onigiri.jpg`）, `twitter:card`（`summary_large_image`）を設定する。
