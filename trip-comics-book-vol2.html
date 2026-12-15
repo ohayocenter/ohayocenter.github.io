@@ -1509,8 +1509,11 @@ rt {
   <div class="bar-controls">
     <div class="lang-toggle" role="group" aria-label="Book Language">
       <button type="button" class="lang-opt on" id="langEnBtn">EN</button>
-      <button type="button" class="lang-opt" id="langJaBtn">やさしい日本語</button>
+      <button type="button" class="lang-opt" id="langJaBtn">JP</button>
     </div>
+    <a href="trip-comics-books.html" class="tool-btn" id="btnShelf" title="Back to Bookshelf" style="text-decoration:none;">
+      <i class="fa-solid fa-book-bookmark"></i> <span class="hide-xs" id="lblShelf">Bookshelf</span>
+    </a>
     <button type="button" class="tool-btn" id="btnCover" title="Book Cover">
       <i class="fa-solid fa-book"></i> <span class="hide-xs" id="lblCover">Cover</span>
     </button>
@@ -1919,7 +1922,7 @@ const VISUAL_GUIDES = [
 
 const UI_TEXT = {
   en: {
-    cover: 'Cover', contents: 'Contents', saved: 'My Phrases', guide: 'Visual Guide', audio: 'Audio', quiz: 'Quiz',
+    shelf: 'Bookshelf', cover: 'Cover', contents: 'Contents', saved: 'My Phrases', guide: 'Visual Guide', audio: 'Audio', quiz: 'Quiz',
     keyPhrase: 'Key Travel Phrase', listen: 'Listen', slow: 'Slow', showLocal: 'Show to Local',
     tipHead: "Sensei's Travel Tip", furigana: 'Furigana', romaji: 'Romaji', english: 'English',
     save: 'Save', savedDone: 'Saved', markLearned: 'Mark as Learned', mastered: 'Mastered!',
@@ -1930,7 +1933,7 @@ const UI_TEXT = {
     peekHint: 'Tap blurred text to peek!', zoom: 'Zoom'
   },
   ja: {
-    cover: '表紙', contents: '目次', saved: 'お気に入り', guide: 'イラスト図鑑', audio: '聞き流し', quiz: 'クイズ',
+    shelf: '本棚', cover: '表紙', contents: '目次', saved: 'お気に入り', guide: 'イラスト図鑑', audio: '聞き流し', quiz: 'クイズ',
     keyPhrase: 'きょうの旅行フレーズ', listen: 'きく', slow: 'ゆっくり', showLocal: '見せるカード',
     tipHead: '先生のひとことメモ（やさしい日本語）', furigana: 'ふりがな', romaji: 'ローマ字', english: '英語訳',
     save: '保存', savedDone: '保存ずみ', markLearned: 'おぼえた！', mastered: 'クリア！',
@@ -2083,6 +2086,7 @@ function speakJapanese(epOrUrl, rate = 1.0, btnEl = null) {
 function updateHeader() {
   document.getElementById('langEnBtn').classList.toggle('on', state.lang === 'en');
   document.getElementById('langJaBtn').classList.toggle('on', state.lang === 'ja');
+  document.getElementById('lblShelf').textContent = t('shelf');
   document.getElementById('lblCover').textContent = t('cover');
   document.getElementById('lblRead').textContent = state.lang === 'ja' ? '読む' : 'Read';
   document.getElementById('lblToc').textContent = t('contents');
