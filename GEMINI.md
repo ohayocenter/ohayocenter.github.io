@@ -41,7 +41,7 @@
 - **上部ナビゲーション（新規ページ作成時は必ず共通仕様で統一すること）**:
   - `index.html` / `trip-comics.html` 等と **完全に同じ共通ヘッダー** を使用する。
   - `<head>` に `nav-dropdown.js`（`defer`）、`i18n/site-i18n.js`（`defer`）、`site-common.css` を必ず読み込む。
-  - `<nav class="ohayo-site-nav" aria-label="Main navigation">` を上部固定（高さ `70px`）で配置し、`OHAYO CENTER` ロゴ＋ `.nav-right`（`data-lang-switch` 属性付き：多言語翻訳スイッチ自動挿入）内に `LESSONS` / `PROFILE` / `MATERIAL` とダークモード切替ボタン（`<button type="button" class="theme-btn" id="themeBtn" data-ohayo-theme="page" aria-label="Toggle dark mode">🌙</button>`）を置き、直後に `<script src="site-common.js"></script>` を読み込む。
+  - `<nav class="ohayo-site-nav" aria-label="Main navigation">` を上部固定（高さ `70px`）で配置し、`OHAYO CENTER` ロゴ＋ `.nav-right`（`data-lang-switch` 属性付き：多言語翻訳スイッチ自動挿入）内に `LESSONS` / `PROFILE` / `MATERIAL` とダークモード切替ボタン（`<button type="button" class="theme-btn" id="themeBtn" data-ohayo-theme="" aria-label="Toggle dark mode">🌙</button>`）を置き、直後に `<script src="site-common.js"></script>` を読み込む。
   - `body.dark-mode` 用の配色変数・スタイルも必ず用意し、ダークモード切替時に文字やカードが読めなくならないようにする。
   - モバイル表示（幅 `600px` 以下）でも文字が折り返されたり横スクロールが発生したりしないようにする。
 - **SNS共有設定（OGP / Twitter Card）**:
@@ -55,6 +55,11 @@
   - 必要に応じて `index.html` の **What's New（`.update-board`）** の先頭に更新情報を追記する（日付形式: `YYYY.MMM.DD` 例: `2026.NOV.22`）。
 - **Audio Blog を追加したとき**:
   - `audioblog.html` の `blogPosts` 配列の先頭に新しいエピソードを追加し、対応する `.mp3` と `.webp` が揃っているか確認する。
+- **旅行マンガ電子ブック（`trip-comics-book-vol*.html`）を追加したとき**:
+  - マンガ本編画像と台本は、YouTube / Instagram 動画アップロード用の Google Drive 公式素材（`01_漫画/ロゴ差し替え/Website` と公式台本 CSV）をそのまま使用し、主人公・ストーリー・マンガ画像を勝手に再生成・変更しない。
+  - 付録のビジュアル図鑑イラストは、既存の図鑑テイストに合わせて画像生成（Nano Banana 3）で作成する。
+  - 読むモードは共通の `trip-comics-reader.js` / `trip-comics-reader.css` を使用し、巻ごとにコピーしない。
+  - 本棚（`trip-comics-books.html`）と 7 言語の `i18n/*/trip-comics-books.json` も合わせて更新する。
 - **学習者向けの表記**:
   - 英語の説明文や日本語教材の本文は、海外の学習者にとって自然でわかりやすい表現にする（日本語教材本文や英語UIの言語は、ページ本来の言語に合わせる）。
 

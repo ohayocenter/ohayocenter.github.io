@@ -1539,7 +1539,7 @@ rt {
     <button type="button" class="tool-btn" id="btnPrint" title="Save as PDF / Print Book">
       <i class="fa-solid fa-file-pdf"></i> <span class="hide-xs">PDF</span>
     </button>
-    <button type="button" class="tool-btn lock-pill" id="btnLockStatus" title="All-Access Pass / 全巻パス">
+    <button type="button" class="tool-btn lock-pill" id="btnLockStatus" title="Vol.1–3 Pass / Vol.1〜3パス">
       <i class="fa-solid fa-lock"></i> <span class="hide-xs" id="lblLockStatus">Free (3)</span>
     </button>
   </div>
@@ -2177,14 +2177,14 @@ function updateHeader() {
       welcomeSlot.innerHTML = `
         <div class="welcome-banner">
           <div>
-            <div class="wb-title">🔑 ${isJa ? 'あなたの全巻パス（All-Access Pass）' : 'Your All-Access Pass'}</div>
+            <div class="wb-title">🔑 ${isJa ? 'あなたの Vol.1〜3 パス（全30話）' : 'Your Vol.1–3 Pass (30 Episodes)'}</div>
             <div class="wb-sub">${savedKey
               ? (isJa
-                  ? `アクセスキー：<strong>${escapeHtml(savedKey)}</strong><br>別のスマホ・PC・ブラウザでは、どの巻でも鍵の入力欄にこのキーを入れると全巻が開きます。`
-                  : `Access key: <strong>${escapeHtml(savedKey)}</strong><br>On another phone, computer or browser, enter this key in any volume to unlock everything.`)
+                  ? `アクセスキー：<strong>${escapeHtml(savedKey)}</strong><br>別のスマホ・PC・ブラウザでは、Vol.1〜3 のどの巻でも鍵の入力欄にこのキーを入れると全30話が開きます。`
+                  : `Access key: <strong>${escapeHtml(savedKey)}</strong><br>On another phone, computer or browser, enter this key in Vol.1–3 to unlock all 30 episodes.`)
               : (isJa
-                  ? 'この端末では全巻が開いています。別の端末で開くときは、購入時に表示されたアクセスキーを入力してください。キーが見つからない場合は OHAYO CENTER までお問い合わせください。'
-                  : 'All volumes are unlocked on this device. To unlock on another device, enter the access key shown when you bought the pass. If you can’t find it, please contact OHAYO CENTER.')}</div>
+                  ? 'この端末では Vol.1〜3（全30話）が開いています。別の端末で開くときは、購入時に表示されたアクセスキーを入力してください。キーが見つからない場合は OHAYO CENTER までお問い合わせください。'
+                  : 'Vol.1–3 (all 30 episodes) are unlocked on this device. To unlock on another device, enter the access key shown when you bought the pack. If you can’t find it, please contact OHAYO CENTER.')}</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             ${savedKey ? `<button type="button" class="tool-btn" id="copyPassBtn"><i class="fa-regular fa-copy"></i> ${isJa ? 'コピー' : 'Copy'}</button>` : ''}
@@ -2332,11 +2332,11 @@ function render(flipDir = '') {
               </p>
               <button type="button" class="btn-buy" id="demoBuyBtn">
                 <i class="fa-brands fa-apple-pay" style="font-size:1.35rem;"></i>
-                ${isJa ? '全巻パス（All-Access）を購入 — $5（Stripe / Apple Pay）' : 'Unlock All-Access Pass — $5 (Stripe / Apple Pay)'}
+                ${isJa ? 'Vol.1〜3 パック（全30話）を購入 — $5（Stripe / Apple Pay）' : 'Unlock Vol.1–3 Pack (30 Episodes) — $5 (Stripe / Apple Pay)'}
               </button>
               <div style="font-size:0.72rem;color:var(--muted);margin:-8px 0 12px;">
                 <i class="fa-solid fa-shield-halved" style="color:var(--ok);"></i>
-                ${isJa ? 'Vol.1・Vol.2＋今後の新刊もすべて解放 • 買い切り $5' : 'Unlocks Vol.1, Vol.2 &amp; all future volumes • One-time $5'}
+                ${isJa ? 'Vol.1〜Vol.3（全30話＋図鑑30枚）すべて解放 • 買い切り $5' : 'Unlocks Vol.1–Vol.3 (30 episodes + 30 guides) • One-time $5'}
               </div>
 
               <div class="lock-divider">${isJa ? '購入済みの方・生徒さんは 鍵（アクセスキー）を入力' : 'ALREADY BOUGHT? OR A STUDENT? ENTER YOUR ACCESS KEY'}</div>
