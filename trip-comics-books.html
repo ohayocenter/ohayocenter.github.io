@@ -229,6 +229,38 @@ body.dark-mode .theme-btn { background: #1e293b; border-color: #334155; color: #
   margin: 0 auto;
 }
 
+/* All-Access Pass buy button in the hero */
+.hero-buy { margin-top: 18px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.hero-buy[hidden], .hero-owned[hidden] { display: none; }
+.hero-buy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #2c3e50;
+  color: #fff;
+  text-decoration: none;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(80, 30, 0, 0.3);
+}
+.hero-buy-btn:hover { background: #1f2d3a; }
+.hero-buy-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.hero-buy-note { font-size: 0.78rem; opacity: 0.95; }
+.hero-owned {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
 /* Main Bookshelf Area */
 .wrap {
   max-width: 1080px;
@@ -492,6 +524,11 @@ body.dark-mode .soon-btn {
     <div class="vip-pill"><i class="fa-solid fa-crown"></i> ALL-ACCESS PASS • $5 EARLY BIRD (STUDENTS FREE)</div>
     <h1>Japan Travel Manga Books</h1>
     <p>One All-Access Pass unlocks every volume on this shelf—plus future releases! Every volume packs 10 comedy comics, 10 illustrated Japan survival guides, native MP3 audio, EN &amp; Easy Japanese toggle, quiz, and printable PDF.</p>
+    <div class="hero-buy" id="heroBuy">
+      <a class="hero-buy-btn" href="https://buy.stripe.com/3cI3cueBMen82M75fPbjW0a" target="_blank" rel="noopener"><i class="fa-solid fa-unlock-keyhole"></i> Get the All-Access Pass — $5</a>
+      <span class="hero-buy-note">One-time payment • Card or Apple Pay • Unlocks every volume</span>
+    </div>
+    <div class="hero-owned" id="heroOwned" hidden><i class="fa-solid fa-circle-check"></i> Your All-Access Pass is active on this device.</div>
   </div>
 </header>
 
@@ -596,5 +633,16 @@ body.dark-mode .soon-btn {
   </section>
 </main>
 
+<script>
+// Buyers who already unlocked on this device see "active" instead of the buy button
+(() => {
+  try {
+    if (localStorage.getItem('ohayo_books_all_unlocked_v1') === '1') {
+      document.getElementById('heroBuy').hidden = true;
+      document.getElementById('heroOwned').hidden = false;
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

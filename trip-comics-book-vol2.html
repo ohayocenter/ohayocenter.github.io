@@ -476,134 +476,99 @@ rt {
   position: relative;
 }
 
-/* Cover View — Illustrated Hardcover Book */
-.cover-card {
-  max-width: 430px;
-  aspect-ratio: 3 / 4.2;
+/* Cover View — the cover picture stays clean; title and buttons sit beside it */
+.cover-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 380px);
+  justify-content: center;
+  align-items: center;
+  gap: 34px;
   margin: 4px auto;
+}
+.cover-card {
+  width: 100%;
+  aspect-ratio: 3 / 4;
   background-color: #ff9f43;
-  background-image:
-    linear-gradient(180deg, rgba(168, 72, 0, 0.36) 0%, rgba(168, 72, 0, 0.05) 30%, rgba(20, 30, 48, 0.0) 56%, rgba(20, 30, 48, 0.86) 84%, rgba(20, 30, 48, 0.95) 100%),
-    url('trip-comics-img/book-vol2-cover.webp');
+  background-image: url('trip-comics-img/book-vol2-cover.webp');
   background-size: cover;
-  background-position: center top;
-  border-radius: 6px 20px 20px 6px;
+  background-position: center;
+  border-radius: 6px 18px 18px 6px;
   box-shadow:
-    -9px 0 0 #b85a08,
-    -13px 10px 28px rgba(44, 62, 80, 0.32),
-    0 24px 55px rgba(44, 62, 80, 0.28),
-    inset 14px 0 24px rgba(0, 0, 0, 0.22);
-  color: #fff;
-  padding: 20px 22px 16px 30px;
+    -8px 0 0 #b85a08,
+    -12px 10px 26px rgba(44, 62, 80, 0.3),
+    0 22px 50px rgba(44, 62, 80, 0.26),
+    inset 12px 0 22px rgba(0, 0, 0, 0.2);
   position: relative;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
 }
 .cover-card::before {
   content: "";
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 14px;
+  left: 12px;
   width: 2px;
   background: rgba(255, 255, 255, 0.28);
   box-shadow: -2px 0 6px rgba(0, 0, 0, 0.28);
   pointer-events: none;
 }
-.cover-top, .cover-bottom { position: relative; z-index: 2; }
-.cover-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(44, 62, 80, 0.88);
-  backdrop-filter: blur(4px);
-  color: #fff;
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  padding: 4px 11px;
-  border-radius: 999px;
-  margin-bottom: 10px;
-}
+.cover-panel { display: flex; flex-direction: column; gap: 14px; }
+.cover-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; color: var(--primary-deep); }
 .cover-title {
-  font-size: clamp(1.9rem, 4.4vw, 2.55rem);
-  font-weight: 900;
-  line-height: 1.05;
-  margin-bottom: 4px;
-  text-shadow: 0 3px 14px rgba(90, 35, 0, 0.55);
-}
-.cover-jp {
   font-family: 'Sawarabi Mincho', serif;
-  font-size: 1.02rem;
-  font-weight: 700;
-  text-shadow: 0 2px 8px rgba(90, 35, 0, 0.5);
-}
-.cover-obi {
-  background: rgba(255, 253, 248, 0.94);
+  font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+  line-height: 1.15;
   color: var(--dark);
-  border-radius: 12px;
-  padding: 9px 12px;
-  margin-bottom: 9px;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
-  border-left: 5px solid var(--primary);
 }
-.cover-obi-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px 8px;
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-.cover-obi-grid div {
+.cover-jp { font-size: 0.92rem; color: var(--muted); margin-top: -6px; }
+.cover-modes { display: flex; flex-direction: column; gap: 10px; }
+.mode-btn {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  border-radius: 16px;
+  padding: 12px 16px;
+  font: inherit;
+  cursor: pointer;
+  border: 1.5px solid var(--border);
+  background: var(--paper);
+  color: var(--dark);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-.cover-obi-grid i { color: var(--primary-deep); width: 14px; text-align: center; }
-.cover-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.btn-open {
+.mode-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(44, 62, 80, 0.12); }
+.mode-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.mode-btn i { font-size: 1.35rem; width: 28px; text-align: center; color: var(--primary-deep); flex: none; }
+.mode-btn b { display: block; font-size: 1rem; font-weight: 900; }
+.mode-btn small { display: block; font-size: 0.78rem; color: var(--muted); line-height: 1.4; margin-top: 1px; }
+.mode-btn.primary {
   background: linear-gradient(135deg, #ff9f43, #e67e22);
+  border-color: transparent;
   color: #fff;
+  box-shadow: 0 8px 20px rgba(230, 126, 34, 0.35);
+}
+.mode-btn.primary i, .mode-btn.primary small { color: #fff; }
+.mode-btn.primary small { opacity: 0.92; }
+.cover-resume {
+  align-self: flex-start;
+  background: none;
   border: none;
-  padding: 11px 18px;
-  border-radius: 999px;
-  font-size: 0.94rem;
-  font-weight: 900;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  box-shadow: 0 8px 20px rgba(230, 126, 34, 0.45);
-  transition: transform 0.15s ease;
-}
-.btn-open:hover { transform: translateY(-2px); }
-.btn-resume {
-  background: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(6px);
-  color: #fff;
-  border: 1.5px solid rgba(255, 255, 255, 0.5);
-  padding: 7px 14px;
-  border-radius: 999px;
-  font-size: 0.78rem;
+  padding: 2px 0;
+  font: inherit;
+  font-size: 0.85rem;
   font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
+  color: var(--primary-deep);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.cover-footer {
-  margin-top: 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.72rem;
-  opacity: 0.9;
+.cover-feats { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.74rem; color: var(--muted); }
+.cover-feats span { background: var(--primary-light); border-radius: 999px; padding: 3px 10px; }
+@media (max-width: 760px) {
+  .cover-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .cover-card { max-width: 300px; margin: 0 auto; }
+  .cover-panel { max-width: 420px; width: 100%; margin: 0 auto; }
 }
 
 /* Audio Companion / Podcast Panel */
@@ -1441,8 +1406,6 @@ rt {
 @media (max-width: 520px) {
   .reader-bar { padding: 8px 12px; }
   .tool-btn span.hide-xs { display: none; }
-  .cover-card { padding: 20px 18px 16px 24px; }
-  .cover-jp { font-size: 0.84rem; }
   .cover-features { grid-template-columns: 1fr; }
 }
 
@@ -2247,41 +2210,36 @@ function render(flipDir = '') {
   if (state.view === 'cover') {
     const resumeEp = state.episodes[state.lastIndex];
     const showResume = state.lastIndex > 0 && resumeEp;
+    const isJa = state.lang === 'ja';
+    const firstNo = state.episodes[0] ? state.episodes[0].no : 1;
     shell.innerHTML = `
-      <div class="cover-card">
-        <div class="cover-top">
-          <div class="cover-badge"><i class="fa-solid fa-sparkles"></i> OHAYO CENTER • INTERACTIVE EDITION</div>
+      <div class="cover-layout">
+        <div class="cover-card" role="img" aria-label="Japan Travel Manga Vol.2 cover"></div>
+        <div class="cover-panel">
+          <div class="cover-kicker">OHAYO CENTER • INTERACTIVE BOOK • VOL.2</div>
           <h1 class="cover-title">Japan Travel Manga</h1>
           <p class="cover-jp">マンガで学ぶ！旅行日本語フレーズブック Vol.2</p>
-        </div>
-
-        <div class="cover-bottom">
-          <div class="cover-obi">
-            <div class="cover-obi-grid">
-              <div><i class="fa-solid fa-book-open"></i> ${state.episodes.length} 4-Panel Comics</div>
-              <div><i class="fa-solid fa-images"></i> ${VISUAL_GUIDES.length} Visual Guides</div>
-              <div><i class="fa-solid fa-volume-high"></i> Native Audio &amp; Script</div>
-              <div><i class="fa-solid fa-star"></i> Phrasebook, Quiz &amp; PDF</div>
-            </div>
-          </div>
-
-          <div class="cover-actions">
-            <button type="button" class="btn-open" id="openBookBtn">
-              <i class="fa-solid fa-book-open"></i> ${t('openBook')}
+          <div class="cover-modes">
+            <button type="button" class="mode-btn primary" id="readModeBtn">
+              <i class="fa-solid fa-book-open-reader"></i>
+              <span><b>${isJa ? 'マンガを読む' : 'Read the Manga'}</b><small>${isJa ? '全画面で1ページずつ。タップ・スワイプでめくる' : 'Full screen, page by page. Tap or swipe to turn'}</small></span>
             </button>
-            <button type="button" class="btn-resume" id="readModeBtn">
-              <i class="fa-solid fa-book-open-reader"></i> ${state.lang === 'ja' ? 'マンガだけ読む（読書モード）' : 'Just read the comics (Read Mode)'}
+            <button type="button" class="mode-btn" id="openBookBtn">
+              <i class="fa-solid fa-headphones"></i>
+              <span><b>${isJa ? '学習モード' : 'Study Mode'}</b><small>${isJa ? `音声・ふりがな・解説つき（第${firstNo}話から）` : `Audio, furigana & notes (from Episode ${firstNo})`}</small></span>
             </button>
-            ${showResume ? `
-              <button type="button" class="btn-resume" id="resumeBookBtn">
-                <i class="fa-solid fa-bookmark"></i> ${t('resume')} (EP.${resumeEp.no}: ${escapeHtml(resumeEp.title)})
-              </button>
-            ` : ''}
           </div>
-
-          <div class="cover-footer">
-            <span>ohayocenter.com</span>
-            <span>Progress: ${state.doneNos.length} / ${state.episodes.length}</span>
+          ${showResume ? `
+            <button type="button" class="cover-resume" id="resumeBookBtn">
+              <i class="fa-solid fa-bookmark"></i> ${t('resume')} (EP.${resumeEp.no}: ${escapeHtml(resumeEp.title)})
+            </button>
+          ` : ''}
+          <div class="cover-feats">
+            <span>${state.episodes.length} ${isJa ? '話のマンガ' : 'comics'}</span>
+            <span>${VISUAL_GUIDES.length} ${isJa ? '枚のイラスト図鑑' : 'visual guides'}</span>
+            <span>${isJa ? 'ネイティブ音声' : 'Native audio'}</span>
+            <span>${isJa ? 'クイズ・PDF' : 'Quiz & PDF'}</span>
+            <span>${isJa ? `おぼえた ${state.doneNos.length}/${state.episodes.length}` : `Completed ${state.doneNos.length}/${state.episodes.length}`}</span>
           </div>
         </div>
       </div>
@@ -3123,6 +3081,7 @@ function openReader(startPage) {
     freeGuides: FREE_GUIDES,
     unlocked: state.unlocked,
     buyUrl: STRIPE_PAYMENT_LINK,
+    lessonUrl: 'https://ohayocenter.com/#lessons',
     storageKey: STORE_KEY + '_reader_page',
     startPage,
     onStudy: i => openEpisode(i),

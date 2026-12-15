@@ -5,7 +5,7 @@
    A volume opens it with:
      OhayoBookReader.openBook({
        volLabel: 'Vol.1', lang: 'ja' | 'en', coverImg, episodes, guides,
-       isEpisodeLocked(ep), freeGuides, unlocked, buyUrl, storageKey,
+       isEpisodeLocked(ep), freeGuides, unlocked, buyUrl, lessonUrl, storageKey,
        onStudy(episodeIndex), onUnlock(), onClose()
      });
 
@@ -101,8 +101,13 @@
       <div class="obr-big">🎌</div>
       <h2>${L('おしまい！', 'The End!')}</h2>
       <p>${L('学習モードでは、音声・ふりがな・解説つきで1話ずつ練習できます。', 'Study mode has audio, furigana and notes for every episode.')}</p>
+      ${opts.lessonUrl ? `<div class="obr-lesson">
+        <b>${L('旅行の前に、声に出して練習しませんか？', 'Want to practice these phrases out loud before your trip?')}</b>
+        <span>${L('OHAYO CENTER のネイティブ講師と、1対1のオンライン体験レッスン。', 'Try a relaxed 1-on-1 online trial lesson with a native teacher at OHAYO CENTER.')}</span>
+        <a class="obr-btn" href="${esc(opts.lessonUrl)}" target="_blank" rel="noopener" data-act="lesson">${L('体験レッスンを見る', 'See trial lessons')}</a>
+      </div>` : ''}
       <div class="obr-actions">
-        <button type="button" class="obr-btn" data-act="restart">${L('最初から読む', 'Read again from the start')}</button>
+        <button type="button" class="obr-btn ghost" data-act="restart">${L('最初から読む', 'Read again from the start')}</button>
         <button type="button" class="obr-btn ghost" data-act="close">${L('学習モードにもどる', 'Back to study mode')}</button>
       </div>
     </div></div>`;
@@ -217,7 +222,7 @@
     else toggleUi();
   }
   function handleAct(act, e) {
-    if (act === 'buy') return; // the link opens by itself
+    if (act === 'buy' || act === 'lesson') return; // the link opens by itself
     if (act === 'unlock') { close(); if (opts.onUnlock) opts.onUnlock(); return; }
     if (act === 'restart') { show(0, 'prev'); return; }
     if (act === 'close') { close(); return; }
