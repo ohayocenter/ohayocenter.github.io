@@ -4,42 +4,51 @@
   window.__ohayoNavDropdownInit = true;
 
   var ITEMS = [
+    { href: 'index.html#section-travel', color: '#e67e22', key: 'trv', name: 'Travel & Manga', sub: 'Trip Japan & Daily Manga' },
+    { href: 'trip-comics-books.html', color: '#d97706', key: 'bks', name: '📚 Manga Books', sub: 'Vol.1–2 · VIP Free' },
+    { href: 'index.html#section-games', color: '#e84393', key: 'gam', name: 'Games', sub: 'Story & typing RPG' },
+    { href: 'index.html#section-culture', color: '#ff9f43', key: 'spk', name: 'Speaking & Fun', sub: 'Pitch, audio, idioms' },
+    { sep: true },
     { href: 'index.html#section-beginner', color: '#2ecc71', key: 'beg', name: 'Beginner', sub: 'N5–N4' },
     { href: 'index.html#section-intermediate', color: '#3498db', key: 'int', name: 'Intermediate', sub: 'N4→N2' },
-    { href: 'index.html#section-advanced', color: '#e74c3c', key: 'adv', name: 'Advanced', sub: 'N1+' },
-    { href: 'index.html#section-travel', color: '#e67e22', key: 'trv', name: 'Travel', sub: 'Trip Japan' },
-    { href: 'index.html#section-games', color: '#e84393', key: 'gam', name: 'Games', sub: 'Story & typing RPG' },
-    { href: 'index.html#section-culture', color: '#ff9f43', key: 'spk', name: 'Speaking & Fun', sub: 'Pitch, audio, idioms' }
+    { href: 'index.html#section-advanced', color: '#e74c3c', key: 'adv', name: 'Advanced', sub: 'N1+' }
   ];
 
   var I18N = {
     ja: {
-      beg: ['初級', 'N5–N4'], int: ['中級', 'N4→N2'], adv: ['上級', 'N1+'],
-      trv: ['旅行', 'Trip Japan'], gam: ['ゲーム', 'ストーリー＆RPG'], spk: ['スピーキング＆お楽しみ', '発音・音声・慣用句']
+      trv: ['旅行＆マンガ', 'Trip Japan・毎日マンガ'], bks: ['📚 マンガ電子ブック', 'Vol.1–2・試し読み/生徒無料'],
+      gam: ['ゲーム', 'ストーリー＆RPG'], spk: ['スピーキング＆お楽しみ', '発音・音声・慣用句'],
+      beg: ['初級', 'N5–N4'], int: ['中級', 'N4→N2'], adv: ['上級', 'N1+']
     },
     es: {
-      beg: ['Principiante', 'N5–N4'], int: ['Intermedio', 'N4→N2'], adv: ['Avanzado', 'N1+'],
-      trv: ['Viajes', 'Trip Japan'], gam: ['Juegos', 'Historia y RPG'], spk: ['Conversación y diversión', 'Tono, audio, modismos']
+      trv: ['Viajes y Manga', 'Trip Japan y Manga diario'], bks: ['📚 Libros de Manga', 'Vol.1–2 · Gratis VIP'],
+      gam: ['Juegos', 'Historia y RPG'], spk: ['Conversación y diversión', 'Tono, audio, modismos'],
+      beg: ['Principiante', 'N5–N4'], int: ['Intermedio', 'N4→N2'], adv: ['Avanzado', 'N1+']
     },
     it: {
-      beg: ['Principiante', 'N5–N4'], int: ['Intermedio', 'N4→N2'], adv: ['Avanzato', 'N1+'],
-      trv: ['Viaggi', 'Trip Japan'], gam: ['Giochi', 'Storia e RPG'], spk: ['Parlato e divertimento', 'Tono, audio, modi di dire']
+      trv: ['Viaggi e Manga', 'Trip Japan e Manga'], bks: ['📚 Libri Manga', 'Vol.1–2 · Gratis VIP'],
+      gam: ['Giochi', 'Storia e RPG'], spk: ['Parlato e divertimento', 'Tono, audio, modi di dire'],
+      beg: ['Principiante', 'N5–N4'], int: ['Intermedio', 'N4→N2'], adv: ['Avanzato', 'N1+']
     },
     pt: {
-      beg: ['Iniciante', 'N5–N4'], int: ['Intermediário', 'N4→N2'], adv: ['Avançado', 'N1+'],
-      trv: ['Viagem', 'Trip Japan'], gam: ['Jogos', 'História e RPG'], spk: ['Conversação & Diversão', 'Tom, áudio, expressões']
+      trv: ['Viagem & Mangá', 'Trip Japan e Mangá'], bks: ['📚 Livros de Mangá', 'Vol.1–2 · Grátis VIP'],
+      gam: ['Jogos', 'História e RPG'], spk: ['Conversação & Diversão', 'Tom, áudio, expressões'],
+      beg: ['Iniciante', 'N5–N4'], int: ['Intermediário', 'N4→N2'], adv: ['Avançado', 'N1+']
     },
     yue: {
-      beg: ['初級', 'N5–N4'], int: ['中級', 'N4→N2'], adv: ['高級', 'N1+'],
-      trv: ['旅遊', 'Trip Japan'], gam: ['遊戲', '故事同打字RPG'], spk: ['會話同趣味', '音調、音頻、慣用語']
+      trv: ['旅遊同漫畫', 'Trip Japan・每日漫畫'], bks: ['📚 漫畫電子書', 'Vol.1–2・免費試閱/VIP'],
+      gam: ['遊戲', '故事同打字RPG'], spk: ['會話同趣味', '音調、音頻、慣用語'],
+      beg: ['初級', 'N5–N4'], int: ['中級', 'N4→N2'], adv: ['高級', 'N1+']
     },
     'zh-Hans': {
-      beg: ['初级', 'N5–N4'], int: ['中级', 'N4→N2'], adv: ['高级', 'N1+'],
-      trv: ['旅行', 'Trip Japan'], gam: ['游戏', '剧情与打字RPG'], spk: ['口语与趣味', '音调、音频、惯用语']
+      trv: ['旅行与漫画', 'Trip Japan・每日漫画'], bks: ['📚 漫画电子书', 'Vol.1–2・免费试读/VIP'],
+      gam: ['游戏', '剧情与打字RPG'], spk: ['口语与趣味', '音调、音频、惯用语'],
+      beg: ['初级', 'N5–N4'], int: ['中级', 'N4→N2'], adv: ['高级', 'N1+']
     },
     'zh-Hant': {
-      beg: ['初級', 'N5–N4'], int: ['中級', 'N4→N2'], adv: ['高級', 'N1+'],
-      trv: ['旅行', 'Trip Japan'], gam: ['遊戲', '劇情與打字RPG'], spk: ['口說與趣味', '音調、音訊、慣用語']
+      trv: ['旅行與漫畫', 'Trip Japan・每日漫畫'], bks: ['📚 漫畫電子書', 'Vol.1–2・免費試閱/VIP'],
+      gam: ['遊戲', '劇情與打字RPG'], spk: ['口說與趣味', '音調、音訊、慣用語'],
+      beg: ['初級', 'N5–N4'], int: ['中級', 'N4→N2'], adv: ['高級', 'N1+']
     }
   };
 
@@ -69,6 +78,8 @@
       '.ohayo-lv-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; display: inline-block; }',
       '.ohayo-lv-name { flex-grow: 1; font-weight: 700; white-space: nowrap; }',
       '.ohayo-lv-sub { font-size: 0.75rem; color: #6b7280; white-space: normal; text-align: right; font-weight: 500; }',
+      '.ohayo-nav-dd-sep { height: 1px; background: #f1e3d3; margin: 6px 8px !important; padding: 0 !important; pointer-events: none; }',
+      'body.dark-mode .ohayo-nav-dd-sep, html.dark-mode .ohayo-nav-dd-sep, body.dark .ohayo-nav-dd-sep { background: #334155 !important; }',
       'body.dark-mode .ohayo-nav-dd-menu, html.dark-mode .ohayo-nav-dd-menu, body.dark .ohayo-nav-dd-menu { background: #1e293b !important; border-color: #334155 !important; box-shadow: 0 14px 34px rgba(0,0,0,0.45); }',
       'body.dark-mode .ohayo-nav-dd-menu a, html.dark-mode .ohayo-nav-dd-menu a, body.dark .ohayo-nav-dd-menu a { color: #f8fafc !important; }',
       'body.dark-mode .ohayo-nav-dd-menu a:hover, body.dark-mode .ohayo-nav-dd-menu a:focus-visible, html.dark-mode .ohayo-nav-dd-menu a:hover, body.dark .ohayo-nav-dd-menu a:hover { background: #0f172a !important; color: #f8fafc !important; }',
@@ -90,6 +101,13 @@
 
     ITEMS.forEach(function (it) {
       var li = document.createElement('li');
+      if (it.sep) {
+        li.className = 'ohayo-nav-dd-sep';
+        li.setAttribute('role', 'separator');
+        li.setAttribute('aria-hidden', 'true');
+        ul.appendChild(li);
+        return;
+      }
       var a = document.createElement('a');
       a.href = it.href;
       var dot = document.createElement('span');
