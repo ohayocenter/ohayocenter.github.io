@@ -1,0 +1,207 @@
+/* ==========================================================================
+   OHAYO CENTER — Travel Manga Book Reader (reading mode)
+   Shared by every trip-comics-book-volN.html. Comics + bonus guides only,
+   full screen, tap / swipe / arrow keys to turn pages.
+   ========================================================================== */
+html.obr-open, html.obr-open body { overflow: hidden !important; }
+
+.obr {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  background: #1e2126;
+  color: #f1f3f5;
+  font-family: 'Noto Sans JP', sans-serif;
+  height: 100vh;
+  height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.obr[hidden] { display: none; }
+
+/* --- top and bottom bars (float over the page, tap the middle to hide) --- */
+.obr-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(20, 22, 26, 0.86);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.obr-top { top: 0; padding-top: max(10px, env(safe-area-inset-top)); }
+.obr-bottom { bottom: 0; padding-bottom: max(12px, env(safe-area-inset-bottom)); flex-direction: column; align-items: stretch; gap: 6px; }
+.obr.ui-hidden .obr-top { opacity: 0; transform: translateY(-100%); pointer-events: none; }
+.obr.ui-hidden .obr-bottom { opacity: 0; transform: translateY(100%); pointer-events: none; }
+
+.obr-title { flex: 1; min-width: 0; font-size: 0.88rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.obr-title small { display: block; font-size: 0.7rem; font-weight: 500; opacity: 0.7; }
+.obr-icon {
+  flex: none;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.obr-icon:hover { background: rgba(255, 255, 255, 0.18); }
+.obr-icon:focus-visible, .obr-btn:focus-visible { outline: 3px solid #ff9f43; outline-offset: 2px; }
+
+.obr-progress-row { display: flex; align-items: center; gap: 12px; }
+.obr-count { flex: none; font-size: 0.8rem; font-weight: 700; min-width: 64px; text-align: right; font-variant-numeric: tabular-nums; }
+.obr-range { flex: 1; accent-color: #ff9f43; height: 28px; cursor: pointer; }
+.obr-caption { font-size: 0.82rem; line-height: 1.4; min-height: 1.4em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.obr-caption .obr-cap-text { flex: 1; min-width: 0; }
+.obr-study { font-size: 0.76rem; height: 32px; }
+
+/* --- the stage holding the current page or spread --- */
+.obr-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  perspective: 1600px;
+  touch-action: pan-y pinch-zoom;
+  cursor: pointer;
+}
+.obr-view {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 12px;
+  will-change: transform, opacity;
+}
+.obr-page {
+  height: 100%;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.obr-view.is-spread .obr-page { max-width: 50%; flex: 0 1 auto; }
+.obr-view.is-spread .obr-page:first-child { justify-content: flex-end; }
+.obr-view.is-spread .obr-page:last-child { justify-content: flex-start; }
+.obr-view.is-spread .obr-page:only-child { justify-content: center; }
+.obr-page img.obr-img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  -webkit-user-drag: none;
+}
+.obr-view.is-spread .obr-page:first-child img.obr-img { border-radius: 4px 0 0 4px; }
+.obr-view.is-spread .obr-page:last-child img.obr-img { border-radius: 0 4px 4px 0; }
+.obr-view.is-spread .obr-page:only-child img.obr-img { border-radius: 4px; }
+
+/* paper pages: chapter title, guide, lock, end */
+.obr-paper {
+  width: min(430px, 100%);
+  max-height: 100%;
+  aspect-ratio: 720 / 1272;
+  overflow-y: auto;
+  background: #fffdf8;
+  color: #2c3e50;
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+.obr-paper h2 { font-family: 'Sawarabi Mincho', serif; font-size: 1.35rem; line-height: 1.35; color: #2c3e50; }
+.obr-paper p { font-size: 0.88rem; line-height: 1.65; color: #555; }
+.obr-paper .obr-kicker { font-size: 0.72rem; font-weight: 900; letter-spacing: 0.08em; color: #d35400; }
+.obr-paper .obr-big { font-size: 2.6rem; line-height: 1; }
+.obr-guide { justify-content: flex-start; text-align: left; }
+.obr-guide img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #f0e2d0; background: #fff; }
+.obr-guide h2 { font-size: 1.1rem; }
+.obr-words { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.obr-word { background: #fff5eb; border: 1px solid #ffd8b0; border-radius: 10px; padding: 6px 8px; }
+.obr-word b { display: block; font-size: 0.98rem; color: #2c3e50; }
+.obr-word span { font-size: 0.72rem; color: #777; }
+.obr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  background: #ff9f43;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(230, 126, 34, 0.3);
+}
+.obr-btn.ghost { background: #fff; color: #2c3e50; border: 1.5px solid #e6d7c6; box-shadow: none; }
+.obr-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+
+/* tap hint shown once */
+.obr-hint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  background: rgba(20, 22, 26, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 16px 20px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.obr-hint.gone { opacity: 0; }
+
+/* page turn */
+@keyframes obrInNext { from { transform: translateX(42%) rotateY(-14deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes obrOutNext { from { transform: none; opacity: 1; } to { transform: translateX(-42%) rotateY(14deg); opacity: 0; } }
+@keyframes obrInPrev { from { transform: translateX(-42%) rotateY(14deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes obrOutPrev { from { transform: none; opacity: 1; } to { transform: translateX(42%) rotateY(-14deg); opacity: 0; } }
+.obr-view.in-next { animation: obrInNext 0.32s ease-out both; }
+.obr-view.out-next { animation: obrOutNext 0.32s ease-in both; pointer-events: none; }
+.obr-view.in-prev { animation: obrInPrev 0.32s ease-out both; }
+.obr-view.out-prev { animation: obrOutPrev 0.32s ease-in both; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .obr-view.in-next, .obr-view.in-prev, .obr-view.out-next, .obr-view.out-prev { animation-duration: 0.01s; }
+}
+
+@media (max-width: 520px) {
+  .obr-view { padding: 6px; }
+  .obr-paper { padding: 20px 16px; }
+  .obr-title { font-size: 0.8rem; }
+  .obr-icon .obr-lbl { display: none; }
+}
+@media print { .obr { display: none !important; } }

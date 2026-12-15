@@ -19,6 +19,8 @@
 <link rel="apple-touch-icon" href="icon.png" sizes="192x192">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Sawarabi+Mincho&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="trip-comics-reader.css">
+<script src="trip-comics-reader.js" defer></script>
 <style>
 :root {
   --primary: #ff9f43;
@@ -305,6 +307,16 @@ rt {
   border: 1px dashed var(--border);
   border-radius: 10px;
   padding: 6px 10px;
+}
+.read-pill {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+.read-pill:hover {
+  border-color: var(--primary-deep);
+  background: var(--primary-deep);
+  color: #fff;
 }
 .unlock-pill {
   border: 1.5px solid #a7f3d0;
@@ -1422,7 +1434,9 @@ rt {
   .phrase-jp { font-size: 1.35rem; }
   .pager-bar { flex-wrap: wrap; }
   .progress-center { order: -1; flex-basis: 100%; max-width: 100%; margin-bottom: 4px; }
+  .lock-overlay { align-items: flex-start; padding-top: 16px; }
 }
+.tool-btn.is-busy { opacity: 0.6; cursor: progress; }
 
 @media (max-width: 520px) {
   .reader-bar { padding: 8px 12px; }
@@ -1537,6 +1551,9 @@ rt {
     <button type="button" class="tool-btn" id="btnCover" title="Book Cover">
       <i class="fa-solid fa-book"></i> <span class="hide-xs" id="lblCover">Cover</span>
     </button>
+    <button type="button" class="tool-btn read-pill" id="btnRead" title="Read Mode: comics only, full screen, tap or swipe to turn pages">
+      <i class="fa-solid fa-book-open-reader"></i> <span id="lblRead">Read</span>
+    </button>
     <button type="button" class="tool-btn" id="btnToc" title="Table of Contents">
       <i class="fa-solid fa-list"></i> <span class="hide-xs" id="lblToc">Contents</span>
     </button>
@@ -1556,7 +1573,7 @@ rt {
     <button type="button" class="tool-btn" id="btnPrint" title="Save as PDF / Print Book">
       <i class="fa-solid fa-file-pdf"></i> <span class="hide-xs">PDF</span>
     </button>
-    <button type="button" class="tool-btn lock-pill" id="btnLockStatus" title="Toggle Free Preview / Unlocked Mode (Demo)">
+    <button type="button" class="tool-btn lock-pill" id="btnLockStatus" title="All-Access Pass / 全巻パス">
       <i class="fa-solid fa-lock"></i> <span class="hide-xs" id="lblLockStatus">Free (3)</span>
     </button>
   </div>
@@ -2014,6 +2031,7 @@ const UI_TEXT = {
   }
 };
 
+const FREE_GUIDES = 2; // first 2 visual guides are free
 const FREE_LIMIT = 2; // Vol.1 (10 episodes): Episodes 1-2 free preview; Episode 3+ requires All-Access Pass
 const VALID_KEY_HASHES = [
   'aa51ba0abc39a4d7cf2502af73c266006d9a4cd046450413ea1ab7b8499be5b8',
@@ -2030,6 +2048,8 @@ async function verifyAccessKey(rawKey) {
 }
 const STRIPE_PAYMENT_LINK = 'https://buy.stripe.com/3cI3cueBMen82M75fPbjW0a'; // All-Access Pass Stripe Link ($5 Early Bird)
 const GLOBAL_UNLOCK_KEY = 'ohayo_books_all_unlocked_v1';
+const PASS_KEY_STORE = 'ohayo_books_pass_key_v1'; // the buyer's own key, kept only in their browser
+let showPassPanel = false;
 
 const STORE_KEY = 'ohayo_travel_book_vol1_v1';
 
@@ -2051,7 +2071,15 @@ const state = {
 };
 
 function isLockedEp(ep) {
-  return !state.unlocked && ep.no > FREE_LIMIT;
+  if (state.unlocked) return false;
+  const i = state.episodes.findIndex(e => e.no === ep.no);
+  return i < 0 || i >= FREE_LIMIT;
+}
+
+// Episode number of the last free episode in this volume (Vol.1: 2, Vol.2: 12)
+function lastFreeNo() {
+  const e = state.episodes[Math.min(FREE_LIMIT, state.episodes.length) - 1];
+  return e ? e.no : FREE_LIMIT;
 }
 
 function t(key) {
@@ -2089,6 +2117,14 @@ function saveState() {
       showEnglish: state.showEnglish
     }));
   } catch (e) {}
+}
+
+function rememberPassKey(key) {
+  try { if (key) localStorage.setItem(PASS_KEY_STORE, key); } catch (e) {}
+}
+
+function getSavedPassKey() {
+  try { return localStorage.getItem(PASS_KEY_STORE) || ''; } catch (e) { return ''; }
 }
 
 function getMeaning(ep) {
@@ -2137,6 +2173,7 @@ function updateHeader() {
   document.getElementById('langEnBtn').classList.toggle('on', state.lang === 'en');
   document.getElementById('langJaBtn').classList.toggle('on', state.lang === 'ja');
   document.getElementById('lblCover').textContent = t('cover');
+  document.getElementById('lblRead').textContent = state.lang === 'ja' ? '読む' : 'Read';
   document.getElementById('lblToc').textContent = t('contents');
   document.getElementById('lblSaved').textContent = t('saved');
   document.getElementById('lblGuide').textContent = t('guide');
@@ -2165,6 +2202,36 @@ function updateHeader() {
       `;
       document.getElementById('dismissWelcomeBtn').onclick = () => {
         state.justUnlockedKey = '';
+        updateHeader();
+      };
+    } else if (showPassPanel && state.unlocked) {
+      const isJa = state.lang === 'ja';
+      const savedKey = getSavedPassKey();
+      welcomeSlot.innerHTML = `
+        <div class="welcome-banner">
+          <div>
+            <div class="wb-title">🔑 ${isJa ? 'あなたの全巻パス（All-Access Pass）' : 'Your All-Access Pass'}</div>
+            <div class="wb-sub">${savedKey
+              ? (isJa
+                  ? `アクセスキー：<strong>${escapeHtml(savedKey)}</strong><br>別のスマホ・PC・ブラウザでは、どの巻でも鍵の入力欄にこのキーを入れると全巻が開きます。`
+                  : `Access key: <strong>${escapeHtml(savedKey)}</strong><br>On another phone, computer or browser, enter this key in any volume to unlock everything.`)
+              : (isJa
+                  ? 'この端末では全巻が開いています。別の端末で開くときは、購入時に表示されたアクセスキーを入力してください。キーが見つからない場合は OHAYO CENTER までお問い合わせください。'
+                  : 'All volumes are unlocked on this device. To unlock on another device, enter the access key shown when you bought the pass. If you can’t find it, please contact OHAYO CENTER.')}</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${savedKey ? `<button type="button" class="tool-btn" id="copyPassBtn"><i class="fa-regular fa-copy"></i> ${isJa ? 'コピー' : 'Copy'}</button>` : ''}
+            <button type="button" class="tool-btn" id="closePassBtn"><i class="fa-solid fa-xmark"></i> ${isJa ? '閉じる' : 'Close'}</button>
+          </div>
+        </div>
+      `;
+      const copyBtn = document.getElementById('copyPassBtn');
+      if (copyBtn) copyBtn.onclick = () => {
+        const done = () => { copyBtn.innerHTML = `<i class="fa-solid fa-check"></i> ${isJa ? 'コピーしました' : 'Copied'}`; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(savedKey).then(done).catch(() => {});
+      };
+      document.getElementById('closePassBtn').onclick = () => {
+        showPassPanel = false;
         updateHeader();
       };
     } else {
@@ -2253,6 +2320,9 @@ function render(flipDir = '') {
             <button type="button" class="btn-open" id="openBookBtn">
               <i class="fa-solid fa-book-open"></i> ${t('openBook')}
             </button>
+            <button type="button" class="btn-resume" id="readModeBtn">
+              <i class="fa-solid fa-book-open-reader"></i> ${state.lang === 'ja' ? 'マンガだけ読む（読書モード）' : 'Just read the comics (Read Mode)'}
+            </button>
             ${showResume ? `
               <button type="button" class="btn-resume" id="resumeBookBtn">
                 <i class="fa-solid fa-bookmark"></i> ${t('resume')} (EP.${resumeEp.no}: ${escapeHtml(resumeEp.title)})
@@ -2269,6 +2339,7 @@ function render(flipDir = '') {
     `;
 
     document.getElementById('openBookBtn').onclick = () => openEpisode(0);
+    document.getElementById('readModeBtn').onclick = () => openReader();
     const resumeBtn = document.getElementById('resumeBookBtn');
     if (resumeBtn) resumeBtn.onclick = () => openEpisode(state.lastIndex);
     return;
@@ -2294,7 +2365,7 @@ function render(flipDir = '') {
               <h3>${isJa ? `第${ep.no}話からはフル版限定です` : `Unlock Episode ${ep.no} &amp; All Full Episodes`}</h3>
               <p class="lock-desc">
                 ${isJa
-                  ? `無料プレビューは第${FREE_LIMIT}話までです。フル版（全話＋PDF＋聞き流し音声）を購入するか、生徒さん専用の「鍵」を入力してください。`
+                  ? `無料プレビューは第${lastFreeNo()}話までです。フル版（全話＋PDF＋聞き流し音声）を購入するか、生徒さん専用の「鍵」を入力してください。`
                   : `You've finished the ${FREE_LIMIT}-episode free preview! Get the Full Edition (all episodes + bilingual PDF + audio) or enter your student/buyer access key below.`}
               </p>
               <button type="button" class="btn-buy" id="demoBuyBtn">
@@ -2306,7 +2377,7 @@ function render(flipDir = '') {
                 ${isJa ? 'Vol.1・Vol.2＋今後の新刊もすべて解放 • 買い切り $5' : 'Unlocks Vol.1, Vol.2 &amp; all future volumes • One-time $5'}
               </div>
 
-              <div class="lock-divider">${isJa ? 'または 鍵（アクセスコード）を入力' : 'OR ENTER ACCESS KEY (STUDENTS & BUYERS)'}</div>
+              <div class="lock-divider">${isJa ? '購入済みの方・生徒さんは 鍵（アクセスキー）を入力' : 'ALREADY BOUGHT? OR A STUDENT? ENTER YOUR ACCESS KEY'}</div>
 
               <form class="key-form" id="keyForm">
                 <input type="text" class="key-input" id="keyInput" placeholder="${isJa ? 'アクセスキーを入力' : 'Enter access key'}" autocomplete="off" />
@@ -2443,6 +2514,7 @@ function render(flipDir = '') {
         if (await verifyAccessKey(val)) {
           state.unlocked = true;
           state.justUnlockedKey = val;
+          rememberPassKey(val);
           saveState();
           render();
         } else {
@@ -2621,7 +2693,6 @@ function render(flipDir = '') {
 
   if (state.view === 'guide') {
     const isJa = state.lang === 'ja';
-    const FREE_GUIDES = 2;
     shell.innerHTML = `
       <div class="book-panel">
         <div class="panel-head">
@@ -2711,11 +2782,11 @@ function render(flipDir = '') {
             <h3><i class="fa-solid fa-plane-departure" style="color:var(--primary)"></i> ${isJa ? 'ハンズフリー旅行フレーズ聞き流し' : 'Hands-Free Travel Review Mode'}</h3>
             <p>${isJa
               ? (state.unlocked
-                  ? `全${state.episodes.length}話のキーフレーズを「英語 → 日本語」で連続再生します。本番では NotebookLM の旅行ポッドキャスト音声もここに収録できます！`
-                  : `無料プレビューでは最初の${FREE_LIMIT}話をお試しいただけます。フル版では全話連続再生＋NotebookLM旅行ポッドキャストが解放されます！`)
+                  ? `全${state.episodes.length}話のキーフレーズを「英語 → 日本語」で連続再生します。電車や飛行機での聞き流しにどうぞ！`
+                  : `無料プレビューでは最初の${FREE_LIMIT}話をお試しいただけます。フル版では全話を連続再生できます！`)
               : (state.unlocked
-                  ? `Listen to all ${state.episodes.length} key phrases back-to-back on your flight or train in Japan. In the full edition, you can also embed a <strong>NotebookLM Audio Overview podcast</strong> right here!`
-                  : `Preview the first ${FREE_LIMIT} tracks free! Unlock the Full Edition for all ${state.episodes.length} tracks + the bonus NotebookLM travel podcast.`)}</p>
+                  ? `Listen to all ${state.episodes.length} key phrases back-to-back on your flight or train in Japan.`
+                  : `Preview the first ${FREE_LIMIT} tracks free! Unlock the Full Edition for all ${state.episodes.length} tracks.`)}</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="audio-btn" id="playAllBtn">
@@ -3005,13 +3076,49 @@ document.getElementById('btnSaved').onclick = () => { stopAutoPlay(); state.view
 document.getElementById('btnGuide').onclick = () => { stopAutoPlay(); state.view = 'guide'; render(); };
 document.getElementById('btnAudio').onclick = () => { stopAutoPlay(); state.view = 'audio'; render(); };
 document.getElementById('btnQuiz').onclick = () => { stopAutoPlay(); state.view = 'quiz'; nextQuizQuestion(); render(); };
-document.getElementById('btnPrint').onclick = () => {
+// Build the print book once per language, then wait for its pictures before printing
+function ensurePrintBook() {
+  const box = document.getElementById('printBook');
+  if (box.dataset.lang !== state.lang || !box.innerHTML.trim()) {
+    buildPrintBook();
+    box.dataset.lang = state.lang;
+    box.querySelectorAll('img').forEach(img => { img.loading = 'eager'; img.decoding = 'sync'; });
+  }
+  return box;
+}
+function waitForImages(box, timeoutMs = 8000) {
+  const waits = Array.from(box.querySelectorAll('img')).map(img => (img.complete && img.naturalWidth)
+    ? Promise.resolve()
+    : new Promise(res => {
+        img.addEventListener('load', res, { once: true });
+        img.addEventListener('error', res, { once: true });
+      }));
+  return Promise.race([Promise.all(waits), new Promise(res => setTimeout(res, timeoutMs))]);
+}
+let printBusy = false;
+document.getElementById('btnPrint').onclick = async () => {
   if (!state.unlocked) { openEpisode(FREE_LIMIT); return; }
-  buildPrintBook();
+  if (printBusy) return;
+  printBusy = true;
+  const btn = document.getElementById('btnPrint');
+  btn.classList.add('is-busy');
+  btn.setAttribute('aria-busy', 'true');
+  try {
+    await waitForImages(ensurePrintBook());
+  } finally {
+    printBusy = false;
+    btn.classList.remove('is-busy');
+    btn.removeAttribute('aria-busy');
+  }
   window.print();
 };
+// Browser menu / Ctrl+P printing also gets the full book
+window.addEventListener('beforeprint', () => { if (state.unlocked) ensurePrintBook(); });
 document.getElementById('btnLockStatus').onclick = () => {
-  if (!state.unlocked) openEpisode(FREE_LIMIT);
+  if (!state.unlocked) { openEpisode(FREE_LIMIT); return; }
+  state.justUnlockedKey = '';
+  showPassPanel = !showPassPanel;
+  updateHeader();
 };
 
 document.getElementById('prevBtn').onclick = () => {
@@ -3038,10 +3145,62 @@ document.addEventListener('keydown', e => {
     document.getElementById('localModal').classList.remove('open');
     document.getElementById('zoomModal').classList.remove('open');
   }
+  const tag = e.target && e.target.tagName;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (e.target && e.target.isContentEditable)) return;
   if (state.view !== 'episode') return;
   if (e.key === 'ArrowRight' && state.index < state.episodes.length - 1) openEpisode(state.index + 1, 'next');
   if (e.key === 'ArrowLeft' && state.index > 0) openEpisode(state.index - 1, 'prev');
 });
+
+// ===== Read Mode (shared reader: trip-comics-reader.js) =====
+function showKeyEntry() {
+  openEpisode(FREE_LIMIT);
+  setTimeout(() => {
+    const input = document.getElementById('keyInput');
+    if (input) { input.scrollIntoView({ block: 'center' }); input.focus({ preventScroll: true }); }
+  }, 450);
+}
+function openReader(startPage) {
+  if (!window.OhayoBookReader) return;
+  stopAutoPlay();
+  if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+  window.OhayoBookReader.openBook({
+    volLabel: 'Vol.1',
+    lang: state.lang,
+    coverImg: 'trip-comics-img/book-vol1-cover.webp',
+    episodes: state.episodes,
+    guides: VISUAL_GUIDES,
+    isEpisodeLocked: isLockedEp,
+    freeGuides: FREE_GUIDES,
+    unlocked: state.unlocked,
+    buyUrl: STRIPE_PAYMENT_LINK,
+    storageKey: STORE_KEY + '_reader_page',
+    startPage,
+    onStudy: i => openEpisode(i),
+    onUnlock: showKeyEntry
+  });
+}
+document.getElementById('btnRead').onclick = () => {
+  // From an episode page, start reading at that episode (page 0 is the cover)
+  const ep = state.episodes[state.index];
+  const start = (state.view === 'episode' && ep && !isLockedEp(ep)) ? state.index + 1 : undefined;
+  openReader(start);
+};
+
+// "Already bought? Restore" link from the bookshelf (?restore=1)
+const RESTORE_REQUESTED = new URLSearchParams(window.location.search).get('restore') === '1';
+let restoreHandled = false;
+function handleRestoreLink() {
+  if (!RESTORE_REQUESTED || restoreHandled) return;
+  restoreHandled = true;
+  try { window.history.replaceState({}, '', window.location.pathname); } catch (e) {}
+  if (state.unlocked) {
+    showPassPanel = true;
+    updateHeader();
+    return;
+  }
+  showKeyEntry();
+}
 
 // Initialize
 loadState();
@@ -3052,6 +3211,7 @@ loadState();
     if (urlKey && await verifyAccessKey(urlKey)) {
       state.unlocked = true;
       state.justUnlockedKey = urlKey;
+      rememberPassKey(urlKey);
       saveState();
       window.history.replaceState({}, '', window.location.pathname);
       render();
@@ -3077,10 +3237,12 @@ fetch('trip-comics-data.json')
       if (withImg.length > 0) state.episodes = withImg;
     }
     render();
+    handleRestoreLink();
   })
   .catch(() => {
     state.episodes = FALLBACK_EPISODES.slice(0, 10);
     render();
+    handleRestoreLink();
   });
 </script>
 </body>
