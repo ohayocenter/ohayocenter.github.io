@@ -196,12 +196,15 @@ body.show-detail main{padding-top:80px}
 .say{margin-top:14px;background:var(--primary);color:#fff;border:none;border-radius:50px;padding:8px 18px;font-size:.86rem;font-weight:700;cursor:pointer;min-height:44px}
 .say.alt{background:transparent;color:var(--primary-deep);border:2px solid var(--primary)}
 .note{font-size:.95rem;line-height:1.75}
-.comic summary{cursor:pointer;font-weight:700;color:var(--dark);list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:32px}
-.comic summary::-webkit-details-marker{display:none}
-.comic summary i{transition:transform .2s;color:var(--primary)}
-.comic[open] summary i{transform:rotate(180deg)}
-.comic img{width:100%;max-width:520px;display:block;margin:12px auto 0;border-radius:10px}
-.comic .hint{font-size:.78rem;color:var(--muted);margin-top:2px}
+.comic-book-card{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid #f59e0b;border-radius:18px;padding:15px 17px;margin-bottom:16px;box-shadow:0 8px 20px rgba(245,158,11,.14);text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.comic-book-card:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(245,158,11,.22)}
+.comic-book-card img{width:68px;height:90px;object-fit:cover;border-radius:6px 10px 10px 6px;border:1.5px solid var(--ink);box-shadow:-3px 0 0 #b85a08;flex-shrink:0}
+.comic-book-body{flex:1;min-width:0}
+.comic-book-badge{display:inline-block;background:linear-gradient(135deg,#2c3e50,#1e293b);color:#fcd34d;border:1px solid #f59e0b;font-size:.66rem;font-weight:700;padding:2px 9px;border-radius:50px;margin-bottom:4px}
+.comic-book-title{font-family:'Sawarabi Mincho',serif;font-weight:700;font-size:1rem;color:var(--dark);line-height:1.3}
+.comic-book-sub{font-size:.8rem;color:var(--muted);line-height:1.45;margin-top:3px}
+.comic-book-cta{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-weight:700;font-size:.8rem;padding:7px 14px;border-radius:50px}
+@media(max-width:480px){.comic-book-card{align-items:flex-start}.comic-book-card img{width:56px;height:75px}}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pn button{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:10px 14px;cursor:pointer;color:var(--dark);font-size:.86rem;text-align:left;min-height:56px}
 .pn button:last-child{text-align:right}
@@ -238,7 +241,7 @@ body.show-detail main{padding-top:80px}
   .num{font-size:.66rem;top:6px;left:6px}
   .seen{top:auto;bottom:6px;right:6px;font-size:.62rem}
   body.show-detail main{padding-top:74px}
-  #detail{padding:8px 0 90px}
+  #detail{padding:8px 0 18px}
   .dt{font-size:1.5rem}
   .de{margin-bottom:12px;font-size:.9rem}
   .vid{max-width:none;width:min(80%,calc(60svh * 9 / 16));box-shadow:4px 4px 0 var(--primary)}
@@ -283,10 +286,15 @@ body.show-detail main{padding-top:80px}
           </div>
         </div>
         <div class="card"><div class="k">TRAVEL TIP</div><p class="note" id="d-note" data-no-i18n></p></div>
-        <details class="card comic" id="d-comic" open>
-          <summary><span>Read the manga <span class="hint" id="d-hint"></span></span><i class="fa-solid fa-chevron-down"></i></summary>
-          <img id="d-img" alt="">
-        </details>
+        <a class="comic-book-card" id="d-book" href="trip-comics-book-vol1.html">
+          <img id="d-book-img" src="trip-comics-img/book-vol1-cover.webp" alt="">
+          <div class="comic-book-body">
+            <span class="comic-book-badge" id="d-book-badge">📖 READ THE MANGA • VOL.1</span>
+            <div class="comic-book-title" id="d-book-title">Read this 4-Panel Manga in Interactive Book Vol.1</div>
+            <div class="comic-book-sub">Full 4-panel comic + Japanese MP3 audio, dialogue script, EN/Easy Japanese toggle, 10 visual guides &amp; printable PDF.</div>
+            <span class="comic-book-cta" id="d-book-cta">Open Interactive Book Vol.1 <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
         <div class="pn">
           <button id="prev-btn"><small>← Previous</small><span id="prev-t"></span></button>
           <button id="next-btn"><small>Next →</small><span id="next-t"></span></button>
@@ -407,9 +415,20 @@ function openEp(no, push=true){
   $("p-mrow").style.display = e.meaning ? "" : "none";
   $("p-mean").textContent = e.meaning;
   $("d-note").textContent = e.note;
-  $("d-comic").style.display = e.img ? "" : "none";
-  $("d-hint").textContent = e.no >= 11 ? "· manga style: read right to left, top to bottom" : "· read top to bottom";
-  if(e.img){ $("d-img").src = e.img; $("d-img").alt = `4-panel manga, episode ${e.no}: ${e.title}. Key phrase: ${e.phrase} (${e.literal})`; }
+  const vol = e.no <= 10 ? 1 : (e.no <= 20 ? 2 : (e.no <= 30 ? 3 : 0));
+  if(vol){
+    $("d-book").href = `trip-comics-book-vol${vol}.html`;
+    $("d-book-img").src = `trip-comics-img/book-vol${vol}-cover.webp`;
+    $("d-book-badge").textContent = `📖 READ THE MANGA • VOL.${vol} ($5 Pack / VIP Free)`;
+    $("d-book-title").textContent = `Read Episode #${pad(e.no)} in Interactive Book Vol.${vol}`;
+    $("d-book-cta").innerHTML = `Open Interactive Book Vol.${vol} <i class="fa-solid fa-arrow-right"></i>`;
+  } else {
+    $("d-book").href = "trip-comics-books.html";
+    $("d-book-img").src = "trip-comics-img/book-vol3-cover.webp";
+    $("d-book-badge").textContent = "👑 INTERACTIVE BOOKSHELF";
+    $("d-book-title").textContent = "Read the Interactive Manga Book Series";
+    $("d-book-cta").innerHTML = `Open Bookshelf <i class="fa-solid fa-arrow-right"></i>`;
+  }
   const p = live[i-1], n = live[i+1];
   $("prev-btn").disabled = !p; $("prev-t").textContent = p ? `#${pad(p.no)} ${p.title}` : "";
   $("m-prev").disabled = !p; $("m-next").disabled = !n;
