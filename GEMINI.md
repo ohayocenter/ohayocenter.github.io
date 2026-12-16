@@ -53,6 +53,10 @@
 - **新しい教材ページを追加したとき**:
   - `index.html` の該当カテゴリ（Culture & Fun / Travel / Beginner / Intermediate / Advanced）にカードを追加するか確認する。
   - 必要に応じて `index.html` の **What's New（`.update-board`）** の先頭に更新情報を追記する（日付形式: `YYYY.MMM.DD` 例: `2026.NOV.22`）。
+- **ページを追加・更新したとき（検索エンジン対策）**:
+  - 新しい公開ページは `sitemap.xml` に `<url>` を追加する（テンプレート・リダイレクト用・非公開ページは入れない）。`<head>` には自分自身の URL の `<link rel="canonical">` を入れる。
+  - コミット後に `python3 .github/scripts/update_sitemap_lastmod.py` を実行し、`sitemap.xml` の `lastmod`（Git の最終更新日）を更新してコミットする。
+  - `main` への push 後、GitHub Pages の公開が成功すると、変更された HTML が IndexNow（Bing など）へ自動送信される（`.github/workflows/indexnow.yml`）。ルートのキー `.txt` ファイルは削除・変更しない。
 - **Audio Blog を追加したとき**:
   - `audioblog.html` の `blogPosts` 配列の先頭に新しいエピソードを追加し、対応する `.mp3` と `.webp` が揃っているか確認する。
 - **旅行マンガ電子ブック（`trip-comics-book-vol*.html`）を追加したとき**:
