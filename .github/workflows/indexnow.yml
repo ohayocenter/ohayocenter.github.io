@@ -1,0 +1,46 @@
+name: IndexNow
+
+# Runs only after GitHub Pages has published successfully, or by hand.
+# It never touches the site itself: a failure here cannot affect publishing.
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch: # manual run: sends every URL in sitemap.xml
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - name: Check out history (no audio/image files)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: |
+            .github
+            sitemap.xml
+          sparse-checkout-cone-mode: false
+
+      - name: Send URLs to IndexNow
+        env:
+          INDEXNOW_KEY: baf06184ca08d34f1c985481c10c64ea
+          MODE: ${{ github.event_name == 'workflow_dispatch' && 'all' || 'changed' }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          PAGES_WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+          PAGES_RUN_ID: ${{ github.event.workflow_run.id }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/indexnow.py
