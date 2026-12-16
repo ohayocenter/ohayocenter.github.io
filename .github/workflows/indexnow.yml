@@ -1,11 +1,10 @@
 name: IndexNow
 
-# Runs only after GitHub Pages has published successfully, or by hand.
+# Starts on every push to main, waits until GitHub Pages has published that
+# commit successfully, then sends the changed pages. Can also be run by hand.
 # It never touches the site itself: a failure here cannot affect publishing.
 on:
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
+  push:
     branches: [main]
   workflow_dispatch: # manual run: sends every URL in sitemap.xml
 
@@ -13,21 +12,16 @@ permissions:
   contents: read
   actions: read
 
-concurrency:
-  group: indexnow
-  cancel-in-progress: false
-
 jobs:
   submit:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     continue-on-error: true
     steps:
       - name: Check out history (no audio/image files)
         uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 0
           filter: blob:none
           sparse-checkout: |
@@ -39,8 +33,6 @@ jobs:
         env:
           INDEXNOW_KEY: baf06184ca08d34f1c985481c10c64ea
           MODE: ${{ github.event_name == 'workflow_dispatch' && 'all' || 'changed' }}
-          HEAD_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
-          PAGES_WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
-          PAGES_RUN_ID: ${{ github.event.workflow_run.id }}
+          HEAD_SHA: ${{ github.sha }}
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/indexnow.py

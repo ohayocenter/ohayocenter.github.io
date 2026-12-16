@@ -10,6 +10,7 @@ import json
 import os
 import re
 import subprocess
+import time
 import urllib.error
 import urllib.request
 
@@ -47,22 +48,43 @@ def url_for(path):
     return SITE + path
 
 
-def previous_deployed_sha():
-    """Commit of the last successful Pages deploy before this one."""
+def gh_api(path):
     api = os.environ.get("GITHUB_API_URL", "https://api.github.com")
     repo = os.environ["GITHUB_REPOSITORY"]
-    wf = os.environ.get("PAGES_WORKFLOW_ID")
-    run_id = os.environ.get("PAGES_RUN_ID")
-    if not wf:
-        return None
     req = urllib.request.Request(
-        f"{api}/repos/{repo}/actions/workflows/{wf}/runs?branch=main&status=success&per_page=30",
+        f"{api}/repos/{repo}/{path}",
         headers={"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
                  "Accept": "application/vnd.github+json"})
     with urllib.request.urlopen(req, timeout=30) as r:
-        runs = json.load(r)["workflow_runs"]
+        return json.load(r)
+
+
+def pages_workflow_id():
+    for wf in gh_api("actions/workflows?per_page=100")["workflows"]:
+        if wf["path"].endswith("pages-build-deployment"):
+            return wf["id"]
+    return None
+
+
+def wait_for_deploy(wf, sha, max_wait=900, interval=20):
+    """Wait until the Pages deploy of this commit finishes. Returns the run or None."""
+    waited = 0
+    while waited <= max_wait:
+        runs = gh_api(f"actions/workflows/{wf}/runs?head_sha={sha}&per_page=5")["workflow_runs"]
+        done = [r for r in runs if r["status"] == "completed"]
+        if done:
+            return done[0]
+        print(f"Waiting for GitHub Pages deploy of {sha[:7]}... ({waited}s)")
+        time.sleep(interval)
+        waited += interval
+    return None
+
+
+def previous_deployed_sha(wf, current):
+    """Commit of the last successful Pages deploy before this one."""
+    runs = gh_api(f"actions/workflows/{wf}/runs?branch=main&status=success&per_page=50")["workflow_runs"]
     for run in runs:  # newest first
-        if str(run["id"]) != str(run_id) and run["head_sha"] != HEAD:
+        if run["created_at"] < current["created_at"] and run["head_sha"] != current["head_sha"]:
             return run["head_sha"]
     return None
 
@@ -76,8 +98,20 @@ def main():
         log_summary(f"Mode: all ({len(urls)} URLs in sitemap.xml)")
     else:
         base = None
+        wf = pages_workflow_id()
+        if not wf:
+            warn("GitHub Pages workflow not found; nothing sent.")
+            return
+        run = wait_for_deploy(wf, HEAD)
+        if not run:
+            warn(f"GitHub Pages deploy of {HEAD[:7]} did not finish in time; nothing sent.")
+            return
+        if run["conclusion"] != "success":
+            log_summary(f"GitHub Pages deploy of {HEAD[:7]} ended as '{run['conclusion']}'; nothing sent.")
+            return
+        log_summary(f"GitHub Pages deploy of {HEAD[:7]} succeeded.")
         try:
-            base = previous_deployed_sha()
+            base = previous_deployed_sha(wf, run)
         except Exception as e:  # noqa: BLE001
             warn(f"Could not look up the previous deploy ({e}); comparing with the parent commit.")
         if not base:
