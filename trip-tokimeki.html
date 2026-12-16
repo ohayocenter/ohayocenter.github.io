@@ -492,11 +492,14 @@
       .l-jp { font-size: 1.12rem; }
       .l-en, .ask-q { font-size: 0.88rem; }
       .opt .o-jp { font-size: 1rem; }
-      .oni { height: 104px; bottom: auto; top: 54px; left: 4px; }
+      /* Onimaru: centered in front, just above the text box (--dock-h is set by script) */
+      .oni { top: auto; left: 0; right: 0; margin: 0 auto; bottom: calc(var(--dock-h, 190px) + 2px); height: clamp(110px, calc(100% - var(--dock-h, 190px) - 90px), 230px); }
+      .stage:has(.spr.on) .oni { height: clamp(96px, calc((100% - var(--dock-h, 190px)) * 0.3), 150px); }
       .title-wrap { flex-direction: column; justify-content: flex-start; }
       .title-box { margin: 8px auto 0; padding: 16px 14px; }
       .t-big { font-size: 2.1rem; }
-      .title-heroine { height: 52%; right: 50%; transform: translateX(50%); animation: none; }
+      /* Title: the heroine stands below the title box, so her face is never hidden behind it */
+      .title-heroine { position: static; flex: 1 1 0; min-height: 0; max-height: 52%; width: 100%; height: auto; object-fit: contain; object-position: center bottom; margin-top: 6px; transform: none; animation: none; }
       .friends { grid-template-columns: repeat(4, 1fr); gap: 5px; }
       .friend { padding: 4px; }
       .friend .fn { font-size: 0.74rem; }
@@ -1614,6 +1617,11 @@ function hideSprite(c) {
   setTimeout(updateDuo, 10);
 }
 function updateDuo() { $('sprites').classList.toggle('duo', document.querySelectorAll('.spr[data-c]:not([data-c="_gone"])').length > 1); }
+/* Phones: tell the CSS how tall the text box is, so Onimaru can stand right above it */
+if ('ResizeObserver' in window) {
+  const dockRO = new ResizeObserver(() => { const s = $('stage'), d = $('dock'); if (d.offsetHeight) s.style.setProperty('--dock-h', (s.clientHeight - d.offsetTop) + 'px'); });
+  dockRO.observe($('dock')); dockRO.observe($('stage'));
+}
 function oni(e) {
   const el = $('oni');
   if (!e) { el.classList.remove('on'); return; }
