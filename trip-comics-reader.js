@@ -89,9 +89,9 @@
         <div class="obr-big">🔒</div>
         <div class="obr-kicker">FULL EDITION</div>
         <h2>${rest}</h2>
-        <p>${L('全巻パス（¥500・買い切り）で Vol.1・Vol.2・今後の新刊がすべて読めます。', 'The All-Access Pass (¥500, one-time) unlocks Vol.1, Vol.2 and every future volume.')}</p>
+        <p>${L('Vol.1〜3 パック（全30話・¥500・買い切り）で Vol.1・Vol.2・Vol.3 がすべて読めます。', 'The Vol.1–3 Pack (30 episodes, ¥500, one-time) unlocks Vol.1, Vol.2 and Vol.3.')}</p>
         <div class="obr-actions">
-          ${opts.buyUrl ? `<a class="obr-btn" href="${esc(opts.buyUrl)}" target="_blank" rel="noopener" data-act="buy">${L('全巻パスを購入 — ¥500', 'Get the All-Access Pass — ¥500')}</a>` : ''}
+          ${opts.buyUrl ? `<a class="obr-btn" href="${esc(opts.buyUrl)}" target="_blank" rel="noopener" data-act="buy">${L('Vol.1〜3 パックを購入 — ¥500', 'Get the Vol.1–3 Pack — ¥500')}</a>` : ''}
           <button type="button" class="obr-btn ghost" data-act="unlock">${L('購入済み・生徒さん：鍵を入力', 'Already bought? Enter your key')}</button>
         </div>
       </div></div>`;
