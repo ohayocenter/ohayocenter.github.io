@@ -130,11 +130,6 @@ button { font-family: inherit; cursor: pointer; }
   border-color: var(--dark);
   color: #fff;
 }
-.tool-btn.star-btn.has-items {
-  border-color: var(--star);
-  color: #b45309;
-  background: #fffbeb;
-}
 .badge-count {
   background: var(--primary);
   color: #fff;
@@ -564,12 +559,38 @@ rt {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.cover-feats { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.74rem; color: var(--muted); }
-.cover-feats span { background: var(--primary-light); border-radius: 999px; padding: 3px 10px; }
+.cover-subtitle { font-size: 1.02rem; font-weight: 800; color: var(--primary-deep); margin-top: -8px; }
+.cover-progress { display: flex; flex-direction: column; gap: 5px; font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+.cover-progress-track { height: 6px; border-radius: 999px; background: #efe6d8; overflow: hidden; }
+.cover-progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ff9f43, #e67e22); }
+.cover-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.cover-link {
+  background: none;
+  border: none;
+  padding: 2px 0;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--primary-deep);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cover-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cover-link.is-busy { opacity: 0.6; cursor: progress; }
 @media (max-width: 760px) {
   .cover-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .cover-card { max-width: 300px; margin: 0 auto; }
   .cover-panel { max-width: 420px; width: 100%; margin: 0 auto; }
+}
+@media (max-width: 520px) {
+  .stage { padding-top: 14px; }
+  .cover-layout { gap: 16px; }
+  .cover-card { max-width: 180px; }
+  .cover-panel { gap: 12px; }
+  .cover-title { font-size: 1.55rem; }
+  .mode-btn { padding: 11px 14px; }
 }
 
 /* Audio Companion / Podcast Panel */
@@ -867,11 +888,6 @@ rt {
   transition: all 0.15s;
 }
 .sub-action-btn:hover { border-color: var(--primary); }
-.sub-action-btn.saved {
-  background: #fffbeb;
-  border-color: var(--star);
-  color: #b45309;
-}
 
 /* Teacher Note */
 .note-card {
@@ -1405,9 +1421,20 @@ rt {
 }
 .tool-btn.is-busy { opacity: 0.6; cursor: progress; }
 
+/* Top bar: lock button sits at the end on wide screens, next to the logo on phones */
+.reader-bar > #btnLockStatus { order: 3; }
+.reader-bar > .bar-controls { order: 2; }
+.tool-btn .lbl-short { display: none; }
+.tool-btn[hidden] { display: none; }
 @media (max-width: 520px) {
-  .reader-bar { padding: 8px 12px; }
-  .tool-btn span.hide-xs { display: none; }
+  .reader-bar { padding: 8px 12px; row-gap: 6px; }
+  .reader-bar > #btnLockStatus { order: 2; }
+  .reader-bar > .bar-controls { order: 3; flex-basis: 100%; justify-content: space-between; gap: 4px; }
+  .bar-controls .tool-btn { padding: 6px 8px; font-size: 0.76rem; gap: 4px; }
+  .bar-controls .tool-btn:not(.read-pill) i { display: none; }
+  .tool-btn .lbl-long { display: none; }
+  .tool-btn .lbl-short { display: inline; }
+  .lang-opt { padding: 4px 7px; }
   .cover-features { grid-template-columns: 1fr; }
 }
 
@@ -1504,45 +1531,30 @@ rt {
     <img src="icon.png" alt="OHAYO CENTER">
     <div class="title-group">
       <span class="b-name">OHAYO CENTER</span>
-      <span class="b-sub">INTERACTIVE BOOK • VOL.2</span>
+      <span class="b-sub"><i class="fa-solid fa-chevron-left"></i> <span id="lblBackShelf">BOOKSHELF</span> • VOL.2</span>
     </div>
   </a>
+
+  <button type="button" class="tool-btn lock-pill" id="btnLockStatus" title="Vol.1–3 Pass / Vol.1〜3パス">
+    <i class="fa-solid fa-lock"></i> <span id="lblLockStatus">Unlock all</span>
+  </button>
 
   <div class="bar-controls">
     <div class="lang-toggle" role="group" aria-label="Book Language">
       <button type="button" class="lang-opt on" id="langEnBtn">EN</button>
       <button type="button" class="lang-opt" id="langJaBtn">JP</button>
     </div>
-    <a href="trip-comics-books.html" class="tool-btn" id="btnShelf" title="Back to Bookshelf" style="text-decoration:none;">
-      <i class="fa-solid fa-book-bookmark"></i> <span class="hide-xs" id="lblShelf">Bookshelf</span>
-    </a>
     <button type="button" class="tool-btn" id="btnCover" title="Book Cover">
-      <i class="fa-solid fa-book"></i> <span class="hide-xs" id="lblCover">Cover</span>
+      <i class="fa-solid fa-book"></i> <span id="lblCover">Cover</span>
     </button>
     <button type="button" class="tool-btn read-pill" id="btnRead" title="Read Mode: comics only, full screen, tap or swipe to turn pages">
-      <i class="fa-solid fa-book-open-reader"></i> <span id="lblRead">Read</span>
+      <i class="fa-solid fa-book-open-reader"></i> <span id="lblRead">Manga</span>
     </button>
     <button type="button" class="tool-btn" id="btnToc" title="Table of Contents">
-      <i class="fa-solid fa-list"></i> <span class="hide-xs" id="lblToc">Contents</span>
-    </button>
-    <button type="button" class="tool-btn star-btn" id="btnSaved" title="My Travel Phrasebook">
-      <i class="fa-solid fa-star"></i> <span class="hide-xs" id="lblSaved">My Phrases</span>
-      <span class="badge-count" id="savedCount">0</span>
+      <i class="fa-solid fa-list"></i> <span id="lblToc">Contents</span>
     </button>
     <button type="button" class="tool-btn" id="btnGuide" title="Bonus Illustrated Survival Guide">
-      <i class="fa-solid fa-images"></i> <span class="hide-xs" id="lblGuide">Guide</span>
-    </button>
-    <button type="button" class="tool-btn" id="btnAudio" title="Audio Companion & Continuous Listen">
-      <i class="fa-solid fa-headphones"></i> <span class="hide-xs" id="lblAudio">Audio</span>
-    </button>
-    <button type="button" class="tool-btn" id="btnQuiz" title="Quick Travel Quiz">
-      <i class="fa-solid fa-circle-question"></i> <span class="hide-xs" id="lblQuiz">Quiz</span>
-    </button>
-    <button type="button" class="tool-btn" id="btnPrint" title="Save as PDF / Print Book">
-      <i class="fa-solid fa-file-pdf"></i> <span class="hide-xs">PDF</span>
-    </button>
-    <button type="button" class="tool-btn lock-pill" id="btnLockStatus" title="Vol.1–3 Pass / Vol.1〜3パス">
-      <i class="fa-solid fa-lock"></i> <span class="hide-xs" id="lblLockStatus">Free (3)</span>
+      <i class="fa-solid fa-images"></i> <span class="lbl-long" id="lblGuide">Visual Guide</span><span class="lbl-short" id="lblGuideShort">Guide</span>
     </button>
   </div>
 </header>
@@ -1924,7 +1936,7 @@ const VISUAL_GUIDES = [
 
 const UI_TEXT = {
   en: {
-    shelf: 'Bookshelf', cover: 'Cover', contents: 'Contents', saved: 'My Phrases', guide: 'Visual Guide', audio: 'Audio', quiz: 'Quiz',
+    shelf: 'Bookshelf', cover: 'Cover', contents: 'Contents', saved: 'My Phrases', guide: 'Visual Guide', guideShort: 'Guide', audio: 'Audio', quiz: 'Quiz',
     keyPhrase: 'Key Travel Phrase', listen: 'Listen', slow: 'Slow', showLocal: 'Show to Local',
     tipHead: "Sensei's Travel Tip", furigana: 'Furigana', romaji: 'Romaji', english: 'English',
     save: 'Save', savedDone: 'Saved', markLearned: 'Mark as Learned', mastered: 'Mastered!',
@@ -1935,7 +1947,7 @@ const UI_TEXT = {
     peekHint: 'Tap blurred text to peek!', zoom: 'Zoom'
   },
   ja: {
-    shelf: '本棚', cover: '表紙', contents: '目次', saved: 'お気に入り', guide: 'イラスト図鑑', audio: '聞き流し', quiz: 'クイズ',
+    shelf: '本棚', cover: '表紙', contents: '目次', saved: 'お気に入り', guide: 'イラスト図鑑', guideShort: '図鑑', audio: '聞き流し', quiz: 'クイズ',
     keyPhrase: 'きょうの旅行フレーズ', listen: 'きく', slow: 'ゆっくり', showLocal: '見せるカード',
     tipHead: '先生のひとことメモ（やさしい日本語）', furigana: 'ふりがな', romaji: 'ローマ字', english: '英語訳',
     save: '保存', savedDone: '保存ずみ', markLearned: 'おぼえた！', mastered: 'クリア！',
@@ -2086,14 +2098,12 @@ function speakJapanese(epOrUrl, rate = 1.0, btnEl = null) {
 function updateHeader() {
   document.getElementById('langEnBtn').classList.toggle('on', state.lang === 'en');
   document.getElementById('langJaBtn').classList.toggle('on', state.lang === 'ja');
-  document.getElementById('lblShelf').textContent = t('shelf');
+  document.getElementById('lblBackShelf').textContent = state.lang === 'ja' ? '本棚' : 'BOOKSHELF';
   document.getElementById('lblCover').textContent = t('cover');
-  document.getElementById('lblRead').textContent = state.lang === 'ja' ? '読む' : 'Read';
+  document.getElementById('lblRead').textContent = state.lang === 'ja' ? 'マンガ' : 'Manga';
   document.getElementById('lblToc').textContent = t('contents');
-  document.getElementById('lblSaved').textContent = t('saved');
   document.getElementById('lblGuide').textContent = t('guide');
-  document.getElementById('lblAudio').textContent = t('audio');
-  document.getElementById('lblQuiz').textContent = t('quiz');
+  document.getElementById('lblGuideShort').textContent = t('guideShort');
   document.body.classList.toggle('hide-furigana', !state.showFurigana);
 
   const lockBtn = document.getElementById('btnLockStatus');
@@ -2153,29 +2163,18 @@ function updateHeader() {
       welcomeSlot.innerHTML = '';
     }
   }
-  if (state.unlocked) {
-    lockBtn.classList.remove('lock-pill');
-    lockBtn.classList.add('unlock-pill');
-    lockBtn.innerHTML = `<i class="fa-solid fa-lock-open"></i> <span class="hide-xs">${state.lang === 'ja' ? '全話開放中' : 'Unlocked'}</span>`;
-  } else {
-    lockBtn.classList.remove('unlock-pill');
-    lockBtn.classList.add('lock-pill');
-    lockBtn.innerHTML = `<i class="fa-solid fa-lock"></i> <span class="hide-xs">${state.lang === 'ja' ? `無料(${FREE_LIMIT}話)` : `Free (${FREE_LIMIT})`}</span>`;
+  // The lock button shows only while the book is locked (buyers see their key on the cover page)
+  lockBtn.hidden = state.unlocked;
+  if (!state.unlocked) {
+    lockBtn.innerHTML = `<i class="fa-solid fa-lock"></i> <span>${state.lang === 'ja' ? '全話をひらく' : 'Unlock all'}</span>`;
   }
 
-  document.getElementById('savedCount').textContent = state.savedNos.length;
-  const savedBtn = document.getElementById('btnSaved');
-  savedBtn.classList.toggle('has-items', state.savedNos.length > 0);
-
-  ['btnCover', 'btnToc', 'btnSaved', 'btnGuide', 'btnAudio', 'btnQuiz'].forEach(id => {
+  ['btnCover', 'btnToc', 'btnGuide'].forEach(id => {
     document.getElementById(id).classList.remove('active');
   });
   if (state.view === 'cover') document.getElementById('btnCover').classList.add('active');
   if (state.view === 'toc') document.getElementById('btnToc').classList.add('active');
-  if (state.view === 'saved') document.getElementById('btnSaved').classList.add('active');
   if (state.view === 'guide') document.getElementById('btnGuide').classList.add('active');
-  if (state.view === 'audio') document.getElementById('btnAudio').classList.add('active');
-  if (state.view === 'quiz') document.getElementById('btnQuiz').classList.add('active');
 
   const pager = document.getElementById('pagerBar');
   const sidePrev = document.getElementById('sidePrevBtn');
@@ -2216,50 +2215,62 @@ function render(flipDir = '') {
     const showResume = state.lastIndex > 0 && resumeEp;
     const isJa = state.lang === 'ja';
     const firstNo = state.episodes[0] ? state.episodes[0].no : 1;
+    const doneCount = state.doneNos.length;
+    const totalEps = state.episodes.length;
+    const donePct = totalEps ? Math.round((doneCount / totalEps) * 100) : 0;
     shell.innerHTML = `
       <div class="cover-layout">
         <div class="cover-card" role="img" aria-label="Japan Travel Manga Vol.2 cover"></div>
         <div class="cover-panel">
           <div class="cover-kicker">OHAYO CENTER • INTERACTIVE BOOK • VOL.2</div>
           <h1 class="cover-title">Japan Travel Manga</h1>
+          <p class="cover-subtitle">${isJa ? '電車・バス・街歩きサバイバル編' : 'Train, Bus &amp; City Survival'}</p>
           <p class="cover-jp">マンガで学ぶ！旅行日本語フレーズブック Vol.2</p>
           <div class="cover-modes">
             <button type="button" class="mode-btn primary" id="readModeBtn">
               <i class="fa-solid fa-book-open-reader"></i>
-              <span><b>${isJa ? 'マンガを読む' : 'Read the Manga'}</b><small>${isJa ? '全画面で1ページずつ。タップ・スワイプでめくる' : 'Full screen, page by page. Tap or swipe to turn'}</small></span>
+              <span><b>${isJa ? 'マンガモード' : 'Manga Mode'}</b><small>${isJa ? '全画面で1ページずつ。タップ・スワイプでめくる' : 'Full screen, page by page. Tap or swipe to turn'}</small></span>
             </button>
             <button type="button" class="mode-btn" id="openBookBtn">
               <i class="fa-solid fa-headphones"></i>
-              <span><b>${isJa ? '学習モード' : 'Study Mode'}</b><small>${isJa ? `音声・ふりがな・解説つき（第${firstNo}話から）` : `Audio, furigana & notes (from Episode ${firstNo})`}</small></span>
+              <span><b>${isJa ? '学習モード' : 'Study Mode'}</b><small>${showResume
+                ? (isJa ? `第${resumeEp.no}話から続ける（音声・ふりがな・解説つき）` : `Continue from Episode ${resumeEp.no} (audio, furigana & notes)`)
+                : (isJa ? `音声・ふりがな・解説つき（第${firstNo}話から）` : `Audio, furigana & notes (from Episode ${firstNo})`)}</small></span>
+            </button>
+            <button type="button" class="mode-btn" id="coverQuizBtn">
+              <i class="fa-solid fa-circle-question"></i>
+              <span><b>${isJa ? 'クイズ' : 'Quick Quiz'}</b><small>${isJa ? '場面に合うフレーズをえらぼう' : 'Pick the right phrase for each situation'}</small></span>
             </button>
           </div>
-          ${showResume ? `
-            <button type="button" class="cover-resume" id="resumeBookBtn">
-              <i class="fa-solid fa-bookmark"></i> ${t('resume')} (EP.${resumeEp.no}: ${escapeHtml(resumeEp.title)})
-            </button>
-          ` : ''}
-          <div class="cover-feats">
-            <span>${state.episodes.length} ${isJa ? '話のマンガ' : 'comics'}</span>
-            <span>${VISUAL_GUIDES.length} ${isJa ? '枚のイラスト図鑑' : 'visual guides'}</span>
-            <span>${isJa ? '日本語MP3音声' : 'Japanese audio'}</span>
-            <span>${isJa ? 'クイズ・PDF' : 'Quiz & PDF'}</span>
-            <span>${isJa ? `おぼえた ${state.doneNos.length}/${state.episodes.length}` : `Completed ${state.doneNos.length}/${state.episodes.length}`}</span>
+          <div class="cover-progress" aria-label="${isJa ? 'おぼえた話の数' : 'Episodes learned'}">
+            <span>${isJa ? `おぼえた ${doneCount} / ${totalEps}話` : `Learned ${doneCount} / ${totalEps} episodes`}</span>
+            <div class="cover-progress-track"><div class="cover-progress-fill" style="width:${donePct}%"></div></div>
+          </div>
+          <div class="cover-links">
+            <button type="button" class="cover-link" id="coverPrintBtn"><i class="fa-solid fa-file-pdf"></i> ${isJa ? 'PDFで印刷' : 'Print PDF'}</button>
+            ${state.unlocked ? `<button type="button" class="cover-link" id="coverKeyBtn"><i class="fa-solid fa-key"></i> ${isJa ? 'アクセスキー' : 'My access key'}</button>` : ''}
           </div>
         </div>
       </div>
     `;
 
-    document.getElementById('openBookBtn').onclick = () => openEpisode(0);
+    document.getElementById('openBookBtn').onclick = () => openEpisode(showResume ? state.lastIndex : 0);
     document.getElementById('readModeBtn').onclick = () => openReader();
-    const resumeBtn = document.getElementById('resumeBookBtn');
-    if (resumeBtn) resumeBtn.onclick = () => openEpisode(state.lastIndex);
+    document.getElementById('coverQuizBtn').onclick = () => { stopAutoPlay(); state.view = 'quiz'; nextQuizQuestion(); render(); window.scrollTo({ top: 0 }); };
+    document.getElementById('coverPrintBtn').onclick = (e) => printBook(e.currentTarget);
+    const keyBtn = document.getElementById('coverKeyBtn');
+    if (keyBtn) keyBtn.onclick = () => {
+      state.justUnlockedKey = '';
+      showPassPanel = true;
+      updateHeader();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
     return;
   }
 
   if (state.view === 'episode') {
     const ep = state.episodes[state.index];
     const locked = isLockedEp(ep);
-    const isSaved = state.savedNos.includes(ep.no);
     const isDone = state.doneNos.includes(ep.no);
     const meaning = getMeaning(ep);
     const leftPageNum = state.index * 2 + 1;
@@ -2276,7 +2287,7 @@ function render(flipDir = '') {
               <h3>${isJa ? `第${ep.no}話からはフル版限定です` : `Unlock Episode ${ep.no} &amp; All Full Episodes`}</h3>
               <p class="lock-desc">
                 ${isJa
-                  ? `無料プレビューは第${lastFreeNo()}話までです。フル版（全話＋PDF＋聞き流し音声）を購入するか、生徒さん専用の「鍵」を入力してください。`
+                  ? `無料プレビューは第${lastFreeNo()}話までです。フル版（全話＋PDF＋音声）を購入するか、生徒さん専用の「鍵」を入力してください。`
                   : `You've finished the ${FREE_LIMIT}-episode free preview! Get the Full Edition (all episodes + bilingual PDF + audio) or enter your student/buyer access key below.`}
               </p>
               <button type="button" class="btn-buy" id="demoBuyBtn">
@@ -2313,10 +2324,6 @@ function render(flipDir = '') {
                 <span class="ep-badge">${state.lang === 'ja' ? `第${ep.no}話` : `EPISODE ${String(ep.no).padStart(2, '0')}`}</span>
                 <span class="tag-pill"><i class="fa-solid fa-tag"></i> ${escapeHtml(ep.tag)}</span>
               </div>
-              <button type="button" class="sub-action-btn ${isSaved ? 'saved' : ''}" id="toggleSaveBtn">
-                <i class="fa-${isSaved ? 'solid' : 'regular'} fa-star"></i>
-                ${isSaved ? t('savedDone') : t('save')}
-              </button>
             </div>
 
             <h2 class="ep-title-jp">${escapeHtml(ep.title)}</h2>
@@ -2439,15 +2446,6 @@ function render(flipDir = '') {
     // Bind episode actions
     document.getElementById('playNormalBtn').onclick = (e) => speakJapanese(ep, 1.0, e.currentTarget);
     document.getElementById('playSlowBtn').onclick = (e) => speakJapanese(ep, 0.7, e.currentTarget);
-    document.getElementById('toggleSaveBtn').onclick = () => {
-      if (state.savedNos.includes(ep.no)) {
-        state.savedNos = state.savedNos.filter(n => n !== ep.no);
-      } else {
-        state.savedNos.push(ep.no);
-      }
-      saveState();
-      render();
-    };
     document.getElementById('toggleDoneBtn').onclick = () => {
       if (state.doneNos.includes(ep.no)) {
         state.doneNos = state.doneNos.filter(n => n !== ep.no);
@@ -2511,7 +2509,6 @@ function render(flipDir = '') {
           ${filtered.map(ep => {
             const idx = state.episodes.findIndex(x => x.no === ep.no);
             const done = state.doneNos.includes(ep.no);
-            const saved = state.savedNos.includes(ep.no);
             return `
               <button type="button" class="toc-item" data-idx="${idx}">
                 <img src="${ep.thumb}" alt="Ep ${ep.no}">
@@ -2521,7 +2518,6 @@ function render(flipDir = '') {
                     <span>• ${escapeHtml(ep.tag)}</span>
                     ${isLockedEp(ep) ? '<span style="color:var(--muted)"><i class="fa-solid fa-lock"></i></span>' : (state.unlocked ? '' : '<span style="color:var(--ok)">FREE</span>')}
                     ${done ? '<span style="color:var(--ok)"><i class="fa-solid fa-circle-check"></i></span>' : ''}
-                    ${saved ? '<span style="color:var(--star)"><i class="fa-solid fa-star"></i></span>' : ''}
                   </div>
                   <div class="toc-title">${escapeHtml(ep.title)}</div>
                   <div class="toc-phrase">${escapeHtml(ep.phrase)}</div>
@@ -2539,66 +2535,6 @@ function render(flipDir = '') {
     });
     shell.querySelectorAll('.toc-item').forEach(btn => {
       btn.onclick = () => openEpisode(Number(btn.dataset.idx));
-    });
-    return;
-  }
-
-  if (state.view === 'saved') {
-    const items = state.episodes.filter(ep => state.savedNos.includes(ep.no));
-    shell.innerHTML = `
-      <div class="book-panel">
-        <div class="panel-head">
-          <h2><i class="fa-solid fa-star" style="color:var(--star)"></i> My Travel Phrasebook</h2>
-          <button type="button" class="tool-btn" id="backToReadBtn">
-            <i class="fa-solid fa-book-open"></i> Back to Reading
-          </button>
-        </div>
-
-        ${items.length === 0 ? `
-          <div class="empty-state">
-            <i class="fa-regular fa-star"></i>
-            <h3>No phrases saved yet</h3>
-            <p style="margin-top:6px;">Tap the <strong>Save</strong> button on any episode to build your personal Japan travel cheat sheet!</p>
-          </div>
-        ` : `
-          <div class="saved-list">
-            ${items.map(ep => `
-              <div class="saved-row">
-                <div>
-                  <div style="font-size:0.72rem;font-weight:700;color:var(--primary-deep);">EP.${ep.no} • ${escapeHtml(ep.tag)}</div>
-                  <div class="saved-jp">${escapeHtml(ep.phrase)}</div>
-                  <div class="saved-sub">${escapeHtml(ep.romaji)} — “${escapeHtml(getMeaning(ep))}”</div>
-                </div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                  <button type="button" class="audio-btn" data-speak="${ep.no}"><i class="fa-solid fa-volume-high"></i></button>
-                  <button type="button" class="sub-action-btn" data-local="${ep.no}"><i class="fa-solid fa-mobile-screen"></i> Show</button>
-                  <button type="button" class="sub-action-btn" data-jump="${ep.no}"><i class="fa-solid fa-book-open"></i> Comic</button>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        `}
-      </div>
-    `;
-
-    document.getElementById('backToReadBtn').onclick = () => openEpisode(state.lastIndex);
-    shell.querySelectorAll('[data-speak]').forEach(btn => {
-      btn.onclick = (e) => {
-        const ep = state.episodes.find(x => x.no === Number(btn.dataset.speak));
-        if (ep) speakJapanese(ep, 1.0, e.currentTarget);
-      };
-    });
-    shell.querySelectorAll('[data-local]').forEach(btn => {
-      btn.onclick = () => {
-        const ep = state.episodes.find(x => x.no === Number(btn.dataset.local));
-        if (ep) openLocalModal(ep);
-      };
-    });
-    shell.querySelectorAll('[data-jump]').forEach(btn => {
-      btn.onclick = () => {
-        const idx = state.episodes.findIndex(x => x.no === Number(btn.dataset.jump));
-        if (idx >= 0) openEpisode(idx);
-      };
     });
     return;
   }
@@ -2673,75 +2609,6 @@ function render(flipDir = '') {
     });
     shell.querySelectorAll('[data-word-audio]').forEach(btn => {
       btn.onclick = (e) => speakJapanese(btn.dataset.wordAudio, 1.0, e.currentTarget);
-    });
-    return;
-  }
-
-  if (state.view === 'audio') {
-    const isJa = state.lang === 'ja';
-    const playableCount = state.unlocked ? state.episodes.length : FREE_LIMIT;
-    shell.innerHTML = `
-      <div class="book-panel">
-        <div class="panel-head">
-          <h2><i class="fa-solid fa-headphones" style="color:var(--primary)"></i> ${t('audioTitle')}</h2>
-          <button type="button" class="tool-btn" id="backToReadBtn">
-            <i class="fa-solid fa-book-open"></i> ${t('backToRead')}
-          </button>
-        </div>
-
-        <div class="podcast-hero">
-          <div>
-            <h3><i class="fa-solid fa-plane-departure" style="color:var(--primary)"></i> ${isJa ? 'ハンズフリー旅行フレーズ聞き流し' : 'Hands-Free Travel Review Mode'}</h3>
-            <p>${isJa
-              ? (state.unlocked
-                  ? `全${state.episodes.length}話のキーフレーズを「英語 → 日本語」で連続再生します。電車や飛行機での聞き流しにどうぞ！`
-                  : `無料プレビューでは最初の${FREE_LIMIT}話をお試しいただけます。フル版では全話を連続再生できます！`)
-              : (state.unlocked
-                  ? `Listen to all ${state.episodes.length} key phrases back-to-back on your flight or train in Japan.`
-                  : `Preview the first ${FREE_LIMIT} tracks free! Unlock the Full Edition for all ${state.episodes.length} tracks.`)}</p>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="audio-btn" id="playAllBtn">
-              <i class="fa-solid fa-play"></i> ${isJa ? `連続再生 (${playableCount}話)` : `Play (${playableCount} Tracks)`}
-            </button>
-            <button type="button" class="sub-action-btn" id="stopAllBtn">
-              <i class="fa-solid fa-stop"></i> ${isJa ? '停止' : 'Stop'}
-            </button>
-          </div>
-        </div>
-
-        <div id="playlistWrap">
-          ${state.episodes.map((ep, i) => {
-            const lockedTrack = isLockedEp(ep);
-            return `
-            <div class="playlist-track ${lockedTrack ? 'locked-track' : ''}" id="track-${i}">
-              <div>
-                <div style="font-size:0.72rem;font-weight:700;color:var(--primary-deep);">TRACK ${String(i + 1).padStart(2, '0')} • ${escapeHtml(ep.tag)}</div>
-                <div style="font-weight:900;color:var(--dark);font-size:1rem;">${lockedTrack ? (isJa ? 'フル版で解放' : 'Locked in Free Preview') : escapeHtml(ep.phrase)}</div>
-                <div style="font-size:0.8rem;color:var(--muted);">${lockedTrack ? escapeHtml(ep.en) : `${escapeHtml(ep.romaji)} — “${escapeHtml(getMeaning(ep))}”`}</div>
-              </div>
-              ${lockedTrack
-                ? `<button type="button" class="sub-action-btn" data-unlock-audio="1"><i class="fa-solid fa-lock"></i> ${isJa ? 'ひらく' : 'Unlock'}</button>`
-                : `<button type="button" class="audio-btn" data-track="${i}"><i class="fa-solid fa-volume-high"></i></button>`}
-            </div>
-          `;
-          }).join('')}
-        </div>
-      </div>
-    `;
-
-    document.getElementById('backToReadBtn').onclick = () => { stopAutoPlay(); openEpisode(state.lastIndex); };
-    document.getElementById('playAllBtn').onclick = () => startAutoPlay(0);
-    document.getElementById('stopAllBtn').onclick = () => stopAutoPlay();
-    shell.querySelectorAll('[data-unlock-audio]').forEach(btn => {
-      btn.onclick = () => { stopAutoPlay(); openEpisode(FREE_LIMIT); };
-    });
-    shell.querySelectorAll('[data-track]').forEach(btn => {
-      btn.onclick = (e) => {
-        stopAutoPlay();
-        const ep = state.episodes[Number(btn.dataset.track)];
-        if (ep) speakJapanese(ep, 1.0, e.currentTarget);
-      };
     });
     return;
   }
@@ -2889,33 +2756,6 @@ function stopAutoPlay() {
   document.querySelectorAll('.playlist-track.playing-now').forEach(el => el.classList.remove('playing-now'));
 }
 
-function startAutoPlay(idx) {
-  stopAutoPlay();
-  autoPlaying = true;
-  const maxLen = state.unlocked ? state.episodes.length : FREE_LIMIT;
-  const playStep = (i) => {
-    if (!autoPlaying || i >= maxLen) { stopAutoPlay(); return; }
-    document.querySelectorAll('.playlist-track.playing-now').forEach(el => el.classList.remove('playing-now'));
-    const row = document.getElementById(`track-${i}`);
-    if (row) { row.classList.add('playing-now'); row.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
-
-    const ep = state.episodes[i];
-    const audio = new Audio(epAudioUrl(ep));
-    audio.playbackRate = 0.95;
-    activeAudio = audio;
-    audio.onended = () => {
-      if (!autoPlaying) return;
-      autoPlayTimer = setTimeout(() => playStep(i + 1), 1000);
-    };
-    audio.onerror = () => {
-      if (!autoPlaying) return;
-      autoPlayTimer = setTimeout(() => playStep(i + 1), 500);
-    };
-    audio.play().catch(() => stopAutoPlay());
-  };
-  playStep(idx);
-}
-
 // ===== Print / PDF Generator (Bilingual + Full Script + 10 Visual Guides) =====
 function buildPrintBook() {
   const isJa = state.lang === 'ja';
@@ -2984,10 +2824,7 @@ document.getElementById('langJaBtn').onclick = () => {
 };
 document.getElementById('btnCover').onclick = () => { stopAutoPlay(); state.view = 'cover'; render(); };
 document.getElementById('btnToc').onclick = () => { stopAutoPlay(); state.view = 'toc'; render(); };
-document.getElementById('btnSaved').onclick = () => { stopAutoPlay(); state.view = 'saved'; render(); };
 document.getElementById('btnGuide').onclick = () => { stopAutoPlay(); state.view = 'guide'; render(); };
-document.getElementById('btnAudio').onclick = () => { stopAutoPlay(); state.view = 'audio'; render(); };
-document.getElementById('btnQuiz').onclick = () => { stopAutoPlay(); state.view = 'quiz'; nextQuizQuestion(); render(); };
 // Build the print book once per language, then wait for its pictures before printing
 function ensurePrintBook() {
   const box = document.getElementById('printBook');
@@ -3008,11 +2845,10 @@ function waitForImages(box, timeoutMs = 8000) {
   return Promise.race([Promise.all(waits), new Promise(res => setTimeout(res, timeoutMs))]);
 }
 let printBusy = false;
-document.getElementById('btnPrint').onclick = async () => {
+async function printBook(btn) {
   if (!state.unlocked) { openEpisode(FREE_LIMIT); return; }
   if (printBusy) return;
   printBusy = true;
-  const btn = document.getElementById('btnPrint');
   btn.classList.add('is-busy');
   btn.setAttribute('aria-busy', 'true');
   try {
@@ -3023,11 +2859,11 @@ document.getElementById('btnPrint').onclick = async () => {
     btn.removeAttribute('aria-busy');
   }
   window.print();
-};
+}
 // Browser menu / Ctrl+P printing also gets the full book
 window.addEventListener('beforeprint', () => { if (state.unlocked) ensurePrintBook(); });
 document.getElementById('btnLockStatus').onclick = () => {
-  if (!state.unlocked) { openEpisode(FREE_LIMIT); return; }
+  if (!state.unlocked) { showKeyEntry(); return; }
   state.justUnlockedKey = '';
   showPassPanel = !showPassPanel;
   updateHeader();
