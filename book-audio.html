@@ -63,10 +63,13 @@
     .pg h3 { margin: 0; font-size: 1rem; color: var(--dark); flex: 1; min-width: 0; line-height: 1.35; }
     .all { flex: none; border: 2px solid var(--primary); background: var(--primary-light); color: var(--dark); font: 700 .85rem 'Noto Sans JP', sans-serif; border-radius: 999px; min-height: 40px; padding: 0 14px; cursor: pointer; }
     .tks { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tk { position: relative; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--primary); background: var(--card); color: var(--dark); font: 700 1rem 'Noto Sans JP', sans-serif; cursor: pointer; }
-    .tk.s { border-style: dashed; border-color: #3d9be0; }
-    .tk.c { border-color: #e67e22; background: var(--primary-light); }
-    .tk.on { background: var(--primary); color: #2c3e50; }
+    /* the track buttons look like the small numbers printed next to each phrase in the book */
+    .tk { position: relative; width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--book); background: var(--card); color: var(--book); font: 800 1.05rem 'Noto Sans JP', sans-serif; cursor: pointer; transition: transform .1s; }
+    .tk:active { transform: scale(.94); }
+    .tk.s { border-style: dashed; border-color: #3d9be0; color: #2a7fc0; }
+    .tk.c { border-color: #e67e22; background: var(--primary-light); color: #c0620f; }
+    body.dark-mode .tk { color: #f9a8c9; } body.dark-mode .tk.s { color: #8cc8f5; } body.dark-mode .tk.c { color: #ffb877; }
+    .tk.on, .tk.s.on, .tk.c.on { background: var(--book); border-color: var(--book); color: #fff; box-shadow: 0 0 0 4px var(--book-light); }
     .tk:disabled, .all:disabled { opacity: .4; cursor: default; }
     .msgs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .msgs .mlabel { width: 100%; font-size: .85rem; font-weight: 700; color: var(--book); }
@@ -77,10 +80,24 @@
     .msg:focus-visible { outline: 3px solid var(--book); outline-offset: 2px; }
     .pg .note { margin: 8px 0 0; font-size: .78rem; color: var(--muted); }
     .key { display: flex; flex-wrap: wrap; gap: 14px; font-size: .82rem; color: var(--muted); margin-top: 10px; }
-    .key i { display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--primary); vertical-align: -4px; margin-right: 6px; }
+    .key i { display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--book); vertical-align: -4px; margin-right: 6px; }
+    .num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--book); background: var(--card); color: var(--book); font-weight: 800; font-size: .8rem; vertical-align: -5px; margin: 0 2px; }
     .key i.s { border-style: dashed; border-color: #3d9be0; } .key i.c { border-color: #e67e22; background: var(--primary-light); }
     #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #2c3e50; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: .9rem; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20; max-width: 90vw; text-align: center; }
     #toast.show { opacity: 1; }
+    body.playing #toast { bottom: 96px; }
+    .hello { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--book); background: var(--book-light); color: var(--dark); font: 700 .9rem 'Noto Sans JP', sans-serif; cursor: pointer; }
+    .hello::before { content: '▶'; color: var(--book); font-size: .75rem; }
+    .hello.on { background: var(--book); color: #fff; } .hello.on::before { color: #fff; }
+    #now { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 140%); z-index: 15; display: flex; align-items: center; gap: 10px; background: #2c3e50; color: #fff; border-radius: 999px; padding: 8px 8px 8px 18px; box-shadow: 0 8px 24px rgb(0 0 0 / .25); transition: transform .2s; max-width: calc(100vw - 24px); }
+    body.playing #now { transform: translate(-50%, 0); }
+    #now .t { font-weight: 700; font-size: .92rem; white-space: nowrap; }
+    #now .t::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ff7aa8; margin-right: 8px; vertical-align: 1px; animation: blink 1s infinite; }
+    @keyframes blink { 50% { opacity: .3; } }
+    #now button { min-height: 40px; border: 0; border-radius: 999px; padding: 0 14px; font: 700 .85rem 'Noto Sans JP', sans-serif; cursor: pointer; background: rgb(255 255 255 / .14); color: #fff; }
+    #now button[aria-pressed="true"] { background: #ff9f43; color: #2c3e50; }
+    #now button:focus-visible, .hello:focus-visible { outline: 3px solid #ff9f43; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { #now, .tk { transition: none; } #now .t::before { animation: none; } }
     @media (max-width: 600px) {
       .hero img { width: 84px; }
       .how { grid-template-columns: 1fr; }
@@ -112,14 +129,15 @@
         <p class="kicker">FREE AUDIO · NO SIGN-UP</p>
         <h1>Pocket Japanese: Travel &amp; Everyday Life</h1>
         <p>Hear every phrase in the book, read by the author, Shinya.</p>
+        <button type="button" class="hello" data-src="greet-en" data-t="Hello from Shinya">Hello from Shinya</button>
       </div>
     </section>
 
     <section class="card">
       <ol class="how">
-        <li>Open your book to a page.</li>
-        <li>Find the same page number here.</li>
-        <li>Tap 1, 2, 3… The numbers follow the phrases on the page, from top to bottom.</li>
+        <li>Open your book to any page.</li>
+        <li>Find the same page here. Type it in the Page box, or scroll.</li>
+        <li>Each phrase in the book has a small number <span class="num">3</span>. Tap the same number here.</li>
       </ol>
       <div class="key"><span><i></i>Phrases you say</span><span><i class="s"></i>You will hear (shop staff)</span><span><i class="c"></i>Friends only (casual)</span></div>
       <p class="soon" id="soon" hidden>Recording in progress. New audio is added page by page. Pages marked “Coming soon” will be ready shortly.</p>
@@ -165,6 +183,7 @@
 
   <footer class="site-footer">&copy; OHAYO CENTER</footer>
   <div id="toast" role="status" aria-live="polite"></div>
+  <div id="now" aria-label="Now playing"><span class="t" id="nowt"></span><button type="button" id="rep" aria-pressed="false">Repeat</button><button type="button" id="stop">Stop</button></div>
 
   <script>
   (function () {
@@ -202,19 +221,27 @@
     list.innerHTML = html;
     if (ready < total) document.getElementById('soon').hidden = false;
 
-    function stop() { audio.pause(); queue = []; if (cur) cur.classList.remove('on'); cur = null; }
+    var nowt = document.getElementById('nowt'), rep = document.getElementById('rep'), repeat = false;
+    function label(btn) {
+      if (btn.dataset.t) return btn.dataset.t;
+      var pg = btn.closest('.pg'), no = pg ? pg.querySelector('.no').textContent : '';
+      return btn.classList.contains('msg') ? no + ' · ' + btn.textContent : no + ' · ' + btn.textContent;
+    }
+    function stop() { audio.pause(); queue = []; if (cur) cur.classList.remove('on'); cur = null; document.body.classList.remove('playing'); }
     function play(btn) {
       if (cur) cur.classList.remove('on');
       cur = btn; btn.classList.add('on');
+      nowt.textContent = label(btn); document.body.classList.add('playing');
       audio.src = 'book-audio/' + (btn.dataset.src || 'a' + btn.dataset.f) + '.mp3';
       audio.playbackRate = rate;
       audio.play().catch(function () { next(true); });
     }
     function next(failed) {
       if (cur) cur.classList.remove('on');
-      if (failed) { say('This audio is coming soon.'); queue = []; cur = null; return; }
+      if (failed) { say('This audio is coming soon.'); queue = []; cur = null; document.body.classList.remove('playing'); return; }
+      if (repeat && cur && !failed) { var r = cur; setTimeout(function () { if (cur === r) play(r); }, 700); return; }
       var b = queue.shift();
-      if (b) setTimeout(function () { play(b); }, 700); else cur = null;
+      if (b) setTimeout(function () { play(b); }, 700); else { cur = null; document.body.classList.remove('playing'); }
     }
     audio.addEventListener('ended', function () { next(false); });
     audio.addEventListener('error', function () { if (cur) next(true); });
@@ -224,6 +251,9 @@
       if (b) { var again = b === cur && !audio.paused; stop(); if (!again) play(b); return; }
       if (a) { stop(); var bs = [].slice.call(document.querySelectorAll('#p' + a.dataset.pg + ' .tk:not(:disabled)')); queue = bs.slice(1); if (bs[0]) play(bs[0]); }
     });
+    document.querySelector('.hello').addEventListener('click', function (e) { var b = e.currentTarget, again = b === cur && !audio.paused; stop(); if (!again) play(b); });
+    document.getElementById('stop').addEventListener('click', stop);
+    rep.addEventListener('click', function () { repeat = !repeat; rep.setAttribute('aria-pressed', repeat ? 'true' : 'false'); say(repeat ? 'Repeat on: the same phrase plays again.' : 'Repeat off.'); });
     document.querySelectorAll('.seg button').forEach(function (b) {
       b.addEventListener('click', function () {
         rate = +b.dataset.rate; audio.playbackRate = rate;
