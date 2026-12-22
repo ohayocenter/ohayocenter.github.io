@@ -265,6 +265,7 @@ rt {
 }
 .key-input {
   flex: 1;
+  min-width: 0;
   border: 1.5px solid var(--border);
   border-radius: 999px;
   padding: 10px 14px;
@@ -468,7 +469,7 @@ rt {
 /* ===== Book Container ===== */
 .book-shell {
   width: 100%;
-  max-width: 1040px;
+  max-width: 1080px;
   position: relative;
 }
 
@@ -627,7 +628,7 @@ rt {
 /* ===== Open Book Spread ===== */
 .spread {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 430px minmax(0, 1fr);
   background: var(--paper);
   border-radius: 14px;
   box-shadow:
@@ -639,7 +640,7 @@ rt {
   border: 1px solid var(--border);
   position: relative;
   overflow: hidden;
-  min-height: 640px;
+  min-height: 680px;
   animation: pageIn 0.28s ease;
 }
 
@@ -665,8 +666,8 @@ rt {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 50%;
-  width: 36px;
+  left: 430px;
+  width: 32px;
   transform: translateX(-50%);
   background: linear-gradient(90deg, rgba(44,62,80,0) 0%, rgba(44,62,80,0.08) 46%, rgba(44,62,80,0.14) 50%, rgba(44,62,80,0.07) 54%, rgba(44,62,80,0) 100%);
   pointer-events: none;
@@ -674,7 +675,7 @@ rt {
 }
 
 .page {
-  padding: 24px 28px 20px;
+  padding: 20px 24px 26px;
   display: flex;
   flex-direction: column;
   position: relative;
@@ -703,7 +704,7 @@ rt {
 /* Comic Image Container */
 .comic-frame {
   width: 100%;
-  max-width: 440px;
+  max-width: 382px;
   position: relative;
   border-radius: 12px;
   overflow: hidden;
@@ -715,7 +716,7 @@ rt {
 .comic-frame img {
   width: 100%;
   height: auto;
-  max-height: 580px;
+  max-height: 676px;
   object-fit: contain;
   display: block;
 }
@@ -911,6 +912,209 @@ rt {
   font-size: 0.88rem;
   line-height: 1.65;
   color: var(--text);
+}
+
+/* Study Mode Tabs & Play-All Bar (Option A) */
+.study-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.study-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: #f1ece3;
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+.study-tab {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 8px 10px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.16s ease;
+}
+.study-tab:hover { color: var(--dark); }
+.study-tab.on {
+  background: #fff;
+  color: var(--dark);
+  box-shadow: 0 2px 8px rgba(44, 62, 80, 0.1);
+}
+.study-tab.on i { color: var(--primary-deep); }
+
+.study-display-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.study-chips {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.disp-chip {
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--muted);
+  font-size: 0.71rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  transition: all 0.14s ease;
+}
+.disp-chip.on {
+  background: var(--primary-light);
+  border-color: var(--primary);
+  color: var(--primary-deep);
+}
+
+.play-all-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.play-all-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  background: linear-gradient(135deg, #ff9f43, #e67e22);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 11px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(230, 126, 34, 0.28);
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+.play-all-btn:hover { filter: brightness(1.04); transform: translateY(-1px); }
+.play-all-btn.playing {
+  background: linear-gradient(135deg, #2c3e50, #1e293b);
+  box-shadow: 0 4px 12px rgba(44, 62, 80, 0.28);
+}
+.speed-pill {
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--dark);
+  padding: 7px 11px;
+  border-radius: 11px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+}
+.speed-pill.slow-on {
+  background: var(--primary-light);
+  border-color: var(--primary);
+  color: var(--primary-deep);
+}
+
+.script-cards {
+  display: grid;
+  gap: 5px;
+}
+.script-card {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-align: left;
+  width: 100%;
+}
+.script-card:hover {
+  border-color: var(--primary);
+  background: #fffcf7;
+}
+.script-card.is-playing {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  box-shadow: 0 0 0 2px rgba(255, 159, 67, 0.26);
+}
+.script-card .script-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #f1ece3;
+  color: var(--dark);
+  font-size: 0.72rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.script-card.is-playing .script-num {
+  background: var(--primary);
+  color: #fff;
+}
+.script-card .script-jp {
+  font-size: 0.87rem;
+  font-weight: 800;
+  color: var(--dark);
+  line-height: 1.38;
+}
+.script-card .script-romaji {
+  font-size: 0.72rem;
+  color: var(--primary-deep);
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 1px;
+}
+.script-card .script-en {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.3;
+  margin-top: 1px;
+}
+.script-play-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+  flex-shrink: 0;
+}
+.script-card.is-playing .script-play-ico {
+  background: var(--primary);
+  color: #fff;
+}
+.nav-arrow.next-vol {
+  background: linear-gradient(135deg, #ff9f43, #e67e22);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(230, 126, 34, 0.28);
+}
+.nav-arrow.next-vol:hover {
+  background: linear-gradient(135deg, #ff9f43, #e67e22);
+  filter: brightness(1.05);
 }
 
 /* Comic Dialogue Script (Collapsible) */
@@ -1401,22 +1605,46 @@ rt {
 
 /* ===== Responsive (Mobile / Tablet) ===== */
 @media (max-width: 860px) {
+  .stage { padding: 10px 10px 16px; }
   .spread {
     grid-template-columns: 1fr;
     min-height: auto;
   }
   .spread::after { display: none; }
-  .page { padding: 18px 16px 26px; }
+  .page { padding: 14px 14px 16px; }
   .page-left {
     background: var(--paper);
     border-bottom: 1px dashed var(--border);
+    padding: 10px 12px 12px;
   }
   .page-right { background: var(--paper); }
-  .comic-frame { max-width: 360px; }
-  .ep-title-jp { font-size: 1.25rem; }
-  .phrase-jp { font-size: 1.35rem; }
-  .pager-bar { flex-wrap: wrap; }
-  .progress-center { order: -1; flex-basis: 100%; max-width: 100%; margin-bottom: 4px; }
+  .page-num { display: none; }
+  .comic-frame {
+    max-width: 390px;
+    border-radius: 10px;
+  }
+  .comic-frame img {
+    max-height: 66vh;
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  .study-top-row {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .ep-title-jp { font-size: 1.2rem; }
+  .ep-title-en { font-size: 0.82rem; }
+  .study-tab { padding: 9px 8px; font-size: 0.8rem; }
+  .play-all-btn { min-height: 44px; font-size: 0.86rem; }
+  .speed-pill { min-height: 44px; padding: 8px 12px; }
+  .script-card { padding: 8px 10px; gap: 8px; }
+  .script-card .script-jp { font-size: 0.88rem; }
+  .script-card .script-en { font-size: 0.76rem; }
+  .phrase-jp { font-size: 1.32rem; }
+  .pager-bar { flex-wrap: wrap; margin-top: 10px; padding: 8px 4px; gap: 8px; }
+  .progress-center { order: -1; flex-basis: 100%; max-width: 100%; margin-bottom: 2px; }
   .lock-overlay { align-items: flex-start; padding-top: 16px; }
 }
 .tool-btn.is-busy { opacity: 0.6; cursor: progress; }
@@ -1535,7 +1763,7 @@ rt {
     </div>
   </a>
 
-  <button type="button" class="tool-btn lock-pill" id="btnLockStatus" title="Vol.1–3 Pass / Vol.1〜3パス">
+  <button type="button" class="tool-btn lock-pill" id="btnLockStatus" title="Vol.1–5 Pass / Vol.1〜5パス">
     <i class="fa-solid fa-lock"></i> <span id="lblLockStatus">Unlock all</span>
   </button>
 
@@ -1979,10 +2207,15 @@ let showPassPanel = false;
 
 const STORE_KEY = 'ohayo_travel_book_vol2_v1';
 
+const NEXT_VOL = { url: 'trip-comics-book-vol3.html', labelEn: 'Vol.3', labelJa: '次の巻 (Vol.3)' };
+const EP_AUDIO_DIR = 'trip-comics-audio-vol2';
+
 const state = {
   episodes: [...FALLBACK_EPISODES],
   lang: 'en', // 'en' | 'ja'
   view: 'cover', // 'cover' | 'episode' | 'toc' | 'saved' | 'audio' | 'quiz'
+  studyTab: 'script', // 'script' | 'phrase'
+  slowScript: false,
   index: 0,
   tocFilter: 'All',
   unlocked: false,
@@ -1995,6 +2228,86 @@ const state = {
   lastIndex: 0,
   quiz: { question: null, options: [], answered: false, score: 0, total: 0 }
 };
+
+let epPlaySeq = 0;
+let epPlayingAll = false;
+let epPlayTimer = null;
+
+function stopEpisodePlay() {
+  epPlaySeq += 1;
+  epPlayingAll = false;
+  if (epPlayTimer) { clearTimeout(epPlayTimer); epPlayTimer = null; }
+  if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+  document.querySelectorAll('.script-card.is-playing').forEach(el => el.classList.remove('is-playing'));
+  const playAllBtn = document.getElementById('playAllBtn');
+  if (playAllBtn) {
+    const isJa = state.lang === 'ja';
+    const ep = state.episodes[state.index];
+    const cnt = (ep && COMIC_DIALOGUES[ep.no]) ? COMIC_DIALOGUES[ep.no].length : 6;
+    playAllBtn.classList.remove('playing');
+    playAllBtn.innerHTML = `<i class="fa-solid fa-play"></i> ${isJa ? `1話まるごと再生（全${cnt}コマ）` : `Play All Panels (1–${cnt})`}`;
+  }
+}
+
+function playSinglePanel(url, cardEl) {
+  stopEpisodePlay();
+  const seq = epPlaySeq;
+  const rate = state.slowScript ? 0.75 : 1.0;
+  const audio = new Audio(url);
+  audio.playbackRate = rate;
+  activeAudio = audio;
+  if (cardEl) cardEl.classList.add('is-playing');
+  const clear = () => {
+    if (epPlaySeq === seq && cardEl) cardEl.classList.remove('is-playing');
+  };
+  audio.onended = clear;
+  audio.onerror = clear;
+  audio.play().catch(clear);
+}
+
+function playAllPanels(epNo) {
+  if (epPlayingAll) {
+    stopEpisodePlay();
+    return;
+  }
+  stopEpisodePlay();
+  const lines = COMIC_DIALOGUES[epNo] || [];
+  if (!lines.length) return;
+  epPlayingAll = true;
+  const seq = epPlaySeq;
+  const isJa = state.lang === 'ja';
+  const playAllBtn = document.getElementById('playAllBtn');
+  if (playAllBtn) {
+    playAllBtn.classList.add('playing');
+    playAllBtn.innerHTML = `<i class="fa-solid fa-stop"></i> ${isJa ? '停止する' : 'Stop Playing'}`;
+  }
+  const cards = Array.from(document.querySelectorAll('.script-card'));
+  const playAt = (i) => {
+    if (epPlaySeq !== seq || !epPlayingAll) return;
+    if (i >= lines.length) {
+      stopEpisodePlay();
+      return;
+    }
+    cards.forEach(c => c.classList.remove('is-playing'));
+    const card = cards[i];
+    if (card) {
+      card.classList.add('is-playing');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    const url = `${EP_AUDIO_DIR}/ep${String(epNo).padStart(2, '0')}-${i + 1}.mp3`;
+    const audio = new Audio(url);
+    audio.playbackRate = state.slowScript ? 0.75 : 1.0;
+    activeAudio = audio;
+    const next = () => {
+      if (epPlaySeq !== seq || !epPlayingAll) return;
+      epPlayTimer = setTimeout(() => playAt(i + 1), 350);
+    };
+    audio.onended = next;
+    audio.onerror = next;
+    audio.play().catch(next);
+  };
+  playAt(0);
+}
 
 function isLockedEp(ep) {
   if (state.unlocked) return false;
@@ -2117,10 +2430,10 @@ function updateHeader() {
       welcomeSlot.innerHTML = `
         <div class="welcome-banner">
           <div>
-            <div class="wb-title">🎉 ${isJa ? 'Vol.1〜3 パック（全30話）がアンロックされました！ありがとうございます！' : 'Thank you! Your Vol.1–3 Pack (30 Episodes) is now unlocked!'}</div>
+            <div class="wb-title">🎉 ${isJa ? 'Vol.1〜5 パック（全50話）がアンロックされました！ありがとうございます！' : 'Thank you! Your Vol.1–5 Pack (50 Episodes) is now unlocked!'}</div>
             <div class="wb-sub">${isJa
-              ? `Vol.1〜3 の全30話・イラスト図鑑30枚・全音声・PDFが使い放題です。別の端末でも開けるよう、アクセスキー <strong>${escapeHtml(state.justUnlockedKey)}</strong> をメモしておくと安心です。`
-              : `All 30 comics, 30 visual guides, full audio &amp; printable PDFs in Vol.1–3 are ready. Save your key <strong>${escapeHtml(state.justUnlockedKey)}</strong> to unlock on another device anytime.`}</div>
+              ? `Vol.1〜5 の全50話・イラスト図鑑50枚・全音声・PDFが使い放題です。別の端末でも開けるよう、アクセスキー <strong>${escapeHtml(state.justUnlockedKey)}</strong> をメモしておくと安心です。`
+              : `All 50 comics, 50 visual guides, full audio &amp; printable PDFs in Vol.1–5 are ready. Save your key <strong>${escapeHtml(state.justUnlockedKey)}</strong> to unlock on another device anytime.`}</div>
           </div>
           <button type="button" class="tool-btn" id="dismissWelcomeBtn"><i class="fa-solid fa-xmark"></i> ${isJa ? '閉じる' : 'Dismiss'}</button>
         </div>
@@ -2135,14 +2448,14 @@ function updateHeader() {
       welcomeSlot.innerHTML = `
         <div class="welcome-banner">
           <div>
-            <div class="wb-title">🔑 ${isJa ? 'あなたの Vol.1〜3 パス（全30話）' : 'Your Vol.1–3 Pass (30 Episodes)'}</div>
+            <div class="wb-title">🔑 ${isJa ? 'あなたの Vol.1〜5 パス（全50話）' : 'Your Vol.1–5 Pass (50 Episodes)'}</div>
             <div class="wb-sub">${savedKey
               ? (isJa
-                  ? `アクセスキー：<strong>${escapeHtml(savedKey)}</strong><br>別のスマホ・PC・ブラウザでは、Vol.1〜3 のどの巻でも鍵の入力欄にこのキーを入れると全30話が開きます。`
-                  : `Access key: <strong>${escapeHtml(savedKey)}</strong><br>On another phone, computer or browser, enter this key in Vol.1–3 to unlock all 30 episodes.`)
+                  ? `アクセスキー：<strong>${escapeHtml(savedKey)}</strong><br>別のスマホ・PC・ブラウザでは、Vol.1〜5 のどの巻でも鍵の入力欄にこのキーを入れると全50話が開きます。`
+                  : `Access key: <strong>${escapeHtml(savedKey)}</strong><br>On another phone, computer or browser, enter this key in Vol.1–5 to unlock all 50 episodes.`)
               : (isJa
-                  ? 'この端末では Vol.1〜3（全30話）が開いています。別の端末で開くときは、購入時に表示されたアクセスキーを入力してください。キーが見つからない場合は OHAYO CENTER までお問い合わせください。'
-                  : 'Vol.1–3 (all 30 episodes) are unlocked on this device. To unlock on another device, enter the access key shown when you bought the pack. If you can’t find it, please contact OHAYO CENTER.')}</div>
+                  ? 'この端末では Vol.1〜5（全50話）が開いています。別の端末で開くときは、購入時に表示されたアクセスキーを入力してください。キーが見つからない場合は OHAYO CENTER までお問い合わせください。'
+                  : 'Vol.1–5 (all 50 episodes) are unlocked on this device. To unlock on another device, enter the access key shown when you bought the pack. If you can’t find it, please contact OHAYO CENTER.')}</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             ${savedKey ? `<button type="button" class="tool-btn" id="copyPassBtn"><i class="fa-regular fa-copy"></i> ${isJa ? 'コピー' : 'Copy'}</button>` : ''}
@@ -2186,13 +2499,20 @@ function updateHeader() {
     const atEnd = state.index >= total - 1;
     const curNo = (state.episodes[state.index] || {}).no || state.index + 1;
     document.getElementById('prevBtn').disabled = atStart;
-    document.getElementById('nextBtn').disabled = atEnd;
+    const nextBtnEl = document.getElementById('nextBtn');
+    nextBtnEl.disabled = false;
+    nextBtnEl.classList.toggle('next-vol', atEnd && !!NEXT_VOL);
     sidePrev.disabled = atStart;
     sideNext.disabled = atEnd;
     sidePrev.classList.add('show-side');
     sideNext.classList.add('show-side');
     document.getElementById('prevBtn').innerHTML = `<i class="fa-solid fa-chevron-left"></i> ${t('prev')}`;
-    document.getElementById('nextBtn').innerHTML = `${t('next')} <i class="fa-solid fa-chevron-right"></i>`;
+    if (atEnd && NEXT_VOL) {
+      nextBtnEl.innerHTML = `${state.lang === 'ja' ? NEXT_VOL.labelJa : NEXT_VOL.labelEn} <i class="fa-solid fa-arrow-right"></i>`;
+    } else {
+      nextBtnEl.disabled = atEnd;
+      nextBtnEl.innerHTML = `${t('next')} <i class="fa-solid fa-chevron-right"></i>`;
+    }
     document.getElementById('progressLabel').textContent = state.lang === 'ja'
       ? `第${curNo}話（${state.index + 1} / ${total}）  •  おぼえた ${state.doneNos.length}/${total}`
       : `Episode ${curNo} (${state.index + 1}/${total})  •  Completed ${state.doneNos.length}/${total}`;
@@ -2292,11 +2612,11 @@ function render(flipDir = '') {
               </p>
               <button type="button" class="btn-buy" id="demoBuyBtn">
                 <i class="fa-brands fa-apple-pay" style="font-size:1.35rem;"></i>
-                ${isJa ? 'Vol.1〜3 パック（全30話）を購入 — ¥500（Stripe / Apple Pay）' : 'Unlock Vol.1–3 Pack (30 Episodes) — ¥500 (Stripe / Apple Pay)'}
+                ${isJa ? 'Vol.1〜5 パック（全50話）を購入 — ¥500（Stripe / Apple Pay）' : 'Unlock Vol.1–5 Pack (50 Episodes) — ¥500 (Stripe / Apple Pay)'}
               </button>
               <div style="font-size:0.72rem;color:var(--muted);margin:-8px 0 12px;">
                 <i class="fa-solid fa-shield-halved" style="color:var(--ok);"></i>
-                ${isJa ? 'Vol.1〜Vol.3（全30話＋図鑑30枚）すべて解放 • 買い切り ¥500' : 'Unlocks Vol.1–Vol.3 (30 episodes + 30 guides) • One-time ¥500'}
+                ${isJa ? 'Vol.1〜Vol.5（全50話＋図鑑50枚）すべて解放 • 買い切り ¥500' : 'Unlocks Vol.1–Vol.5 (50 episodes + 50 guides) • One-time ¥500'}
               </div>
 
               <div class="lock-divider">${isJa ? '購入済みの方・生徒さんは 鍵（アクセスキー）を入力' : 'ALREADY BOUGHT? OR A STUDENT? ENTER YOUR ACCESS KEY'}</div>
@@ -2319,93 +2639,99 @@ function render(flipDir = '') {
 
         <div class="page page-right">
           <div>
-            <div class="ep-header">
-              <div class="ep-meta-left">
-                <span class="ep-badge">${state.lang === 'ja' ? `第${ep.no}話` : `EPISODE ${String(ep.no).padStart(2, '0')}`}</span>
-                <span class="tag-pill"><i class="fa-solid fa-tag"></i> ${escapeHtml(ep.tag)}</span>
-              </div>
-            </div>
-
-            <h2 class="ep-title-jp">${escapeHtml(ep.title)}</h2>
-            <p class="ep-title-en">${escapeHtml(ep.en)}</p>
-
-            <div class="phrase-box">
-              <div class="phrase-label">
-                <span><i class="fa-solid fa-comment-dots"></i> ${t('keyPhrase')}</span>
-              </div>
-              <div class="phrase-jp">${ep.phraseRuby || escapeHtml(ep.phrase)}</div>
-
-              <div class="reveal-line romaji ${state.showRomaji ? '' : 'masked'}" id="romajiLine" title="Click to peek">
-                ${escapeHtml(ep.romaji)}
-              </div>
-              <div class="reveal-line meaning ${state.showEnglish ? '' : 'masked'}" id="meaningLine" title="Click to peek">
-                “${escapeHtml(meaning)}”
-              </div>
-              <div class="mask-hint ${(!state.showRomaji || !state.showEnglish) ? 'show' : ''}">
-                <i class="fa-regular fa-hand-pointer"></i> ${t('peekHint')}
-              </div>
-
-              <div class="phrase-actions">
-                <button type="button" class="audio-btn" id="playNormalBtn">
-                  <i class="fa-solid fa-volume-high"></i> ${t('listen')}
-                </button>
-                <button type="button" class="audio-btn slow" id="playSlowBtn">
-                  <i class="fa-solid fa-gauge-simple"></i> ${t('slow')}
-                </button>
-                <button type="button" class="sub-action-btn" id="showLocalBtn" title="Show big Japanese text to local staff">
-                  <i class="fa-solid fa-mobile-screen"></i> ${t('showLocal')}
-                </button>
-              </div>
-            </div>
-
-            <div class="note-card">
-              <div class="note-head">
-                <i class="fa-solid fa-lightbulb" style="color:var(--primary)"></i>
-                ${t('tipHead')}
-              </div>
-              <p class="note-text">${state.lang === 'ja' && ep.noteJa ? ep.noteJa : escapeHtml(ep.note)}</p>
-            </div>
-
-            ${COMIC_DIALOGUES[ep.no] ? `
-              <details class="script-box">
-                <summary>
-                  <span><i class="fa-solid fa-comments" style="color:var(--primary);margin-right:6px;"></i>${isJa ? 'マンガのセリフ全文（①〜④コマ・音声つき）' : 'Comic Dialogue Script (Panels 1–4 + Audio)'}</span>
-                </summary>
-                <div class="script-list">
-                  ${COMIC_DIALOGUES[ep.no].map((line, idx) => `
-                    <div class="script-row">
-                      <span class="script-num">${idx + 1}</span>
-                      <div style="flex:1;">
-                        <div class="script-jp">${line.ruby}</div>
-                        ${state.showRomaji && line.romaji ? `<div class="script-romaji">${escapeHtml(line.romaji)}</div>` : ''}
-                        <div class="script-en">${escapeHtml(line.en)}</div>
-                      </div>
-                      <button type="button" class="script-say-btn" data-line-audio="trip-comics-audio-vol2/ep${String(ep.no).padStart(2, '0')}-${idx + 1}.mp3" title="Listen">
-                        <i class="fa-solid fa-volume-high"></i>
-                      </button>
-                    </div>
-                  `).join('')}
+            <div class="study-top-row">
+              <div>
+                <div class="ep-header" style="margin-bottom:6px;">
+                  <div class="ep-meta-left">
+                    <span class="ep-badge">${isJa ? `第${ep.no}話` : `EPISODE ${String(ep.no).padStart(2, '0')}`}</span>
+                    <span class="tag-pill"><i class="fa-solid fa-tag"></i> ${escapeHtml(ep.tag)}</span>
+                  </div>
                 </div>
-              </details>
-            ` : ''}
-          </div>
-
-          <div class="study-switches">
-            <div class="switch-group">
-              <button type="button" class="mini-toggle ${state.showFurigana ? 'on' : ''}" id="toggleFurigana">
-                <i class="fa-solid fa-${state.showFurigana ? 'eye' : 'eye-slash'}"></i> ${t('furigana')}
-              </button>
-              <button type="button" class="mini-toggle ${state.showRomaji ? 'on' : ''}" id="toggleRomaji">
-                <i class="fa-solid fa-${state.showRomaji ? 'eye' : 'eye-slash'}"></i> ${t('romaji')}
-              </button>
-              <button type="button" class="mini-toggle ${state.showEnglish ? 'on' : ''}" id="toggleEnglish">
-                <i class="fa-solid fa-${state.showEnglish ? 'eye' : 'eye-slash'}"></i> ${t('english')}
+                <h2 class="ep-title-jp" style="font-size:1.32rem;">${escapeHtml(ep.title)}</h2>
+                <p class="ep-title-en" style="margin-bottom:0;">${escapeHtml(ep.en)}</p>
+              </div>
+              <button type="button" class="got-it-btn ${isDone ? 'done' : ''}" id="toggleDoneBtn" style="flex-shrink:0;padding:6px 12px;font-size:0.76rem;">
+                <i class="fa-solid fa-check"></i> ${isDone ? t('mastered') : t('markLearned')}
               </button>
             </div>
 
-            <button type="button" class="got-it-btn ${isDone ? 'done' : ''}" id="toggleDoneBtn">
-              <i class="fa-solid fa-check"></i> ${isDone ? t('mastered') : t('markLearned')}
-            </button>
+            <div class="study-tabs" role="tablist" aria-label="Study sections">
+              <button type="button" role="tab" aria-selected="${state.studyTab === 'script'}" class="study-tab ${state.studyTab === 'script' ? 'on' : ''}" id="tabScriptBtn">
+                <i class="fa-solid fa-comments"></i> ${isJa ? `セリフ（全${(COMIC_DIALOGUES[ep.no] || []).length}コマ）` : 'Comic Script'}
+              </button>
+              <button type="button" role="tab" aria-selected="${state.studyTab === 'phrase'}" class="study-tab ${state.studyTab === 'phrase' ? 'on' : ''}" id="tabPhraseBtn">
+                <i class="fa-solid fa-star"></i> ${isJa ? 'フレーズ＆メモ' : 'Key Phrase & Tip'}
+              </button>
+            </div>
+
+            <div class="study-display-bar">
+              <div class="study-chips">
+                <button type="button" class="disp-chip ${state.showFurigana ? 'on' : ''}" id="toggleFurigana">
+                  あ ${t('furigana')}
+                </button>
+                <button type="button" class="disp-chip ${state.showRomaji ? 'on' : ''}" id="toggleRomaji">
+                  ABC ${t('romaji')}
+                </button>
+                <button type="button" class="disp-chip ${state.showEnglish ? 'on' : ''}" id="toggleEnglish">
+                  EN ${t('english')}
+                </button>
+              </div>
+            </div>
+
+            ${state.studyTab === 'script' && COMIC_DIALOGUES[ep.no] ? `
+              <div class="play-all-bar">
+                <button type="button" class="play-all-btn" id="playAllBtn">
+                  <i class="fa-solid fa-play"></i> ${isJa ? `1話まるごと再生（全${COMIC_DIALOGUES[ep.no].length}コマ）` : `Play All Panels (1–${COMIC_DIALOGUES[ep.no].length})`}
+                </button>
+                <button type="button" class="speed-pill ${state.slowScript ? 'slow-on' : ''}" id="speedScriptBtn" title="Toggle slow playback">
+                  ${state.slowScript ? '🐢 0.75x' : '1.0x'}
+                </button>
+              </div>
+
+              <div class="script-cards">
+                ${COMIC_DIALOGUES[ep.no].map((line, idx) => `
+                  <button type="button" class="script-card" data-line-audio="${EP_AUDIO_DIR}/ep${String(ep.no).padStart(2, '0')}-${idx + 1}.mp3">
+                    <span class="script-num">${idx + 1}</span>
+                    <div style="flex:1;min-width:0;">
+                      <div class="script-jp">${line.ruby}</div>
+                      ${state.showRomaji && line.romaji ? `<div class="script-romaji">${escapeHtml(line.romaji)}</div>` : ''}
+                      ${state.showEnglish && line.en ? `<div class="script-en">${escapeHtml(line.en)}</div>` : ''}
+                    </div>
+                    <span class="script-play-ico" aria-hidden="true"><i class="fa-solid fa-volume-high"></i></span>
+                  </button>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="phrase-box">
+                <div class="phrase-label">
+                  <span><i class="fa-solid fa-comment-dots"></i> ${t('keyPhrase')}</span>
+                </div>
+                <div class="phrase-jp">${ep.phraseRuby || escapeHtml(ep.phrase)}</div>
+
+                ${state.showRomaji ? `<div class="reveal-line romaji">${escapeHtml(ep.romaji)}</div>` : ''}
+                ${state.showEnglish ? `<div class="reveal-line meaning">“${escapeHtml(meaning)}”</div>` : ''}
+
+                <div class="phrase-actions">
+                  <button type="button" class="audio-btn" id="playNormalBtn">
+                    <i class="fa-solid fa-volume-high"></i> ${t('listen')}
+                  </button>
+                  <button type="button" class="audio-btn slow" id="playSlowBtn">
+                    <i class="fa-solid fa-gauge-simple"></i> ${t('slow')}
+                  </button>
+                  <button type="button" class="sub-action-btn" id="showLocalBtn" title="Show big Japanese text to local staff">
+                    <i class="fa-solid fa-mobile-screen"></i> ${t('showLocal')}
+                  </button>
+                </div>
+              </div>
+
+              <div class="note-card">
+                <div class="note-head">
+                  <i class="fa-solid fa-lightbulb" style="color:var(--primary)"></i>
+                  ${t('tipHead')}
+                </div>
+                <p class="note-text">${state.lang === 'ja' && ep.noteJa ? ep.noteJa : escapeHtml(ep.note)}</p>
+              </div>
+            `}
           </div>
 
           <span class="page-num">p. ${rightPageNum}</span>
@@ -2444,8 +2770,18 @@ function render(flipDir = '') {
     }
 
     // Bind episode actions
-    document.getElementById('playNormalBtn').onclick = (e) => speakJapanese(ep, 1.0, e.currentTarget);
-    document.getElementById('playSlowBtn').onclick = (e) => speakJapanese(ep, 0.7, e.currentTarget);
+    document.getElementById('tabScriptBtn').onclick = () => {
+      if (state.studyTab === 'script') return;
+      stopEpisodePlay();
+      state.studyTab = 'script';
+      render();
+    };
+    document.getElementById('tabPhraseBtn').onclick = () => {
+      if (state.studyTab === 'phrase') return;
+      stopEpisodePlay();
+      state.studyTab = 'phrase';
+      render();
+    };
     document.getElementById('toggleDoneBtn').onclick = () => {
       if (state.doneNos.includes(ep.no)) {
         state.doneNos = state.doneNos.filter(n => n !== ep.no);
@@ -2470,12 +2806,22 @@ function render(flipDir = '') {
       saveState();
       render();
     };
-    document.getElementById('romajiLine').onclick = (e) => e.currentTarget.classList.toggle('masked');
-    document.getElementById('meaningLine').onclick = (e) => e.currentTarget.classList.toggle('masked');
-    document.getElementById('showLocalBtn').onclick = () => openLocalModal(ep);
+    const playAllBtn = document.getElementById('playAllBtn');
+    if (playAllBtn) playAllBtn.onclick = () => playAllPanels(ep.no);
+    const speedScriptBtn = document.getElementById('speedScriptBtn');
+    if (speedScriptBtn) speedScriptBtn.onclick = () => {
+      state.slowScript = !state.slowScript;
+      render();
+    };
+    const playNormalBtn = document.getElementById('playNormalBtn');
+    if (playNormalBtn) playNormalBtn.onclick = (e) => { stopEpisodePlay(); speakJapanese(ep, 1.0, e.currentTarget); };
+    const playSlowBtn = document.getElementById('playSlowBtn');
+    if (playSlowBtn) playSlowBtn.onclick = (e) => { stopEpisodePlay(); speakJapanese(ep, 0.7, e.currentTarget); };
+    const showLocalBtn = document.getElementById('showLocalBtn');
+    if (showLocalBtn) showLocalBtn.onclick = () => openLocalModal(ep);
     document.getElementById('comicFrame').onclick = () => openZoomModal(ep.img);
-    shell.querySelectorAll('[data-line-audio]').forEach(btn => {
-      btn.onclick = (e) => speakJapanese(btn.dataset.lineAudio, 1.0, e.currentTarget);
+    shell.querySelectorAll('[data-line-audio]').forEach(card => {
+      card.onclick = () => playSinglePanel(card.dataset.lineAudio, card);
     });
 
     bindSwipe(document.getElementById('spreadArea'));
@@ -2704,6 +3050,7 @@ function handleQuizAnswer(chosenNo, clickedBtn) {
 }
 
 function openEpisode(idx, flipDir = '') {
+  stopEpisodePlay();
   state.index = Math.max(0, Math.min(state.episodes.length - 1, idx));
   state.lastIndex = state.index;
   state.view = 'episode';
@@ -2750,6 +3097,7 @@ let autoPlayTimer = null;
 let autoPlaying = false;
 
 function stopAutoPlay() {
+  stopEpisodePlay();
   autoPlaying = false;
   if (autoPlayTimer) { clearTimeout(autoPlayTimer); autoPlayTimer = null; }
   if (activeAudio) { activeAudio.pause(); activeAudio = null; }
@@ -2874,6 +3222,7 @@ document.getElementById('prevBtn').onclick = () => {
 };
 document.getElementById('nextBtn').onclick = () => {
   if (state.index < state.episodes.length - 1) openEpisode(state.index + 1, 'next');
+  else if (NEXT_VOL && NEXT_VOL.url) window.location.href = NEXT_VOL.url;
 };
 document.getElementById('sidePrevBtn').onclick = () => {
   if (state.index > 0) openEpisode(state.index - 1, 'prev');
