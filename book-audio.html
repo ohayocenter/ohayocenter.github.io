@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pocket Japanese Free Audio | OHAYO CENTER</title>
+  <meta name="description" content="Free audio for the book Pocket Japanese: Travel &amp; Everyday Life. Open the same page in your book and tap the numbers to hear every phrase, read by the author.">
+  <link rel="canonical" href="https://ohayocenter.com/book-audio.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OHAYO CENTER">
+  <meta property="og:title" content="Pocket Japanese Free Audio | OHAYO CENTER">
+  <meta property="og:description" content="Hear every phrase in Pocket Japanese: Travel &amp; Everyday Life, read by the author. Free, no sign-up.">
+  <meta property="og:url" content="https://ohayocenter.com/book-audio.html">
+  <meta property="og:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pocket Japanese Free Audio | OHAYO CENTER">
+  <meta name="twitter:description" content="Hear every phrase in Pocket Japanese: Travel &amp; Everyday Life, read by the author. Free, no sign-up.">
+  <meta name="twitter:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
+
+  <link rel="icon" href="icon.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icon.png" sizes="192x192">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Sawarabi+Mincho&display=swap" rel="stylesheet">
+
+  <style>
+    /* Free audio for the book Pocket Japanese. Only page numbers, page names and numbered tracks are shown here:
+       the phrases themselves are in the book. The track list is written by pocket-japanese-web/tools/make_audio_page.py. */
+    :root { --primary: #ff9f43; --primary-light: #fff5eb; --dark: #2c3e50; --text: #444; --bg: #fdfaf6; --card: #ffffff; --border: #eee; --book: #d94a80; --book-light: #ffeef4; --muted: #64748b; }
+    body.dark-mode { --dark: #f8fafc; --text: #e2e8f0; --bg: #0f172a; --card: #1e293b; --border: #334155; --primary-light: #3b2a1a; --book-light: #3a1f2b; --muted: #94a3b8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding-top: 70px; font-family: 'Noto Sans JP', sans-serif; color: var(--text); background: var(--bg); line-height: 1.7; }
+    main { max-width: 860px; margin: 0 auto; padding: 24px 16px 8px; }
+    h1 { font-family: 'Sawarabi Mincho', serif; color: var(--dark); font-size: 1.6rem; line-height: 1.35; margin: 4px 0 6px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin: 16px 0; }
+    footer.site-footer { text-align: center; font-size: 0.78rem; color: #94a3b8; padding: 0 16px 28px; }
+
+    .hero { display: flex; gap: 20px; align-items: center; }
+    .hero img { width: 120px; height: auto; border-radius: 8px; box-shadow: 0 4px 14px rgb(0 0 0 / .18); flex: none; }
+    .hero .kicker { margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .08em; color: var(--book); }
+    .hero p { margin: 4px 0 0; }
+    .how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+    .how li { background: var(--primary-light); border-radius: 14px; padding: 12px 14px; font-size: .92rem; counter-increment: s; }
+    .how li::before { content: counter(s); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: #2c3e50; font-weight: 700; margin-right: 8px; }
+    .soon { background: var(--book-light); border-left: 5px solid var(--book); border-radius: 12px; padding: 10px 14px; font-size: .92rem; margin: 14px 0 0; }
+    .soon[hidden] { display: none; }
+
+    .bar { position: sticky; top: 70px; z-index: 5; background: var(--bg); padding: 10px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-bottom: 1px solid var(--border); }
+    .seg { display: inline-flex; border: 2px solid var(--primary); border-radius: 999px; overflow: hidden; }
+    .seg button { border: 0; background: transparent; color: var(--dark); font: 700 .9rem 'Noto Sans JP', sans-serif; min-height: 44px; padding: 0 16px; cursor: pointer; }
+    .seg button[aria-pressed="true"] { background: var(--primary); color: #2c3e50; }
+    .go { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: .9rem; color: var(--dark); }
+    .go input { width: 76px; min-height: 44px; border: 2px solid var(--border); border-radius: 12px; padding: 0 10px; font: 700 1rem 'Noto Sans JP', sans-serif; background: var(--card); color: var(--dark); }
+    .go input:focus-visible, .seg button:focus-visible, .tk:focus-visible, .all:focus-visible, .parts a:focus-visible { outline: 3px solid var(--book); outline-offset: 2px; }
+    .parts { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; width: 100%; padding-top: 2px; }
+    .parts::-webkit-scrollbar { display: none; }
+    .parts a { flex: none; text-decoration: none; font-size: .82rem; font-weight: 700; color: var(--dark); background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; min-height: 36px; display: inline-flex; align-items: center; }
+
+    h2.part { font-family: 'Sawarabi Mincho', serif; color: var(--dark); font-size: 1.2rem; margin: 30px 0 6px; scroll-margin-top: 190px; }
+    .pg { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; margin: 10px 0; scroll-margin-top: 190px; }
+    .pg:target { border-color: var(--book); box-shadow: 0 0 0 2px var(--book); }
+    .pg header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .pg .no { flex: none; background: var(--book); color: #fff; font-weight: 700; font-size: .85rem; border-radius: 999px; padding: 3px 10px; }
+    .pg h3 { margin: 0; font-size: 1rem; color: var(--dark); flex: 1; min-width: 0; line-height: 1.35; }
+    .all { flex: none; border: 2px solid var(--primary); background: var(--primary-light); color: var(--dark); font: 700 .85rem 'Noto Sans JP', sans-serif; border-radius: 999px; min-height: 40px; padding: 0 14px; cursor: pointer; }
+    .tks { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tk { position: relative; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--primary); background: var(--card); color: var(--dark); font: 700 1rem 'Noto Sans JP', sans-serif; cursor: pointer; }
+    .tk.s { border-style: dashed; border-color: #3d9be0; }
+    .tk.c { border-color: #e67e22; background: var(--primary-light); }
+    .tk.on { background: var(--primary); color: #2c3e50; }
+    .tk:disabled, .all:disabled { opacity: .4; cursor: default; }
+    .pg .note { margin: 8px 0 0; font-size: .78rem; color: var(--muted); }
+    .key { display: flex; flex-wrap: wrap; gap: 14px; font-size: .82rem; color: var(--muted); margin-top: 10px; }
+    .key i { display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--primary); vertical-align: -4px; margin-right: 6px; }
+    .key i.s { border-style: dashed; border-color: #3d9be0; } .key i.c { border-color: #e67e22; background: var(--primary-light); }
+    #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #2c3e50; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: .9rem; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20; max-width: 90vw; text-align: center; }
+    #toast.show { opacity: 1; }
+    @media (max-width: 600px) {
+      .hero img { width: 84px; }
+      .how { grid-template-columns: 1fr; }
+      h1 { font-size: 1.35rem; }
+      .tk { width: 46px; height: 46px; }
+    }
+  </style>
+  <script src="nav-dropdown.js" defer></script>
+  <link rel="stylesheet" href="site-common.css">
+</head>
+<body>
+  <nav class="ohayo-site-nav" aria-label="Main navigation">
+    <div class="logo"><a href="https://ohayocenter.com/"><img class="ohayo-nav-icon" src="icon.png" alt=""><span>OHAYO CENTER</span></a></div>
+    <div class="nav-right" data-lang-switch>
+      <ul class="nav-links">
+        <li><a href="https://ohayocenter.com/#lessons">LESSONS</a></li>
+        <li><a href="https://ohayocenter.com/#profile">PROFILE</a></li>
+        <li><a href="https://ohayocenter.com/#resources">MATERIAL</a></li>
+      </ul>
+      <button type="button" class="theme-btn" data-ohayo-theme="" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </nav>
+  <script src="site-common.js"></script>
+
+  <main>
+    <section class="hero">
+      <img src="book-audio/cover.webp" alt="Cover of the book Pocket Japanese: Travel &amp; Everyday Life" width="420" height="595">
+      <div>
+        <p class="kicker">FREE AUDIO · NO SIGN-UP</p>
+        <h1>Pocket Japanese: Travel &amp; Everyday Life</h1>
+        <p>Hear every phrase in the book, read by the author, Shinya.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <ol class="how">
+        <li>Open your book to a page.</li>
+        <li>Find the same page number here.</li>
+        <li>Tap 1, 2, 3… The numbers follow the phrases on the page, from top to bottom.</li>
+      </ol>
+      <div class="key"><span><i></i>Phrases you say</span><span><i class="s"></i>You will hear (shop staff)</span><span><i class="c"></i>Friends only (casual)</span></div>
+      <p class="soon" id="soon" hidden>Recording in progress. New audio is added page by page. Pages marked “Coming soon” will be ready shortly.</p>
+    </section>
+
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Speed">
+        <button type="button" data-rate="1" aria-pressed="true">Normal</button>
+        <button type="button" data-rate="0.75" aria-pressed="false">Slow</button>
+      </div>
+      <label class="go">Page <input id="goto" type="number" inputmode="numeric" min="1" max="96" placeholder="15" aria-label="Go to page number"></label>
+      <nav class="parts" id="parts" aria-label="Parts of the book"></nav>
+    </div>
+
+    <div id="list"></div>
+  </main>
+
+  <section class="ohayo-cta-wrap" aria-label="Next materials and trial lesson">
+    <div class="ohayo-cta-next">
+      <p class="ohayo-cta-kicker">▶ Keep Going! Recommended Next</p>
+      <div class="ohayo-cta-grid">
+        <a class="ohayo-cta-link" href="trip-listen.html"><div><span class="ohayo-cta-tag">NEXT</span><span class="ohayo-cta-name">Listen in Japan (9 scenes)</span></div><span class="ohayo-cta-arrow">→</span></a>
+        <a class="ohayo-cta-link" href="trip-flashcards.html"><div><span class="ohayo-cta-tag">RELATED</span><span class="ohayo-cta-name">Japan Travel Flashcards</span></div><span class="ohayo-cta-arrow">→</span></a>
+      </div>
+    </div>
+    <div class="ohayo-cta-lesson">
+      <div>
+        <p class="ohayo-cta-lesson-eyebrow">🗣️ SPEAK IT IN REAL CONVERSATION</p>
+        <h3>Want to use these phrases with a native teacher?</h3>
+        <p>Try a relaxed 30-min Trial Lesson with Shinya, the author. English OK — zero pressure!</p>
+      </div>
+      <a class="ohayo-cta-btn" href="https://ohayocenter.com/#lessons">🌸 Book a Trial Lesson →</a>
+    </div>
+  </section>
+
+  <div class="ohayo-support">
+    <p>If you find these materials helpful, please consider supporting us!</p>
+    <a class="ohayo-bmc-btn" href="https://buy.stripe.com/3cI28q51c3Iu86rcIhbjW0c" target="_blank" rel="noopener">
+      <span aria-hidden="true" style="font-size:1.15em;line-height:1;">☕</span>
+      <span>Support OHAYO CENTER</span>
+    </a>
+  </div>
+
+  <footer class="site-footer">&copy; OHAYO CENTER</footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+    // [parts: [first page, name]], [pages: [page, name, [[file number, voice: ""|"s"|"c"], ...], tracks ready]]
+    var DATA = /*BOOK_AUDIO_DATA*/{"parts":[[1,"Getting started"],[14,"Part 1 · Short trip pack"],[44,"Part 2 · Daily life"],[60,"Part 3 · Kanji sign guide"],[70,"Part 4 · Words & easy grammar"],[84,"Part 5 · Emergency & trouble"],[90,"Bonus"]],"pages":[[2,"Hello & welcome",[["0001",""],["0002",""]],0],[3,"How to use this book",[["0003",""],["0004",""],["0005",""],["0006",""]],0],[5,"Basic greetings",[["0007",""],["0001",""],["0008",""],["0002",""],["0009",""],["0010",""],["0011","c"],["0012","c"]],0],[6,"Magic words",[["0013",""],["0014",""],["0015",""],["0016",""],["0017",""],["0018",""],["0019","c"],["0020","c"]],0],[7,"Introduce yourself",[["0021",""],["0022",""],["0023",""],["0024",""],["0025",""],["0026",""],["0027",""],["0028",""],["0029",""],["0030",""],["0031",""],["0032",""],["0033",""],["0034",""],["0035",""],["0036",""],["0037","c"],["0038","c"]],0],[8,"Talk about the weather",[["0039",""],["0040",""],["0041",""],["0042",""],["0043",""],["0044",""],["0045",""],["0046",""],["0047",""],["0048",""]],0],[9,"Keep the chat going",[["0049",""],["0050",""],["0051",""],["0052",""],["0053",""],["0054",""],["0055","s"],["0056",""],["0057","s"]],0],[11,"Katakana tips",[["0058",""],["0059",""],["0060",""],["0061",""],["0062",""],["0063",""]],0],[12,"Numbers & people",[["0064",""],["0065",""],["0066",""],["0067",""],["0068",""],["0069",""],["0070",""],["0071",""],["0072",""],["0073",""],["0074",""],["0075",""],["0076",""],["0077",""],["0078",""],["0079",""],["0080",""],["0081",""],["0082",""],["0083",""],["0084",""],["0085",""],["0086",""],["0087",""],["0088","s"],["0089",""]],0],[13,"Time & money",[["0090",""],["0091",""],["0092",""],["0093",""],["0094",""],["0095",""],["0096",""],["0097",""],["0098",""],["0099",""],["0100",""],["0101",""],["0102",""],["0103",""],["0104",""],["0105",""],["0106",""],["0107",""],["0108",""],["0109",""],["0110",""],["0111",""],["0112",""]],0],[15,"Airport & immigration",[["0113",""],["0114",""],["0115",""],["0116",""],["0117",""]],0],[16,"Arrivals lobby",[["0118",""],["0119",""],["0120",""],["0121",""],["0122",""]],0],[17,"Trains 1: tickets & IC cards",[["0123",""],["0124",""],["0125",""],["0126",""],["0127",""]],0],[18,"Trains 2: on the platform",[["0128",""],["0129",""],["0130",""],["0131",""],["0132",""],["0133",""],["0134",""],["0135",""]],0],[20,"Yamanote Line 2: JY01–10",[["0136",""],["0137",""],["0138",""],["0139",""],["0140",""],["0141",""],["0142",""],["0143",""],["0144",""],["0145",""]],0],[21,"Yamanote Line 3: JY11–20",[["0146",""],["0147",""],["0148",""],["0149",""],["0150",""],["0151",""],["0152",""],["0153",""],["0154",""],["0155",""]],0],[22,"Yamanote Line 4: JY21–30",[["0156",""],["0157",""],["0158",""],["0159",""],["0160",""],["0161",""],["0162",""],["0163",""],["0164",""],["0165",""]],0],[23,"Yamanote Line 5: phrases",[["0166",""],["0167",""],["0168",""],["0169",""],["0170",""],["0171",""]],0],[24,"Bus & taxi",[["0172",""],["0173",""],["0174",""],["0175",""],["0176",""]],0],[25,"Hotel 1: check-in",[["0177",""],["0178",""],["0179",""],["0180",""],["0181",""],["0182","s"],["0183","s"],["0184",""],["0185",""],["0186",""],["0187",""]],0],[26,"Hotel 2: problems & requests",[["0188",""],["0189",""],["0190",""],["0191",""],["0192",""],["0193",""],["0194",""],["0195",""],["0196",""],["0197",""]],0],[27,"Hot springs & ryokan",[["0198",""],["0199",""],["0200",""],["0201",""],["0202",""]],0],[28,"Convenience store",[["0203",""],["0204",""],["0205",""],["0206",""],["0207",""],["0208","s"],["0209","s"],["0210",""],["0211",""]],0],[29,"Supermarket & drugstore",[["0212",""],["0213",""],["0214",""],["0215",""],["0216",""],["0217",""],["0218",""],["0219",""],["0220",""],["0221",""],["0222",""]],0],[30,"What do you want to eat?",[["0223",""],["0224",""],["0225",""],["0226",""],["0227",""],["0228",""],["0229",""],["0230",""],["0231",""],["0232",""],["0233",""],["0234",""],["0235",""]],0],[31,"Restaurant 1: ordering",[["0236",""],["0237",""],["0238",""],["0239",""],["0240",""],["0241",""],["0242","s"],["0243","s"],["0244",""],["0245",""],["0246",""],["0247",""],["0248",""]],0],[32,"Restaurant 2: allergies",[["0249",""],["0250",""],["0251",""],["0252",""],["0253",""],["0254",""],["0255",""],["0256",""],["0257",""],["0258",""],["0259",""],["0260",""],["0261",""],["0262",""],["0263",""],["0264",""],["0265",""],["0266",""]],0],[33,"Restaurant 3: special requests",[["0267",""],["0268",""],["0269",""],["0270",""],["0271",""],["0272",""],["0273",""],["0274",""],["0275",""],["0276",""],["0277",""],["0278",""]],0],[34,"Restaurant 4: tickets & paying",[["0279",""],["0280",""],["0281",""],["0282",""],["0283",""],["0284",""],["0285","s"],["0286","s"],["0287",""]],0],[35,"Café",[["0288",""],["0289",""],["0290",""],["0291",""],["0292",""],["0293","s"],["0294","s"]],0],[36,"Fluffy! 12 desserts",[["0295",""],["0296",""],["0297",""],["0298",""],["0299",""],["0300",""],["0301",""],["0302",""],["0303",""],["0304",""],["0305",""],["0306",""],["0307",""],["0308",""],["0309",""],["0310",""],["0311",""]],0],[37,"Shopping: clothes & souvenirs",[["0312",""],["0313",""],["0314",""],["0315",""],["0316",""],["0317","s"],["0318","s"],["0319",""],["0320",""],["0321",""],["0322",""],["0323",""],["0324",""],["0325",""],["0326",""],["0327",""],["0328",""],["0329",""],["0330",""],["0331",""],["0332",""]],0],[38,"You will hear: restaurants & cafés",[["0333","s"],["0334","s"],["0335","s"],["0336","s"],["0337","s"],["0338","s"],["0339","s"],["0340","s"],["0341","s"],["0342","s"]],0],[39,"You will hear: paying",[["0343","s"],["0344","s"],["0345","s"],["0346","s"],["0347","s"],["0348","s"],["0349","s"],["0350","s"],["0351","s"],["0352","s"]],0],[40,"Tax-free shopping",[["0353",""],["0354",""],["0355",""],["0356",""]],0],[41,"Directions & restrooms",[["0357",""],["0358",""],["0359",""],["0360",""],["0361",""],["0362","c"],["0363",""],["0364",""],["0365",""],["0366",""],["0367",""],["0368",""],["0369",""],["0370",""],["0371",""],["0372",""],["0373",""],["0374",""],["0375",""],["0376",""]],0],[42,"Shrines & temples",[["0377",""],["0378",""],["0379",""],["0380",""],["0381",""],["0382",""],["0383",""],["0384",""]],0],[43,"Comic: all the way around",[["0385",""]],0],[45,"Finding a room",[["0386",""],["0387",""],["0388",""],["0389",""],["0390",""]],0],[46,"Moving in",[["0391",""],["0392",""],["0393",""],["0394",""],["0395",""],["0396",""],["0397",""],["0398",""],["0399",""],["0400",""]],0],[47,"Trouble at home",[["0401",""],["0402",""],["0403",""],["0404",""],["0405",""],["0406",""],["0407",""],["0408",""]],0],[48,"Garbage 1: sorting",[["0409",""],["0410",""],["0411",""],["0412",""],["0413",""]],0],[49,"Garbage 2: which day?",[["0414",""],["0415",""],["0416",""],["0417",""],["0418",""]],0],[50,"Post office",[["0419",""],["0420",""],["0421",""],["0422",""],["0423",""]],0],[51,"Deliveries & missed-delivery slips",[["0424",""],["0425",""],["0426",""],["0427",""],["0428",""]],0],[52,"Bank & ATM",[["0429",""],["0430",""],["0431",""],["0432",""],["0433",""],["0434",""],["0435",""],["0436",""],["0437",""],["0438",""]],0],[53,"Clinic 1: check-in",[["0439",""],["0440",""],["0441",""],["0442",""],["0443",""],["0444",""],["0445",""],["0446",""],["0447",""],["0448",""],["0449",""],["0450",""]],0],[54,"Clinic 2: show where it hurts",[["0451",""],["0452",""],["0453",""],["0454",""],["0455",""],["0456",""],["0457",""],["0458",""],["0459",""],["0460",""],["0461",""],["0462",""],["0463",""],["0464",""],["0465",""],["0466",""],["0467",""],["0468",""],["0469",""],["0470",""],["0471",""]],0],[55,"Pharmacy",[["0472",""],["0473",""],["0474",""],["0475",""],["0476",""],["0477",""],["0478",""],["0479",""],["0480",""],["0481",""],["0482",""],["0483",""],["0484",""],["0485",""],["0486",""]],0],[56,"City hall",[["0487",""],["0488",""],["0489",""],["0490",""],["0491",""],["0492",""],["0493",""],["0494",""],["0495",""],["0496",""],["0497",""]],0],[57,"Small talk",[["0498",""],["0499",""],["0500",""],["0501",""],["0502",""],["0503","c"],["0504","c"]],0],[58,"Commuting: late or sick",[["0505",""],["0506",""],["0507",""],["0508",""],["0509",""]],0],[59,"Comic: garbage day",[["0510",""]],0],[60,"Page 60",[["0511",""],["0512",""],["0513",""],["0514",""]],0],[61,"Station signs",[["0515",""],["0516",""],["0517",""],["0518",""],["0519",""],["0520",""],["0521",""],["0522",""]],0],[62,"Train types & status",[["0523",""],["0524",""],["0525",""],["0526",""],["0527",""],["0528",""],["0529",""],["0530",""]],0],[63,"Restroom & door signs",[["0531",""],["0532",""],["0533",""],["0534",""],["0535",""],["0536",""],["0537",""]],0],[64,"Shop signs",[["0538",""],["0539",""],["0540",""],["0541",""],["0542",""],["0543",""],["0544",""]],0],[65,"Money & price signs",[["0545",""],["0546",""],["0547",""],["0548",""],["0549",""],["0550",""],["0551",""],["0552",""]],0],[66,"Food labels",[["0553",""],["0554",""],["0555",""],["0556",""],["0557",""],["0558",""],["0559",""],["0560",""]],0],[67,"Home & garbage signs",[["0561",""],["0562",""],["0563",""],["0564",""],["0565",""]],0],[68,"Warning signs",[["0566",""],["0567",""],["0568",""],["0569",""],["0570",""],["0571",""]],0],[70,"Page 70",[["0572",""]],0],[71,"Adjectives: taste",[["0573",""],["0574",""],["0575",""],["0576",""],["0577",""],["0578",""],["0579",""],["0580",""],["0581",""],["0582",""],["0583",""],["0584",""],["0585",""],["0573","c"],["0586","c"]],0],[72,"Adjectives: shopping",[["0587",""],["0588",""],["0589",""],["0590",""],["0591",""],["0592",""],["0593",""],["0594",""],["0595",""],["0596",""],["0597",""],["0598",""],["0599",""],["0600",""]],0],[73,"Adjectives: places & weather",[["0601",""],["0602",""],["0603",""],["0604",""],["0605",""],["0606",""],["0607",""],["0608",""],["0609",""],["0610",""],["0611",""],["0612",""],["0613",""]],0],[74,"Adjectives: feelings & life",[["0614",""],["0615",""],["0616",""],["0617",""],["0618",""],["0619",""],["0620",""],["0621",""],["0622",""],["0623",""],["0624",""],["0625",""],["0626",""],["0627",""],["0628",""]],0],[75,"Verbs: eat & buy",[["0629",""],["0630",""],["0631",""],["0632",""],["0633",""],["0634",""],["0635",""],["0636",""],["0637",""],["0638",""],["0639",""],["0640",""],["0641",""],["0642",""],["0643",""],["0644",""],["0645",""],["0646",""],["0647",""],["0648",""],["0649",""],["0650",""],["0651",""],["0652",""],["0653",""]],0],[76,"Verbs: travel",[["0654",""],["0655",""],["0656",""],["0657",""],["0658",""],["0659",""],["0660",""],["0661",""],["0662",""],["0663",""],["0664",""],["0665",""],["0666",""],["0667",""],["0668",""],["0669",""],["0670",""],["0671",""],["0672",""],["0673",""],["0674",""],["0675",""],["0676",""],["0677",""],["0678",""]],0],[77,"Verbs: daily life",[["0679",""],["0680",""],["0681",""],["0682",""],["0683",""],["0684",""],["0685",""],["0686",""],["0687",""],["0688",""],["0689",""],["0690",""],["0691",""],["0692",""],["0693",""],["0694",""],["0695",""],["0696",""],["0697",""],["0698",""],["0699",""],["0700",""],["0701",""],["0702",""],["0703",""]],0],[78,"Verb groups & te-form chart",[["0704",""],["0705",""]],0],[79,"I want to… / I want to try…",[["0706",""],["0707",""],["0708",""],["0709",""],["0710","c"],["0711","c"]],0],[80,"May I…?",[["0712",""],["0713",""],["0714",""],["0715","c"],["0716","c"],["0717",""],["0718",""],["0719",""]],0],[81,"Is … OK?",[["0720",""],["0721",""],["0722",""],["0723",""],["0724",""],["0720",""],["0721",""],["0725",""],["0726",""],["0722",""]],0],[82,"… please / Do you have …?",[["0727",""],["0728",""],["0729",""],["0730",""],["0731",""],["0732",""]],0],[83,"The 6 patterns at a café",[["0733",""],["0734",""],["0735",""],["0726",""],["0736",""],["0737",""]],0],[84,"Emergency numbers",[["0738",""],["0739",""]],0],[85,"Lost / wrong train",[["0740",""],["0741",""],["0742",""],["0743",""],["0744",""]],0],[86,"Lost something",[["0745",""],["0746",""],["0747",""],["0748",""],["0749",""],["0750",""],["0751",""],["0752",""],["0753",""],["0754",""],["0755",""],["0756",""],["0757",""]],0],[87,"Sick or hurt",[["0758",""],["0759",""],["0760",""],["0761",""],["0762",""],["0763",""]],0],[88,"Wi-Fi, battery, booking",[["0764",""],["0765",""],["0766",""],["0767",""],["0768",""],["0769",""],["0770",""],["0771",""],["0772",""]],0],[89,"Show-this-screen cards",[["0773",""],["0774",""],["0775",""]],0],[92,"Role-play practice",[["0776","s"],["0777","s"],["0778","s"],["0779","s"]],0],[93,"Bonus: Meet Shinya ① Inagekaigan",[["0780",""],["0781",""],["0782",""]],0],[94,"Bonus: Meet Shinya ② Inage",[["0783",""],["0784",""],["0785",""],["0786",""]],0]]}/*END_BOOK_AUDIO_DATA*/;
+    var list = document.getElementById('list'), parts = document.getElementById('parts'), toast = document.getElementById('toast');
+    var audio = new Audio(), rate = 1, queue = [], cur = null, tt;
+    var VOICE = { s: ' (shop staff)', c: ' (casual)' };
+
+    function say(t) { toast.textContent = t; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('show'); }, 2400); }
+    function partOf(pg) { var p = DATA.parts[0]; DATA.parts.forEach(function (x) { if (pg >= x[0]) p = x; }); return p; }
+
+    var total = 0, ready = 0, html = '', lastPart = null;
+    DATA.pages.forEach(function (p) {
+      var pg = p[0], name = p[1], tr = p[2], ok = p[3] > 0, part = partOf(pg);
+      total += tr.length; ready += p[3];
+      if (part && part !== lastPart) {
+        html += '<h2 class="part" id="part-' + part[0] + '">' + part[1] + '</h2>';
+        parts.insertAdjacentHTML('beforeend', '<a href="#part-' + part[0] + '">' + part[1].replace(/ · .*/, '') + '</a>');
+        lastPart = part;
+      }
+      html += '<section class="pg" id="p' + pg + '"><header><span class="no">P' + pg + '</span><h3>' + name + '</h3>' +
+        '<button type="button" class="all" data-pg="' + pg + '"' + (ok ? '' : ' disabled') + '>' + (ok ? 'Play all' : 'Coming soon') + '</button></header><div class="tks">' +
+        tr.map(function (t, i) {
+          return '<button type="button" class="tk ' + t[1] + '" data-f="' + t[0] + '" aria-label="Page ' + pg + ', track ' + (i + 1) + (VOICE[t[1]] || '') + '"' + (ok ? '' : ' disabled') + '>' + (i + 1) + '</button>';
+        }).join('') + '</div></section>';
+    });
+    list.innerHTML = html;
+    if (ready < total) document.getElementById('soon').hidden = false;
+
+    function stop() { audio.pause(); queue = []; if (cur) cur.classList.remove('on'); cur = null; }
+    function play(btn) {
+      if (cur) cur.classList.remove('on');
+      cur = btn; btn.classList.add('on');
+      audio.src = 'book-audio/a' + btn.dataset.f + '.mp3';
+      audio.playbackRate = rate;
+      audio.play().catch(function () { next(true); });
+    }
+    function next(failed) {
+      if (cur) cur.classList.remove('on');
+      if (failed) { say('This audio is coming soon.'); queue = []; cur = null; return; }
+      var b = queue.shift();
+      if (b) setTimeout(function () { play(b); }, 700); else cur = null;
+    }
+    audio.addEventListener('ended', function () { next(false); });
+    audio.addEventListener('error', function () { if (cur) next(true); });
+
+    list.addEventListener('click', function (e) {
+      var b = e.target.closest('.tk'), a = e.target.closest('.all');
+      if (b) { var again = b === cur && !audio.paused; stop(); if (!again) play(b); return; }
+      if (a) { stop(); var bs = [].slice.call(document.querySelectorAll('#p' + a.dataset.pg + ' .tk')); queue = bs.slice(1); if (bs[0]) play(bs[0]); }
+    });
+    document.querySelectorAll('.seg button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        rate = +b.dataset.rate; audio.playbackRate = rate;
+        document.querySelectorAll('.seg button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      });
+    });
+    var go = document.getElementById('goto');
+    go.addEventListener('change', function () {
+      var n = parseInt(go.value, 10), el = null;
+      for (var i = n; i >= 1 && !el; i--) el = document.getElementById('p' + i);
+      if (!el) return;
+      if (el.id !== 'p' + n) say('Page ' + n + ' has no audio. Showing P' + el.id.slice(1) + '.');
+      location.hash = el.id;
+    });
+  })();
+  </script>
+</body>
+</html>
