@@ -20,8 +20,8 @@
 <link rel="apple-touch-icon" href="icon.png" sizes="192x192">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Sawarabi+Mincho&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="trip-comics-reader.css?v=2">
-<script src="trip-comics-reader.js?v=2" defer></script>
+<link rel="stylesheet" href="trip-comics-reader.css?v=3">
+<script src="trip-comics-reader.js?v=3" defer></script>
 <style>
 :root {
   --primary: #ff9f43;
@@ -1882,7 +1882,7 @@ const FALLBACK_EPISODES = [
     literal: "Yes, please!", meaning: "",
     note: "When shopping or ordering food in Japan, this polite phrase is essential whenever someone offers to heat your food or help you. However, Japanese convenience store clerks ask several quick questions at the register, so listen carefully before saying yes to everything!",
     noteJa: "コンビニで「お<ruby>弁当<rt>べんとう</rt></ruby>を<ruby>温<rt>あたた</rt></ruby>めますか？」「<ruby>袋<rt>ふくろ</rt></ruby>はいりますか？」と<ruby>聞<rt>き</rt></ruby>かれたときに<ruby>使<rt>つか</rt></ruby>えるていねいな<ruby>返事<rt>へんじ</rt></ruby>です。ただ、<ruby>店員<rt>てんいん</rt></ruby>さんが<ruby>早口<rt>はやくち</rt></ruby>のこともあるので、よく<ruby>聞<rt>き</rt></ruby>いてから<ruby>答<rt>こた</rt></ruby>えましょう！",
-    img: "trip-comics-img/003-book.webp", thumb: "trip-comics-img/003-thumb.webp"
+    img: "trip-comics-img/003-book.webp", readImgs: ["trip-comics-img/003-p1.webp", "trip-comics-img/003-p2.webp"], thumb: "trip-comics-img/003-thumb.webp"
   },
   {
     no: 4, title: "街のレストランでドキドキ注文！", en: "Order food like a local in Japan", tag: "Food",
@@ -3308,7 +3308,7 @@ function showKeyEntry() {
     if (input) { input.scrollIntoView({ block: 'center' }); input.focus({ preventScroll: true }); }
   }, 450);
 }
-function openReader(startPage) {
+function openReader(startEpisode) {
   if (!window.OhayoBookReader) return;
   stopAutoPlay();
   if (activeAudio) { activeAudio.pause(); activeAudio = null; }
@@ -3324,16 +3324,18 @@ function openReader(startPage) {
     buyUrl: STRIPE_PAYMENT_LINK,
     lessonUrl: 'https://ohayocenter.com/#lessons',
     storageKey: STORE_KEY + '_reader_page',
+    nextVol: { url: 'trip-comics-book-vol2.html', vol: 'Vol.2', en: 'Train, Bus & City Survival', ja: '電車・バス・街歩きサバイバル編', color: '#0f766e', covers: ['trip-comics-img/book-vol2-cover.webp'] },
     curl: true, // trial: page curl in Vol.1 only
-    startPage,
+    cover: { title: 'Japan Travel Manga', vol: 'VOL. 1', ja: '第1〜10話　空港・食・買い物', top: '#a34a04', sky: '#fca14b' },
+    startEpisode,
     onStudy: i => openEpisode(i),
     onUnlock: showKeyEntry
   });
 }
 document.getElementById('btnRead').onclick = () => {
-  // From an episode page, start reading at that episode (page 0 is the cover)
+  // From an episode page, start reading at that episode
   const ep = state.episodes[state.index];
-  const start = (state.view === 'episode' && ep && !isLockedEp(ep)) ? state.index + 1 : undefined;
+  const start = (state.view === 'episode' && ep && !isLockedEp(ep)) ? state.index : undefined;
   openReader(start);
 };
 
@@ -3380,6 +3382,7 @@ fetch('trip-comics-data.json')
         return {
           ...ep,
           img: ep.no === 3 ? 'trip-comics-img/003-book.webp' : ep.img,
+          readImgs: extra.readImgs,
           phraseRuby: ep.phraseRuby || extra.phraseRuby,
           noteJa: ep.noteJa || extra.noteJa
         };

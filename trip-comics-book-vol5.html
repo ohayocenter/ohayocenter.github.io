@@ -20,8 +20,8 @@
 <link rel="apple-touch-icon" href="icon.png" sizes="192x192">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Sawarabi+Mincho&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="trip-comics-reader.css">
-<script src="trip-comics-reader.js" defer></script>
+<link rel="stylesheet" href="trip-comics-reader.css?v=3">
+<script src="trip-comics-reader.js?v=3" defer></script>
 <style>
 :root {
   --primary: #ff9f43;
@@ -3804,6 +3804,7 @@ function openReader(startPage) {
     buyUrl: STRIPE_PAYMENT_LINK,
     lessonUrl: 'https://ohayocenter.com/#lessons',
     storageKey: STORE_KEY + '_reader_page',
+    nextVol: { url: 'trip-comics-books.html', vol: '', en: 'Pick another book from the shelf', ja: '本棚からほかの巻を選ぼう', color: '#9a4f10', covers: ['trip-comics-img/book-vol1-cover.webp', 'trip-comics-img/book-vol2-cover.webp', 'trip-comics-img/book-vol3-cover.webp'] },
     startPage,
     onStudy: i => openEpisode(i),
     onUnlock: showKeyEntry
@@ -3831,6 +3832,19 @@ function handleRestoreLink() {
   showKeyEntry();
 }
 
+// From the previous volume's last page (?read=1&lang=ja|en): go straight into Manga Mode
+const READ_LINK = new URLSearchParams(window.location.search);
+function handleReadLink() {
+  if (READ_LINK.get('read') !== '1') return;
+  try { window.history.replaceState({}, '', window.location.pathname); } catch (e) {}
+  const lang = READ_LINK.get('lang');
+  if ((lang === 'ja' || lang === 'en') && lang !== state.lang) {
+    document.getElementById(lang === 'ja' ? 'langJaBtn' : 'langEnBtn').click();
+  }
+  if (window.OhayoBookReader) openReader(0);
+  else document.addEventListener('DOMContentLoaded', () => openReader(0)); // the reader script is deferred
+}
+
 // Initialize
 loadState();
 // Auto-unlock via Stripe redirect URL and immediately clean key from URL bar
@@ -3851,6 +3865,7 @@ loadState();
 // Vol.5 uses its built-in Episodes 41-50 dataset directly
 render();
 handleRestoreLink();
+handleReadLink();
 </script>
 </body>
 </html>

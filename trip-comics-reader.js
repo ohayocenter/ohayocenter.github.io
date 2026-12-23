@@ -7,8 +7,14 @@
        volLabel: 'Vol.1', lang: 'ja' | 'en', coverImg, episodes, guides,
        isEpisodeLocked(ep), freeGuides, unlocked, buyUrl, lessonUrl, storageKey,
        onStudy(episodeIndex), onUnlock(), onClose(),
-       curl: true   // optional: paper page curl (drag, tap or keys) + on/off button
+       curl: true,  // optional: paper page curl (drag, tap or keys) + on/off button;
+                    // every page is then printed on the same size of sheet (720 x 1272)
+       cover: { title, vol, ja, top, sky },  // optional, with curl: title printed above the cover art
+       startEpisode, // optional: open at this episode index
+       nextVol: { url, vol, en, ja, color, covers: [src, ...] }  // optional: card on the last page
+                    // (leave vol empty for a "back to the bookshelf" card)
      });
+     An episode may have readImgs: [src, ...] when it takes more than one page here.
 
    Locked episodes and guides never reach the page: each locked run is shown
    as one "Full Edition" page instead.
@@ -43,15 +49,15 @@
   // ----- pages -----
   function buildPages(o) {
     const out = [];
-    out.push({ type: 'image', src: o.coverImg, alt: `${o.volLabel} cover`, caption: L(`${o.volLabel} 表紙`, `${o.volLabel} Cover`) });
+    out.push({ type: 'image', cover: true, src: o.coverImg, alt: `${o.volLabel} cover`, caption: L(`${o.volLabel} 表紙`, `${o.volLabel} Cover`) });
 
     let lockedEps = 0;
     o.episodes.forEach((ep, i) => {
       if (o.isEpisodeLocked(ep)) { lockedEps++; return; }
-      out.push({
-        type: 'image', src: ep.img, alt: `Episode ${ep.no}`, episodeIndex: i,
+      (o.curl && ep.readImgs || [ep.img]).forEach((src, n, all) => out.push({
+        type: 'image', src, alt: `Episode ${ep.no}` + (all.length > 1 ? ` (${n + 1}/${all.length})` : ''), episodeIndex: i,
         caption: L(`第${ep.no}話　${ep.title || ''}`, `Episode ${ep.no}: ${ep.en || ep.title || ''}`)
-      });
+      }));
     });
     if (lockedEps) out.push({ type: 'lock', count: lockedEps, what: 'episodes' });
 
@@ -69,6 +75,14 @@
   }
 
   function pageHtml(p) {
+    if (p.type === 'image' && opts.curl) {
+      const img = `<img class="obr-img" src="${esc(p.src)}" alt="${esc(p.alt)}" draggable="false">`;
+      const c = p.cover && opts.cover;
+      if (!c) return `<div class="obr-page"><div class="obr-sheet">${img}</div></div>`;
+      return `<div class="obr-page"><div class="obr-sheet obr-cover" style="--top:${esc(c.top)};--sky:${esc(c.sky)}">
+        <div class="obr-cover-head"><small>${esc(c.vol)}</small><b>${esc(c.title)}</b><span lang="ja">${esc(c.ja)}</span></div>${img}
+      </div></div>`;
+    }
     if (p.type === 'image') {
       return `<div class="obr-page"><img class="obr-img" src="${esc(p.src)}" alt="${esc(p.alt)}" draggable="false"></div>`;
     }
@@ -105,9 +119,20 @@
       </div></div>`;
     }
     // end
-    return `<div class="obr-page"><div class="obr-paper">
-      <div class="obr-big">🎌</div>
+    const nv = opts.nextVol;
+    const nextCard = nv ? `<a class="obr-next" href="${esc(nv.url)}${nv.vol ? '?read=1&lang=' + (isJa() ? 'ja' : 'en') : ''}" style="--c:${esc(nv.color)}" data-act="next-vol">
+        <span class="obr-next-books${nv.covers.length > 1 ? ' is-fan' : ''}" aria-hidden="true">${nv.covers.map(c => `<i style="background-image:url('${esc(c)}')"></i>`).join('')}</span>
+        <span class="obr-next-text">
+          <small>${nv.vol ? L('次の巻', 'NEXT VOLUME') : L('全巻', 'ALL VOLUMES')}</small>
+          ${nv.vol ? `<b>${esc(nv.vol)}</b>` : ''}
+          <span class="obr-next-title">${esc(isJa() ? nv.ja : nv.en)}</span>
+          <span class="obr-next-go">${nv.vol ? L('続けて読む', 'Keep reading') : L('本棚を見る', 'See the shelf')} <span aria-hidden="true">→</span></span>
+        </span>
+      </a>` : '';
+    return `<div class="obr-page"><div class="obr-paper${nv ? ' obr-end' : ''}">
+      ${nv ? '' : '<div class="obr-big">🎌</div>'}
       <h2>${L('おしまい！', 'The End!')}</h2>
+      ${nextCard}
       <p>${L('学習モードでは、音声・ふりがな・解説つきで1話ずつ練習できます。', 'Study mode has audio, furigana and notes for every episode.')}</p>
       ${opts.lessonUrl ? `<div class="obr-lesson">
         <b>${L('旅行の前に、声に出して練習しませんか？', 'Want to practice these phrases out loud before your trip?')}</b>
@@ -125,6 +150,15 @@
   function wantSpread() {
     const w = window.innerWidth, h = window.innerHeight;
     return w >= 900 && w / h >= 1.15;
+  }
+  // One sheet size for the whole book: the largest 720 x 1272 page that fits
+  function sizeSheet() {
+    root.classList.toggle('is-sheet', !!opts.curl);
+    if (!opts.curl) return;
+    const stage = root.querySelector('.obr-stage'), pad = window.innerWidth <= 520 ? 6 : 12;
+    const cw = stage.clientWidth, w = Math.floor(Math.min(spread ? cw / 2 - pad : cw - 2 * pad, (stage.clientHeight - 2 * pad) * 720 / 1272));
+    root.style.setProperty('--sw', w + 'px');
+    root.style.setProperty('--sh', Math.round(w * 1272 / 720) + 'px');
   }
   function buildViews() {
     views = [];
@@ -207,6 +241,7 @@
     pool = kept;
   }
   function preloadAround() {
+    if (opts.nextVol && viewIndex >= views.length - 3) opts.nextVol.covers.forEach(c => { new Image().src = c; });
     if (curlOn) { fillPool(); return; }
     [viewIndex + 1, viewIndex + 2, viewIndex - 1].forEach(v => {
       if (v < 0 || v >= views.length) return;
@@ -571,10 +606,12 @@
   }
   function onResize() {
     if (turn) turn.finish();
+    if (!root || root.hidden) return;
     const s = wantSpread();
-    if (s === spread) return;
+    if (s === spread) { sizeSheet(); return; }
     const page = views[viewIndex] ? views[viewIndex][0] : 0;
     spread = s;
+    sizeSheet();
     buildViews();
     show(viewOfPage(page));
   }
@@ -663,9 +700,11 @@
     else {
       try { startPage = Number(localStorage.getItem(o.storageKey)) || 0; } catch (e) {}
     }
+    if (typeof o.startEpisode === 'number') startPage = Math.max(0, pages.findIndex(p => p.episodeIndex === o.startEpisode));
     if (startPage >= pages.length - 1) startPage = 0; // finished last time: start over
     document.documentElement.classList.add('obr-open');
     root.hidden = false;
+    sizeSheet();
     viewIndex = -1;
     show(viewOfPage(Math.max(0, startPage)));
     setUi(true);
