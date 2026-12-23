@@ -603,10 +603,8 @@
     if (!root || root.hidden) return;
     const k = e.key;
     let handled = true;
-    if (k === 'PageDown' || k === ' ') next();
-    else if (k === 'PageUp') prev();
-    else if (k === 'ArrowRight') step(dirOf(true));
-    else if (k === 'ArrowLeft') step(dirOf(false));
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') next(); // the right arrow goes on in every book
+    else if (k === 'ArrowLeft' || k === 'PageUp') prev();
     else if (k === 'Home') show(0, 'prev');
     else if (k === 'End') show(views.length - 1, 'next');
     else if (k === 'Escape') close();
@@ -704,7 +702,9 @@
     root.querySelector('.obr-bottom [data-act="prev"]').textContent = rtl ? '›' : '‹';
     root.querySelector('.obr-bottom [data-act="next"]').textContent = rtl ? '‹' : '›';
     root.querySelector('.obr-title-sub').textContent = rtl
-      ? L('右から左へ読みます（←で次へ）', 'Read right to left (← next)')
+      ? (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches
+        ? L('右から左へ読みます（→キーで次へ）', 'Read right to left (→ key: next)')
+        : L('右から左へ読みます（←で次へ）', 'Read right to left (← next)'))
       : L('タップ・スワイプ・←→キーでめくる', 'Tap, swipe or use ← → to turn pages');
     root.querySelector('.obr-study').textContent = L('📘 この話を学習モードで', '📘 Study this episode');
     const fs = root.querySelector('.obr-fs');
