@@ -20,8 +20,8 @@
 <link rel="apple-touch-icon" href="icon.png" sizes="192x192">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Sawarabi+Mincho&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="trip-comics-reader.css?v=5">
-<script src="trip-comics-reader.js?v=6" defer></script>
+<link rel="stylesheet" href="trip-comics-reader.css?v=6">
+<script src="trip-comics-reader.js?v=7" defer></script>
 <style>
 :root {
   --primary: #ff9f43;
@@ -547,6 +547,22 @@ rt {
 }
 .mode-btn.primary i, .mode-btn.primary small { color: #fff; }
 .mode-btn.primary small { opacity: 0.92; }
+.shelf-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 1.5px solid var(--primary);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--primary-deep);
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.shelf-btn:hover { background: var(--primary-light); }
+.shelf-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 .cover-resume {
   align-self: flex-start;
   background: none;
@@ -1660,6 +1676,7 @@ rt {
   .reader-bar > .bar-controls { order: 3; flex-basis: 100%; justify-content: space-between; gap: 4px; }
   .bar-controls .tool-btn { padding: 6px 8px; font-size: 0.76rem; gap: 4px; }
   .bar-controls .tool-btn:not(.read-pill) i { display: none; }
+  .bar-controls #btnCover.active { display: none; } /* already on the cover */
   .tool-btn .lbl-long { display: none; }
   .tool-btn .lbl-short { display: inline; }
   .lang-opt { padding: 4px 7px; }
@@ -2581,6 +2598,7 @@ function render(flipDir = '') {
               <i class="fa-solid fa-circle-question"></i>
               <span><b>${isJa ? 'クイズ' : 'Quick Quiz'}</b><small>${isJa ? '場面に合うフレーズをえらぼう' : 'Pick the right phrase for each situation'}</small></span>
             </button>
+            <a class="shelf-btn" href="trip-comics-books.html#shelf"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> ${isJa ? '本棚に戻る' : 'Back to Bookshelf'}</a>
           </div>
           <div class="cover-progress" aria-label="${isJa ? 'おぼえた話の数' : 'Episodes learned'}">
             <span>${isJa ? `おぼえた ${doneCount} / ${totalEps}話` : `Learned ${doneCount} / ${totalEps} episodes`}</span>

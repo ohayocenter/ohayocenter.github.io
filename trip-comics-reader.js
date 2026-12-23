@@ -66,7 +66,11 @@
     if (lockedEps) out.push({ type: 'lock', count: lockedEps, what: 'episodes' });
 
     if (o.guides && o.guides.length) {
-      out.push({ type: 'chapter', caption: L('おまけ：イラスト図鑑', 'Bonus: Visual Survival Guides') });
+      // Title page with three pictures laid out like travel photos. Only pictures this
+      // reader may already see: without the full edition, the free guides and the cover.
+      const photos = (o.unlocked ? o.guides : o.guides.slice(0, o.freeGuides)).slice(0, 3).map(g => g.img);
+      if (photos.length < 3) photos.push(o.coverImg);
+      out.push({ type: 'chapter', photos, caption: L('おまけ：イラスト図鑑', 'Bonus: Visual Survival Guides') });
       let lockedGuides = 0;
       o.guides.forEach((g, i) => {
         if (!o.unlocked && i >= o.freeGuides) { lockedGuides++; return; }
@@ -91,11 +95,11 @@
       return `<div class="obr-page"><img class="obr-img" src="${esc(p.src)}" alt="${esc(p.alt)}" draggable="false"></div>`;
     }
     if (p.type === 'chapter') {
-      return `<div class="obr-page"><div class="obr-paper">
-        <div class="obr-big">🗾</div>
-        <div class="obr-kicker">BONUS</div>
-        <h2>${esc(p.caption)}</h2>
-        <p>${L('旅行中によく見る看板やボタンを、イラストで覚えよう。', 'Signs and buttons you will see on your trip, illustrated.')}</p>
+      return `<div class="obr-page"><div class="obr-paper obr-bonus">
+        <div class="obr-photos" aria-hidden="true">${p.photos.map(src => `<img src="${esc(src)}" alt="" draggable="false">`).join('')}</div>
+        <div class="obr-kicker">${L('おまけ', 'BONUS')}</div>
+        <h2>${L('イラスト図鑑', 'Visual Survival Guides')}</h2>
+        <p>${L('旅行中によく見る看板やボタンを、<br>イラストで覚えよう。', 'Signs and buttons you will see on your trip, illustrated.')}</p>
       </div></div>`;
     }
     if (p.type === 'guide') {
@@ -223,24 +227,26 @@
     root.querySelector('[data-act="prev"]').disabled = viewIndex <= 0;
     root.querySelector('[data-act="next"]').disabled = viewIndex >= views.length - 1;
   }
-  const imageOf = p => (p.type === 'image' ? p.src : (p.type === 'guide' ? p.guide.img : ''));
+  const imagesOf = p => (p.type === 'image' ? [p.src] : p.type === 'guide' ? [p.guide.img] : p.photos || []);
   function fillPool() {
     const kept = new Map();
+    const need = new Map();
     // two copies next door: one for the page, one for the back of the sheet
     [[0, 1], [-1, 2], [1, 2], [2, 1], [-2, 1]].forEach(([step, copies]) => {
       (views[viewIndex + step] || []).forEach(i => {
-        const src = imageOf(pages[i]);
-        if (!src || kept.has(src)) return;
-        const list = (pool.get(src) || []).filter(im => !(im.complete && !im.naturalWidth)); // drop failed loads
-        while (list.length < copies) {
-          const im = new Image();
-          im.decoding = 'sync';
-          im.src = src;
-          im.decode().catch(() => {});
-          list.push(im);
-        }
-        kept.set(src, list);
+        imagesOf(pages[i]).forEach(src => need.set(src, (need.get(src) || 0) + copies));
       });
+    });
+    need.forEach((copies, src) => {
+      const list = (pool.get(src) || []).filter(im => !(im.complete && !im.naturalWidth)); // drop failed loads
+      while (list.length < copies) {
+        const im = new Image();
+        im.decoding = 'sync';
+        im.src = src;
+        im.decode().catch(() => {});
+        list.push(im);
+      }
+      kept.set(src, list);
     });
     pool = kept;
   }
@@ -250,9 +256,7 @@
     [viewIndex + 1, viewIndex + 2, viewIndex - 1].forEach(v => {
       if (v < 0 || v >= views.length) return;
       views[v].forEach(i => {
-        const p = pages[i];
-        const src = p.type === 'image' ? p.src : (p.type === 'guide' ? p.guide.img : '');
-        if (src) { const im = new Image(); im.src = src; }
+        imagesOf(pages[i]).forEach(src => { const im = new Image(); im.src = src; });
       });
     });
   }
