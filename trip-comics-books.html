@@ -410,11 +410,72 @@ body.dark-mode .hero-owned { background: rgba(16, 185, 129, 0.18); color: #6ee7b
   color: var(--muted);
 }
 
-/* ===== True 3D Wooden Shelf & Hardcover Books ===== */
+/* ===== True 3D Wooden Bookcase Cabinet & Hardcover Books ===== */
 .bookshelf-row {
   position: relative;
-  padding: 18px 18px 0;
+  padding: 26px 26px 22px;
   margin-bottom: 42px;
+  border-radius: 18px;
+  /* Warm wooden bookcase back panel + subtle overhead gallery lighting */
+  background:
+    radial-gradient(ellipse 30% 42% at 20% 0%, rgba(255, 240, 200, 0.42) 0%, transparent 72%),
+    radial-gradient(ellipse 30% 42% at 50% 0%, rgba(255, 240, 200, 0.46) 0%, transparent 72%),
+    radial-gradient(ellipse 30% 42% at 80% 0%, rgba(255, 240, 200, 0.42) 0%, transparent 72%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(120, 74, 34, 0.04) 0px,
+      rgba(120, 74, 34, 0.04) 2px,
+      transparent 2px,
+      transparent 44px
+    ),
+    linear-gradient(180deg, #eadbc6 0%, #f4eadc 42%, #e6d3b8 100%);
+  /* Outer solid oak/walnut wooden frame */
+  border: 12px solid #9c6638;
+  border-top-width: 16px;
+  border-bottom-width: 14px;
+  box-shadow:
+    inset 0 18px 28px rgba(72, 42, 16, 0.24),
+    inset 14px 0 22px rgba(72, 42, 16, 0.16),
+    inset -14px 0 22px rgba(72, 42, 16, 0.16),
+    inset 0 -10px 18px rgba(72, 42, 16, 0.14),
+    0 20px 44px rgba(68, 40, 15, 0.2);
+}
+body.dark-mode .bookshelf-row {
+  background:
+    radial-gradient(ellipse 30% 42% at 20% 0%, rgba(255, 200, 110, 0.18) 0%, transparent 72%),
+    radial-gradient(ellipse 30% 42% at 50% 0%, rgba(255, 200, 110, 0.22) 0%, transparent 72%),
+    radial-gradient(ellipse 30% 42% at 80% 0%, rgba(255, 200, 110, 0.18) 0%, transparent 72%),
+    linear-gradient(180deg, #271b12 0%, #1f1610 55%, #17100b 100%);
+  border-color: #5c3a1e;
+  box-shadow:
+    inset 0 18px 30px rgba(0, 0, 0, 0.55),
+    inset 14px 0 24px rgba(0, 0, 0, 0.42),
+    inset -14px 0 24px rgba(0, 0, 0, 0.42),
+    0 24px 48px rgba(0, 0, 0, 0.5);
+}
+/* Warm recessed cabinet spotlights along the top inner rail */
+.bookshelf-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 245, 210, 0.9) 14%,
+    transparent 24%,
+    transparent 38%,
+    rgba(255, 245, 210, 0.95) 50%,
+    transparent 62%,
+    transparent 76%,
+    rgba(255, 245, 210, 0.9) 86%,
+    transparent 100%
+  );
+  border-radius: 999px;
+  filter: blur(1px);
+  pointer-events: none;
 }
 .books-grid {
   display: grid;
@@ -423,26 +484,44 @@ body.dark-mode .hero-owned { background: rgba(16, 185, 129, 0.18); color: #6ee7b
   align-items: stretch;
   position: relative;
   z-index: 2;
-  padding-bottom: 12px;
+  padding-bottom: 10px;
 }
 .wood-shelf-3d {
   position: relative;
   z-index: 1;
-  margin-top: -12px;
+  margin: -18px -26px 0;
 }
 .wood-top-plane {
   height: 18px;
-  background: linear-gradient(180deg, #ecd0a8 0%, var(--wood-top) 100%);
-  transform: perspective(500px) rotateX(48deg);
+  background: linear-gradient(180deg, #e5be8d 0%, var(--wood-top) 100%);
+  transform: perspective(500px) rotateX(42deg);
   transform-origin: bottom center;
-  border-radius: 6px 6px 0 0;
-  box-shadow: inset 0 1px 2px rgba(255,255,255,0.5);
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.45);
 }
 .wood-ledge {
-  height: 20px;
+  height: 18px;
   background: linear-gradient(180deg, var(--wood-front) 0%, var(--wood-deep) 100%);
-  border-radius: 2px 2px 8px 8px;
-  box-shadow: 0 14px 28px var(--wood-shadow), inset 0 1px 0 rgba(255,255,255,0.22);
+  box-shadow: 0 12px 24px var(--wood-shadow), inset 0 1px 0 rgba(255,255,255,0.22);
+}
+/* Soft cream reading card under each book inside the wooden cabinet */
+.book-caption {
+  margin-top: 14px;
+  width: 100%;
+  max-width: 240px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 253, 248, 0.86);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(180, 140, 95, 0.28);
+  border-radius: 14px;
+  padding: 12px 10px 12px;
+  box-shadow: 0 6px 16px rgba(72, 42, 16, 0.08);
+}
+body.dark-mode .book-caption {
+  background: rgba(30, 41, 59, 0.88);
+  border-color: rgba(148, 163, 184, 0.18);
 }
 
 .book-item {
@@ -597,15 +676,7 @@ body.dark-mode .hero-owned { background: rgba(16, 185, 129, 0.18); color: #6ee7b
   text-align: center;
 }
 
-.book-caption {
-  margin-top: 12px;
-  width: 100%;
-  max-width: 240px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
+/* Caption typography inside wooden bookcase */
 .book-caption h3 {
   font-family: 'Sawarabi Mincho', serif;
   font-size: 1rem;
@@ -877,8 +948,10 @@ body.dark-mode .hero-owned { background: rgba(16, 185, 129, 0.18); color: #6ee7b
   .hero { padding: 24px 14px 22px; }
   .hero-fan-stage { height: 188px; overflow: hidden; }
   .hero-fan { transform: scale(0.66); flex-shrink: 0; }
-  .books-grid { grid-template-columns: 1fr; gap: 30px; }
+  .bookshelf-row { padding: 18px 14px 18px; border-width: 8px; border-top-width: 12px; }
+  .books-grid { grid-template-columns: 1fr; gap: 26px; }
   .book-3d-stage { max-width: 230px; }
+  .book-caption { max-width: 270px; }
   .book-caption h3 { min-height: 0; }
   .book-caption p { flex: none; }
   .peek-section { padding: 18px 14px; }
