@@ -64,6 +64,19 @@
   - 付録のビジュアル図鑑イラストは、既存の図鑑テイストに合わせて画像生成（Nano Banana 3）で作成する。
   - 読むモードは共通の `trip-comics-reader.js` / `trip-comics-reader.css` を使用し、巻ごとにコピーしない。
   - 本棚（`trip-comics-books.html`）と 7 言語の `i18n/*/trip-comics-books.json` も合わせて更新する。
+- **旅行マンガ電子ブックの作り方（Vol.6 以降。いちばん新しい巻が見本）**:
+  - **コピー元**: いちばん新しい `trip-comics-book-vol*.html` をコピーして作る。古い巻や過去のコミットからは作らない。1巻は「マンガ10話＋イラスト図鑑10枚」で、最初の2話と図鑑2枚が無料（`FREE_LIMIT` / `FREE_GUIDES`）。
+  - **巻ごとに変えるところ**: `<head>`（title・description・canonical・OGP・Twitter）、`FALLBACK_EPISODES`、`COMIC_DIALOGUES`、`VISUAL_GUIDES`、`STORE_KEY`、`EP_AUDIO_DIR` と音声パス、表紙の文字と画像、`openReader()` の `volLabel` / `coverImg` / `cover`、画面に出る巻番号・話数・説明文。前の巻の番号や文が残っていないか検索して確かめる。
+  - **変えないところ**: 決済リンク・購入キー関係（`STRIPE_PAYMENT_LINK` / `VALID_KEY_HASHES` / `GLOBAL_UNLOCK_KEY` / `PASS_KEY_STORE`）。
+  - **前の巻とつなぐ**: 前の巻の `NEXT_VOL` と `openReader()` の `nextVol` を新しい巻に向ける。最新巻は両方とも本棚（`trip-comics-books.html`）に向ける。
+  - **画像**（`trip-comics-img/`）: マンガ `051.webp`（幅720px）、サムネイル `051-thumb.webp`、図鑑 `v6-guide-1.webp`〜`v6-guide-10.webp`（640×480）、表紙 `book-vol6-cover.webp`（864×1152）。
+  - **音声**（`trip-comics-audio-vol6/`、mp3・24kHz・モノラル）: フレーズ `ep51.mp3`、セリフ `ep51-1.mp3`〜（`COMIC_DIALOGUES` と同じ順・同じ数）、図鑑の単語 `v6g01-1.mp3`〜。YouTube 動画があるセリフは動画と同じ音声を使い、ないものだけ Edge の音声にする。
+  - **英語訳**: `literal` と `meaning` には、どちらもフレーズの自然な英語訳を入れる（例: 袋はいりません。→ I don't need a bag.）。`meaning` は学習画面・クイズの問題文・印刷用PDFに出るので、豆知識や使い方は入れず `note` / `noteJa` に書く。
+  - **マンガモード**: 右から左にめくる本物のマンガ形式（`curl: true`, `rtl: true`）。おまけの扉ページ（写真風の3枚）は共通リーダーが自動で作るので、巻ごとに作らない。
+  - **表紙の画面**: マンガモード・学習モード・クイズの下に「本棚に戻る」（`.shelf-btn`）を置く。スマホでは、表紙を開いている間だけ上の Cover ボタンを隠す。
+  - **付けないもの**: 「Show to Local（見せるカード）」、「New Episodes Weekly（毎週追加）」の表記、本棚の VOL.1 の王冠。どれもやめたものなので、復活させない。「毎日の無料マンガ動画」の表記は残す。
+  - **共通ファイルや画像・音声を差し替えたとき**: 同じ名前のファイルを変えたら、参照している全ページの `?v=数字` を1つ上げる。新しい番号の URL は、公開が終わるまで開かない（古いファイルがキャッシュに残るため）。
+  - **公開前の確認**: 全話の音声・画像・訳・クイズ、無料と購入済みの両方、日本語と英語、幅320px・375px・PC。本棚は本が増えると並びが変わるので、PC とスマホの両方で見る。新しい巻は `sitemap.xml` と `index.html` の検索キーワードにも足す。
 - **日本旅行あるある4コマのイラスト作成ルール（新規作成・プロンプト作成時）**:
   - **日本人が読みやすい4コマ**（自然なテンポ・余白・吹き出しバランス・文字の見やすさ）を常に頭に入れて作成する。
   - **コマも会話も、11〜50話と同じように右から左へ読む順番にする**：先に話す人とその吹き出しを **右**、答える人とその吹き出しを **左** に置く。
