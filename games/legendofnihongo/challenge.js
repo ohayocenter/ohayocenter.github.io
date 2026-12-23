@@ -63,7 +63,8 @@
     const rnd = seeded(week * 7919 + (level === 'beginner' ? 1 : 2));
     const out = [];
     RECIPES[level].forEach(([course, n]) => {
-      const pool = all.filter(q => q.course === course);
+      // questions added later join from their own week, so a running week never changes
+      const pool = all.filter(q => q.course === course && (q.since || 0) <= week);
       for (let i = 0; i < n && pool.length; i++) out.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]);
     });
     // easy to hard: the longest answers come last

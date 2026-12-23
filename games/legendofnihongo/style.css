@@ -2544,3 +2544,25 @@ html, body { font-family: 'Noto Sans JP', sans-serif; font-weight: 500; }
 .ch-name-pick input { flex: 1 1 180px; min-width: 0; min-height: 44px; padding: 6px 10px; border: 2px solid #94a3b8; border-radius: 8px; background: #0b1b52; color: #fff; font: inherit; font-size: 1rem; }
 .ch-del { min-width: 40px; min-height: 36px; border: 1px solid #f87171; border-radius: 8px; background: transparent; color: #fecaca; font: inherit; cursor: pointer; white-space: nowrap; }
 .ch-del.sure { background: #dc2626; color: #fff; }
+
+/* ---- answers are never cut off or broken in the middle of a word ---- */
+#screenBattle:not(.long-choices) .cmd-grid .cmd-text { white-space: nowrap; }
+@media (min-width: 601px) {
+  #screenBattle:not(.long-choices) .cmd-grid.choices-3 .cmd-text { font-size: max(0.95rem, min(1.55rem, calc(min(19vw, 200px) / var(--a-em, 4)))); }
+}
+@media (max-width: 600px) {
+  .cmd-grid .rpg-cmd-btn .cursor-hand { display: none; }
+  #screenBattle:not(.long-choices) .cmd-grid .cmd-text { font-size: max(0.9rem, min(1.65rem, calc(35vw / var(--a-em, 4)))); }
+  #screenBattle:not(.long-choices) .cmd-grid.choices-3 .cmd-text { font-size: max(0.85rem, min(1.65rem, calc(23vw / var(--a-em, 4)))); }
+  #screenBattle.long-choices .cmd-win:has(#cmdGrid:not(.hidden)) { flex: 0 0 auto; max-height: none; }
+  /* long sentences: the picture gives way so that everything stays on one screen */
+  #screenBattle.long-choices .battle-stage, #screenBattle.long-q .battle-stage { min-height: 56px; }
+  /* three long readings: one under the other, in large letters */
+  #screenBattle:not(.long-choices) .cmd-grid.choices-3.wide-ans { grid-template-columns: 1fr; gap: 6px; }
+  #screenBattle:not(.long-choices) .cmd-grid.choices-3.wide-ans .cmd-text { font-size: 1.4rem; }
+}
+@media (max-width: 600px) and (max-height: 735px) {
+  #screenBattle.long-choices .rpg-cmd-btn { padding: 3px 8px !important; font-size: 0.94rem; line-height: 1.2; }
+  #screenBattle.long-choices .cmd-grid { gap: 3px; }
+  #screenBattle.long-choices .cmd-win { padding: 5px 7px; }
+}

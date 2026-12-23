@@ -2212,6 +2212,7 @@
     // long questions / long answers get a more compact layout on small screens
     const longest = Math.max(...state.currentChoices.map(c => String(c).length));
     screenBattle.classList.toggle('long-choices', longest >= 14);
+    cmdGrid.classList.toggle('wide-ans', numChoices === 3 && longest >= 6);
     // text width in "em" so the CSS can use the largest size that still fits on one line
     const emWidth = s => Array.from(String(s)).reduce((w, c) => w + (c.charCodeAt(0) < 128 ? 0.64 : 1), 0);
     screenBattle.style.setProperty('--q-em', Math.max(2, emWidth(q.dict)).toFixed(2));
@@ -3383,7 +3384,7 @@
     renderPartyPicker();
     preloadAssets();
     try {
-      const res = await fetch('data/questions.json?v=20261223b');
+      const res = await fetch('data/questions.json?v=20261223e');
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       state.allQuestions = await res.json();
     } catch (err) {
