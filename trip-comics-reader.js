@@ -6,7 +6,8 @@
      OhayoBookReader.openBook({
        volLabel: 'Vol.1', lang: 'ja' | 'en', coverImg, episodes, guides,
        isEpisodeLocked(ep), freeGuides, unlocked, buyUrl, lessonUrl, storageKey,
-       onStudy(episodeIndex), onUnlock(), onClose()
+       onStudy(episodeIndex), onUnlock(), onClose(),
+       curl: true   // optional: paper page curl (drag, tap or keys) + on/off button
      });
 
    Locked episodes and guides never reach the page: each locked run is shown
@@ -29,6 +30,10 @@
   let suppressClickUntil = 0;
   let touch = null;
   let pushedHistory = false;
+  let curlOn = false;   // page curl in use right now
+  let turn = null;      // the page being curled
+  let warm = [];        // decoded neighbour images, so a turn never flashes white
+  const TURN_KEY = 'ohayo_reader_turn_v1';
   const isJa = () => opts && opts.lang === 'ja';
   const L = (ja, en) => (isJa() ? ja : en);
 
@@ -135,6 +140,11 @@
     const list = views[idx];
     el.className = 'obr-view' + (spread ? ' is-spread' : '');
     el.innerHTML = list.map(i => pageHtml(pages[i])).join('');
+    if (curlOn && spread) {
+      // Real-book layout: fixed spine in the middle, cover on the right-hand side
+      el.classList.add('is-bound');
+      if (list.length === 1) el.insertAdjacentHTML(idx === 0 ? 'afterbegin' : 'beforeend', '<div class="obr-page"></div>');
+    }
     return el;
   }
   function updateBars() {
@@ -161,12 +171,13 @@
     root.querySelector('[data-act="next"]').disabled = viewIndex >= views.length - 1;
   }
   function preloadAround() {
+    if (curlOn) warm = [];
     [viewIndex + 1, viewIndex + 2, viewIndex - 1].forEach(v => {
       if (v < 0 || v >= views.length) return;
       views[v].forEach(i => {
         const p = pages[i];
         const src = p.type === 'image' ? p.src : (p.type === 'guide' ? p.guide.img : '');
-        if (src) { const im = new Image(); im.src = src; }
+        if (src) { const im = new Image(); im.src = src; if (curlOn) { warm.push(im); im.decode().catch(() => {}); } }
       });
     });
   }
@@ -174,6 +185,7 @@
     try { localStorage.setItem(opts.storageKey, String(views[viewIndex][0])); } catch (e) {}
   }
   function show(idx, dir) {
+    if (turn) turn.finish();
     idx = Math.max(0, Math.min(views.length - 1, idx));
     const stage = root.querySelector('.obr-stage');
     const old = stage.querySelector('.obr-view:not(.out-next):not(.out-prev)');
@@ -198,8 +210,258 @@
     preloadAround();
     save();
   }
-  function next() { if (!busy && viewIndex < views.length - 1) show(viewIndex + 1, 'next'); }
-  function prev() { if (!busy && viewIndex > 0) show(viewIndex - 1, 'prev'); }
+  function step(dir) {
+    if (turn) { if (!turn.settling) return; turn.finish(); } // quick taps: finish this turn, start the next
+    const to = viewIndex + (dir === 'next' ? 1 : -1);
+    if (busy || to < 0 || to >= views.length) return;
+    if (curlOn && beginTurn(dir, false)) { settleTurn(true, 520); return; }
+    show(to, dir);
+  }
+  function next() { step('next'); }
+  function prev() { step('prev'); }
+
+  // ----- page curl -----
+  // The page folds along the line half-way between its corner and the point the
+  // corner has been pulled to. Everything is in stage pixels. u = 1: page flat,
+  // u = -1: page fully turned over the spine.
+  const reducedMotion = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setCurl() {
+    let mode = 'curl';
+    try { mode = localStorage.getItem(TURN_KEY) || 'curl'; } catch (e) {}
+    const can = !!(opts && opts.curl) && !reducedMotion();
+    curlOn = can && mode !== 'simple';
+    root.classList.toggle('is-curl', curlOn);
+    const b = root.querySelector('.obr-turn');
+    b.hidden = !can;
+    b.setAttribute('aria-pressed', String(curlOn));
+    b.textContent = curlOn ? L('📖 カール', '📖 Curl') : L('📄 シンプル', '📄 Simple');
+    b.title = L('ページのめくり方を切り替える', 'Change how pages turn');
+  }
+  function toggleCurl() {
+    if (turn) turn.finish();
+    if (busy) return;
+    try { localStorage.setItem(TURN_KEY, curlOn ? 'simple' : 'curl'); } catch (e) {}
+    setCurl();
+    const at = viewIndex;
+    viewIndex = -1;
+    show(at);
+  }
+  function layer(cls, stage) {
+    const d = document.createElement('div');
+    d.className = 'obr-layer ' + cls;
+    d.setAttribute('aria-hidden', 'true');
+    d.inert = true;
+    stage.appendChild(d);
+    return d;
+  }
+  // Rectangle of the paper itself (image or text page) on one side of a view
+  function paperRect(view, side, box) {
+    const page = view.children[side];
+    const el = page && page.firstElementChild;
+    if (!el) return null;
+    const b = el.getBoundingClientRect();
+    if (b.width < 20 || b.height < 20) return null; // image not loaded yet
+    return { l: b.left - box.left, t: b.top - box.top, w: b.width, h: b.height };
+  }
+  function place(el, q) {
+    el.style.left = q.l + 'px'; el.style.top = q.t + 'px';
+    el.style.width = q.w + 'px'; el.style.height = q.h + 'px';
+  }
+
+  // Returns false when the pages cannot be curled (the caller then slides instead)
+  function beginTurn(dir, fromTop) {
+    const to = viewIndex + (dir === 'next' ? 1 : -1);
+    const stage = root.querySelector('.obr-stage');
+    const old = stage.querySelector('.obr-view');
+    if (!old || to < 0 || to >= views.length) return false;
+    const fresh = makeView(to);
+    fresh.style.zIndex = '1';
+    old.style.zIndex = '2';
+    stage.appendChild(fresh);
+    const box = stage.getBoundingClientRect();
+
+    const back = !spread && dir === 'prev';   // one page: the previous page comes back over
+    const leafView = back ? fresh : old;
+    const side = spread && dir === 'next' ? 1 : 0;
+    const front = paperRect(leafView, side, box);
+    if (!front) { fresh.remove(); old.style.zIndex = ''; return false; }
+    if (back) { fresh.style.zIndex = '2'; old.style.zIndex = '1'; }
+
+    const t = { dir, to, back, old, fresh, leafView, underView: back ? old : fresh, top: fromTop, dy: 0, settling: false, raf: 0, timer: 0 };
+    t.box = { w: box.width, h: box.height };
+    t.sgn = spread && dir === 'prev' ? -1 : 1;
+    t.hx = spread ? box.width / 2 : front.l;
+    let leaf = front;
+    if (spread) {
+      const b = paperRect(fresh, 1 - side, box);
+      if (b) { // the two sides of the sheet can differ in size: use the larger
+        const w = Math.max(front.w, b.w), top = Math.min(front.t, b.t);
+        leaf = { l: t.sgn > 0 ? t.hx : t.hx - w, t: top, w, h: Math.max(front.t + front.h, b.t + b.h) - top };
+      }
+    }
+    t.leaf = leaf;
+
+    t.fall = layer('obr-fall', stage); t.fall.innerHTML = '<i></i>';
+    t.edge = layer('obr-edge' + (t.sgn < 0 ? ' is-left' : ''), stage); t.edge.innerHTML = '<i></i>';
+    place(t.edge.firstChild, { l: t.sgn > 0 ? leaf.l + leaf.w : leaf.l - 22, t: front.t, w: 22, h: front.h });
+    t.flap = layer('obr-flap', stage);
+    const sheet = document.createElement('b');
+    if (spread) {
+      place(sheet, { l: 2 * t.hx - front.l - front.w, t: front.t, w: front.w, h: front.h });
+      t.flap.append(sheet, makeView(to));
+    } else {
+      place(sheet, front);
+      sheet.className = 'veil';             // back of the paper: the print shows through faintly
+      t.flap.append(leafView.cloneNode(true), sheet);
+      t.flap.firstChild.removeAttribute('style');
+    }
+    t.shade = layer('obr-shade', stage); t.shade.innerHTML = '<i></i>';
+
+    t.finish = () => endTurn(t, t.commit !== false);
+    turn = t;
+    busy = true;
+    drawTurn(t, back ? -1 : 1);
+    return true;
+  }
+
+  function cut(poly, mx, my, nx, ny) { // part of a polygon on the +n side of the fold
+    const out = [];
+    poly.forEach((p, i) => {
+      const q = poly[(i + 1) % poly.length];
+      const a = (p[0] - mx) * nx + (p[1] - my) * ny, b = (q[0] - mx) * nx + (q[1] - my) * ny;
+      if (a >= 0) out.push(p);
+      if ((a > 0 && b < 0) || (a < 0 && b > 0)) { const k = a / (a - b); out.push([p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k]); }
+    });
+    return out;
+  }
+  const rectPoly = (l, t, w, h) => [[l, t], [l + w, t], [l + w, t + h], [l, t + h]];
+  const pathOf = (...polys) => {
+    const d = polys.filter(p => p.length > 2).map(p => 'M' + p.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + 'Z').join('');
+    return `path("${d || 'M0 0Z'}")`;
+  };
+
+  function drawTurn(t, u) {
+    t.u = u = Math.max(-1, Math.min(1, u));
+    const { leaf, hx, sgn } = t, W = leaf.w, H = leaf.h;
+    const cx = hx + sgn * W, cy = t.top ? leaf.t : leaf.t + H, far = t.top ? leaf.t + H : leaf.t;
+    const inward = t.top ? 1 : -1, wave = Math.sin(Math.PI * (1 - u) / 2);
+    const lift = Math.max(0, Math.min(H * 0.34, H * 0.09 + t.dy * inward * 0.6)) * wave;
+    let x = hx + sgn * W * u, y = cy + inward * lift;
+    // Paper does not stretch: the corner stays within reach of both ends of the spine
+    [[cy, W], [far, Math.hypot(W, H)]].forEach(([py, max]) => {
+      const d = Math.hypot(x - hx, y - py);
+      if (d > max) { x = hx + (x - hx) * max / d; y = py + (y - py) * max / d; }
+    });
+    if (Math.hypot(cx - x, cy - y) < 1) x = cx - sgn;
+
+    const len = Math.hypot(cx - x, cy - y), nx = (cx - x) / len, ny = (cy - y) / len;
+    const mx = (cx + x) / 2, my = (cy + y) / 2, k = 2 * (mx * nx + my * ny);
+    const a = 1 - 2 * nx * nx, b = -2 * nx * ny, d = 1 - 2 * ny * ny, e = k * nx, f = k * ny;
+    const mirror = p => [a * p[0] + b * p[1] + e, b * p[0] + d * p[1] + f];
+    const page = rectPoly(leaf.l, leaf.t, W, H);
+    const folded = cut(page, mx, my, nx, ny), flat = cut(page, mx, my, -nx, -ny);
+
+    if (spread) {
+      const { w, h } = t.box, L0 = rectPoly(0, 0, hx, h), R0 = rectPoly(hx, 0, w - hx, h);
+      t.leafView.style.clipPath = pathOf(sgn > 0 ? L0 : R0, flat);
+      t.underView.style.clipPath = pathOf(sgn > 0 ? R0 : L0);
+      t.flap.style.transform = `matrix(${-a},${-b},${b},${d},${e + 2 * hx * a},${f + 2 * hx * b})`;
+      t.flap.style.clipPath = pathOf(folded.map(p => [2 * hx - p[0], p[1]]));
+    } else {
+      t.leafView.style.clipPath = pathOf(flat);
+      t.flap.style.transform = `matrix(${a},${b},${b},${d},${e},${f})`;
+      t.flap.style.clipPath = pathOf(folded);
+      const fade = u < -0.7 ? Math.max(0, (u + 1) / 0.3) : 1;
+      t.flap.style.opacity = t.shade.style.opacity = t.edge.style.opacity = fade;
+    }
+    // Soft shadow beyond the free edge of the sheet
+    const ex = sgn > 0 ? leaf.l + W : leaf.l - 22;
+    t.edge.style.transform = `matrix(${a},${b},${b},${d},${e},${f})`;
+    t.edge.style.clipPath = pathOf(cut(rectPoly(ex, leaf.t, 22, H), mx, my, nx, ny));
+    // Rounded-paper shading on the flap, and the shadow it throws on the page below
+    const long = 2 * (W + H), deg = Math.atan2(ny, nx) * 180 / Math.PI;
+    const strip = (el, angle, size) => {
+      el.style.height = long + 'px';
+      el.style.transform = `translate(${mx}px,${my - long / 2}px) rotate(${angle}deg) scaleX(${size / 100})`;
+    };
+    t.shade.style.clipPath = pathOf(folded.map(mirror));
+    strip(t.shade.firstChild, deg + 180, len / 2);
+    t.fall.style.clipPath = pathOf(folded);
+    strip(t.fall.firstChild, deg, Math.min(len / 2, W * 0.28));
+  }
+
+  // Let go: run on to the next page (commit) or fall back to where it was
+  function settleTurn(commit, ms) {
+    const t = turn;
+    if (!t) return;
+    t.settling = true;
+    t.commit = commit;
+    if (commit) { viewIndex = t.to; updateBars(); save(); }
+    const from = t.u, end = commit !== t.back ? -1 : 1;
+    const tapped = Math.abs(from) === 1 && from !== end;
+    const time = Math.max(170, ms * Math.abs(end - from) / 2), start = performance.now();
+    const frame = now => {
+      if (turn !== t) return;
+      const p = Math.min(1, Math.max(0, (now - start) / time));
+      const q = tapped ? (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2) : 1 - Math.pow(1 - p, 2.4);
+      drawTurn(t, from + (end - from) * q);
+      if (p < 1) t.raf = requestAnimationFrame(frame); else t.finish();
+    };
+    t.raf = requestAnimationFrame(frame);
+    t.timer = setTimeout(() => { if (turn === t) t.finish(); }, time + 400); // background tab
+  }
+  function endTurn(t, commit) {
+    if (turn !== t) return;
+    turn = null;
+    busy = false;
+    cancelAnimationFrame(t.raf);
+    clearTimeout(t.timer);
+    if (!t.settling) commit = false; // still held: put the page back
+    [t.fall, t.edge, t.flap, t.shade].forEach(l => l.remove());
+    const keep = commit ? t.fresh : t.old;
+    (commit ? t.old : t.fresh).remove();
+    keep.style.clipPath = keep.style.zIndex = '';
+    if (commit) preloadAround();
+  }
+
+  // Finger or mouse drag
+  let drag = null;
+  function dragStart(x, y) {
+    if (turn && turn.settling) turn.finish();
+    drag = { x, y, u: 0, last: [[x, performance.now()]] };
+  }
+  function dragMove(x, y) {
+    if (!drag) return;
+    const dx = x - drag.x, dy = y - drag.y;
+    if (!drag.on) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dx) < Math.abs(dy) * 1.2) { drag = null; return; } // vertical: let the page scroll
+      const r = root.querySelector('.obr-stage').getBoundingClientRect();
+      if (busy || !beginTurn(dx < 0 ? 'next' : 'prev', drag.y - r.top < r.height / 2)) { drag = null; suppressClickUntil = Date.now() + 450; return; }
+      drag.on = turn;
+    }
+    if (turn !== drag.on) { drag = null; return; }
+    const t = turn, W = t.leaf.w;
+    t.dy = dy;
+    drag.last.push([x, performance.now()]);
+    if (drag.last.length > 5) drag.last.shift();
+    drawTurn(t, t.back ? -1 + 2 * dx / W : 1 + t.sgn * dx * 1.25 / W);
+  }
+  function dragEnd(cancelled) {
+    const g = drag;
+    drag = null;
+    if (!g || !g.on || turn !== g.on) return;
+    suppressClickUntil = Date.now() + 450;
+    const t = turn, a = g.last[0], b = g.last[g.last.length - 1];
+    const idle = performance.now() - b[1] > 90;
+    const speed = idle ? 0 : (b[0] - a[0]) / Math.max(1, b[1] - a[1]) * (t.dir === 'next' ? -1 : 1);
+    const done = t.back ? (t.u + 1) / 2 : (1 - t.u) / 2;
+    settleTurn(!cancelled && (speed > 0.3 || (done > 0.17 && speed > -0.2)), 460);
+  }
+  function onMouseDown(e) {
+    if (!curlOn || e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('button, a, input')) return;
+    dragStart(e.clientX, e.clientY);
+  }
 
   // ----- bars -----
   function setUi(visible) {
@@ -228,11 +490,21 @@
     if (act === 'close') { close(); return; }
   }
   function onTouchStart(e) {
+    if (curlOn) {
+      const zoom = window.visualViewport && window.visualViewport.scale > 1.01;
+      const p = e.touches[0];
+      touch = null;
+      if (e.touches.length !== 1) { dragEnd(true); return; }           // pinch
+      if (zoom || p.clientX < 24 || e.target.closest('button, a')) return; // left edge = phone's Back swipe
+      dragStart(p.clientX, p.clientY);
+      return;
+    }
     if (e.touches.length !== 1) { touch = null; return; }
     const t = e.touches[0];
     touch = { x: t.clientX, y: t.clientY, time: Date.now() };
   }
   function onTouchEnd(e) {
+    if (curlOn) { dragEnd(false); return; }
     if (!touch || e.changedTouches.length !== 1) { touch = null; return; }
     const t = e.changedTouches[0];
     const dx = t.clientX - touch.x, dy = t.clientY - touch.y;
@@ -257,6 +529,7 @@
     if (handled) { e.preventDefault(); e.stopImmediatePropagation(); }
   }
   function onResize() {
+    if (turn) turn.finish();
     const s = wantSpread();
     if (s === spread) return;
     const page = views[viewIndex] ? views[viewIndex][0] : 0;
@@ -279,6 +552,7 @@
       <div class="obr-bar obr-top">
         <button type="button" class="obr-icon" data-act="close" aria-label="Close"><span aria-hidden="true">✕</span></button>
         <div class="obr-title"><span class="obr-title-main"></span><small class="obr-title-sub"></small></div>
+        <button type="button" class="obr-icon obr-turn" data-act="turn" hidden></button>
         <button type="button" class="obr-icon obr-fs" data-act="fullscreen" hidden><span aria-hidden="true">⛶</span> <span class="obr-lbl"></span></button>
       </div>
       <div class="obr-stage" aria-live="polite"></div>
@@ -297,6 +571,11 @@
     stage.addEventListener('click', onStageClick);
     stage.addEventListener('touchstart', onTouchStart, { passive: true });
     stage.addEventListener('touchend', onTouchEnd, { passive: true });
+    stage.addEventListener('touchmove', e => { if (e.touches.length === 1) dragMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    stage.addEventListener('touchcancel', () => dragEnd(true), { passive: true });
+    stage.addEventListener('pointerdown', onMouseDown);
+    window.addEventListener('pointermove', e => { if (drag && e.pointerType === 'mouse') { if (e.buttons & 1) dragMove(e.clientX, e.clientY); else dragEnd(true); } });
+    window.addEventListener('pointerup', e => { if (e.pointerType === 'mouse') dragEnd(false); });
     root.querySelectorAll('.obr-bar').forEach(bar => bar.addEventListener('click', e => {
       const b = e.target.closest('[data-act]');
       if (!b) return;
@@ -306,10 +585,11 @@
       else if (act === 'close') close();
       else if (act === 'study') { const i = Number(b.dataset.ep); close(); if (opts.onStudy) opts.onStudy(i); }
       else if (act === 'fullscreen') toggleFullscreen();
+      else if (act === 'turn') toggleCurl();
     }));
     root.querySelector('.obr-range').addEventListener('input', e => {
       const v = Number(e.target.value);
-      if (v !== viewIndex) show(v, v > viewIndex ? 'next' : 'prev');
+      if (v !== viewIndex) show(v, curlOn ? undefined : (v > viewIndex ? 'next' : 'prev'));
     });
     window.addEventListener('keydown', onKey, true);
     window.addEventListener('resize', onResize);
@@ -325,6 +605,7 @@
   function open(o) {
     opts = o;
     ensureRoot();
+    setCurl();
     pages = buildPages(o);
     spread = wantSpread();
     buildViews();
@@ -372,6 +653,8 @@
   function close() {
     if (!root || root.hidden) return;
     clearTimeout(hideTimer);
+    drag = null;
+    if (turn) turn.finish();
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
     root.hidden = true;
     root.querySelector('.obr-stage').innerHTML = '';
