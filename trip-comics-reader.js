@@ -32,7 +32,10 @@
   let pushedHistory = false;
   let curlOn = false;   // page curl in use right now
   let turn = null;      // the page being curled
-  let warm = [];        // decoded neighbour images, so a turn never flashes white
+  // Loaded <img> elements for the pages around this one: src -> [img, ...].
+  // Safari gives a newly inserted image no size until it has loaded (even from
+  // cache), so a turn must use images that are ready, not new ones.
+  let pool = new Map();
   const TURN_KEY = 'ohayo_reader_turn_v1';
   const isJa = () => opts && opts.lang === 'ja';
   const L = (ja, en) => (isJa() ? ja : en);
@@ -140,6 +143,18 @@
     const list = views[idx];
     el.className = 'obr-view' + (spread ? ' is-spread' : '');
     el.innerHTML = list.map(i => pageHtml(pages[i])).join('');
+    if (curlOn) {
+      el.querySelectorAll('img').forEach(img => {
+        const list = pool.get(img.getAttribute('src')) || [];
+        const at = list.findIndex(i => i.complete && i.naturalWidth);
+        if (at < 0) return;
+        const ready = list.splice(at, 1)[0];
+        ready.className = img.className;
+        ready.alt = img.alt;
+        ready.draggable = false;
+        img.replaceWith(ready);
+      });
+    }
     if (curlOn && spread) {
       // Real-book layout: fixed spine in the middle, cover on the right-hand side
       el.classList.add('is-bound');
@@ -170,14 +185,35 @@
     root.querySelector('[data-act="prev"]').disabled = viewIndex <= 0;
     root.querySelector('[data-act="next"]').disabled = viewIndex >= views.length - 1;
   }
+  const imageOf = p => (p.type === 'image' ? p.src : (p.type === 'guide' ? p.guide.img : ''));
+  function fillPool() {
+    const kept = new Map();
+    // two copies next door: one for the page, one for the back of the sheet
+    [[0, 1], [-1, 2], [1, 2], [2, 1], [-2, 1]].forEach(([step, copies]) => {
+      (views[viewIndex + step] || []).forEach(i => {
+        const src = imageOf(pages[i]);
+        if (!src || kept.has(src)) return;
+        const list = (pool.get(src) || []).filter(im => !(im.complete && !im.naturalWidth)); // drop failed loads
+        while (list.length < copies) {
+          const im = new Image();
+          im.decoding = 'sync';
+          im.src = src;
+          im.decode().catch(() => {});
+          list.push(im);
+        }
+        kept.set(src, list);
+      });
+    });
+    pool = kept;
+  }
   function preloadAround() {
-    if (curlOn) warm = [];
+    if (curlOn) { fillPool(); return; }
     [viewIndex + 1, viewIndex + 2, viewIndex - 1].forEach(v => {
       if (v < 0 || v >= views.length) return;
       views[v].forEach(i => {
         const p = pages[i];
         const src = p.type === 'image' ? p.src : (p.type === 'guide' ? p.guide.img : '');
-        if (src) { const im = new Image(); im.src = src; if (curlOn) { warm.push(im); im.decode().catch(() => {}); } }
+        if (src) { const im = new Image(); im.src = src; }
       });
     });
   }
@@ -258,7 +294,7 @@
   function paperRect(view, side, box) {
     const page = view.children[side];
     const el = page && page.firstElementChild;
-    if (!el) return null;
+    if (!el || (el.tagName === 'IMG' && !(el.complete && el.naturalWidth))) return null;
     const b = el.getBoundingClientRect();
     if (b.width < 20 || b.height < 20) return null; // image not loaded yet
     return { l: b.left - box.left, t: b.top - box.top, w: b.width, h: b.height };
@@ -312,8 +348,7 @@
     } else {
       place(sheet, front);
       sheet.className = 'veil';             // back of the paper: the print shows through faintly
-      t.flap.append(leafView.cloneNode(true), sheet);
-      t.flap.firstChild.removeAttribute('style');
+      t.flap.append(makeView(back ? to : viewIndex), sheet);
     }
     t.shade = layer('obr-shade', stage); t.shade.innerHTML = '<i></i>';
 
@@ -437,7 +472,13 @@
       if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
       if (Math.abs(dx) < Math.abs(dy) * 1.2) { drag = null; return; } // vertical: let the page scroll
       const r = root.querySelector('.obr-stage').getBoundingClientRect();
-      if (busy || !beginTurn(dx < 0 ? 'next' : 'prev', drag.y - r.top < r.height / 2)) { drag = null; suppressClickUntil = Date.now() + 450; return; }
+      const dir = dx < 0 ? 'next' : 'prev', to = viewIndex + (dx < 0 ? 1 : -1);
+      if (busy || !beginTurn(dir, drag.y - r.top < r.height / 2)) {
+        drag = null;
+        suppressClickUntil = Date.now() + 450;
+        if (!busy && to >= 0 && to < views.length) show(to, dir); // picture not ready: slide instead
+        return;
+      }
       drag.on = turn;
     }
     if (turn !== drag.on) { drag = null; return; }
@@ -659,6 +700,7 @@
     root.hidden = true;
     root.querySelector('.obr-stage').innerHTML = '';
     document.documentElement.classList.remove('obr-open');
+    pool = new Map();
     if (pushedHistory) {
       pushedHistory = false;
       try { if (history.state && history.state.obr) history.back(); } catch (e) {}
