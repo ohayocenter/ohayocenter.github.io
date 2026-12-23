@@ -42,7 +42,7 @@
     '勇者パーティ編成': 'Build your party', '⚔️ パーティ編成（3人選択）': '⚔️ Your party (choose 3)', '編成スロット': 'Party slots',
     '①前衛:': '① Front:', '②中衛:': '② Middle:', '③後衛:': '③ Back:', 'ランダムに3人編成': 'Pick 3 at random', '🎲 おまかせ': '🎲 Random',
     '勇者一覧': 'Heroes',
-    'ローマ字（例: tabete）でIME切替なし即入力OK ／ ひらがな＋Enterも対応': 'Type in romaji (e.g. tabete), no Japanese keyboard needed. Hiragana + Enter also works.',
+    'ローマ字（例: tabete）でIME切替なし即入力OK ／ ひらがな・カタカナ＋Enterも対応': 'Type in romaji (e.g. tabete), no Japanese keyboard needed. Hiragana or katakana + Enter also works.',
     '🎓 先生と話してみる': '🎓 Talk with a teacher', '☕ 冒険を応援する': '☕ Support this adventure',
     'バトル画面': 'Battle', 'の': ' : ', 'を選べ！': 'Choose it!', 'を打て！': 'Type it!',
     '【ローマ字】': '[Romaji]', '【ひらがな】': '[Hiragana]', '【漢字】': '[Kanji]', '【超上級ローマ字】': '[Expert romaji]',
@@ -55,7 +55,7 @@
     'タイピングと4択を切替': 'Switch typing / choices', '👆 4択へ': '👆 Choices', '👆 選択へ': '👆 Choices', '⌨️ タイピングへ': '⌨️ Typing', '✍️ 3択専用': '✍️ 3 choices only',
     '🔊 もう一度聞く': '🔊 Listen again', '🔊 発音を聞く': '🔊 Hear pronunciation', 'つぎへ ▶': 'Next ▶', '次の敵へ追撃 ▶': 'Next enemy ▶', '追撃する ▶': 'Attack ▶',
     'つぎのステージ ▶': 'Next stage ▶', 'リザルトへ ▶': 'Results ▶', '勝利リザルト ▶': 'Victory results ▶',
-    '動詞活用コマンド入力': 'Answer', '⌨️ ローマ字で打て！（ひらがな＋EnterもOK）': '⌨️ Type in romaji! (hiragana + Enter also OK)',
+    '動詞活用コマンド入力': 'Answer', '⌨️ ローマ字で打て！（ひらがな・カタカナ＋EnterもOK）': '⌨️ Type in romaji! (hiragana / katakana + Enter also OK)',
     'ローマ字で入力… (例: tabete)': 'Type in romaji… (e.g. tabete)', 'パーティステータス': 'Party status', 'パーティのHP': 'Party HP',
     '⏰ 時間切れ！ Enterキー またはクリックで次へ': '⏰ TIME UP! Press Enter or click to continue',
     '💥 ミス！ Enterキー またはクリックで次へ': '💥 Miss! Press Enter or click to continue',
@@ -94,7 +94,7 @@
   /* Messages with variables. */
   const PAT = [
     [/^LV (\d+) (.+) ／ HIGH SCORE: (\d+)$/, (m, a, b, c) => `LV ${a} ${tr(b)} / HIGH SCORE: ${c}`],
-    [/^⌨️ ローマ字 (\d+)文字で打て！（(スペース不要・)?ひらがな＋EnterもOK）$/, (m, n, sp) => `⌨️ Type ${n} romaji letters! (${sp ? "no spaces needed · " : ""}hiragana + Enter also OK)`],
+    [/^⌨️ ローマ字 (\d+)文字で打て！（(スペース不要・)?ひらがな・カタカナ＋EnterもOK）$/, (m, n, sp) => `⌨️ Type ${n} romaji letters! (${sp ? "no spaces needed · " : ""}hiragana / katakana + Enter also OK)`],
     [/^([🎯👑💀] )?(.+)（残(\d+)体）$/u, (m, i, a, n) => `${i || ''}${tr0(a)} (${n} left)`],
     [/^💥 ミス！ (?:(.+)に)?(\d+)ダメージ！正解「(.+)」(.*)$/, (m, who, d, ans, rest) => `💥 Miss! ${who ? tr(who) + ' takes ' : ''}${d} damage! Answer: “${ans}”${trKo(rest)}`],
     [/^⏰ TIME UP! (?:(.+)に)?(\d+)ダメージ！正解「(.+)」(.*)$/, (m, who, d, ans, rest) => `⏰ TIME UP! ${who ? tr(who) + ' takes ' : ''}${d} damage! Answer: “${ans}”${trKo(rest)}`],

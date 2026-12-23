@@ -2210,7 +2210,7 @@
     if (qActionVerb) {
       qActionVerb.textContent = state.playMode === 'typing' ? 'を打て！' : 'を選べ！';
     }
-    typingHintTxt.textContent = `⌨️ ローマ字 ${q.romaji.length}文字で打て！（スペース不要・ひらがな＋EnterもOK）`;
+    typingHintTxt.textContent = `⌨️ ローマ字 ${q.romaji.length}文字で打て！（スペース不要・ひらがな・カタカナ＋EnterもOK）`;
     renderTypingSlots();
     if (state.playMode === 'typing') {
       setTimeout(() => typingInput.focus(), 40);
@@ -3017,6 +3017,21 @@
     setPlayMode(state.playMode === 'typing' ? 'choice' : 'typing', true);
   });
 
+  // Kana answers: hiragana, katakana (full or half width) and any mix of them are all the same answer
+  const foldKana = s => String(s || '').normalize('NFKC').replace(/\s+/g, '')
+    .replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+  const isKanaAnswer = (val, q) => {
+    const v = foldKana(val);
+    return v !== '' && (v === foldKana(q.answer) || v === foldKana(q.answerKana));
+  };
+
+  // Confirming the Japanese keyboard's conversion with the right answer is enough
+  typingInput.addEventListener('compositionend', () => setTimeout(() => {
+    if (state.phase !== 'choosing' || state.playMode !== 'typing' || state.introFreeze > 0) return;
+    const q = getActiveQ();
+    if (q && isKanaAnswer(typingInput.value, q)) completeTypingVictory();
+  }, 0));
+
   // Real-time typing input (supports both direct Romaji with/without spaces & Japanese IME Kana!)
   typingInput.addEventListener('input', (e) => {
     if (state.phase !== 'choosing' || state.playMode !== 'typing') return;
@@ -3027,10 +3042,12 @@
     if (!q) return;
 
     // Direct Kana or Kanji match (if user typed with Japanese IME)
-    if (rawVal === q.answer || rawVal === q.answerKana) {
+    if (isKanaAnswer(rawVal, q)) {
       completeTypingVictory();
       return;
     }
+    // Kana still on the way (word by word): wait for the rest or for Enter, not a typo
+    if (/[^\x00-\x7f]/.test(rawVal)) return;
 
     // Strip spaces automatically so pressing Space between words in Ultra mode never stalls!
     const val = rawVal.replace(/\s+/g, '');
@@ -3071,11 +3088,11 @@
     if (e.key === 'Enter' && !e.isComposing) {
       e.preventDefault();
       const val = typingInput.value.trim();
-      const valNoSpace = val.replace(/\s+/g, '').toLowerCase();
+      const valNoSpace = val.normalize('NFKC').replace(/\s+/g, '').toLowerCase();
       const q = getActiveQ();
       if (!q) return;
       const cands = getRomajiCandidates(q);
-      if (val === q.answer || val === q.answerKana || cands.includes(valNoSpace)) {
+      if (isKanaAnswer(val, q) || cands.includes(valNoSpace)) {
         completeTypingVictory();
       } else if (val.length > 0) {
         RetroAudio.typo();
