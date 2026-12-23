@@ -2244,3 +2244,190 @@ html, body {
   .kb-open #screenBattle #battleCanvas { height: 58px !important; }
   .kb-open #screenBattle.long-q #battleCanvas, .kb-open #screenBattle.long-ans #battleCanvas { height: 52px !important; }
 }
+
+/* ==========================================================================
+   READABLE TEXT — kept last so it wins over the older sizes above.
+   The pixel font is only for logos and battle effects; everything the player
+   has to read uses Noto Sans JP at a comfortable size.
+   --q-em / --a-em (set in game.js) = width of the question / longest answer in em.
+   ========================================================================== */
+html, body { font-family: 'Noto Sans JP', sans-serif; font-weight: 500; }
+.title-logo, .title-eyebrow, .ps-logo, .ps-eyebrow, .damage-popup, .boss-intro-overlay, .res-title, .res-eyebrow { font-family: 'DotGothic16', 'Noto Sans JP', monospace; }
+
+/* the word is the star of the question window */
+.q-verb { line-height: 1.2; }
+.cmd-grid .cmd-text { line-height: 1.25; }
+.is-choice-feedback .rpg-cmd-btn:disabled { pointer-events: none; } /* taps fall through to "next" */
+
+/* --- Shared sizes (laptop / desktop) --- */
+.site-links a { font-size: 0.88rem; }
+.hud-mute-btn { font-size: 0.88rem; }
+.title-save-badge { font-size: 0.95rem; }
+.roadmap-title { font-size: 1.05rem; }
+.roadmap-summary { font-size: 0.9rem; }
+.rm-tab { font-size: 0.88rem; }
+.rm-tab-prog { font-size: 0.82rem; }
+.rm-step, .rm-area, .rm-status { font-size: 0.82rem; }
+.rm-name { font-size: 1rem; }
+.course-pill, .mode-pill, .diff-pill { font-size: 1rem; }
+.party-picker-title { font-size: 1.02rem; }
+.slot-tab, .party-rand-btn { font-size: 0.88rem; }
+.hero-card-name { font-size: 0.86rem; }
+.hero-card-stats, .hero-lock-badge, .hero-slot-badge { font-size: 0.75rem; }
+.title-controls { font-size: 0.92rem; }
+.title-credit, .title-support { font-size: 0.82rem; }
+.ps-silent { font-size: 1rem; }
+.ps-note { font-size: 0.88rem; }
+.res-stat-box span, .res-review-head { font-size: 0.9rem; }
+.res-item { font-size: 1rem; }
+.lq-eyebrow, .lq-sub, .lq-bmc { font-size: 0.88rem; }
+
+@media (min-width: 601px) {
+  .q-meta { font-size: 0.95rem; }
+  .q-main-line { font-size: 1.5rem; line-height: 1.3; }
+  .q-verb { font-size: max(1.7rem, min(3rem, calc(62vw / var(--q-em, 4)))); }
+  .q-reading { font-size: 1.5rem; }
+  .q-target { font-size: 1.6rem; }
+  #screenBattle.long-q .q-main-line, #screenBattle.long-q .q-reading, #screenBattle.long-q .q-target { font-size: 1.2rem; }
+  .enemy-hp-top, .tgauge-label, .tgauge-sec { font-size: 0.92rem; }
+  .tac-btn { font-size: 0.98rem; }
+  .tac-req, .tac-cnt { font-size: 0.86rem; }
+  .typing-head { font-size: 0.98rem; }
+  .typing-input { font-size: 1.3rem; }
+  .fb-headline { font-size: 1.2rem; }
+  .fb-example { font-size: 1.08rem; }
+  .fb-tip { font-size: 0.95rem; }
+  .rpg-mini-btn { font-size: 1rem; }
+  #screenBattle:not(.long-choices) .cmd-grid .cmd-text { font-size: 1.55rem; }
+  #screenBattle.long-choices .rpg-cmd-btn { font-size: 1.05rem; }
+  .st-label, .st-exp-val, .st-summon-val, .st-job { font-size: 0.9rem; }
+  .pm-head { flex-wrap: wrap; justify-content: space-between; }
+  .pm-head, .pm-hp-txt { font-size: 0.86rem; }
+}
+
+@media (max-width: 600px) {
+  /* title screen */
+  .hud-home { font-size: 0.86rem; }
+  .site-links a, .hud-mute-btn { font-size: 0.82rem; }
+  .title-eyebrow { font-size: 0.8rem; }
+  .title-sub { font-size: 0.95rem; }
+  .title-save-badge { font-size: 0.88rem; }
+  .course-pill { font-size: 1rem; padding: 10px 4px; }
+  .title-start-btn { font-size: 1.3rem !important; }
+  .mode-pill, .diff-pill { font-size: 0.9rem; line-height: 1.35; }
+  .title-desc { font-size: 0.95rem; }
+  .title-controls { font-size: 0.85rem; }
+  .title-credit { font-size: 0.75rem; }
+  .rm-tab { font-size: 0.82rem; padding: 7px 6px; }
+  .rm-tab-prog, .rm-step, .rm-area, .rm-status { font-size: 0.78rem; }
+  .rm-name { font-size: 0.95rem; }
+  .hero-card-name { font-size: 0.82rem; }
+  .hero-card-stats, .hero-lock-badge { font-size: 0.72rem; }
+
+  /* battle: top bar */
+  .game-shell:has(#screenBattle.active) .hud-mute-btn { font-size: 0.8rem; padding: 7px 5px; }
+  .game-shell:has(#screenBattle.active) .hud-lang-btn { display: none; } /* language is chosen on the title screen */
+
+  /* battle: question = big word / meaning / what to do */
+  .q-meta { font-size: 0.82rem; }
+  .q-main-line .q-verb { flex-basis: 100%; text-align: center; font-size: max(1.35rem, min(2.9rem, calc(84vw / var(--q-em, 4)))) !important; }
+  .q-main-line .q-reading { order: 0; font-size: 1.15rem; margin: 0; }
+  .q-main-line .q-arrow:not(#qActionVerb) { display: none; }
+  .q-main-line .q-target, .q-main-line #qActionVerb { font-size: 0.95rem; }
+
+  /* battle: picture overlays */
+  .enemy-hp-top { font-size: 0.78rem; letter-spacing: 0; }
+  .enemy-hp-label { letter-spacing: 0; }
+  .enemy-hp-hud:not(.boss) .enemy-hp-val { display: none; }
+  .tgauge-label { font-size: 0.78rem; }
+  .tgauge-sec { font-size: 0.82rem; }
+  .summon-banner { font-size: 0.9rem; letter-spacing: 0; white-space: normal; width: max-content; }
+
+  .damage-popup.hero-side { font-size: 1.15rem; letter-spacing: 0; } /* "Spellblade -25" must not be cut off */
+
+  /* battle: answers and items */
+  #screenBattle:not(.long-choices) .cmd-grid .cmd-text { font-size: max(1rem, min(1.65rem, calc(37vw / var(--a-em, 4)))); }
+  #screenBattle:not(.long-choices) .cmd-grid.choices-3 .cmd-text { font-size: max(1rem, min(1.65rem, calc(24vw / var(--a-em, 4)))); }
+  #screenBattle.long-choices .rpg-cmd-btn { font-size: 1rem; }
+  .choice-next-cue { font-size: 1rem; }
+  .tac-btn { font-size: 0.88rem; min-height: 44px; }
+  .skill-btn, .summon-btn { flex-wrap: wrap; line-height: 1.2; }
+  .skill-btn .tac-req, .summon-btn .tac-req { flex-basis: 100%; text-align: center; font-size: 0.74rem; }
+  .tac-cnt { min-width: 18px; height: 18px; font-size: 0.78rem; }
+
+  /* battle: party. The bar already shows how full it is, so the folded view drops "/ max" */
+  .pm-head, .pm-hp-txt, .status-win:not(.st-open) .st-score-row strong { font-size: 0.8rem; }
+  .status-win:not(.st-open) .pm-max, .status-win:not(.st-open) .st-score-row { display: none; }
+  .status-win:not(.st-open) { grid-template-columns: 1fr; }
+  .pm-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .pm-row { min-width: 0; }
+  .status-win.st-open .pm-head { flex-wrap: wrap; }
+  .status-win.st-open .st-label { font-size: 0.8rem; }
+
+  /* typing */
+  .typing-head { font-size: 0.86rem; }
+  .typing-input { font-size: 1.15rem; }
+  .kb-open .typing-head { font-size: 0.8rem; }
+  .kb-open .q-main-line .q-verb { font-size: max(1.2rem, min(2.2rem, calc(84vw / var(--q-em, 4)))) !important; }
+  .kb-open .q-main-line .q-reading { font-size: 1rem; }
+  .kb-open .q-target { display: inline; } /* て形 / ない形 must stay visible while typing */
+
+  /* answer panel */
+  .fb-headline { font-size: 1.05rem; }
+  .fb-example { font-size: 1rem; }
+  .fb-tip { font-size: 0.9rem; }
+  .rpg-mini-btn { font-size: 0.95rem; padding: 9px 12px; }
+  .fb-actions { flex-wrap: nowrap; }
+  .fb-actions .rpg-mini-btn { flex: 1 1 auto; padding: 10px 6px; font-size: 0.9rem; }
+  .feedback-win #btnNextBattle { flex-grow: 2; }
+  #choiceNextCue { display: none; } /* the panel already has a big "next" button; keep the answers in place */
+}
+
+/* short phones (or tall browser bars): word and meaning shrink a little so all fits */
+@media (max-width: 600px) and (max-height: 700px) {
+  .q-main-line .q-verb { font-size: max(1.2rem, min(2.1rem, calc(84vw / var(--q-em, 4)))) !important; }
+  .q-main-line .q-reading { font-size: 1rem; }
+  .tac-btn { min-height: 36px !important; font-size: 0.82rem; }
+  .skill-btn .tac-req, .summon-btn .tac-req { display: none; }
+  #screenBattle .battle-stage { min-height: 104px; }
+  #screenBattle.long-choices .rpg-cmd-btn { font-size: 0.9rem; }
+}
+@media (max-width: 360px) {
+  .tac-btn { font-size: 0.78rem; }
+  .pm-head, .pm-hp-txt { font-size: 0.74rem; }
+}
+
+/* --- Low screens: give up picture height before anything the player reads --- */
+@media (min-width: 601px) {
+  #screenBattle .battle-stage, #screenBattle.long-choices .battle-stage { min-height: 96px; }
+  .pm-head { flex-direction: column; align-items: flex-start; gap: 0; }
+  #screenBattle.long-q .q-reading { display: block; margin: 0; }
+  #screenBattle.long-q .q-main-line > .q-arrow:not(#qActionVerb) { display: none; }
+}
+@media (min-width: 601px) and (max-height: 720px) {
+  #screenBattle.active, .game-shell:has(#screenBattle.active) { gap: 6px; }
+  #screenBattle .rpg-window { padding: 7px 14px; }
+  .q-verb { font-size: max(1.6rem, min(2.3rem, calc(62vw / var(--q-em, 4)))); }
+  .q-meta { margin-bottom: 0; }
+  #screenBattle .status-win { gap: 3px; }
+  #screenBattle .status-win .st-score-row { display: none; }
+  #screenBattle .fb-headline { font-size: 1.08rem; }
+  #screenBattle .fb-example { font-size: 1rem; }
+}
+@media (max-width: 600px) and (max-height: 700px) {
+  #screenBattle.long-choices .battle-stage { min-height: 60px; }
+  #screenBattle.long-choices .cmd-grid { gap: 3px; }
+  #screenBattle.long-q .q-main-line { line-height: 1.2; }
+  #screenBattle.long-q .q-main-line .q-reading { line-height: 1.2; font-size: 0.95rem; }
+}
+@media (max-width: 600px) and (max-height: 600px) {
+  .game-shell:has(#screenBattle.active), #screenBattle.active { gap: 4px; }
+  #screenBattle .rpg-window { padding: 4px 7px; }
+  #screenBattle .battle-stage, #screenBattle.long-choices .battle-stage { min-height: 60px; }
+  .q-main-line .q-verb { font-size: max(1.15rem, min(1.8rem, calc(84vw / var(--q-em, 4)))) !important; }
+  .q-main-line { line-height: 1.2; }
+  .q-main-line .q-reading { line-height: 1.2; }
+  .tac-btn { min-height: 32px !important; }
+  #screenBattle.long-choices .cmd-grid { gap: 3px; }
+  #screenBattle.long-choices .rpg-cmd-btn { font-size: 0.85rem; line-height: 1.2; }
+}

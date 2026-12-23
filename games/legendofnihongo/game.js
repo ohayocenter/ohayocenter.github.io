@@ -1353,6 +1353,7 @@
     defeated: 0,
     cursorIdx: 0,
     phase: 'choosing',
+    answeredAt: 0,
     timeLimit: TIME_LIMIT_TYPING,
     timeLeft: TIME_LIMIT_TYPING,
     paused: false,
@@ -1501,7 +1502,7 @@
         row.innerHTML = `
           <div class="pm-head">
             <span class="pm-name">${m.hero.name}<small class="pm-atk">攻${m.atk}</small></span>
-            <span class="pm-hp-txt">${m.dead ? '💀 戦闘不能' : `${Math.max(0, m.hp)} / ${m.maxHp}`}</span>
+            <span class="pm-hp-txt">${m.dead ? '💀 戦闘不能' : `${Math.max(0, m.hp)}<span class="pm-max"> / ${m.maxHp}</span>`}</span>
           </div>
           <div class="pm-bar-track">
             <div class="pm-bar-fill ${cls}" style="width:${m.dead ? 0 : pct}%;"></div>
@@ -2134,6 +2135,10 @@
     // long questions / long answers get a more compact layout on small screens
     const longest = Math.max(...state.currentChoices.map(c => String(c).length));
     screenBattle.classList.toggle('long-choices', longest >= 14);
+    // text width in "em" so the CSS can use the largest size that still fits on one line
+    const emWidth = s => Array.from(String(s)).reduce((w, c) => w + (c.charCodeAt(0) < 128 ? 0.64 : 1), 0);
+    screenBattle.style.setProperty('--q-em', Math.max(2, emWidth(q.dict)).toFixed(2));
+    screenBattle.style.setProperty('--a-em', Math.max(2, ...state.currentChoices.map(emWidth)).toFixed(2));
     screenBattle.classList.toggle('long-ans', (q.romaji || '').length >= 14);
     screenBattle.classList.toggle('long-q', (q.dict + q.meaning).length >= 26);
 
@@ -2360,6 +2365,7 @@
     if (state.introFreeze > 0 && choiceIdx >= 0) return;
     if (choiceIdx >= 0 && cmdButtons[choiceIdx].disabled) return;
     state.phase = 'feedback';
+    state.answeredAt = performance.now();
     typingInput.disabled = true;
     typingInput.value = '';
     typingSlots.classList.remove('typo-shake');
@@ -3170,6 +3176,7 @@
     if (state.screen === 'battle' && state.phase === 'feedback') advanceBattle();
   });
   cmdWin.addEventListener('click', () => {
+    if (performance.now() - state.answeredAt < 500) return; // a quick double tap must not skip the answer
     if (state.screen === 'battle' && state.phase === 'feedback' && state.playMode === 'choice') advanceBattle();
   });
 
@@ -3191,8 +3198,9 @@
         setCursor(-1, false);
       }
     });
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
       if (state.phase === 'choosing' && !btn.disabled) {
+        e.stopPropagation(); // otherwise the same tap also counts as "next" and hides the answer
         setCursor(-1, false);
         submitChoice(idx);
       }
