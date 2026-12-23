@@ -20,8 +20,8 @@
 <link rel="apple-touch-icon" href="icon.png" sizes="192x192">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Sawarabi+Mincho&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="trip-comics-reader.css?v=3">
-<script src="trip-comics-reader.js?v=3" defer></script>
+<link rel="stylesheet" href="trip-comics-reader.css?v=5">
+<script src="trip-comics-reader.js?v=5" defer></script>
 <style>
 :root {
   --primary: #ff9f43;
@@ -3788,7 +3788,7 @@ function showKeyEntry() {
     if (input) { input.scrollIntoView({ block: 'center' }); input.focus({ preventScroll: true }); }
   }, 450);
 }
-function openReader(startPage) {
+function openReader(startEpisode, startPage) {
   if (!window.OhayoBookReader) return;
   stopAutoPlay();
   if (activeAudio) { activeAudio.pause(); activeAudio = null; }
@@ -3805,15 +3805,19 @@ function openReader(startPage) {
     lessonUrl: 'https://ohayocenter.com/#lessons',
     storageKey: STORE_KEY + '_reader_page',
     nextVol: { url: 'trip-comics-books.html', vol: '', en: 'Pick another book from the shelf', ja: '本棚からほかの巻を選ぼう', color: '#9a4f10', covers: ['trip-comics-img/book-vol1-cover.webp', 'trip-comics-img/book-vol2-cover.webp', 'trip-comics-img/book-vol3-cover.webp'] },
+    curl: true,
+    rtl: true, // right-bound, like the comics themselves
+    cover: { title: 'Japan Travel Manga', vol: 'VOL. 5', ja: '第41〜50話　お買い物＆コンビニ編', top: '#1c3f9e', sky: '#b5dcee' },
+    startEpisode,
     startPage,
     onStudy: i => openEpisode(i),
     onUnlock: showKeyEntry
   });
 }
 document.getElementById('btnRead').onclick = () => {
-  // From an episode page, start reading at that episode (page 0 is the cover)
+  // From an episode page, start reading at that episode
   const ep = state.episodes[state.index];
-  const start = (state.view === 'episode' && ep && !isLockedEp(ep)) ? state.index + 1 : undefined;
+  const start = (state.view === 'episode' && ep && !isLockedEp(ep)) ? state.index : undefined;
   openReader(start);
 };
 
@@ -3841,8 +3845,8 @@ function handleReadLink() {
   if ((lang === 'ja' || lang === 'en') && lang !== state.lang) {
     document.getElementById(lang === 'ja' ? 'langJaBtn' : 'langEnBtn').click();
   }
-  if (window.OhayoBookReader) openReader(0);
-  else document.addEventListener('DOMContentLoaded', () => openReader(0)); // the reader script is deferred
+  if (window.OhayoBookReader) openReader(undefined, 0);
+  else document.addEventListener('DOMContentLoaded', () => openReader(undefined, 0)); // the reader script is deferred
 }
 
 // Initialize

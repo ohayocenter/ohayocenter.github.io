@@ -10,6 +10,7 @@
        curl: true,  // optional: paper page curl (drag, tap or keys) + on/off button;
                     // every page is then printed on the same size of sheet (720 x 1272)
        cover: { title, vol, ja, top, sky },  // optional, with curl: title printed above the cover art
+       rtl: true,   // optional: bound on the right like a Japanese manga (pages run right to left)
        startEpisode, // optional: open at this episode index
        nextVol: { url, vol, en, ja, color, covers: [src, ...] }  // optional: card on the last page
                     // (leave vol empty for a "back to the bookshelf" card)
@@ -44,6 +45,9 @@
   let pool = new Map();
   const TURN_KEY = 'ohayo_reader_turn_v1';
   const isJa = () => opts && opts.lang === 'ja';
+  const isRtl = () => !!(opts && opts.rtl);
+  // Which way a movement to the left / right goes in this book
+  const dirOf = toLeft => (toLeft !== isRtl() ? 'next' : 'prev');
   const L = (ja, en) => (isJa() ? ja : en);
 
   // ----- pages -----
@@ -174,7 +178,7 @@
   // ----- drawing -----
   function makeView(idx) {
     const el = document.createElement('div');
-    const list = views[idx];
+    const list = isRtl() ? [...views[idx]].reverse() : views[idx]; // left page first
     el.className = 'obr-view' + (spread ? ' is-spread' : '');
     el.innerHTML = list.map(i => pageHtml(pages[i])).join('');
     if (curlOn) {
@@ -190,9 +194,9 @@
       });
     }
     if (curlOn && spread) {
-      // Real-book layout: fixed spine in the middle, cover on the right-hand side
+      // Real-book layout: fixed spine in the middle, cover alone on its own side
       el.classList.add('is-bound');
-      if (list.length === 1) el.insertAdjacentHTML(idx === 0 ? 'afterbegin' : 'beforeend', '<div class="obr-page"></div>');
+      if (list.length === 1) el.insertAdjacentHTML((idx === 0) !== isRtl() ? 'afterbegin' : 'beforeend', '<div class="obr-page"></div>');
     }
     return el;
   }
@@ -264,9 +268,10 @@
     viewIndex = idx;
     const el = makeView(idx);
     if (old && dir) {
+      const way = (dir === 'next') !== isRtl() ? 'next' : 'prev'; // slide to the left or to the right
       busy = true;
-      old.classList.add(dir === 'next' ? 'out-next' : 'out-prev');
-      el.classList.add(dir === 'next' ? 'in-next' : 'in-prev');
+      old.classList.add('out-' + way);
+      el.classList.add('in-' + way);
       stage.appendChild(el);
       setTimeout(() => {
         old.remove();
@@ -353,15 +358,17 @@
 
     const back = !spread && dir === 'prev';   // one page: the previous page comes back over
     const leafView = back ? fresh : old;
-    const side = spread && dir === 'next' ? 1 : 0;
+    // sgn 1: the sheet hangs to the right of the spine, -1: to the left
+    const sgn = (spread ? (dir === 'next') !== isRtl() : !isRtl()) ? 1 : -1;
+    const side = spread && sgn > 0 ? 1 : 0;
     const front = paperRect(leafView, side, box);
     if (!front) { fresh.remove(); old.style.zIndex = ''; return false; }
     if (back) { fresh.style.zIndex = '2'; old.style.zIndex = '1'; }
 
     const t = { dir, to, back, old, fresh, leafView, underView: back ? old : fresh, top: fromTop, dy: 0, settling: false, raf: 0, timer: 0 };
     t.box = { w: box.width, h: box.height };
-    t.sgn = spread && dir === 'prev' ? -1 : 1;
-    t.hx = spread ? box.width / 2 : front.l;
+    t.sgn = sgn;
+    t.hx = spread ? box.width / 2 : (sgn > 0 ? front.l : front.l + front.w);
     let leaf = front;
     if (spread) {
       const b = paperRect(fresh, 1 - side, box);
@@ -507,7 +514,7 @@
       if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
       if (Math.abs(dx) < Math.abs(dy) * 1.2) { drag = null; return; } // vertical: let the page scroll
       const r = root.querySelector('.obr-stage').getBoundingClientRect();
-      const dir = dx < 0 ? 'next' : 'prev', to = viewIndex + (dx < 0 ? 1 : -1);
+      const dir = dirOf(dx < 0), to = viewIndex + (dir === 'next' ? 1 : -1);
       if (busy || !beginTurn(dir, drag.y - r.top < r.height / 2)) {
         drag = null;
         suppressClickUntil = Date.now() + 450;
@@ -521,7 +528,7 @@
     t.dy = dy;
     drag.last.push([x, performance.now()]);
     if (drag.last.length > 5) drag.last.shift();
-    drawTurn(t, t.back ? -1 + 2 * dx / W : 1 + t.sgn * dx * 1.25 / W);
+    drawTurn(t, t.back ? -1 + 2 * t.sgn * dx / W : 1 + t.sgn * dx * 1.25 / W);
   }
   function dragEnd(cancelled) {
     const g = drag;
@@ -530,7 +537,7 @@
     suppressClickUntil = Date.now() + 450;
     const t = turn, a = g.last[0], b = g.last[g.last.length - 1];
     const idle = performance.now() - b[1] > 90;
-    const speed = idle ? 0 : (b[0] - a[0]) / Math.max(1, b[1] - a[1]) * (t.dir === 'next' ? -1 : 1);
+    const speed = idle ? 0 : (b[0] - a[0]) / Math.max(1, b[1] - a[1]) * (dirOf(true) === t.dir ? -1 : 1);
     const done = t.back ? (t.u + 1) / 2 : (1 - t.u) / 2;
     settleTurn(!cancelled && (speed > 0.3 || (done > 0.17 && speed > -0.2)), 460);
   }
@@ -555,8 +562,8 @@
     }
     const r = root.querySelector('.obr-stage').getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width;
-    if (x < 0.3) prev();
-    else if (x > 0.7) next();
+    if (x < 0.3) step(dirOf(false));
+    else if (x > 0.7) step(dirOf(true));
     else toggleUi();
   }
   function handleAct(act, e) {
@@ -589,15 +596,17 @@
     if (zoomed) return;
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
       suppressClickUntil = Date.now() + 450;
-      if (dx < 0) next(); else prev();
+      step(dirOf(dx < 0));
     }
   }
   function onKey(e) {
     if (!root || root.hidden) return;
     const k = e.key;
     let handled = true;
-    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') next();
-    else if (k === 'ArrowLeft' || k === 'PageUp') prev();
+    if (k === 'PageDown' || k === ' ') next();
+    else if (k === 'PageUp') prev();
+    else if (k === 'ArrowRight') step(dirOf(true));
+    else if (k === 'ArrowLeft') step(dirOf(false));
     else if (k === 'Home') show(0, 'prev');
     else if (k === 'End') show(views.length - 1, 'next');
     else if (k === 'Escape') close();
@@ -689,7 +698,14 @@
     buildViews();
 
     root.querySelector('.obr-title-main').textContent = L(`${o.volLabel}　読書モード`, `${o.volLabel} · Read Mode`);
-    root.querySelector('.obr-title-sub').textContent = L('タップ・スワイプ・←→キーでめくる', 'Tap, swipe or use ← → to turn pages');
+    const rtl = isRtl();
+    root.classList.toggle('is-rtl', rtl);
+    root.querySelector('.obr-range').dir = rtl ? 'rtl' : 'ltr';
+    root.querySelector('.obr-bottom [data-act="prev"]').textContent = rtl ? '›' : '‹';
+    root.querySelector('.obr-bottom [data-act="next"]').textContent = rtl ? '‹' : '›';
+    root.querySelector('.obr-title-sub').textContent = rtl
+      ? L('右から左へ読みます（←で次へ）', 'Read right to left (← next)')
+      : L('タップ・スワイプ・←→キーでめくる', 'Tap, swipe or use ← → to turn pages');
     root.querySelector('.obr-study').textContent = L('📘 この話を学習モードで', '📘 Study this episode');
     const fs = root.querySelector('.obr-fs');
     fs.hidden = !root.requestFullscreen;
@@ -714,16 +730,19 @@
       if (!(history.state && history.state.obr)) { history.pushState({ obr: 1 }, ''); pushedHistory = true; }
     } catch (e) {}
 
+    const hintKey = isRtl() ? 'ohayo_reader_hint_rtl_v1' : 'ohayo_reader_hint_v1';
     let seenHint = false;
-    try { seenHint = localStorage.getItem('ohayo_reader_hint_v1') === '1'; } catch (e) {}
+    try { seenHint = localStorage.getItem(hintKey) === '1'; } catch (e) {}
     if (!seenHint) {
       const hint = document.createElement('div');
       hint.className = 'obr-hint';
-      hint.innerHTML = L('👉 右側タップ・左スワイプで次へ<br>👈 左側タップ・右スワイプで前へ<br>まん中タップでメニュー表示', '👉 Tap right or swipe left: next<br>👈 Tap left or swipe right: back<br>Tap the middle: show/hide menu');
+      hint.innerHTML = isRtl() ? `<b>Japanese manga reads right to left</b><br><b lang="ja">日本のマンガは右から左に読みます</b><br>${L(
+        '👈 左側タップ・右へスワイプで次へ<br>👉 右側タップ・左へスワイプで前へ<br>まん中タップでメニュー表示',
+        '👈 Tap left or swipe right: next<br>👉 Tap right or swipe left: back<br>Tap the middle: show/hide menu')}` : L('👉 右側タップ・左スワイプで次へ<br>👈 左側タップ・右スワイプで前へ<br>まん中タップでメニュー表示', '👉 Tap right or swipe left: next<br>👈 Tap left or swipe right: back<br>Tap the middle: show/hide menu');
       root.querySelector('.obr-stage').appendChild(hint);
-      setTimeout(() => hint.classList.add('gone'), 2600);
-      setTimeout(() => hint.remove(), 3100);
-      try { localStorage.setItem('ohayo_reader_hint_v1', '1'); } catch (e) {}
+      setTimeout(() => hint.classList.add('gone'), isRtl() ? 5000 : 2600);
+      setTimeout(() => hint.remove(), isRtl() ? 5500 : 3100);
+      try { localStorage.setItem(hintKey, '1'); } catch (e) {}
     }
     hideTimer = setTimeout(() => setUi(false), 3200);
     const closeBtn = root.querySelector('[data-act="close"]');
