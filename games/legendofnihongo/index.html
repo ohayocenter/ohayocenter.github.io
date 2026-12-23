@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261223a">
+  <link rel="stylesheet" href="style.css?v=20261223b">
 </head>
 <body>
   <div class="game-shell" id="gameShell">
@@ -89,8 +89,9 @@
           <button type="button" class="mode-pill" id="btnModeChoice" data-mode="choice">👆 選択（スマホ向け）</button>
         </div>
         <div class="diff-switch-row" role="radiogroup" aria-label="難易度選択">
-          <button type="button" class="diff-pill active" id="btnDiffNormal" data-diff="normal">⚔️ NORMAL</button>
-          <button type="button" class="diff-pill hard" id="btnDiffHard" data-diff="hard">🔥 HARD（強敵・報酬×2）</button>
+          <button type="button" class="diff-pill relaxed active" id="btnDiffRelaxed" data-diff="relaxed"><span>🐢 ゆっくり</span><small>時間制限なし</small></button>
+          <button type="button" class="diff-pill" id="btnDiffNormal" data-diff="normal"><span>⚔️ NORMAL</span><small>時間制限あり</small></button>
+          <button type="button" class="diff-pill hard" id="btnDiffHard" data-diff="hard"><span>🔥 HARD</span><small>強敵・報酬×2</small></button>
         </div>
         <div class="title-actions">
           <button type="button" class="rpg-cmd-btn title-start-btn selected" id="btnStart">
@@ -173,18 +174,15 @@
       <div class="rpg-window tactical-bar" aria-label="必殺技・守護獣召喚・アイテム">
         <div class="tactical-group">
           <button type="button" class="tac-btn skill-btn" id="btnLimit" disabled title="ノーミス2連続正解で解放！敵部隊に大ダメージ">
-            ⚡ 必殺技 <span class="tac-req" id="limitReq">(2連)</span>
+            ⚡ 必殺技 <span class="tac-req" id="limitReq">あと2問</span>
           </button>
           <button type="button" class="tac-btn summon-btn" id="btnSummon" disabled title="ノーミス3連続正解で解放！守護獣「不死鳥」召喚で敵全体9999ダメージ">
-            🔥 守護獣召喚 <span class="tac-req" id="summonReq">(3連)</span>
+            🔥 守護獣召喚 <span class="tac-req" id="summonReq">あと3問</span>
           </button>
         </div>
         <div class="tactical-group">
-          <button type="button" class="tac-btn item-btn" id="btnPotion" title="HPを50回復">
-            🧪 ポーション <span class="tac-cnt" id="cntPotion">2</span>
-          </button>
           <button type="button" class="tac-btn item-btn" id="btnInsight" title="ヒント表示 / 誤答2つ消去">
-            🔮 ひらめき <span class="tac-cnt" id="cntInsight">2</span>
+            🔮 ヒント <span class="tac-cnt" id="cntInsight">2</span>
           </button>
           <button type="button" class="tac-btn item-btn" id="btnStop" title="この問題のタイマーを停止">
             ⏱️ ストップ <span class="tac-cnt" id="cntStop">1</span>
@@ -236,7 +234,7 @@
             <span class="st-hero">PARTY <small class="st-job" id="stJob">見習い剣士</small></span>
             <span class="st-lv">LV <strong id="stLv">1</strong></span>
           </div>
-          <div class="party-hp-list" id="partyHpList" aria-label="味方3人のHP"></div>
+          <div class="party-hp-list" id="partyHpList" aria-label="パーティのHP"></div>
           <div class="st-exp-block">
             <div class="st-hp-head">
               <span class="st-label">EXP</span>
@@ -310,7 +308,7 @@
     </section>
   </div>
 
-  <script src="i18n.js?v=20261223a"></script>
-  <script src="game.js?v=20261223a"></script>
+  <script src="i18n.js?v=20261223b"></script>
+  <script src="game.js?v=20261223b"></script>
 </body>
 </html>

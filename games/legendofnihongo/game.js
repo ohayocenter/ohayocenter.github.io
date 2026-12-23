@@ -8,13 +8,13 @@
 
   const TOTAL_BATTLES = 5;
   const MAX_HP = 100;
-  const DAMAGE_PER_MISS = 25;
-  // bosses hit back harder; HARD mode hits even harder (normal 40, mid-boss 55, final boss 70)
+  const DAMAGE_PER_MISS = 32;
+  // one HP bar for the whole party: about 9 misses on normal, 5 on HARD (3 correct in a row heals)
   const missDamageFor = form => {
     const isHard = state.difficulty === 'hard';
-    if (form && form.isBoss) return isHard ? 70 : 45;
-    if (form && form.isMidBoss) return isHard ? 55 : 35;
-    return isHard ? 40 : DAMAGE_PER_MISS;
+    if (form && form.isBoss) return isHard ? 90 : 58;
+    if (form && form.isMidBoss) return isHard ? 72 : 45;
+    return isHard ? 52 : DAMAGE_PER_MISS;
   };
   const TIME_LIMIT_CHOICE = 12.0;
   const TIME_LIMIT_TYPING = 16.0;
@@ -389,6 +389,14 @@
           else bgmAudioEl.play().catch(() => {});
         }
       },
+      duck(ms) {
+        const el = bgmAudioEl;
+        if (!el || bgmMuted) return;
+        if (el.baseVol === undefined) el.baseVol = el.volume;
+        el.volume = el.baseVol * 0.3;
+        clearTimeout(el.duckTimer);
+        el.duckTimer = setTimeout(() => { el.volume = el.baseVol; }, ms);
+      },
       startBgm,
       stopBgm,
       cursor() {
@@ -539,8 +547,14 @@
     a.play().catch(() => {});
   }
 
+  function stopPhraseAudio() {
+    if (currentVoiceAudio) { currentVoiceAudio.pause(); currentVoiceAudio = null; }
+    if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
+  }
+
   function playPhraseAudio(audioPath, fallbackText) {
     if (RetroAudio.isSfxMuted()) return;
+    RetroAudio.duck(1500 + String(fallbackText || '').length * 130);
     if (currentVoiceAudio) {
       currentVoiceAudio.pause();
       currentVoiceAudio = null;
@@ -841,6 +855,7 @@
   const courseButtons  = Array.from(document.querySelectorAll('.course-pill'));
   const btnModeTyping  = $('btnModeTyping');
   const btnModeChoice  = $('btnModeChoice');
+  const btnDiffRelaxed = $('btnDiffRelaxed');
   const btnDiffNormal  = $('btnDiffNormal');
   const btnDiffHard    = $('btnDiffHard');
   const btnSwitchModeInBattle = $('btnSwitchModeInBattle');
@@ -859,10 +874,8 @@
 
   const btnLimit       = $('btnLimit');
   const btnSummon       = $('btnSummon');
-  const btnPotion      = $('btnPotion');
   const btnInsight       = $('btnInsight');
   const btnStop        = $('btnStop');
-  const cntPotion      = $('cntPotion');
   const cntInsight       = $('cntInsight');
   const cntStop        = $('cntStop');
 
@@ -1023,6 +1036,7 @@
         const d = JSON.parse(raw);
         if (typeof d.lv === 'number' && d.lv >= 1) state.lv = d.lv;
         if (typeof d.exp === 'number' && d.exp >= 0) state.exp = d.exp;
+        if (typeof d.relaxed === 'boolean') state.relaxed = d.relaxed;
         if (typeof d.highScore === 'number' && d.highScore >= 0) state.highScore = d.highScore;
         if (Array.isArray(d.party) && d.party.length === 3 && d.party.every(id => HERO_BY_ID[id])) {
           state.party = d.party.slice();
@@ -1070,6 +1084,7 @@
         exp: state.exp,
         highScore: state.highScore,
         party: state.party,
+        relaxed: state.relaxed,
         courseProgress: state.courseProgress,
         roadmapProgress: state.roadmapProgress
       }));
@@ -1207,7 +1222,6 @@
         slot,
         id: hero.id,
         hero,
-        hp: maxHp,
         maxHp,
         atk,
         hurt: 0,
@@ -1215,11 +1229,13 @@
         dead: false
       };
     });
-    syncPartyHpSummary();
+    state.maxHp = state.partyMembers.reduce((s, m) => s + m.maxHp, 0);
+    state.hp = state.maxHp;
+    state.healStreak = 0;
   }
 
   function getAliveParty() {
-    return state.partyMembers.filter(m => !m.dead && m.hp > 0);
+    return state.partyMembers.filter(m => !m.dead);
   }
 
   function getPartyAtkFactor() {
@@ -1229,10 +1245,20 @@
     return avgAtk / 100;
   }
 
-  function syncPartyHpSummary() {
-    if (!state.partyMembers.length) return;
-    state.hp = state.partyMembers.reduce((s, m) => s + Math.max(0, m.hp), 0);
-    state.maxHp = state.partyMembers.reduce((s, m) => s + m.maxHp, 0);
+  // 3 correct answers in a row = the party recovers (a priest heals more)
+  function rewardStreak() {
+    state.healStreak += 1;
+    if (state.healStreak % 3 !== 0 || state.hp >= state.maxHp) return;
+    const rate = state.partyMembers.some(m => m.id === 'heroPriest') ? 0.25 : 0.15;
+    const before = state.hp;
+    state.hp = Math.min(state.maxHp, state.hp + Math.round(state.maxHp * rate));
+    const healed = state.hp - before;
+    setTimeout(() => {
+      if (state.screen !== 'battle') return;
+      RetroAudio.heal();
+      spawnParticles(690, 250, ['#4ade80', '#bbf7d0', '#ffffff'], 24, -180);
+      showBanner(`💚 3問連続正解！ HP ${healed} 回復！`);
+    }, 700);
   }
 
   function renderPartyPicker() {
@@ -1306,17 +1332,12 @@
       leveledUp = true;
     }
     if (leveledUp) {
-      state.partyMembers.forEach(m => {
-        m.maxHp += 8;
-        m.hp = m.maxHp;
-        m.dead = false;
-        m.fade = 1;
-      });
-      syncPartyHpSummary();
+      state.maxHp += 24;
+      state.hp = state.maxHp;
       RetroAudio.levelUp();
       playHeroVoice('levelup', 0);
       spawnParticles(655, 290, ['#fde047', '#fef08a', '#38bdf8', '#ffffff'], 34, -220);
-      showBanner(`⭐ LEVEL UP!! LV ${state.lv}「${getJobTitle(state.lv)}」（全員HP上昇＆全回復！）`);
+      showBanner(`⭐ LEVEL UP!! LV ${state.lv}「${getJobTitle(state.lv)}」（HP上昇＆全回復！）`);
     }
     saveProgress();
     return leveledUp;
@@ -1328,6 +1349,9 @@
     playMode: 'typing', // 'typing' | 'choice'
     preferredPlayMode: 'typing',
     difficulty: 'normal', // 'normal' | 'hard'
+    relaxed: true,        // no time limit (never applies to HARD)
+    healStreak: 0,        // every 3 correct answers in a row heal the party
+    sayTimer: null,
     party: DEFAULT_PARTY.slice(), // [front, mid, back]
     partyMembers: [],             // Battle runtime instances [{ slot, id, hero, hp, maxHp, atk, hurt, fade, dead }]
     activePartySlot: 0,
@@ -1361,7 +1385,7 @@
     introFreeze: 0,
     bossIntroTimer: null,
     insightUsedThisTurn: false,
-    items: { potion: 2, insight: 2, stop: 1 },
+    items: { insight: 2, stop: 1 },
     currentChoices: [],
     // Typing state
     typedRomaji: '',
@@ -1398,6 +1422,8 @@
   function switchScreen(name) {
     try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
     state.screen = name;
+    clearTimeout(state.sayTimer);
+    stopPhraseAudio();
     state.paused = false;
     screenTitle.classList.toggle('active', name === 'title');
     screenBattle.classList.toggle('active', name === 'battle');
@@ -1488,28 +1514,22 @@
   }
 
   function updateStatusAndTacticalUI() {
-    syncPartyHpSummary();
     stLv.textContent = state.lv;
     if (stJob) stJob.textContent = getJobTitle(state.lv);
 
     if (partyHpList) {
-      partyHpList.innerHTML = '';
-      state.partyMembers.forEach(m => {
-        const pct = Math.max(0, (m.hp / m.maxHp) * 100);
-        const cls = pct <= 25 ? 'low' : (pct <= 50 ? 'mid' : '');
-        const row = document.createElement('div');
-        row.className = 'pm-row' + (m.dead ? ' dead' : '') + (m.hurt > 0.2 ? ' hurt' : '');
-        row.innerHTML = `
+      const pct = Math.max(0, (state.hp / state.maxHp) * 100);
+      const cls = pct <= 25 ? 'low' : (pct <= 50 ? 'mid' : '');
+      const left = 3 - (state.healStreak % 3);
+      partyHpList.innerHTML = `
+        <div class="pm-row${state.heroHurt > 0.2 ? ' hurt' : ''}">
           <div class="pm-head">
-            <span class="pm-name">${m.hero.name}<small class="pm-atk">攻${m.atk}</small></span>
-            <span class="pm-hp-txt">${m.dead ? '💀 戦闘不能' : `${Math.max(0, m.hp)}<span class="pm-max"> / ${m.maxHp}</span>`}</span>
+            <span class="pm-name">HP</span>
+            <span class="pm-heal">${state.hp < state.maxHp && state.hp > 0 ? `💚 あと${left}問連続で回復` : ''}</span>
+            <span class="pm-hp-txt">${Math.max(0, state.hp)} / ${state.maxHp}</span>
           </div>
-          <div class="pm-bar-track">
-            <div class="pm-bar-fill ${cls}" style="width:${m.dead ? 0 : pct}%;"></div>
-          </div>
-        `;
-        partyHpList.appendChild(row);
-      });
+          <div class="pm-bar-track"><div class="pm-bar-fill ${cls}" style="width:${pct}%;"></div></div>
+        </div>`;
     }
 
     const need = getExpNeeded(state.lv);
@@ -1529,17 +1549,15 @@
     btnLimit.classList.toggle('ready', limitReady);
     btnSummon.disabled = !summonReady;
     btnSummon.classList.toggle('ready', summonReady);
+    const unlockText = need => (state.noMissStreak >= need ? 'OK!' : `あと${need - state.noMissStreak}問`);
     const limitReqEl = document.getElementById('limitReq');
     const summonReqEl = document.getElementById('summonReq');
-    if (limitReqEl) limitReqEl.textContent = limitReady ? 'OK!' : '(2連)';
-    if (summonReqEl) summonReqEl.textContent = summonReady ? 'OK!' : '(3連)';
+    if (limitReqEl) limitReqEl.textContent = unlockText(2);
+    if (summonReqEl) summonReqEl.textContent = unlockText(3);
 
-    cntPotion.textContent = state.items.potion;
     cntInsight.textContent = state.items.insight;
     cntStop.textContent = state.items.stop;
 
-    const anyNeedsHeal = state.partyMembers.some(m => m.dead || m.hp < m.maxHp);
-    btnPotion.disabled = !choosing || state.items.potion <= 0 || !anyNeedsHeal;
     btnInsight.disabled = !choosing || state.items.insight <= 0 || state.insightUsedThisTurn;
     btnStop.disabled = !choosing || state.items.stop <= 0 || state.tgaugeFrozen;
   }
@@ -1773,7 +1791,38 @@
     }
   }
 
+  const escHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const toRuby = s => escHtml(s).replace(/([一-鿿々]+)\[([^\]]+)\]/g, '<ruby>$1<rt>$2</rt></ruby>');
+  const isEnglish = () => !!window.LegendLang && window.LegendLang.get() === 'en';
+
+  // Example (with furigana), tip in the player's language, then the word is read aloud
+  function showStudyNote(q) {
+    fbExample.innerHTML = `<span class="fb-jp" lang="ja">${toRuby(q.exampleRuby || q.example)}</span><span class="fb-en">${escHtml(q.exampleEn)}</span>`;
+    fbTip.textContent = `💡 ${isEnglish() && q.tipEn ? q.tipEn : q.tip}`;
+    clearTimeout(state.sayTimer);
+    state.sayTimer = setTimeout(() => {
+      if (state.screen === 'battle' && state.phase === 'feedback') playPhraseAudio(q.audio, getSpeakText(q));
+    }, 900);
+  }
+
+  // "umi（umi）" -> "umi", but keep "見ない（minai）"
+  const answerLabel = q => (q.answer.replace(/\s+/g, '').toLowerCase() === q.romaji ? q.answer : `${q.answer}（${q.romaji}）`);
+
+  // Enough time to read the example. The "next" button fills up; tap / Enter goes on at once.
+  function scheduleNext(q) {
+    clearAutoNext();
+    if (state.paused) return;
+    const ms = isRelaxed() ? Math.min(8500, 4000 + q.example.length * 110) : 2800;
+    const curBattle = state.battleIdx;
+    btnNextBattle.style.setProperty('--auto-ms', `${ms}ms`);
+    btnNextBattle.classList.add('auto-next');
+    state.autoNextTimer = setTimeout(() => {
+      if (state.screen === 'battle' && state.phase === 'feedback' && state.battleIdx === curBattle) advanceBattle();
+    }, ms);
+  }
+
   function clearAutoNext() {
+    btnNextBattle.classList.remove('auto-next');
     if (state.autoNextTimer) {
       clearTimeout(state.autoNextTimer);
       state.autoNextTimer = null;
@@ -1783,6 +1832,7 @@
   function completeTypingVictory() {
     if (state.phase !== 'choosing') return;
     state.phase = 'feedback';
+    state.answeredAt = performance.now();
 
     const q = getActiveQ();
     const form = getActiveFormation(state.battleIdx);
@@ -1793,7 +1843,7 @@
     typingInput.disabled = true;
 
     const isPerfect = state.typosThisWord === 0;
-    const speedBonus = Math.round(state.timeLeft * 55);
+    const speedBonus = isRelaxed() ? 0 : Math.round(state.timeLeft * 55);
     const atkFactor = getPartyAtkFactor();
     const hpDmg = Math.max(100, Math.round((isPerfect ? 120 : 100) * atkFactor));
     const dmg = Math.round((isPerfect ? 999 : 520 + Math.floor(Math.random() * 140)) * atkFactor);
@@ -1813,6 +1863,7 @@
     updateEnemyHpUI();
 
     if (isPerfect) state.noMissStreak += 1;
+    rewardStreak();
     addScore((isPerfect ? 320 : 180) + speedBonus + state.noMissStreak * 60);
     if (formationCleared) {
       state.defeated += 1;
@@ -1860,8 +1911,7 @@
         ? `⚔️ PERFECT!! 「${dispWord}（${q.romaji}）」 敵部隊を殲滅！${streakNote}`
         : `⚔️ 撃破！ 「${dispWord}（${q.romaji}）」（ミス ${state.typosThisWord}回）`;
     }
-    fbExample.textContent = `例文：${q.example}（${q.exampleEn}）`;
-    fbTip.textContent = `💡 ${q.tip}`;
+    showStudyNote(q);
 
     updateStatusAndTacticalUI();
     btnReplayAudio.onclick = () => {
@@ -1872,19 +1922,17 @@
     btnNextBattle.textContent = !formationCleared ? '次の敵へ追撃 ▶' : (isLast ? '勝利リザルト ▶' : 'つぎのステージ ▶');
     feedbackWin.classList.remove('hidden');
 
-    // Smooth arcade auto-advance in Typing Mode (1.45s) so hands stay on keyboard!
-    clearAutoNext();
-    const curBattle = state.battleIdx;
-    state.autoNextTimer = setTimeout(() => {
-      if (state.screen === 'battle' && state.phase === 'feedback' && state.battleIdx === curBattle) {
-        advanceBattle();
-      }
-    }, 1450);
+    scheduleNext(q);
   }
 
-  function setDifficulty(diff) {
+  const isRelaxed = () => state.relaxed && state.difficulty !== 'hard';
+
+  // byPlayer: the player tapped a pill. Map steps only switch normal / hard and keep the chosen pace.
+  function setDifficulty(diff, byPlayer = false) {
     state.difficulty = diff === 'hard' ? 'hard' : 'normal';
-    if (btnDiffNormal) btnDiffNormal.classList.toggle('active', state.difficulty === 'normal');
+    if (byPlayer && diff !== 'hard') { state.relaxed = diff === 'relaxed'; saveProgress(); }
+    btnDiffRelaxed.classList.toggle('active', isRelaxed());
+    if (btnDiffNormal) btnDiffNormal.classList.toggle('active', state.difficulty === 'normal' && !state.relaxed);
     if (btnDiffHard) btnDiffHard.classList.toggle('active', state.difficulty === 'hard');
   }
 
@@ -1971,9 +2019,11 @@
     state.totalKeysHit = 0;
     state.totalKeysMiss = 0;
     state.items = state.difficulty === 'hard'
-      ? { potion: 1, insight: 1, stop: 0 }
-      : { potion: 2, insight: 2, stop: 1 };
+      ? { insight: 1, stop: 0 }
+      : { insight: 2, stop: 1 };
     state.logs = [];
+    flashOverlay.className = 'flash-overlay'; // no leftover hit flash from the last game
+    battleStage.classList.remove('shake');
     switchScreen('battle');
     setPlayMode(state.playMode);
     loadBattle(0);
@@ -2015,7 +2065,11 @@
       ? Math.max(state.playMode === 'typing' ? 10.5 : 8.5, +(baseTimeLimit * 0.72).toFixed(1))
       : baseTimeLimit;
     state.timeLeft = state.timeLimit;
-    state.tgaugeFrozen = false;
+    state.tgaugeFrozen = isRelaxed(); // no countdown at all in the relaxed pace
+    screenBattle.classList.toggle('relaxed', isRelaxed());
+    btnStop.classList.toggle('hidden', isRelaxed() || state.difficulty === 'hard');
+    clearTimeout(state.sayTimer);
+    stopPhraseAudio();
     state.insightUsedThisTurn = false;
     state.enemyDying = false;
     state.enemyFade = 1;
@@ -2175,40 +2229,6 @@
   }
 
   // --- Item Handlers ---
-  function usePotion() {
-    if (state.phase !== 'choosing' || state.items.potion <= 0) return;
-    // Prioritize reviving a fallen ally first; otherwise heal the most injured living ally!
-    const fallen = state.partyMembers.find(m => m.dead || m.hp <= 0);
-    let target = fallen;
-    if (!target) {
-      const injured = state.partyMembers
-        .filter(m => m.hp < m.maxHp)
-        .sort((a, b) => (a.hp / a.maxHp) - (b.hp / b.maxHp));
-      target = injured[0];
-    }
-    if (!target) return;
-
-    state.items.potion -= 1;
-    const hasPriest = getAliveParty().some(m => m.id === 'heroPriest');
-    const healAmt = hasPriest ? 75 : 55;
-    const wasDead = target.dead;
-    const before = Math.max(0, target.hp);
-    target.dead = false;
-    target.fade = 1;
-    target.hp = Math.min(target.maxHp, before + healAmt);
-    const healed = target.hp - before;
-    syncPartyHpSummary();
-
-    RetroAudio.heal();
-    playHeroVoice('fheal', 0);
-    triggerDamagePopup(`+${healed}`, 'heal');
-    spawnParticles(655, 250, ['#4ade80', '#bbf7d0', '#ffffff'], 24, -180);
-    showBanner(wasDead
-      ? `🧪 ポーション！ ${target.hero.name} が戦線復帰（HP +${healed}）！`
-      : `🧪 ポーション！ ${target.hero.name} のHPが ${healed} 回復！`);
-    updateStatusAndTacticalUI();
-  }
-
   function useInsight() {
     if (state.phase !== 'choosing' || state.items.insight <= 0 || state.insightUsedThisTurn) return;
     const q = getActiveQ();
@@ -2221,7 +2241,7 @@
 
     if (state.playMode === 'typing') {
       renderTypingSlots();
-      showBanner('🔮 魔法使いのひらめき！ ローマ字のヒントが出現！');
+      showBanner('🔮 魔法使いのヒント！ ローマ字のヒントが出現！');
       typingInput.focus();
     } else {
       const wrongIndices = [];
@@ -2232,7 +2252,7 @@
         cmdButtons[i].classList.add('eliminated');
         cmdButtons[i].disabled = true;
       });
-      showBanner(`🔮 魔法使いのひらめき！ 誤答を${elimCount}つ見抜いた！`);
+      showBanner(`🔮 魔法使いのヒント！ 誤答を${elimCount}つ見抜いた！`);
       setCursor(-1, false);
     }
     updateStatusAndTacticalUI();
@@ -2337,8 +2357,7 @@
       }, kind === 'summon' ? 780 : 420);
     }
 
-    fbExample.textContent = `例文：${q.example}（${q.exampleEn}）`;
-    fbTip.textContent = `💡 ${q.tip}`;
+    showStudyNote(q);
 
     updateStatusAndTacticalUI();
     btnReplayAudio.onclick = () => {
@@ -2349,14 +2368,7 @@
     btnNextBattle.textContent = !formationCleared ? '追撃する ▶' : (isLast ? '勝利リザルト ▶' : 'つぎのステージ ▶');
     feedbackWin.classList.remove('hidden');
 
-    // Smooth arcade auto-advance in Typing Mode (1.45s) so hands stay on keyboard!
-    clearAutoNext();
-    const curBattle = state.battleIdx;
-    state.autoNextTimer = setTimeout(() => {
-      if (state.screen === 'battle' && state.phase === 'feedback' && state.battleIdx === curBattle) {
-        advanceBattle();
-      }
-    }, 1450);
+    scheduleNext(q);
   }
 
   // --- Standard Verb Command Attack ---
@@ -2387,8 +2399,8 @@
     let formationCleared = false;
 
     if (isCorrect) {
-      const speedBonus = Math.round(state.timeLeft * 50);
-      const isCrit = state.timeLeft >= state.timeLimit * 0.65;
+      const speedBonus = isRelaxed() ? 0 : Math.round(state.timeLeft * 50);
+      const isCrit = isRelaxed() ? state.noMissStreak >= 1 : state.timeLeft >= state.timeLimit * 0.65;
       const atkFactor = getPartyAtkFactor();
       const dmg = Math.round((isCrit ? 999 : 480 + Math.floor(Math.random() * 140)) * atkFactor);
       const hpDmg = Math.max(100, Math.round((isCrit ? 120 : 100) * atkFactor));
@@ -2408,6 +2420,7 @@
       updateEnemyHpUI();
 
       state.noMissStreak += 1;
+      rewardStreak();
       addScore(200 + speedBonus + state.noMissStreak * 60);
       if (formationCleared) {
         state.defeated += 1;
@@ -2453,8 +2466,7 @@
       } else {
         fbHeadline.textContent = `⚔️ 正解！ 「${q.answer}」 — ${isCrit ? 'CRITICAL 殲滅!' : '部隊撃破！'}${streakNote}`;
       }
-      fbExample.textContent = `例文：${q.example}（${q.exampleEn}）`;
-      fbTip.textContent = `💡 ${q.tip}`;
+      showStudyNote(q);
     } else {
       // Pick one living party member to take the hit (front-row slightly more likely!)
       const alive = getAliveParty();
@@ -2468,18 +2480,11 @@
           if (r <= 0) { victim = alive[i]; break; }
         }
       }
-      let koMsg = '';
       const missDmg = missDamageFor(form);
-      if (victim) {
-        victim.hp = Math.max(0, victim.hp - missDmg);
-        victim.hurt = 1.0;
-        if (victim.hp <= 0) {
-          victim.dead = true;
-          koMsg = ` 💀 ${victim.hero.name} は力尽きた！`;
-          showBanner(`💀 ${victim.hero.name} が倒れた！`);
-        }
-      }
-      syncPartyHpSummary();
+      state.hp = Math.max(0, state.hp - missDmg);
+      state.healStreak = 0;
+      if (victim) victim.hurt = 1.0; // who flinches in the picture; the HP bar is shared
+      if (state.hp <= 0) state.partyMembers.forEach(m => { m.dead = true; });
 
       state.noMissStreak = 0; // Miss resets no-miss Summon gauge!
       state.heroHurt = 1.0;
@@ -2487,15 +2492,14 @@
       playHeroVoice(victim && victim.hero.gender === 'f' ? 'fhurt' : 'hurt', 0);
       triggerFlash('red-flash');
       triggerShake();
-      triggerDamagePopup(`${victim ? victim.hero.name : ''} -${missDmg}`, 'hero');
+      triggerDamagePopup(`HP -${missDmg}`, 'hero');
       spawnParticles(655, 240, ['#f87171', '#fca5a5', '#ffffff'], 20);
 
       fbHeadline.className = 'fb-headline wrong';
       fbHeadline.textContent = isTimeout
-        ? `⏰ TIME UP! ${victim ? victim.hero.name + 'に' : ''}${missDmg}ダメージ！正解「${q.answer}（${q.romaji}）」${koMsg}`
-        : `💥 ミス！ ${victim ? victim.hero.name + 'に' : ''}${missDmg}ダメージ！正解「${q.answer}（${q.romaji}）」${koMsg}`;
-      fbExample.textContent = `例文：${q.example}（${q.exampleEn}）`;
-      fbTip.textContent = `💡 ${q.tip}`;
+        ? `⏰ TIME UP! ${missDmg}ダメージ！正解「${answerLabel(q)}」`
+        : `💥 ミス！ ${missDmg}ダメージ！正解「${answerLabel(q)}」`;
+      showStudyNote(q);
 
       // Clearly switch typing / choice area into "press Enter / tap to continue" state
       typingPanel.classList.add('is-feedback');
@@ -2528,16 +2532,8 @@
     btnNextBattle.classList.toggle('needs-action', !isCorrect || isGameOver);
     feedbackWin.classList.remove('hidden');
 
-    // Auto-advance on correct answers in 4-choice mode too (1.15s) for snappy mobile flow!
     clearAutoNext();
-    if (isCorrect && !isGameOver) {
-      const curBattle = state.battleIdx;
-      state.autoNextTimer = setTimeout(() => {
-        if (state.screen === 'battle' && state.phase === 'feedback' && state.battleIdx === curBattle) {
-          advanceBattle();
-        }
-      }, 1150);
-    }
+    if (isCorrect && !isGameOver) scheduleNext(q);
   }
 
   function advanceBattle() {
@@ -2996,8 +2992,9 @@
   });
   btnModeTyping.addEventListener('click', () => { RetroAudio.cursor(); setPlayMode('typing', true); });
   btnModeChoice.addEventListener('click', () => { RetroAudio.cursor(); setPlayMode('choice', true); });
-  if (btnDiffNormal) btnDiffNormal.addEventListener('click', () => { RetroAudio.cursor(); setDifficulty('normal'); });
-  if (btnDiffHard) btnDiffHard.addEventListener('click', () => { RetroAudio.cursor(); setDifficulty('hard'); });
+  if (btnDiffNormal) btnDiffNormal.addEventListener('click', () => { RetroAudio.cursor(); setDifficulty('normal', true); });
+  btnDiffRelaxed.addEventListener('click', () => { RetroAudio.cursor(); setDifficulty('relaxed', true); });
+  if (btnDiffHard) btnDiffHard.addEventListener('click', () => { RetroAudio.cursor(); setDifficulty('hard', true); });
 
   partySlotTabs.forEach((tab, idx) => {
     tab.addEventListener('click', () => {
@@ -3124,6 +3121,7 @@
     btnHudPause.addEventListener('click', () => {
       if (state.screen !== 'battle') return;
       state.paused = !state.paused;
+      if (state.paused) clearAutoNext(); // the next question waits for a tap
       btnHudPause.textContent = state.paused ? '▶️ 再開' : '⏸️ 停止';
       tgaugeLabel.textContent = state.paused ? 'PAUSE' : (state.tgaugeFrozen ? 'STOP ❄' : 'TIME');
       RetroAudio.cursor();
@@ -3182,7 +3180,6 @@
 
   btnLimit.addEventListener('click', () => unleashSpecial('limit'));
   btnSummon.addEventListener('click', () => unleashSpecial('summon'));
-  btnPotion.addEventListener('click', usePotion);
   btnInsight.addEventListener('click', useInsight);
   btnStop.addEventListener('click', useStopClock);
 
@@ -3210,6 +3207,9 @@
   document.addEventListener('keydown', (e) => {
     if (state.screen === 'title' || state.screen === 'result') {
       if (e.key === 'Enter' || e.key === ' ') {
+        // A button reached with the Tab key does its own job
+        const el = document.activeElement;
+        if (el && el.matches('button:focus-visible, a:focus-visible')) return;
         e.preventDefault();
         startNewGame();
       }
@@ -3228,7 +3228,13 @@
           return;
         }
         const n = Math.max(1, state.currentChoices.length);
-        if (e.key === 'ArrowRight') {
+        if (/^[1-4]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          const btn = cmdButtons[Number(e.key) - 1];
+          if (!state.paused && Number(e.key) <= n && btn && !btn.disabled && !btn.classList.contains('hidden')) {
+            e.preventDefault();
+            submitChoice(Number(e.key) - 1);
+          }
+        } else if (e.key === 'ArrowRight') {
           e.preventDefault();
           setCursor(state.cursorIdx < 0 ? 0 : (state.cursorIdx + 1) % n, true);
         } else if (e.key === 'ArrowLeft') {
@@ -3246,7 +3252,7 @@
       } else if (state.phase === 'feedback') {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          advanceBattle();
+          if (performance.now() - state.answeredAt > 350) advanceBattle();
         } else if (e.key.toLowerCase() === 'r') {
           e.preventDefault();
           btnReplayAudio.click();
@@ -3257,13 +3263,14 @@
 
   async function init() {
     loadProgress();
+    setDifficulty('normal');
     // Auto-select 4-choice mode on mobile / touch screens for comfortable thumb play!
     const isMobile = window.matchMedia && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
     setPlayMode(isMobile ? 'choice' : 'typing', true);
     renderPartyPicker();
     preloadAssets();
     try {
-      const res = await fetch('data/questions.json?v=20261208e');
+      const res = await fetch('data/questions.json?v=20261223b');
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       state.allQuestions = await res.json();
     } catch (err) {

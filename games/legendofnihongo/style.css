@@ -2343,7 +2343,7 @@ html, body { font-family: 'Noto Sans JP', sans-serif; font-weight: 500; }
   .tgauge-sec { font-size: 0.82rem; }
   .summon-banner { font-size: 0.9rem; letter-spacing: 0; white-space: normal; width: max-content; }
 
-  .damage-popup.hero-side { font-size: 1.15rem; letter-spacing: 0; } /* "Spellblade -25" must not be cut off */
+  .damage-popup.hero-side { font-size: 1.15rem; letter-spacing: 0; }
 
   /* battle: answers and items */
   #screenBattle:not(.long-choices) .cmd-grid .cmd-text { font-size: max(1rem, min(1.65rem, calc(37vw / var(--a-em, 4)))); }
@@ -2357,7 +2357,7 @@ html, body { font-family: 'Noto Sans JP', sans-serif; font-weight: 500; }
 
   /* battle: party. The bar already shows how full it is, so the folded view drops "/ max" */
   .pm-head, .pm-hp-txt, .status-win:not(.st-open) .st-score-row strong { font-size: 0.8rem; }
-  .status-win:not(.st-open) .pm-max, .status-win:not(.st-open) .st-score-row { display: none; }
+  .status-win:not(.st-open) .st-score-row { display: none; }
   .status-win:not(.st-open) { grid-template-columns: 1fr; }
   .pm-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .pm-row { min-width: 0; }
@@ -2380,7 +2380,6 @@ html, body { font-family: 'Noto Sans JP', sans-serif; font-weight: 500; }
   .fb-actions { flex-wrap: nowrap; }
   .fb-actions .rpg-mini-btn { flex: 1 1 auto; padding: 10px 6px; font-size: 0.9rem; }
   .feedback-win #btnNextBattle { flex-grow: 2; }
-  #choiceNextCue { display: none; } /* the panel already has a big "next" button; keep the answers in place */
 }
 
 /* short phones (or tall browser bars): word and meaning shrink a little so all fits */
@@ -2400,7 +2399,6 @@ html, body { font-family: 'Noto Sans JP', sans-serif; font-weight: 500; }
 /* --- Low screens: give up picture height before anything the player reads --- */
 @media (min-width: 601px) {
   #screenBattle .battle-stage, #screenBattle.long-choices .battle-stage { min-height: 96px; }
-  .pm-head { flex-direction: column; align-items: flex-start; gap: 0; }
   #screenBattle.long-q .q-reading { display: block; margin: 0; }
   #screenBattle.long-q .q-main-line > .q-arrow:not(#qActionVerb) { display: none; }
 }
@@ -2430,4 +2428,58 @@ html, body { font-family: 'Noto Sans JP', sans-serif; font-weight: 500; }
   .tac-btn { min-height: 32px !important; }
   #screenBattle.long-choices .cmd-grid { gap: 3px; }
   #screenBattle.long-choices .rpg-cmd-btn { font-size: 0.85rem; line-height: 1.2; }
+}
+
+/* ==========================================================================
+   PACE, ONE PARTY HP BAR, ANSWER PANEL
+   ========================================================================== */
+.diff-pill { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.3; }
+.diff-pill small { font-size: 0.78em; font-weight: 500; opacity: 0.9; }
+.diff-pill.relaxed.active { background: linear-gradient(180deg, #16a34a, #166534); border-color: #bbf7d0; color: #fff; }
+
+#screenBattle.relaxed .tgauge-hud { display: none; }
+
+#screenBattle .party-hp-list { display: block; }
+#screenBattle .pm-row { padding: 5px 9px 7px; }
+#screenBattle .pm-head { flex-wrap: nowrap; align-items: baseline; gap: 8px; }
+#screenBattle .pm-name { font-weight: 700; color: var(--rpg-gold); }
+#screenBattle .pm-heal { flex: 1; text-align: center; color: #86efac; font-size: 0.92em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#screenBattle .pm-hp-txt { font-size: 1em; font-weight: 700; color: #fff; }
+#screenBattle .pm-bar-track { height: 12px; }
+
+.fb-jp, .fb-en { display: block; }
+.fb-jp { line-height: 1.9; font-size: 1.1em; }
+.fb-jp rt { font-size: 0.58em; color: #bae6fd; font-weight: 500; }
+.fb-en { color: #dbeafe; font-size: 0.94em; }
+
+/* the next button fills up while the example can be read */
+#btnNextBattle { position: relative; overflow: hidden; z-index: 0; }
+#btnNextBattle.auto-next::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(255, 255, 255, 0.45); transform-origin: left; animation: autoNext var(--auto-ms, 3000ms) linear forwards; }
+@keyframes autoNext { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+#choiceNextCue { display: none; } /* the answer panel has the "next" button */
+
+@media (min-width: 601px) {
+  #screenBattle .pm-head { font-size: 1rem; }
+  /* the panel lies over the item bar and the input, so the battle picture never shrinks */
+  #screenBattle .feedback-win { position: absolute; left: 0; right: calc((100% - 10px) / 2.75 + 10px); bottom: 0; z-index: 30; align-content: center; min-height: 190px; } /* the HP window on the right stays visible */
+  #screenBattle { position: relative; }
+  #screenBattle .feedback-win { flex-wrap: nowrap; }
+  #screenBattle .fb-left { flex: 1 1 auto; min-width: 0; }
+  #screenBattle .fb-actions { flex: 0 0 auto; flex-direction: column-reverse; align-items: stretch; }
+}
+@media (max-width: 600px) {
+  .diff-pill { padding: 7px 4px; font-size: 0.88rem; }
+  #screenBattle .pm-head { font-size: 0.92rem; }
+  #screenBattle.relaxed .tactical-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #screenBattle.relaxed .enemy-hp-hud { width: 60%; }
+}
+
+/* locked buttons stay readable */
+#screenBattle .tac-btn:disabled { opacity: 1; color: #a9b8d6; border-color: rgba(148, 163, 184, 0.4); box-shadow: none; }
+
+.fb-headline, .fb-tip { overflow-wrap: anywhere; }
+@media (min-width: 601px) and (max-width: 960px) {
+  #screenBattle .feedback-win { right: 0; } /* tablets: use the full width */
+  .game-shell:has(#screenBattle.active) .site-links { display: none; } /* same as phones: room for the sound buttons */
 }
