@@ -847,6 +847,7 @@
   const screenTitle    = $('screenTitle');
   const screenBattle   = $('screenBattle');
   const screenResult   = $('screenResult');
+  const screenChallenge = $('screenChallenge');
   const btnBgm         = $('btnBgm');
   const btnMute        = $('btnMute');
   const btnHudTitle    = $('btnHudTitle');
@@ -1247,6 +1248,7 @@
 
   // 3 correct answers in a row = the party recovers (a priest heals more)
   function rewardStreak() {
+    if (state.challenge) return;
     state.healStreak += 1;
     if (state.healStreak % 3 !== 0 || state.hp >= state.maxHp) return;
     const rate = state.partyMembers.some(m => m.id === 'heroPriest') ? 0.25 : 0.15;
@@ -1319,10 +1321,12 @@
   }
 
   function addScore(pts) {
+    if (state.challenge) return; // the challenge has its own points
     state.score += state.difficulty === 'hard' ? pts * 2 : pts;
   }
 
   function gainExp(amount) {
+    if (state.challenge) return;
     if (state.difficulty === 'hard') amount *= 2;
     state.exp += amount;
     let leveledUp = false;
@@ -1349,6 +1353,7 @@
     playMode: 'typing', // 'typing' | 'choice'
     preferredPlayMode: 'typing',
     difficulty: 'normal', // 'normal' | 'hard'
+    challenge: null,      // weekly challenge run { level, mode, goal, logs, ... } or null
     relaxed: true,        // no time limit (never applies to HARD)
     healStreak: 0,        // every 3 correct answers in a row heal the party
     sayTimer: null,
@@ -1428,9 +1433,11 @@
     screenTitle.classList.toggle('active', name === 'title');
     screenBattle.classList.toggle('active', name === 'battle');
     screenResult.classList.toggle('active', name === 'result');
+    screenChallenge.classList.toggle('active', name === 'challenge');
+    screenBattle.classList.toggle('challenge', !!state.challenge);
     if (btnHudTitle) btnHudTitle.classList.toggle('hidden', name !== 'battle');
     if (btnHudPause) {
-      btnHudPause.classList.toggle('hidden', name !== 'battle');
+      btnHudPause.classList.toggle('hidden', name !== 'battle' || !!state.challenge); // no pausing in the ranking
       btnHudPause.textContent = '⏸️ 停止';
     }
   }
@@ -1517,7 +1524,18 @@
     stLv.textContent = state.lv;
     if (stJob) stJob.textContent = getJobTitle(state.lv);
 
-    if (partyHpList) {
+    if (partyHpList && state.challenge) {
+      const { points, goal } = state.challenge;
+      partyHpList.innerHTML = `
+        <div class="pm-row">
+          <div class="pm-head">
+            <span class="pm-name">⭐ ${points}</span>
+            <span class="pm-heal"></span>
+            <span class="pm-hp-txt">👑 ${goal === null ? '—' : goal}</span>
+          </div>
+          <div class="pm-bar-track"><div class="pm-bar-fill" style="width:${Math.min(100, (points / (goal || 1500)) * 100)}%;"></div></div>
+        </div>`;
+    } else if (partyHpList) {
       const pct = Math.max(0, (state.hp / state.maxHp) * 100);
       const cls = pct <= 25 ? 'low' : (pct <= 50 ? 'mid' : '');
       const left = 3 - (state.healStreak % 3);
@@ -1600,7 +1618,7 @@
   // 6. BATTLE FLOW, TYPING ENGINE, SKILLS & ITEMS
   // =========================================================================
   function setPlayMode(mode, remember = false) {
-    const choiceOnly = state.course === 'kanji_pick';
+    const choiceOnly = state.course === 'kanji_pick' && !state.challenge;
     if (remember && !choiceOnly) {
       state.preferredPlayMode = mode === 'choice' ? 'choice' : 'typing';
     }
@@ -1911,6 +1929,7 @@
         ? `⚔️ PERFECT!! 「${dispWord}（${q.romaji}）」 敵部隊を殲滅！${streakNote}`
         : `⚔️ 撃破！ 「${dispWord}（${q.romaji}）」（ミス ${state.typosThisWord}回）`;
     }
+    if (state.challenge) markChallenge(q, true);
     showStudyNote(q);
 
     updateStatusAndTacticalUI();
@@ -1918,14 +1937,16 @@
       clearAutoNext();
       playPhraseAudio(q.audio, getSpeakText(q));
     };
-    const isLast = formationCleared && state.battleIdx >= TOTAL_BATTLES - 1;
+    const isLast = formationCleared && state.battleIdx >= totalBattles() - 1;
     btnNextBattle.textContent = !formationCleared ? '次の敵へ追撃 ▶' : (isLast ? '勝利リザルト ▶' : 'つぎのステージ ▶');
+    if (state.challenge) btnNextBattle.textContent = challengeNextText();
     feedbackWin.classList.remove('hidden');
 
     scheduleNext(q);
   }
 
-  const isRelaxed = () => state.relaxed && state.difficulty !== 'hard';
+  const isRelaxed = () => state.relaxed && state.difficulty !== 'hard' && !state.challenge;
+  const totalBattles = () => (state.challenge ? state.runQuestions.length : TOTAL_BATTLES);
 
   // byPlayer: the player tapped a pill. Map steps only switch normal / hard and keep the chosen pace.
   function setDifficulty(diff, byPlayer = false) {
@@ -2064,6 +2085,7 @@
     state.timeLimit = state.difficulty === 'hard'
       ? Math.max(state.playMode === 'typing' ? 10.5 : 8.5, +(baseTimeLimit * 0.72).toFixed(1))
       : baseTimeLimit;
+    if (state.challenge) state.timeLimit = state.playMode === 'typing' ? Math.max(20, 12 + q.romaji.length) : 20;
     state.timeLeft = state.timeLimit;
     state.tgaugeFrozen = isRelaxed(); // no countdown at all in the relaxed pace
     screenBattle.classList.toggle('relaxed', isRelaxed());
@@ -2140,6 +2162,7 @@
     qStageBadge.textContent = form.isBoss
       ? `🔥 ${diffTag}FINAL ${idx + 1} / ${TOTAL_BATTLES}`
       : (form.isMidBoss ? `⚠️ ${diffTag}MID-BOSS ${idx + 1} / ${TOTAL_BATTLES}` : `${diffTag}BATTLE ${idx + 1} / ${TOTAL_BATTLES}`);
+    if (state.challenge) qStageBadge.textContent = `🏆 ${idx + 1} / ${totalBattles()}`;
     if (!continueSameEnemy && idx === 0 && state.difficulty === 'hard') {
       showBanner('🔥 HARD MODE START!! 強敵部隊＆報酬×2！');
     }
@@ -2357,6 +2380,7 @@
       }, kind === 'summon' ? 780 : 420);
     }
 
+    if (state.challenge) markChallenge(q, true);
     showStudyNote(q);
 
     updateStatusAndTacticalUI();
@@ -2364,7 +2388,7 @@
       clearAutoNext();
       playPhraseAudio(q.audio, getSpeakText(q));
     };
-    const isLast = formationCleared && state.battleIdx >= TOTAL_BATTLES - 1;
+    const isLast = formationCleared && state.battleIdx >= totalBattles() - 1;
     btnNextBattle.textContent = !formationCleared ? '追撃する ▶' : (isLast ? '勝利リザルト ▶' : 'つぎのステージ ▶');
     feedbackWin.classList.remove('hidden');
 
@@ -2480,7 +2504,7 @@
           if (r <= 0) { victim = alive[i]; break; }
         }
       }
-      const missDmg = missDamageFor(form);
+      const missDmg = state.challenge ? 0 : missDamageFor(form); // no game over in the challenge
       state.hp = Math.max(0, state.hp - missDmg);
       state.healStreak = 0;
       if (victim) victim.hurt = 1.0; // who flinches in the picture; the HP bar is shared
@@ -2492,7 +2516,7 @@
       playHeroVoice(victim && victim.hero.gender === 'f' ? 'fhurt' : 'hurt', 0);
       triggerFlash('red-flash');
       triggerShake();
-      triggerDamagePopup(`HP -${missDmg}`, 'hero');
+      triggerDamagePopup(state.challenge ? 'MISS' : `HP -${missDmg}`, 'hero');
       spawnParticles(655, 240, ['#f87171', '#fca5a5', '#ffffff'], 20);
 
       fbHeadline.className = 'fb-headline wrong';
@@ -2519,6 +2543,7 @@
       }
     }
 
+    if (state.challenge) markChallenge(q, isCorrect, isTimeout);
     updateStatusAndTacticalUI();
     btnReplayAudio.onclick = (ev) => {
       if (ev) ev.stopPropagation();
@@ -2527,8 +2552,9 @@
     };
 
     const isGameOver = state.hp <= 0;
-    const isLast = formationCleared && state.battleIdx >= TOTAL_BATTLES - 1;
+    const isLast = formationCleared && state.battleIdx >= totalBattles() - 1;
     btnNextBattle.textContent = isGameOver ? 'リザルトへ ▶' : (!formationCleared ? '次の敵へ追撃 ▶' : (isLast ? '勝利リザルト ▶' : 'つぎのステージ ▶'));
+    if (state.challenge) btnNextBattle.textContent = challengeNextText();
     btnNextBattle.classList.toggle('needs-action', !isCorrect || isGameOver);
     feedbackWin.classList.remove('hidden');
 
@@ -2536,11 +2562,74 @@
     if (isCorrect && !isGameOver) scheduleNext(q);
   }
 
+  // ---- weekly challenge (screens and ranking are in challenge.js) ----
+  function challengeFormations() {
+    const all = [].concat(...STAGE_VARIANTS);
+    const list = [];
+    for (let i = 0; i < window.LegendChallenge.TOTAL - 1; i++) list.push(all[i % all.length]);
+    list.push(FORMATIONS[4]);
+    // one answer = one enemy party, no boss intro, so that the pace is the same for everyone
+    return list.map(f => ({ ...f, label: f.label, isBoss: false, isMidBoss: false, oneShot: true, enemies: f.enemies.map(e => ({ ...e, hp: 50 })) }));
+  }
+
+  function startChallenge({ level, mode, questions, goal, run }) {
+    if (questions.length < window.LegendChallenge.TOTAL) return;
+    RetroAudio.confirm();
+    playHeroVoice('start', 0);
+    state.challenge = { level, mode, goal, run, points: 0, correct: 0, logs: [], prevDifficulty: state.difficulty, prevMode: state.playMode };
+    state.difficulty = 'normal';
+    state.runQuestions = questions;
+    state.runFormations = challengeFormations();
+    initPartyMembers();
+    state.noMissStreak = 0;
+    state.defeated = 0;
+    state.keyCombo = 0;
+    state.logs = [];
+    flashOverlay.className = 'flash-overlay';
+    battleStage.classList.remove('shake');
+    switchScreen('battle');
+    setPlayMode(mode);
+    loadBattle(0);
+  }
+
+  // 100 points for a correct answer + up to 50 for the time that is left
+  function markChallenge(q, ok, isTimeout) {
+    const c = state.challenge;
+    const pts = ok ? 100 + Math.round(50 * Math.max(0, state.timeLeft) / state.timeLimit) : 0;
+    c.points += pts;
+    if (ok) c.correct += 1;
+    c.logs.push({ q, ok, pts });
+    fbHeadline.textContent = ok ? `⭕ 正解！「${answerLabel(q)}」 +${pts}点` : `${isTimeout ? '⏰ 時間切れ！' : '❌ ざんねん！'} 正解「${answerLabel(q)}」`;
+  }
+
+  const challengeNextText = () => (state.battleIdx >= totalBattles() - 1 ? '結果を見る ▶' : 'つぎの問題 ▶');
+
+  // Back to the normal game settings; returns the finished run
+  function leaveChallenge() {
+    const c = state.challenge;
+    state.challenge = null;
+    state.difficulty = c.prevDifficulty;
+    state.runFormations = [];
+    setPlayMode(c.prevMode);
+    return c;
+  }
+
+  function finishChallenge() {
+    const { level, mode, goal, run, points, correct, logs } = leaveChallenge();
+    const beat = window.LegendChallenge.finish({ level, mode, goal, run, points, correct, logs });
+    RetroAudio.stopBgm();
+    if (beat || correct >= 7) RetroAudio.victoryFanfare();
+    else RetroAudio.startBgm('title');
+  }
+
   function advanceBattle() {
     if (state.phase !== 'feedback') return;
     clearAutoNext();
     RetroAudio.confirm();
-    if (state.hp <= 0) {
+    if (state.challenge) {
+      if (state.battleIdx >= totalBattles() - 1) finishChallenge();
+      else loadBattle(state.battleIdx + 1);
+    } else if (state.hp <= 0) {
       showResult();
     } else if (state.enemyHp > 0) {
       // Mid-Boss / Final Boss still standing! Launch follow-up question!
@@ -3115,6 +3204,13 @@
     btnHudTitle.addEventListener('click', () => {
       clearAutoNext();
       if (state.enemyDieTimer) { clearTimeout(state.enemyDieTimer); state.enemyDieTimer = null; }
+      if (state.challenge) { // give up: nothing is sent to the ranking
+        leaveChallenge();
+        RetroAudio.cursor();
+        window.LegendChallenge.open();
+        RetroAudio.startBgm('title');
+        return;
+      }
       const cp = state.courseProgress[state.course];
       if (cp && state.defeated > cp.bestStage) {
         cp.bestStage = Math.min(TOTAL_BATTLES, state.defeated);
@@ -3295,6 +3391,15 @@
       btnStart.disabled = true;
       btnStart.textContent = 'データ読み込みエラー';
     }
+    window.LegendChallenge.init({
+      questions: () => state.allQuestions,
+      isMobile: () => isMobile,
+      isOpen: () => state.screen === 'challenge',
+      start: startChallenge,
+      say: q => playPhraseAudio(q.audio, getSpeakText(q)),
+      show: () => { if (state.screen === 'title') RetroAudio.cursor(); switchScreen('challenge'); },
+      back: () => { RetroAudio.cursor(); switchScreen('title'); RetroAudio.startBgm('title'); }
+    });
     requestAnimationFrame(tick);
   }
 
