@@ -891,20 +891,6 @@ rt {
 }
 .audio-btn.slow:hover { background: #fff0e0; }
 
-.sub-action-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 1.5px solid var(--border);
-  background: #fff;
-  color: var(--dark);
-  padding: 8px 13px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  transition: all 0.15s;
-}
-.sub-action-btn:hover { border-color: var(--primary); }
 
 /* Teacher Note */
 .note-card {
@@ -1513,7 +1499,7 @@ rt {
 }
 .quiz-feedback.show { display: block; }
 
-/* ===== Modals (Show to Local / Zoom) ===== */
+/* ===== Zoom Modal ===== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1526,58 +1512,6 @@ rt {
   padding: 18px;
 }
 .modal-backdrop.open { display: flex; }
-
-.flash-card-modal {
-  background: #fff;
-  border-radius: 24px;
-  max-width: 680px;
-  width: 100%;
-  padding: 36px 28px;
-  text-align: center;
-  position: relative;
-  border: 4px solid var(--primary);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-}
-.flash-card-modal .fc-badge {
-  display: inline-block;
-  background: var(--primary-light);
-  color: var(--primary-deep);
-  font-size: 0.78rem;
-  font-weight: 900;
-  padding: 4px 12px;
-  border-radius: 999px;
-  margin-bottom: 16px;
-}
-.flash-card-modal .fc-jp {
-  font-size: clamp(2rem, 6vw, 3.2rem);
-  font-weight: 900;
-  color: var(--dark);
-  line-height: 1.35;
-  margin-bottom: 12px;
-}
-.flash-card-modal .fc-romaji {
-  font-size: 1.05rem;
-  color: var(--primary-deep);
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-.flash-card-modal .fc-en {
-  font-size: 0.95rem;
-  color: var(--muted);
-  margin-bottom: 22px;
-}
-.modal-close {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: none;
-  background: #f1f5f9;
-  color: var(--dark);
-  font-size: 1.1rem;
-}
 
 .zoom-modal img {
   max-width: 94vw;
@@ -1845,20 +1779,6 @@ rt {
     Enjoying OHAYO CENTER? <a href="https://buy.stripe.com/3cI28q51c3Iu86rcIhbjW0c" target="_blank" rel="noopener" style="color:var(--primary-deep);font-weight:700;text-decoration:none;">☕ Support OHAYO CENTER</a> &nbsp;•&nbsp; <a href="https://ohayocenter.com/" style="color:var(--muted);text-decoration:none;">ohayocenter.com</a>
   </div>
 </footer>
-
-<!-- Show to Local Modal -->
-<div class="modal-backdrop" id="localModal" role="dialog" aria-modal="true" aria-label="Show to Local Card">
-  <div class="flash-card-modal">
-    <button type="button" class="modal-close" id="closeLocalModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-    <div class="fc-badge"><i class="fa-solid fa-hand-point-up"></i> POINT &amp; SHOW IN JAPAN</div>
-    <div class="fc-jp" id="fcJp"></div>
-    <div class="fc-romaji" id="fcRomaji"></div>
-    <div class="fc-en" id="fcEn"></div>
-    <button type="button" class="audio-btn" id="fcAudioBtn">
-      <i class="fa-solid fa-volume-high"></i> Play Japanese Audio
-    </button>
-  </div>
-</div>
 
 <!-- Comic Zoom Modal -->
 <div class="modal-backdrop zoom-modal" id="zoomModal" role="dialog" aria-modal="true" aria-label="Zoomed Comic">
@@ -2182,7 +2102,7 @@ const VISUAL_GUIDES = [
 const UI_TEXT = {
   en: {
     shelf: 'Bookshelf', cover: 'Cover', contents: 'Contents', saved: 'My Phrases', guide: 'Visual Guide', guideShort: 'Guide', audio: 'Audio', quiz: 'Quiz',
-    keyPhrase: 'Key Travel Phrase', listen: 'Listen', slow: 'Slow', showLocal: 'Show to Local',
+    keyPhrase: 'Key Travel Phrase', listen: 'Listen', slow: 'Slow',
     tipHead: "Sensei's Travel Tip", furigana: 'Furigana', romaji: 'Romaji', english: 'English',
     save: 'Save', savedDone: 'Saved', markLearned: 'Mark as Learned', mastered: 'Mastered!',
     openBook: 'Open Book (Episode 11)', resume: 'Resume',
@@ -2193,7 +2113,7 @@ const UI_TEXT = {
   },
   ja: {
     shelf: '本棚', cover: '表紙', contents: '目次', saved: 'お気に入り', guide: 'イラスト図鑑', guideShort: '図鑑', audio: '聞き流し', quiz: 'クイズ',
-    keyPhrase: 'きょうの旅行フレーズ', listen: 'きく', slow: 'ゆっくり', showLocal: '見せるカード',
+    keyPhrase: 'きょうの旅行フレーズ', listen: 'きく', slow: 'ゆっくり',
     tipHead: '先生のひとことメモ（やさしい日本語）', furigana: 'ふりがな', romaji: 'ローマ字', english: '英語訳',
     save: '保存', savedDone: '保存ずみ', markLearned: 'おぼえた！', mastered: 'クリア！',
     openBook: '本をひらく（第11話から）', resume: 'つづきから読む',
@@ -2736,9 +2656,6 @@ function render(flipDir = '') {
                   <button type="button" class="audio-btn slow" id="playSlowBtn">
                     <i class="fa-solid fa-gauge-simple"></i> ${t('slow')}
                   </button>
-                  <button type="button" class="sub-action-btn" id="showLocalBtn" title="Show big Japanese text to local staff">
-                    <i class="fa-solid fa-mobile-screen"></i> ${t('showLocal')}
-                  </button>
                 </div>
               </div>
 
@@ -2835,8 +2752,6 @@ function render(flipDir = '') {
     if (playNormalBtn) playNormalBtn.onclick = (e) => { stopEpisodePlay(); speakJapanese(ep, 1.0, e.currentTarget); };
     const playSlowBtn = document.getElementById('playSlowBtn');
     if (playSlowBtn) playSlowBtn.onclick = (e) => { stopEpisodePlay(); speakJapanese(ep, 0.7, e.currentTarget); };
-    const showLocalBtn = document.getElementById('showLocalBtn');
-    if (showLocalBtn) showLocalBtn.onclick = () => openLocalModal(ep);
     document.getElementById('comicFrame').onclick = () => openZoomModal(ep.img);
     shell.querySelectorAll('[data-line-audio]').forEach(card => {
       card.onclick = () => playSinglePanel(card.dataset.lineAudio, card);
@@ -3078,14 +2993,6 @@ function openEpisode(idx, flipDir = '') {
 }
 
 // ===== Modals =====
-function openLocalModal(ep) {
-  document.getElementById('fcJp').textContent = ep.phrase;
-  document.getElementById('fcRomaji').textContent = ep.romaji;
-  document.getElementById('fcEn').textContent = `“${getMeaning(ep)}”`;
-  document.getElementById('fcAudioBtn').onclick = (e) => speakJapanese(ep, 1.0, e.currentTarget);
-  document.getElementById('localModal').classList.add('open');
-}
-
 function openZoomModal(src) {
   document.getElementById('zoomImg').src = src;
   document.getElementById('zoomModal').classList.add('open');
@@ -3249,15 +3156,10 @@ document.getElementById('sideNextBtn').onclick = () => {
   if (state.index < state.episodes.length - 1) openEpisode(state.index + 1, 'next');
 };
 
-document.getElementById('closeLocalModal').onclick = () => document.getElementById('localModal').classList.remove('open');
-document.getElementById('localModal').onclick = (e) => {
-  if (e.target.id === 'localModal') e.currentTarget.classList.remove('open');
-};
 document.getElementById('zoomModal').onclick = (e) => e.currentTarget.classList.remove('open');
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
-    document.getElementById('localModal').classList.remove('open');
     document.getElementById('zoomModal').classList.remove('open');
   }
   const tag = e.target && e.target.tagName;

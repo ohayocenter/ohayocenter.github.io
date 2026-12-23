@@ -891,20 +891,6 @@ rt {
 }
 .audio-btn.slow:hover { background: #fff0e0; }
 
-.sub-action-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 1.5px solid var(--border);
-  background: #fff;
-  color: var(--dark);
-  padding: 8px 13px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  transition: all 0.15s;
-}
-.sub-action-btn:hover { border-color: var(--primary); }
 
 /* Teacher Note */
 .note-card {
@@ -1513,7 +1499,7 @@ rt {
 }
 .quiz-feedback.show { display: block; }
 
-/* ===== Modals (Show to Local / Zoom) ===== */
+/* ===== Zoom Modal ===== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1526,58 +1512,6 @@ rt {
   padding: 18px;
 }
 .modal-backdrop.open { display: flex; }
-
-.flash-card-modal {
-  background: #fff;
-  border-radius: 24px;
-  max-width: 680px;
-  width: 100%;
-  padding: 36px 28px;
-  text-align: center;
-  position: relative;
-  border: 4px solid var(--primary);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-}
-.flash-card-modal .fc-badge {
-  display: inline-block;
-  background: var(--primary-light);
-  color: var(--primary-deep);
-  font-size: 0.78rem;
-  font-weight: 900;
-  padding: 4px 12px;
-  border-radius: 999px;
-  margin-bottom: 16px;
-}
-.flash-card-modal .fc-jp {
-  font-size: clamp(2rem, 6vw, 3.2rem);
-  font-weight: 900;
-  color: var(--dark);
-  line-height: 1.35;
-  margin-bottom: 12px;
-}
-.flash-card-modal .fc-romaji {
-  font-size: 1.05rem;
-  color: var(--primary-deep);
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-.flash-card-modal .fc-en {
-  font-size: 0.95rem;
-  color: var(--muted);
-  margin-bottom: 22px;
-}
-.modal-close {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: none;
-  background: #f1f5f9;
-  color: var(--dark);
-  font-size: 1.1rem;
-}
 
 .zoom-modal img {
   max-width: 94vw;
@@ -1846,20 +1780,6 @@ rt {
   </div>
 </footer>
 
-<!-- Show to Local Modal -->
-<div class="modal-backdrop" id="localModal" role="dialog" aria-modal="true" aria-label="Show to Local Card">
-  <div class="flash-card-modal">
-    <button type="button" class="modal-close" id="closeLocalModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-    <div class="fc-badge"><i class="fa-solid fa-hand-point-up"></i> POINT &amp; SHOW IN JAPAN</div>
-    <div class="fc-jp" id="fcJp"></div>
-    <div class="fc-romaji" id="fcRomaji"></div>
-    <div class="fc-en" id="fcEn"></div>
-    <button type="button" class="audio-btn" id="fcAudioBtn">
-      <i class="fa-solid fa-volume-high"></i> Play Japanese Audio
-    </button>
-  </div>
-</div>
-
 <!-- Comic Zoom Modal -->
 <div class="modal-backdrop zoom-modal" id="zoomModal" role="dialog" aria-modal="true" aria-label="Zoomed Comic">
   <img id="zoomImg" src="" alt="Zoomed 4-panel comic">
@@ -1880,7 +1800,7 @@ const FALLBACK_EPISODES = [
     "phraseRuby": "はい、<ruby>温<rt>あたた</rt></ruby>めてください。",
     "romaji": "Hai, atatamete kudasai.",
     "literal": "Yes, please heat it up.",
-    "meaning": "Convenience stores heat up bento for free",
+    "meaning": "Yes, please heat it up.",
     "note": "At Japanese convenience stores (konbini), staff will ask 'Atatamemasu ka?' (Would you like it heated?). Say this phrase for piping hot food—and don't forget to ask for chopsticks (ohashi), a spoon (supūn), or a fork (fōku)!",
     "noteJa": "コンビニでお<ruby>弁当<rt>べんとう</rt></ruby>を<ruby>買<rt>か</rt></ruby>うと「<ruby>温<rt>あたた</rt></ruby>めますか？」と<ruby>聞<rt>き</rt></ruby>かれます。<ruby>無料<rt>むりょう</rt></ruby>で<ruby>温<rt>あたた</rt></ruby>めてくれますよ！お<ruby>箸<rt>はし</rt></ruby>やスプーンも<ruby>忘<rt>わす</rt></ruby>れずに！",
     "img": "trip-comics-img/041.webp",
@@ -1895,7 +1815,7 @@ const FALLBACK_EPISODES = [
     "phraseRuby": "<ruby>袋<rt>ふくろ</rt></ruby>はいりません。",
     "romaji": "Fukuro wa irimasen.",
     "literal": "I don't need a bag.",
-    "meaning": "Plastic bags usually cost 3–5 yen in Japan",
+    "meaning": "I don't need a bag.",
     "note": "In Japan, plastic bags (rejibukuro) cost 3–5 yen, so cashiers always ask if you need one. Say 'Fukuro wa irimasen' if you have a tote bag, or 'Fukuro kudasai' if your hands are full!",
     "noteJa": "<ruby>日本<rt>にほん</rt></ruby>ではレジ<ruby>袋<rt>ぶくろ</rt></ruby>が<ruby>有料<rt>ゆうりょう</rt></ruby>（3〜5<ruby>円<rt>えん</rt></ruby>）なので、レジで<ruby>必<rt>かなら</rt></ruby>ず<ruby>聞<rt>き</rt></ruby>かれます。エコバッグがあるときは「<ruby>袋<rt>ふくろ</rt></ruby>はいりません」と<ruby>言<rt>い</rt></ruby>いましょう！",
     "img": "trip-comics-img/042.webp",
@@ -1910,7 +1830,7 @@ const FALLBACK_EPISODES = [
     "phraseRuby": "お<ruby>金<rt>かね</rt></ruby>をおろしたいです。",
     "romaji": "Okane o oroshitai desu.",
     "literal": "I'd like to withdraw money.",
-    "meaning": "Convenience store ATMs accept most foreign cards",
+    "meaning": "I'd like to withdraw money.",
     "note": "Many local Japanese bank ATMs don't accept overseas cards, but 7-Bank (7-Eleven) and Japan Post Bank ATMs almost always do! Tip: withdraw in smaller bills (like 1,000-yen notes) if you're heading to a ramen ticket machine.",
     "noteJa": "<ruby>海外<rt>かいがい</rt></ruby>のカードは<ruby>銀行<rt>ぎんこう</rt></ruby>ATMで<ruby>使<rt>つか</rt></ruby>えないこともありますが、コンビニ（セブン<ruby>銀行<rt>ぎんこう</rt></ruby>など）のATMなら<ruby>安心<rt>あんしん</rt></ruby>です！",
     "img": "trip-comics-img/043.webp",
@@ -1925,7 +1845,7 @@ const FALLBACK_EPISODES = [
     "phraseRuby": "<ruby>歯<rt>は</rt></ruby>ブラシはどこにありますか？",
     "romaji": "Haburashi wa doko ni arimasu ka?",
     "literal": "Where are the toothbrushes?",
-    "meaning": "Swap \"haburashi\" for any item you need",
+    "meaning": "Where are the toothbrushes?",
     "note": "Japanese discount stores like Don Quijote are packed floor-to-ceiling with everything imaginable! Swap 'haburashi' with any item you're hunting for—and try not to leave with three giant bags!",
     "noteJa": "ディスカウントストアやドラッグストアは<ruby>商品<rt>しょうひん</rt></ruby>がいっぱい！「〜はどこにありますか？」を<ruby>覚<rt>おぼ</rt></ruby>えておくとすぐ<ruby>見<rt>み</rt></ruby>つかります！",
     "img": "trip-comics-img/044.webp",
@@ -1940,7 +1860,7 @@ const FALLBACK_EPISODES = [
     "phraseRuby": "<ruby>試着<rt>しちゃく</rt></ruby>してもいいですか？",
     "romaji": "Shichaku shite mo ii desu ka?",
     "literal": "May I try this on?",
-    "meaning": "Take off your shoes before stepping into the fitting room",
+    "meaning": "May I try this on?",
     "note": "In Japanese clothing shops, always take off your shoes before stepping into the fitting room (shichakushitsu). Staff may also hand you a thin white face cover so makeup doesn't smudge the collar!",
     "noteJa": "<ruby>日本<rt>にほん</rt></ruby>の<ruby>試着室<rt>しちゃくしつ</rt></ruby>は<ruby>靴<rt>くつ</rt></ruby>を<ruby>脱<rt>ぬ</rt></ruby>いで<ruby>入<rt>はい</rt></ruby>るのがマナー。トップスを<ruby>試着<rt>しちゃく</rt></ruby>するときはフェイスカバーを<ruby>使<rt>つか</rt></ruby>うお<ruby>店<rt>みせ</rt></ruby>も<ruby>多<rt>おお</rt></ruby>いです！",
     "img": "trip-comics-img/045.webp",
@@ -1955,7 +1875,7 @@ const FALLBACK_EPISODES = [
     "phraseRuby": "もう<ruby>少<rt>すこ</rt></ruby>し<ruby>大<rt>おお</rt></ruby>きいサイズはありますか？",
     "romaji": "Mō sukoshi ōkii saizu wa arimasu ka?",
     "literal": "Do you have a slightly bigger size?",
-    "meaning": "Japanese sizes often run smaller than Western ones",
+    "meaning": "Do you have a slightly bigger size?",
     "note": "Japanese clothing and shoe sizes (measured in centimeters, e.g., 26.5 cm) often run smaller than US/EU sizes. Use this phrase to ask for one size up, or swap ōkii (bigger) with chiisai (smaller)!",
     "noteJa": "<ruby>日本<rt>にほん</rt></ruby>の<ruby>服<rt>ふく</rt></ruby>や<ruby>靴<rt>くつ</rt></ruby>（センチ<ruby>表記<rt>ひょうき</rt></ruby>）は<ruby>海外<rt>かいがい</rt></ruby>より<ruby>少<rt>すこ</rt></ruby>し<ruby>小<rt>ちい</rt></ruby>さめなことも。「もう<ruby>少<rt>すこ</rt></ruby>し<ruby>大<rt>おお</rt></ruby>きい／<ruby>小<rt>ちい</rt></ruby>さいサイズ」で<ruby>聞<rt>き</rt></ruby>いてみよう！",
     "img": "trip-comics-img/046.webp",
@@ -1970,7 +1890,7 @@ const FALLBACK_EPISODES = [
     "phraseRuby": "これはいくらですか？",
     "romaji": "Kore wa ikura desu ka?",
     "literal": "How much is this?",
-    "meaning": "Essential phrase at markets and stalls",
+    "meaning": "How much is this?",
     "note": "Japan is famous for luxury gift fruits like ¥10,000 muskmelons—and also delicious ¥300 fresh-cut fruit skewers right next to them! Point and ask 'Kore wa ikura desu ka?' whenever there's no price tag.",
     "noteJa": "<ruby>市場<rt>いちば</rt></ruby>や<ruby>屋台<rt>やたい</rt></ruby>で<ruby>値札<rt>ねふだ</rt></ruby>がないときは「これはいくらですか？」と<ruby>聞<rt>き</rt></ruby>いてみましょう。<ruby>高<rt>たか</rt></ruby>すぎたら「けっこうです」で<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>断<rt>ことわ</rt></ruby>れます！",
     "img": "trip-comics-img/047.webp",
@@ -1985,7 +1905,7 @@ const FALLBACK_EPISODES = [
     "phraseRuby": "これも100<ruby>円<rt>えん</rt></ruby>ですか？",
     "romaji": "Kore mo hyaku-en desu ka?",
     "literal": "Is this 100 yen too?",
-    "meaning": "Watch for 300- or 500-yen stickers at 100-yen shops",
+    "meaning": "Is this 100 yen too?",
     "note": "Japanese 100-yen shops (Daiso, Seria, Can★Do) are treasure troves for souvenirs—just check for ¥200, ¥300, or ¥500 price stickers on bigger items (plus 10% tax at checkout)!",
     "noteJa": "<ruby>日本<rt>にほん</rt></ruby>の100<ruby>円<rt>えん</rt></ruby>ショップには300<ruby>円<rt>えん</rt></ruby>や500<ruby>円<rt>えん</rt></ruby>の<ruby>商品<rt>しょうひん</rt></ruby>もあります。<ruby>値札<rt>ねふだ</rt></ruby>シールを<ruby>見<rt>み</rt></ruby>て、わからなければこう<ruby>聞<rt>き</rt></ruby>こう！",
     "img": "trip-comics-img/048.webp",
@@ -2000,7 +1920,7 @@ const FALLBACK_EPISODES = [
     "phraseRuby": "<ruby>海外<rt>かいがい</rt></ruby>でも<ruby>使<rt>つか</rt></ruby>えますか？",
     "romaji": "Kaigai demo tsukaemasu ka?",
     "literal": "Can I use this overseas?",
-    "meaning": "Japan uses 100V; look for 100–240V worldwide models",
+    "meaning": "Can I use this overseas?",
     "note": "Japan uses 100V electricity (Type A plugs). Many electronics shops have a special 'Kaigai Taiō' (100–240V overseas-compatible) section for hair dryers, rice cookers, and beauty gadgets!",
     "noteJa": "<ruby>日本<rt>にほん</rt></ruby>の<ruby>電圧<rt>でんあつ</rt></ruby>は100Vなので、<ruby>家電<rt>かでん</rt></ruby>を<ruby>買<rt>か</rt></ruby>うときは「<ruby>海外<rt>かいがい</rt></ruby>でも<ruby>使<rt>つか</rt></ruby>えますか？」と<ruby>確認<rt>かくにん</rt></ruby>すると<ruby>安心<rt>あんしん</rt></ruby>です！",
     "img": "trip-comics-img/049.webp",
@@ -2015,7 +1935,7 @@ const FALLBACK_EPISODES = [
     "phraseRuby": "<ruby>両替<rt>りょうがえ</rt></ruby>してもらえますか？",
     "romaji": "Ryōgae shite moraemasu ka?",
     "literal": "Could you give me change?",
-    "meaning": "Useful for gachapon, lockers, and buses",
+    "meaning": "Could you give me change?",
     "note": "Japan's gachapon (capsule toy) machines take 100-yen coins! Look for a ryōgaeki (change machine) nearby, or politely ask shop staff with this phrase. Careful—it's seriously addictive!",
     "noteJa": "ガチャガチャやコインロッカーで100<ruby>円玉<rt>えんだま</rt></ruby>が<ruby>欲<rt>ほ</rt></ruby>しいときに<ruby>使<rt>つか</rt></ruby>えるフレーズです。<ruby>両替機<rt>りょうがえき</rt></ruby>がないときに<ruby>聞<rt>き</rt></ruby>いてみよう！",
     "img": "trip-comics-img/050.webp",
@@ -2713,7 +2633,7 @@ const VISUAL_GUIDES = [
 const UI_TEXT = {
   en: {
     shelf: 'Bookshelf', cover: 'Cover', contents: 'Contents', saved: 'My Phrases', guide: 'Visual Guide', guideShort: 'Guide', audio: 'Audio', quiz: 'Quiz',
-    keyPhrase: 'Key Travel Phrase', listen: 'Listen', slow: 'Slow', showLocal: 'Show to Local',
+    keyPhrase: 'Key Travel Phrase', listen: 'Listen', slow: 'Slow',
     tipHead: "Sensei's Travel Tip", furigana: 'Furigana', romaji: 'Romaji', english: 'English',
     save: 'Save', savedDone: 'Saved', markLearned: 'Mark as Learned', mastered: 'Mastered!',
     openBook: 'Open Book (Episode 41)', resume: 'Resume',
@@ -2724,7 +2644,7 @@ const UI_TEXT = {
   },
   ja: {
     shelf: '本棚', cover: '表紙', contents: '目次', saved: 'お気に入り', guide: 'イラスト図鑑', guideShort: '図鑑', audio: '聞き流し', quiz: 'クイズ',
-    keyPhrase: 'きょうの旅行フレーズ', listen: 'きく', slow: 'ゆっくり', showLocal: '見せるカード',
+    keyPhrase: 'きょうの旅行フレーズ', listen: 'きく', slow: 'ゆっくり',
     tipHead: '先生のひとことメモ（やさしい日本語）', furigana: 'ふりがな', romaji: 'ローマ字', english: '英語訳',
     save: '保存', savedDone: '保存ずみ', markLearned: 'おぼえた！', mastered: 'クリア！',
     openBook: '本をひらく（第41話から）', resume: 'つづきから読む',
@@ -3267,9 +3187,6 @@ function render(flipDir = '') {
                   <button type="button" class="audio-btn slow" id="playSlowBtn">
                     <i class="fa-solid fa-gauge-simple"></i> ${t('slow')}
                   </button>
-                  <button type="button" class="sub-action-btn" id="showLocalBtn" title="Show big Japanese text to local staff">
-                    <i class="fa-solid fa-mobile-screen"></i> ${t('showLocal')}
-                  </button>
                 </div>
               </div>
 
@@ -3366,8 +3283,6 @@ function render(flipDir = '') {
     if (playNormalBtn) playNormalBtn.onclick = (e) => { stopEpisodePlay(); speakJapanese(ep, 1.0, e.currentTarget); };
     const playSlowBtn = document.getElementById('playSlowBtn');
     if (playSlowBtn) playSlowBtn.onclick = (e) => { stopEpisodePlay(); speakJapanese(ep, 0.7, e.currentTarget); };
-    const showLocalBtn = document.getElementById('showLocalBtn');
-    if (showLocalBtn) showLocalBtn.onclick = () => openLocalModal(ep);
     document.getElementById('comicFrame').onclick = () => openZoomModal(ep.img);
     shell.querySelectorAll('[data-line-audio]').forEach(card => {
       card.onclick = () => playSinglePanel(card.dataset.lineAudio, card);
@@ -3609,14 +3524,6 @@ function openEpisode(idx, flipDir = '') {
 }
 
 // ===== Modals =====
-function openLocalModal(ep) {
-  document.getElementById('fcJp').textContent = ep.phrase;
-  document.getElementById('fcRomaji').textContent = ep.romaji;
-  document.getElementById('fcEn').textContent = `“${getMeaning(ep)}”`;
-  document.getElementById('fcAudioBtn').onclick = (e) => speakJapanese(ep, 1.0, e.currentTarget);
-  document.getElementById('localModal').classList.add('open');
-}
-
 function openZoomModal(src) {
   document.getElementById('zoomImg').src = src;
   document.getElementById('zoomModal').classList.add('open');
@@ -3780,15 +3687,10 @@ document.getElementById('sideNextBtn').onclick = () => {
   if (state.index < state.episodes.length - 1) openEpisode(state.index + 1, 'next');
 };
 
-document.getElementById('closeLocalModal').onclick = () => document.getElementById('localModal').classList.remove('open');
-document.getElementById('localModal').onclick = (e) => {
-  if (e.target.id === 'localModal') e.currentTarget.classList.remove('open');
-};
 document.getElementById('zoomModal').onclick = (e) => e.currentTarget.classList.remove('open');
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
-    document.getElementById('localModal').classList.remove('open');
     document.getElementById('zoomModal').classList.remove('open');
   }
   const tag = e.target && e.target.tagName;

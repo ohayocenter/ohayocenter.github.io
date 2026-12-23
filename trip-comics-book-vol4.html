@@ -891,20 +891,6 @@ rt {
 }
 .audio-btn.slow:hover { background: #fff0e0; }
 
-.sub-action-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 1.5px solid var(--border);
-  background: #fff;
-  color: var(--dark);
-  padding: 8px 13px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  transition: all 0.15s;
-}
-.sub-action-btn:hover { border-color: var(--primary); }
 
 /* Teacher Note */
 .note-card {
@@ -1513,7 +1499,7 @@ rt {
 }
 .quiz-feedback.show { display: block; }
 
-/* ===== Modals (Show to Local / Zoom) ===== */
+/* ===== Zoom Modal ===== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1526,58 +1512,6 @@ rt {
   padding: 18px;
 }
 .modal-backdrop.open { display: flex; }
-
-.flash-card-modal {
-  background: #fff;
-  border-radius: 24px;
-  max-width: 680px;
-  width: 100%;
-  padding: 36px 28px;
-  text-align: center;
-  position: relative;
-  border: 4px solid var(--primary);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-}
-.flash-card-modal .fc-badge {
-  display: inline-block;
-  background: var(--primary-light);
-  color: var(--primary-deep);
-  font-size: 0.78rem;
-  font-weight: 900;
-  padding: 4px 12px;
-  border-radius: 999px;
-  margin-bottom: 16px;
-}
-.flash-card-modal .fc-jp {
-  font-size: clamp(2rem, 6vw, 3.2rem);
-  font-weight: 900;
-  color: var(--dark);
-  line-height: 1.35;
-  margin-bottom: 12px;
-}
-.flash-card-modal .fc-romaji {
-  font-size: 1.05rem;
-  color: var(--primary-deep);
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-.flash-card-modal .fc-en {
-  font-size: 0.95rem;
-  color: var(--muted);
-  margin-bottom: 22px;
-}
-.modal-close {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: none;
-  background: #f1f5f9;
-  color: var(--dark);
-  font-size: 1.1rem;
-}
 
 .zoom-modal img {
   max-width: 94vw;
@@ -1846,20 +1780,6 @@ rt {
   </div>
 </footer>
 
-<!-- Show to Local Modal -->
-<div class="modal-backdrop" id="localModal" role="dialog" aria-modal="true" aria-label="Show to Local Card">
-  <div class="flash-card-modal">
-    <button type="button" class="modal-close" id="closeLocalModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-    <div class="fc-badge"><i class="fa-solid fa-hand-point-up"></i> POINT &amp; SHOW IN JAPAN</div>
-    <div class="fc-jp" id="fcJp"></div>
-    <div class="fc-romaji" id="fcRomaji"></div>
-    <div class="fc-en" id="fcEn"></div>
-    <button type="button" class="audio-btn" id="fcAudioBtn">
-      <i class="fa-solid fa-volume-high"></i> Play Japanese Audio
-    </button>
-  </div>
-</div>
-
 <!-- Comic Zoom Modal -->
 <div class="modal-backdrop zoom-modal" id="zoomModal" role="dialog" aria-modal="true" aria-label="Zoomed Comic">
   <img id="zoomImg" src="" alt="Zoomed 4-panel comic">
@@ -1880,7 +1800,7 @@ const FALLBACK_EPISODES = [
     "phraseRuby": "<ruby>京都<rt>きょうと</rt></ruby>まで<ruby>指定席<rt>していせき</rt></ruby>を<ruby>一枚<rt>いちまい</rt></ruby>ください。",
     "romaji": "Kyōto made shiteiseki o ichimai kudasai.",
     "literal": "One reserved seat to Kyoto, please.",
-    "meaning": "Swap \"Kyōto\" for your destination",
+    "meaning": "One reserved seat to Kyoto, please.",
     "note": "Shinkansen ticket machines have lots of buttons! If you feel overwhelmed, head straight to the staffed ticket office (Midori-no-Madoguchi) and use this phrase. Shiteiseki means reserved seat, and jiyūseki means non-reserved.",
     "noteJa": "<ruby>新幹線<rt>しんかんせん</rt></ruby>の<ruby>券売機<rt>けんばいき</rt></ruby>がむずかしいときは、<ruby>窓口<rt>まどぐち</rt></ruby>（みどりの<ruby>窓口<rt>まどぐち</rt></ruby>）で<ruby>買<rt>か</rt></ruby>うと<ruby>安心<rt>あんしん</rt></ruby>です。「<ruby>指定席<rt>していせき</rt></ruby>」は<ruby>席<rt>せき</rt></ruby>を<ruby>予約<rt>よやく</rt></ruby>するきっぷです！",
     "img": "trip-comics-img/031.webp",
@@ -1895,7 +1815,7 @@ const FALLBACK_EPISODES = [
     "phraseRuby": "<ruby>窓側<rt>まどがわ</rt></ruby>の<ruby>席<rt>せき</rt></ruby>がいいです。",
     "romaji": "Madogawa no seki ga ii desu.",
     "literal": "I'd like a window seat.",
-    "meaning": "Going to Kyoto, Mt. Fuji is on the right (E seat)",
+    "meaning": "I'd like a window seat.",
     "note": "Traveling from Tokyo toward Kyoto or Osaka? Book an E seat on the right side for the best view of Mount Fuji (about 40–50 minutes after leaving Tokyo). Just watch out for tunnels when snapping photos!",
     "noteJa": "<ruby>東京<rt>とうきょう</rt></ruby>から<ruby>京都<rt>きょうと</rt></ruby>・<ruby>大阪<rt>おおさか</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くとき、<ruby>富士山<rt>ふじさん</rt></ruby>は<ruby>右側<rt>みぎがわ</rt></ruby>（E<ruby>席<rt>せき</rt></ruby>）に<ruby>見<rt>み</rt></ruby>えます。<ruby>窓側<rt>まどがわ</rt></ruby>をえらぶとバッチリです！",
     "img": "trip-comics-img/032.webp",
@@ -1910,7 +1830,7 @@ const FALLBACK_EPISODES = [
     "phraseRuby": "お<ruby>参<rt>まい</rt></ruby>りの<ruby>仕方<rt>しかた</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてください。",
     "romaji": "Omairi no shikata o oshiete kudasai.",
     "literal": "Please tell me how to pray here.",
-    "meaning": "Bow twice, clap twice, bow once",
+    "meaning": "Please tell me how to pray here.",
     "note": "At Shinto shrines in Japan, the standard prayer style is Nirei, Nihakushu, Ichirei: bow twice, clap twice, make a quiet wish, then bow once. (At Buddhist temples, you put your hands together silently without clapping!)",
     "noteJa": "<ruby>神社<rt>じんじゃ</rt></ruby>のお<ruby>参<rt>まい</rt></ruby>りは「<ruby>二礼<rt>にれい</rt></ruby>・<ruby>二拍手<rt>にはくしゅ</rt></ruby>・<ruby>一礼<rt>いちれい</rt></ruby>」（2<ruby>回<rt>かい</rt></ruby>おじぎ→2<ruby>回<rt>かい</rt></ruby><ruby>拍手<rt>はくしゅ</rt></ruby>→お<ruby>願<rt>ねが</rt></ruby>い→1<ruby>回<rt>かい</rt></ruby>おじぎ）が<ruby>基本<rt>きほん</rt></ruby>です！",
     "img": "trip-comics-img/033.webp",
@@ -1925,7 +1845,7 @@ const FALLBACK_EPISODES = [
     "phraseRuby": "<ruby>着物<rt>きもの</rt></ruby>を<ruby>着<rt>き</rt></ruby>てみたいです。",
     "romaji": "Kimono o kite mitai desu.",
     "literal": "I'd like to try wearing a kimono.",
-    "meaning": "\"~te mitai desu\" = I'd like to try ~",
+    "meaning": "I'd like to try wearing a kimono.",
     "note": "Kyoto has many kimono rental shops where staff dress you from head to toe, including the obi sash and geta/zori sandals. Taking smaller steps makes walking in traditional sandals much easier!",
     "noteJa": "<ruby>京都<rt>きょうと</rt></ruby>には<ruby>手<rt>て</rt></ruby>ぶらで<ruby>着物<rt>きもの</rt></ruby>レンタルできるお<ruby>店<rt>みせ</rt></ruby>がたくさんあります。「〜てみたいです」は<ruby>旅行中<rt>りょこうちゅう</rt></ruby>にとても<ruby>便利<rt>べんり</rt></ruby>な<ruby>表現<rt>ひょうげん</rt></ruby>です！",
     "img": "trip-comics-img/034.webp",
@@ -1940,7 +1860,7 @@ const FALLBACK_EPISODES = [
     "phraseRuby": "ここで<ruby>靴<rt>くつ</rt></ruby>を<ruby>脱<rt>ぬ</rt></ruby>ぎますか？",
     "romaji": "Koko de kutsu o nugimasu ka?",
     "literal": "Do I take my shoes off here?",
-    "meaning": "A raised step at the entrance often means shoes off",
+    "meaning": "Do I take my shoes off here?",
     "note": "Many historic temples, castles, ryokan inns, and tatami restaurants require you to remove your shoes at the raised entrance step (genkan). Tip: wear clean socks with no holes when sightseeing in Kyoto!",
     "noteJa": "お<ruby>寺<rt>てら</rt></ruby>や<ruby>畳<rt>たたみ</rt></ruby>のお<ruby>店<rt>みせ</rt></ruby>では、<ruby>入口<rt>いりぐち</rt></ruby>の<ruby>段<rt>だん</rt></ruby>で<ruby>靴<rt>くつ</rt></ruby>を<ruby>脱<rt>ぬ</rt></ruby>ぐことがあります。<ruby>穴<rt>あな</rt></ruby>のあいていない<ruby>靴下<rt>くつした</rt></ruby>をはいていくと<ruby>安心<rt>あんしん</rt></ruby>です！",
     "img": "trip-comics-img/035.webp",
@@ -1970,7 +1890,7 @@ const FALLBACK_EPISODES = [
     "phraseRuby": "<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>ってもいいですか？",
     "romaji": "Shashin o totte mo ii desu ka?",
     "literal": "May I take pictures?",
-    "meaning": "Many temple halls don't allow photos inside",
+    "meaning": "May I take pictures?",
     "note": "Inside historic temple halls and museums, photography is often prohibited (撮影禁止 / satsuei kinshi) to protect ancient statues and paintings—while gardens outside are usually OK. When unsure, ask first!",
     "noteJa": "お<ruby>寺<rt>てら</rt></ruby>の<ruby>建物<rt>たてもの</rt></ruby>の<ruby>中<rt>なか</rt></ruby>は「<ruby>撮影<rt>さつえい</rt></ruby><ruby>禁止<rt>きんし</rt></ruby>」のことが<ruby>多<rt>おお</rt></ruby>いです。お<ruby>庭<rt>にわ</rt></ruby>はOKなことも<ruby>多<rt>おお</rt></ruby>いので、<ruby>迷<rt>まよ</rt></ruby>ったら「<ruby>撮<rt>と</rt></ruby>ってもいいですか？」と<ruby>聞<rt>き</rt></ruby>きましょう！",
     "img": "trip-comics-img/037.webp",
@@ -1985,7 +1905,7 @@ const FALLBACK_EPISODES = [
     "phraseRuby": "<ruby>足<rt>あし</rt></ruby>がしびれました…",
     "romaji": "Ashi ga shibiremashita...",
     "literal": "My legs fell asleep...",
-    "meaning": "You can ask to sit more comfortably",
+    "meaning": "My legs fell asleep...",
     "note": "Kneeling in formal seiza on tatami makes almost everyone's legs go numb! Even Japanese people get pins and needles. Teachers usually welcome you to relax your legs (ashi o kuzusu) or use a small stool.",
     "noteJa": "<ruby>畳<rt>たたみ</rt></ruby>でずっと<ruby>正座<rt>せいざ</rt></ruby>していると、<ruby>日本人<rt>にほんじん</rt></ruby>でも<ruby>足<rt>あし</rt></ruby>がしびれます。<ruby>茶道<rt>さどう</rt></ruby><ruby>体験<rt>たいけん</rt></ruby>では「<ruby>足<rt>あし</rt></ruby>をくずしていいですか？」と<ruby>聞<rt>き</rt></ruby>いて<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですよ！",
     "img": "trip-comics-img/038.webp",
@@ -2000,7 +1920,7 @@ const FALLBACK_EPISODES = [
     "phraseRuby": "<ruby>鹿<rt>しか</rt></ruby>せんべいをください。",
     "romaji": "Shika senbei o kudasai.",
     "literal": "Deer crackers, please.",
-    "meaning": "Nara deer often bow for crackers",
+    "meaning": "Deer crackers, please.",
     "note": "Nara Park is an easy day trip from Kyoto! You can buy special deer crackers (shika senbei) at stalls, and many deer will politely bow for a treat. When you run out, hold both open palms up to show them they're gone!",
     "noteJa": "<ruby>奈良<rt>なら</rt></ruby><ruby>公園<rt>こうえん</rt></ruby>の<ruby>鹿<rt>しか</rt></ruby>は、<ruby>鹿<rt>しか</rt></ruby>せんべいを見せるとおじぎをしてくれます。なくなったら<ruby>両手<rt>りょうて</rt></ruby>をひらいて「もうないよ」と<ruby>見<rt>み</rt></ruby>せましょう！",
     "img": "trip-comics-img/039.webp",
@@ -2715,7 +2635,7 @@ const VISUAL_GUIDES = [
 const UI_TEXT = {
   en: {
     shelf: 'Bookshelf', cover: 'Cover', contents: 'Contents', saved: 'My Phrases', guide: 'Visual Guide', guideShort: 'Guide', audio: 'Audio', quiz: 'Quiz',
-    keyPhrase: 'Key Travel Phrase', listen: 'Listen', slow: 'Slow', showLocal: 'Show to Local',
+    keyPhrase: 'Key Travel Phrase', listen: 'Listen', slow: 'Slow',
     tipHead: "Sensei's Travel Tip", furigana: 'Furigana', romaji: 'Romaji', english: 'English',
     save: 'Save', savedDone: 'Saved', markLearned: 'Mark as Learned', mastered: 'Mastered!',
     openBook: 'Open Book (Episode 31)', resume: 'Resume',
@@ -2726,7 +2646,7 @@ const UI_TEXT = {
   },
   ja: {
     shelf: '本棚', cover: '表紙', contents: '目次', saved: 'お気に入り', guide: 'イラスト図鑑', guideShort: '図鑑', audio: '聞き流し', quiz: 'クイズ',
-    keyPhrase: 'きょうの旅行フレーズ', listen: 'きく', slow: 'ゆっくり', showLocal: '見せるカード',
+    keyPhrase: 'きょうの旅行フレーズ', listen: 'きく', slow: 'ゆっくり',
     tipHead: '先生のひとことメモ（やさしい日本語）', furigana: 'ふりがな', romaji: 'ローマ字', english: '英語訳',
     save: '保存', savedDone: '保存ずみ', markLearned: 'おぼえた！', mastered: 'クリア！',
     openBook: '本をひらく（第31話から）', resume: 'つづきから読む',
@@ -3269,9 +3189,6 @@ function render(flipDir = '') {
                   <button type="button" class="audio-btn slow" id="playSlowBtn">
                     <i class="fa-solid fa-gauge-simple"></i> ${t('slow')}
                   </button>
-                  <button type="button" class="sub-action-btn" id="showLocalBtn" title="Show big Japanese text to local staff">
-                    <i class="fa-solid fa-mobile-screen"></i> ${t('showLocal')}
-                  </button>
                 </div>
               </div>
 
@@ -3368,8 +3285,6 @@ function render(flipDir = '') {
     if (playNormalBtn) playNormalBtn.onclick = (e) => { stopEpisodePlay(); speakJapanese(ep, 1.0, e.currentTarget); };
     const playSlowBtn = document.getElementById('playSlowBtn');
     if (playSlowBtn) playSlowBtn.onclick = (e) => { stopEpisodePlay(); speakJapanese(ep, 0.7, e.currentTarget); };
-    const showLocalBtn = document.getElementById('showLocalBtn');
-    if (showLocalBtn) showLocalBtn.onclick = () => openLocalModal(ep);
     document.getElementById('comicFrame').onclick = () => openZoomModal(ep.img);
     shell.querySelectorAll('[data-line-audio]').forEach(card => {
       card.onclick = () => playSinglePanel(card.dataset.lineAudio, card);
@@ -3611,14 +3526,6 @@ function openEpisode(idx, flipDir = '') {
 }
 
 // ===== Modals =====
-function openLocalModal(ep) {
-  document.getElementById('fcJp').textContent = ep.phrase;
-  document.getElementById('fcRomaji').textContent = ep.romaji;
-  document.getElementById('fcEn').textContent = `“${getMeaning(ep)}”`;
-  document.getElementById('fcAudioBtn').onclick = (e) => speakJapanese(ep, 1.0, e.currentTarget);
-  document.getElementById('localModal').classList.add('open');
-}
-
 function openZoomModal(src) {
   document.getElementById('zoomImg').src = src;
   document.getElementById('zoomModal').classList.add('open');
@@ -3782,15 +3689,10 @@ document.getElementById('sideNextBtn').onclick = () => {
   if (state.index < state.episodes.length - 1) openEpisode(state.index + 1, 'next');
 };
 
-document.getElementById('closeLocalModal').onclick = () => document.getElementById('localModal').classList.remove('open');
-document.getElementById('localModal').onclick = (e) => {
-  if (e.target.id === 'localModal') e.currentTarget.classList.remove('open');
-};
 document.getElementById('zoomModal').onclick = (e) => e.currentTarget.classList.remove('open');
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
-    document.getElementById('localModal').classList.remove('open');
     document.getElementById('zoomModal').classList.remove('open');
   }
   const tag = e.target && e.target.tagName;
