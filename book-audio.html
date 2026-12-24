@@ -24,87 +24,179 @@
 
   <style>
     /* Free audio for the book Pocket Japanese. Only page numbers, page names and numbered tracks are shown here:
-       the phrases themselves are in the book. The track list is written by pocket-japanese-web/tools/make_audio_page.py. */
-    :root { --primary: #ff9f43; --primary-light: #fff5eb; --dark: #2c3e50; --text: #444; --bg: #fdfaf6; --card: #ffffff; --border: #eee; --book: #d94a80; --book-light: #ffeef4; --muted: #64748b; }
-    body.dark-mode { --dark: #f8fafc; --text: #e2e8f0; --bg: #0f172a; --card: #1e293b; --border: #334155; --primary-light: #3b2a1a; --book-light: #3a1f2b; --muted: #94a3b8; }
+       the phrases themselves are in the book. The track list is written by pocket-japanese-web/tools/make_audio_page.py.
+       Look: the listening room of the OHAYO BOOKSHOP (trip-comics-books.html). Each part of the book is a cassette on the walnut shelf. */
+    :root { --primary: #ff9f43; --primary-light: #fff5eb; --dark: #2c3e50; --text: #444; --bg: #fcf7ef; --card: #fffdf8; --border: #e7dfd1; --book: #d94a80; --book-light: #ffeef4; --muted: #64748b;
+      --wood-v: url('trip-comics-img/wood-walnut-v.webp'); --wood-h: url('trip-comics-img/wood-walnut-h.webp'); --shade: rgba(24,12,4,0); --lamp: rgba(255,228,176,.85);
+      --brass: linear-gradient(180deg, #f3dc9f 0%, #cfa555 48%, #b28637 52%, #dcb970 100%); --c: #d94a80; }
+    body.dark-mode { --dark: #f8fafc; --text: #e2e8f0; --bg: #0f172a; --card: #1e293b; --border: #334155; --primary-light: #3b2a1a; --book-light: #3a1f2b; --muted: #94a3b8; --shade: rgba(12,7,4,.5); --lamp: rgba(255,205,130,.5); }
     * { box-sizing: border-box; }
-    body { margin: 0; padding-top: 70px; font-family: 'Noto Sans JP', sans-serif; color: var(--text); background: var(--bg); line-height: 1.7; }
-    main { max-width: 860px; margin: 0 auto; padding: 24px 16px 8px; }
-    h1 { font-family: 'Sawarabi Mincho', serif; color: var(--dark); font-size: 1.6rem; line-height: 1.35; margin: 4px 0 6px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin: 16px 0; }
-    footer.site-footer { text-align: center; font-size: 0.78rem; color: #94a3b8; padding: 0 16px 28px; }
+    html { overflow-x: clip; }
+    body { margin: 0; padding: 70px 0 88px; font-family: 'Noto Sans JP', sans-serif; color: var(--text); background: var(--bg); line-height: 1.7; overflow-x: clip; }
+    button, input { font-family: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #ff9f43; outline-offset: 2px; }
+    footer.site-footer { text-align: center; font-size: .78rem; color: #94a3b8; padding: 0 16px 28px; }
 
-    .hero { display: flex; gap: 20px; align-items: center; }
-    .hero img { width: 120px; height: auto; border-radius: 8px; box-shadow: 0 4px 14px rgb(0 0 0 / .18); flex: none; }
-    .hero .kicker { margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .08em; color: var(--book); }
-    .hero p { margin: 4px 0 0; }
-    .how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
-    .how li { background: var(--primary-light); border-radius: 14px; padding: 12px 14px; font-size: .92rem; counter-increment: s; }
-    .how li::before { content: counter(s); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: #2c3e50; font-weight: 700; margin-right: 8px; }
-    .soon { background: var(--book-light); border-left: 5px solid var(--book); border-radius: 12px; padding: 10px 14px; font-size: .92rem; margin: 14px 0 0; }
-    .soon[hidden] { display: none; }
+    /* ---- entrance: noren curtain, title and the cassette player ---- */
+    .hero { --noren: 92px; position: relative; overflow: hidden; padding: calc(var(--noren) + 34px) 20px 44px;
+      background: radial-gradient(ellipse 34% 62% at 24% 12%, rgba(255,214,140,.42), transparent 72%), radial-gradient(ellipse 40% 74% at 72% 14%, rgba(255,214,140,.55), transparent 74%), linear-gradient(rgba(34,17,7,.62), rgba(34,17,7,.78)), var(--wood-v) 0 0 / 420px auto; }
+    .noren { position: absolute; inset: 0; z-index: 6; display: flex; gap: 5px; pointer-events: none; }
+    .noren::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 9px; z-index: 1; background: linear-gradient(180deg, #d9b98a, #8a5a2b); }
+    .noren span { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; transform: translateY(calc(-100% + var(--noren)));
+      background: linear-gradient(90deg, rgba(90,0,40,.26), transparent 14%, rgba(255,255,255,.14) 36%, transparent 58%, rgba(90,0,40,.2) 82%, transparent), #c93a72; }
+    .noren b { font-size: 3.1rem; line-height: 1; font-weight: 900; color: #fff; padding-bottom: 13px; }
+    .enter .noren span { animation: norenUp 1.1s cubic-bezier(.6,0,.2,1) backwards; animation-delay: calc(.35s + var(--i) * .09s); }
+    @keyframes norenUp { 0% { transform: translateY(0); } 80% { transform: translateY(calc(-100% + var(--noren) - 14px)); } 100% { transform: translateY(calc(-100% + var(--noren))); } }
+    .hero-grid { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: 40px; align-items: center; }
+    .kicker { display: inline-block; margin: 0 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .06em; color: #ffe9b8; background: #2c3e50; border-radius: 999px; padding: 4px 14px; }
+    h1 { font-family: 'Sawarabi Mincho', serif; color: #fff4dd; font-size: clamp(1.8rem, 3.8vw, 2.8rem); line-height: 1.2; margin: 0 0 10px; }
+    h1 small { display: block; font: 700 1rem 'Noto Sans JP', sans-serif; color: #ffd0e0; margin-top: 6px; }
+    .hero p.lead { color: #f1dfc4; margin: 0 0 16px; }
+    /* the same page box as in the sticky line, right at the entrance */
+    .hero .pform { width: fit-content; background: #fffaf0; border-radius: 16px; padding: 10px 12px 10px 16px; margin: 0 0 14px; box-shadow: 0 8px 18px rgba(12,5,0,.45); color: #2c3e50; }
+    .hero .pform input { background: #fff; color: #2c3e50; }
+    .hello { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px; border-radius: 999px; border: 0; background: #fff4dd; color: #2c3e50; font-weight: 700; font-size: .95rem; }
+    .ply { width: 0; height: 0; border-left: 10px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; flex: none; }
+    .hello .ply { color: var(--book); }
+    .hello.on { background: var(--book); color: #fff; } .hello.on .ply { color: #fff; }
 
-    .bar { position: sticky; top: 70px; z-index: 5; background: var(--bg); padding: 10px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-bottom: 1px solid var(--border); }
-    .seg { display: inline-flex; border: 2px solid var(--primary); border-radius: 999px; overflow: hidden; }
-    .seg button { border: 0; background: transparent; color: var(--dark); font: 700 .9rem 'Noto Sans JP', sans-serif; min-height: 44px; padding: 0 16px; cursor: pointer; }
-    .seg button[aria-pressed="true"] { background: var(--primary); color: #2c3e50; }
-    .go { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: .9rem; color: var(--dark); }
-    .go input { width: 76px; min-height: 44px; border: 2px solid var(--border); border-radius: 12px; padding: 0 10px; font: 700 1rem 'Noto Sans JP', sans-serif; background: var(--card); color: var(--dark); }
-    .go input:focus-visible, .seg button:focus-visible, .tk:focus-visible, .all:focus-visible, .parts a:focus-visible { outline: 3px solid var(--book); outline-offset: 2px; }
-    .parts { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; width: 100%; padding-top: 2px; }
-    .parts::-webkit-scrollbar { display: none; }
-    .parts a { flex: none; text-decoration: none; font-size: .82rem; font-weight: 700; color: var(--dark); background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; min-height: 36px; display: inline-flex; align-items: center; }
+    /* player */
+    .boom { position: relative; border-radius: 26px; padding: 20px; background: linear-gradient(180deg, #fff6e6, #f1dcb8 70%, #dcbf90); box-shadow: 0 26px 44px rgba(12,5,0,.6), inset 0 2px 0 #fff, inset 0 -5px 0 rgba(120,75,25,.35); }
+    .boom::before { content: ''; position: absolute; left: 16%; right: 16%; top: -24px; height: 34px; border: 9px solid #d9bd8f; border-bottom: 0; border-radius: 18px 18px 0 0; z-index: -1; }
+    .boom-in { position: relative; z-index: 1; }
+    .hero .right { position: relative; z-index: 1; padding-top: 14px; }
+    .boom-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .boom-top b { font-size: .74rem; letter-spacing: .16em; color: #7a4a1b; }
+    .lcd { flex: 1; min-width: 0; max-width: 290px; background: #243b35; color: #b8f5cf; border-radius: 8px; padding: 6px 12px; font-size: .84rem; font-weight: 700; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: inset 0 2px 6px rgba(0,0,0,.6); }
+    .boom-mid { display: grid; grid-template-columns: 1fr minmax(0, 250px) 1fr; gap: 16px; align-items: center; }
+    .spk { aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #59483a 0 13%, #33271e 14% 34%, transparent 35%), radial-gradient(circle, #221913 1.4px, transparent 1.8px) 0 0 / 7px 7px, #6b5847; border: 6px solid #3d2f24; box-shadow: 0 0 0 3px #e9d2a6, inset 0 4px 14px rgba(0,0,0,.7); }
+    .playing .spk { animation: thump .5s ease-in-out infinite alternate; }
+    @keyframes thump { to { transform: scale(1.035); } }
+    .slot { background: #33271e; border-radius: 14px; padding: 12px; box-shadow: inset 0 4px 14px rgba(0,0,0,.8); }
+    .slot .tape { width: 100%; pointer-events: none; }
+    .slot .tape.in { animation: load .6s cubic-bezier(.3,1.3,.5,1); }
+    @keyframes load { from { transform: translateY(-120%) rotate(-7deg); opacity: 0; } }
 
-    h2.part { font-family: 'Sawarabi Mincho', serif; color: var(--dark); font-size: 1.2rem; margin: 30px 0 6px; scroll-margin-top: 190px; }
-    .pg { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; margin: 10px 0; scroll-margin-top: 190px; }
-    .pg:target { border-color: var(--book); box-shadow: 0 0 0 2px var(--book); }
+    /* cassette (same drawing on the shelf and in the player) */
+    .tape { position: relative; display: block; width: 100%; aspect-ratio: 1.58; padding: 5% 6% 0; border: 0; border-radius: 9px; background: linear-gradient(160deg, rgba(255,255,255,.28), transparent 30%, rgba(0,0,0,.2)), var(--c); box-shadow: inset 0 0 0 2px rgba(255,255,255,.2), inset 0 -3px 0 rgba(0,0,0,.28); container-type: inline-size; text-align: left; }
+    .tape .lab { position: relative; display: block; height: 72%; border-radius: 5px; overflow: hidden; background: #fffaf0; }
+    .tape .lab img { position: absolute; left: 0; top: 22%; width: 100%; height: 78%; object-fit: cover; object-position: 50% var(--y, 62%); }
+    .tape .ttl { position: absolute; left: 0; right: 0; top: 0; padding: 2.5cqw 4cqw; background: rgba(255,250,240,.94); color: #2c3e50; border-bottom: 1.4cqw solid var(--c); font-weight: 900; font-size: max(11px, 7.4cqw); line-height: 1.2; white-space: nowrap; }
+    .tape .win { position: absolute; left: 50%; bottom: 16.5%; transform: translateX(-50%); width: 56cqw; height: 14cqw; border-radius: 99px; background: rgba(36,26,20,.88); display: flex; justify-content: space-between; align-items: center; padding: 0 2cqw; box-shadow: 0 0 0 1cqw rgba(255,255,255,.8); }
+    .reel { width: 11.5cqw; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(#fff 0 9%, #9b8c7d 9% 33%, #fff 33% 42%, #9b8c7d 42% 66%, #fff 66% 75%, #9b8c7d 75%); -webkit-mask: radial-gradient(circle, transparent 22%, #000 24%); mask: radial-gradient(circle, transparent 22%, #000 24%); }
+    .playing .slot .reel, .playing #deck .reel { animation: spin 1.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .tape .foot { position: absolute; left: 20%; right: 20%; bottom: 0; height: 13%; background: rgba(0,0,0,.24); clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%); }
+
+    /* ---- walnut shelf ---- */
+    main { max-width: 1080px; margin: 0 auto; padding: 26px 18px 8px; }
+    .case { --post: 20px; position: relative; padding: 0 var(--post); margin: 14px 6px 30px; border-radius: 6px; background: linear-gradient(var(--shade), var(--shade)), var(--wood-v) 0 0 / 420px auto; box-shadow: 0 2px 4px rgba(50,28,10,.3), 0 26px 48px -12px rgba(68,40,15,.42); }
+    .crown, .base, .plank { position: relative; z-index: 3; background: linear-gradient(180deg, rgba(255,226,186,.34) 0, rgba(255,226,186,.06) 5px, transparent 60%, rgba(20,8,0,.42) 100%), linear-gradient(var(--shade), var(--shade)), var(--wood-h) 0 0 / auto 340px; box-shadow: 0 5px 9px rgba(20,8,0,.45); }
+    .crown { height: 46px; margin: 0 calc(var(--post) * -1 - 6px); border-radius: 5px 5px 2px 2px; display: grid; place-items: center; }
+    .base { height: 22px; margin: 0 calc(var(--post) * -1 - 4px); border-radius: 1px 1px 4px 4px; }
+    .sign { font: 700 .76rem/1 'Sawarabi Mincho', serif; letter-spacing: .2em; text-indent: .2em; white-space: nowrap; color: #46300f; background: var(--brass); padding: 7px 18px; border-radius: 2px; box-shadow: 0 1px 2px rgba(20,8,0,.6), inset 0 0 0 1px rgba(255,246,215,.45); }
+    .row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); background: linear-gradient(rgba(30,15,5,.42), rgba(30,15,5,.42)), linear-gradient(var(--shade), var(--shade)), var(--wood-v) 90px 0 / 300px auto; }
+    .bay { position: relative; padding: 26px 12px 0; border: 0; background: radial-gradient(ellipse 26% 5px at 50% 0, rgba(255,250,230,.95), transparent), radial-gradient(ellipse 74% 100% at 50% -4%, var(--lamp) 0%, rgba(255,214,150,.34) 46%, transparent 78%); display: flex; flex-direction: column; align-items: center; color: inherit; min-width: 0; }
+    .bay .tape { max-width: 214px; transition: transform .3s cubic-bezier(.22,1,.36,1); box-shadow: inset 0 0 0 2px rgba(255,255,255,.2), inset 0 -3px 0 rgba(0,0,0,.28), 0 8px 12px rgba(15,6,0,.55); }
+    .bay:hover .tape { transform: translateY(-7px) rotate(-1.5deg); }
+    .bay[aria-pressed="true"] .tape { transform: translateY(-6px); box-shadow: 0 0 0 4px #ffd58a, 0 14px 18px rgba(15,6,0,.6); }
+    .bay .edge { align-self: stretch; margin: 0 -12px; height: 44px; display: grid; place-items: center; background: linear-gradient(180deg, rgba(255,232,196,.7) 0, rgba(255,226,186,.16) 2px, transparent 60%, rgba(20,8,0,.45) 100%), linear-gradient(var(--shade), var(--shade)), var(--wood-h) 0 60px / 200% auto; box-shadow: 0 9px 14px rgba(15,6,0,.45); }
+    .bay .tag { font-size: .74rem; font-weight: 800; line-height: 1; color: #3d290b; background: var(--brass); padding: 6px 11px; border-radius: 2px; box-shadow: 0 1px 2px rgba(20,8,0,.65); white-space: nowrap; }
+    .bay .full { position: absolute; right: 6px; top: 12px; width: 50px; z-index: 2; }
+    .card-bay { padding: 18px 12px 0; justify-content: space-between; }
+    .rally { flex: 1; display: grid; place-content: center; justify-items: center; text-align: center; color: #fff4dd; padding: 0 4px 12px; }
+    .rally b { font-size: 1.7rem; line-height: 1.1; font-weight: 900; } .rally b small { font-size: 1rem; }
+    .rally span { font-size: .84rem; font-weight: 700; line-height: 1.45; text-wrap: balance; }
+    .enter .bay .tape { animation: land .55s cubic-bezier(.3,1.35,.5,1) backwards; animation-delay: calc(.7s + var(--i) * .08s); }
+    @keyframes land { from { opacity: 0; transform: translateY(-60px); } }
+
+    /* ---- how to + page finder ---- */
+    .how { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin: 0 0 18px; padding: 0; list-style: none; counter-reset: s; }
+    .how li { display: flex; align-items: center; gap: 10px; font-size: .92rem; line-height: 1.45; counter-increment: s; }
+    .how li::before { content: counter(s); flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #2c3e50; font-weight: 700; }
+    .num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--book); background: var(--card); color: var(--book); font-weight: 800; font-size: .8rem; vertical-align: -5px; margin: 0 2px; }
+    .find { position: sticky; top: 70px; z-index: 8; margin: 0 -8px; padding: 9px 8px; display: flex; gap: 10px; align-items: center; background: var(--bg); border-bottom: 1px solid var(--border); }
+    .pform { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--dark); flex: none; }
+    .pform input { width: 82px; height: 46px; border: 2px solid var(--book); border-radius: 12px; padding: 0 8px; text-align: center; font-weight: 700; font-size: 1.05rem; background: var(--card); color: var(--dark); }
+    .pform input::placeholder { color: #8a94a3; font-weight: 500; font-size: .95rem; }
+    .pform button { height: 46px; min-width: 56px; border: 0; border-radius: 12px; background: var(--book); color: #fff; font-weight: 700; font-size: 1rem; }
+    .find .where { min-width: 0; margin-left: auto; font-size: .88rem; font-weight: 700; color: var(--dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .84rem; color: var(--muted); margin: 14px 0 4px; }
+    .key i { display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--book); vertical-align: -4px; margin-right: 6px; }
+    .key i.s { border-style: dashed; border-color: #3d9be0; } .key i.c { border-color: #e67e22; background: var(--primary-light); }
+    .soon { background: var(--book-light); border-radius: 12px; padding: 10px 14px; font-size: .92rem; } .soon[hidden] { display: none; }
+
+    /* ---- pages of the chosen tape ---- */
+    .side { --c: #d94a80; } .side[hidden] { display: none; }
+    h2.part { font-family: 'Sawarabi Mincho', serif; color: var(--dark); font-size: 1.4rem; margin: 18px 0 6px; scroll-margin-top: 150px; }
+    .grid { columns: 2; column-gap: 14px; }
+    .pg { position: relative; break-inside: avoid; background: var(--card); border: 1px solid var(--border); border-top: 6px solid var(--c); border-radius: 12px; padding: 12px 14px 15px; margin: 0 0 14px; scroll-margin-top: 150px; box-shadow: 0 3px 8px rgba(68,40,15,.08); }
+    .pg:target, .pg.now { box-shadow: 0 0 0 3px var(--c), 0 8px 18px rgba(68,40,15,.16); }
     .pg header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .pg .no { flex: none; background: var(--book); color: #fff; font-weight: 700; font-size: .85rem; border-radius: 999px; padding: 3px 10px; }
+    .pg .no { flex: none; background: var(--c); color: #fff; font-weight: 700; font-size: .88rem; border-radius: 6px; padding: 3px 9px; }
     .pg h3 { margin: 0; font-size: 1rem; color: var(--dark); flex: 1; min-width: 0; line-height: 1.35; }
-    .all { flex: none; border: 2px solid var(--primary); background: var(--primary-light); color: var(--dark); font: 700 .85rem 'Noto Sans JP', sans-serif; border-radius: 999px; min-height: 40px; padding: 0 14px; cursor: pointer; }
+    .all { flex: none; border: 2px solid var(--primary); background: var(--primary-light); color: var(--dark); font-weight: 700; font-size: .85rem; border-radius: 999px; min-height: 42px; padding: 0 14px; }
     .tks { display: flex; flex-wrap: wrap; gap: 8px; }
     /* the track buttons look like the small numbers printed next to each phrase in the book */
-    .tk { position: relative; width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--book); background: var(--card); color: var(--book); font: 800 1.05rem 'Noto Sans JP', sans-serif; cursor: pointer; transition: transform .1s; }
-    .tk:active { transform: scale(.94); }
+    .tk { position: relative; width: 48px; height: 48px; padding: 0; border-radius: 50%; border: 3px solid var(--book); background: var(--card); color: var(--book); font-weight: 800; font-size: 1.05rem; transition: transform .1s; }
+    .tk:active { transform: scale(.92); }
     .tk.s { border-style: dashed; border-color: #3d9be0; color: #2a7fc0; }
     .tk.c { border-color: #e67e22; background: var(--primary-light); color: #c0620f; }
     body.dark-mode .tk { color: #f9a8c9; } body.dark-mode .tk.s { color: #8cc8f5; } body.dark-mode .tk.c { color: #ffb877; }
-    .tk.on, .tk.s.on, .tk.c.on { background: var(--book); border-color: var(--book); color: #fff; box-shadow: 0 0 0 4px var(--book-light); }
+    .tk.heard::after { content: ''; position: absolute; right: -3px; bottom: -3px; width: 17px; height: 17px; border-radius: 50%; border: 2px solid var(--card); background: #2f9e6e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2 5.2 8.4 9.2 3.9' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat; }
+    .tk.on, .tk.s.on, .tk.c.on, body.dark-mode .tk.on { background: var(--book); border-color: var(--book); border-style: solid; color: #fff; box-shadow: 0 0 0 5px var(--book-light); }
     .tk:disabled, .all:disabled { opacity: .4; cursor: default; }
     .msgs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .msgs .mlabel { width: 100%; font-size: .85rem; font-weight: 700; color: var(--book); }
-    .msg { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; border: 2px solid var(--book); background: var(--book-light); color: var(--dark); font: 700 .9rem 'Noto Sans JP', sans-serif; border-radius: 999px; padding: 0 16px; cursor: pointer; }
-    .msg::before { content: '▶'; font-size: .75rem; color: var(--book); }
-    .msg.on { background: var(--book); color: #fff; }
-    .msg.on::before { color: #fff; }
-    .msg:focus-visible { outline: 3px solid var(--book); outline-offset: 2px; }
-    .pg .note { margin: 8px 0 0; font-size: .78rem; color: var(--muted); }
-    .key { display: flex; flex-wrap: wrap; gap: 14px; font-size: .82rem; color: var(--muted); margin-top: 10px; }
-    .key i { display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--book); vertical-align: -4px; margin-right: 6px; }
-    .num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--book); background: var(--card); color: var(--book); font-weight: 800; font-size: .8rem; vertical-align: -5px; margin: 0 2px; }
-    .key i.s { border-style: dashed; border-color: #3d9be0; } .key i.c { border-color: #e67e22; background: var(--primary-light); }
-    #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #2c3e50; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: .9rem; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20; max-width: 90vw; text-align: center; }
+    .msg { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; border: 2px solid var(--book); background: var(--book-light); color: var(--dark); font-weight: 700; font-size: .9rem; border-radius: 999px; padding: 0 16px; }
+    .msg .ply { color: var(--book); } .msg.on { background: var(--book); color: #fff; } .msg.on .ply { color: #fff; }
+    .hanko { position: absolute; right: 10px; bottom: 6px; width: 68px; transform: rotate(-12deg); pointer-events: none; }
+    .pg.done .tks { padding-right: 72px; min-height: 62px; align-content: flex-start; }
+    body.dark-mode .hanko { filter: brightness(1.45); }
+    .hanko.new { animation: stamp .5s cubic-bezier(.3,1.5,.5,1); }
+    @keyframes stamp { 0% { transform: rotate(14deg) scale(1.9); opacity: 0; } 60% { transform: rotate(-12deg) scale(.9); opacity: 1; } }
+    .turn { display: flex; justify-content: center; margin: 8px 0 18px; }
+    .turn button { min-height: 50px; padding: 0 24px; border: 0; border-radius: 999px; background: #2c3e50; color: #fff; font-weight: 700; font-size: .98rem; }
+
+    /* ---- player bar, always at the bottom ---- */
+    #deck { position: fixed; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 15; width: min(560px, calc(100% - 16px)); display: flex; align-items: center; gap: 6px; padding: 7px 9px; border-radius: 18px; color: #fff; background: linear-gradient(rgba(34,17,7,.55), rgba(34,17,7,.75)), var(--wood-h) 0 0 / auto 340px; box-shadow: 0 10px 26px rgba(20,8,0,.5), inset 0 1px 0 rgba(255,226,186,.4); }
+    #deck .scr { flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px; height: 46px; padding: 0 10px; border-radius: 10px; background: #243b35; color: #b8f5cf; font-weight: 700; font-size: .92rem; white-space: nowrap; overflow: hidden; }
+    #deck .reel { width: 20px; flex: none; }
+    #deck button { flex: none; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 12px; background: rgba(255,244,221,.16); color: #fff4dd; font-weight: 700; font-size: .78rem; line-height: 1.15; display: grid; place-items: center; }
+    #deck button svg { width: 20px; height: 20px; fill: currentColor; }
+    #deck #pp { background: var(--primary); color: #2c3e50; }
+    #deck button[aria-pressed="true"] { background: #fff4dd; color: #2c3e50; }
+    #deck #slow { width: 54px; }
+    #toast { position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%); background: #2c3e50; color: #fff; padding: 10px 18px; border-radius: 14px; font-size: .92rem; font-weight: 700; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20; width: max-content; max-width: calc(100% - 32px); text-align: center; }
     #toast.show { opacity: 1; }
-    body.playing #toast { bottom: 96px; }
-    .hello { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--book); background: var(--book-light); color: var(--dark); font: 700 .9rem 'Noto Sans JP', sans-serif; cursor: pointer; }
-    .hello::before { content: '▶'; color: var(--book); font-size: .75rem; }
-    .hello.on { background: var(--book); color: #fff; } .hello.on::before { color: #fff; }
-    #now { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 140%); z-index: 15; display: flex; align-items: center; gap: 10px; background: #2c3e50; color: #fff; border-radius: 999px; padding: 8px 8px 8px 18px; box-shadow: 0 8px 24px rgb(0 0 0 / .25); transition: transform .2s; max-width: calc(100vw - 24px); }
-    body.playing #now { transform: translate(-50%, 0); }
-    #now .t { font-weight: 700; font-size: .92rem; white-space: nowrap; }
-    #now .t::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ff7aa8; margin-right: 8px; vertical-align: 1px; animation: blink 1s infinite; }
-    @keyframes blink { 50% { opacity: .3; } }
-    #now button { min-height: 40px; border: 0; border-radius: 999px; padding: 0 14px; font: 700 .85rem 'Noto Sans JP', sans-serif; cursor: pointer; background: rgb(255 255 255 / .14); color: #fff; }
-    #now button[aria-pressed="true"] { background: #ff9f43; color: #2c3e50; }
-    #now button:focus-visible, .hello:focus-visible { outline: 3px solid #ff9f43; outline-offset: 2px; }
-    @media (prefers-reduced-motion: reduce) { #now, .tk { transition: none; } #now .t::before { animation: none; } }
-    @media (max-width: 600px) {
-      .hero img { width: 84px; }
-      .how { grid-template-columns: 1fr; }
-      h1 { font-size: 1.35rem; }
-      .tk { width: 46px; height: 46px; }
+    #petals { position: fixed; inset: 0; z-index: 30; overflow: hidden; pointer-events: none; }
+    .petal { position: absolute; z-index: 30; width: 14px; height: 14px; border-radius: 80% 0 80% 0; background: #ff9fbf; pointer-events: none; animation: fall 1.7s ease-out forwards; }
+    @keyframes fall { to { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 0; } }
+
+    @media (max-width: 760px) {
+      .hero { --noren: 58px; padding: calc(var(--noren) + 20px) 14px 24px; }
+      .noren b { font-size: 2rem; padding-bottom: 9px; }
+      .hero-grid { grid-template-columns: minmax(0,1fr); gap: 36px; }
+      .kicker { margin-bottom: 6px; } h1 small { margin-top: 2px; }
+      .hero .pform { margin: 0 auto 10px; }
+      .left { text-align: center; } .hero p.lead { margin-bottom: 12px; font-size: .92rem; line-height: 1.5; text-wrap: balance; }
+      .boom { padding: 13px; border-radius: 20px; } .boom-mid { gap: 10px; grid-template-columns: 1fr minmax(0, 168px) 1fr; } .slot { padding: 8px; } .spk { border-width: 4px; }
+      main { padding: 18px 12px 8px; }
+      .case { --post: 12px; margin-bottom: 22px; }
+      .row { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; } .row::-webkit-scrollbar { display: none; }
+      .plank { display: none; }
+      .bay { flex: 0 0 44%; scroll-snap-align: center; }
+      .card-bay { flex-basis: 62%; padding-top: 14px; } .rally { padding-bottom: 6px; } .rally b { font-size: 1.4rem; } .rally span { font-size: .8rem; line-height: 1.35; }
+      #deck { gap: 5px; padding: 6px 7px; } #deck .scr { padding: 0 4px; justify-content: center; font-size: .86rem; } #deck .scr .reel { display: none; }
+      #deck button { width: 44px; } #deck #slow { width: 48px; }
+      .how { grid-template-columns: 1fr; gap: 8px; }
+      .grid { columns: 1; }
+      .find .where { font-size: .8rem; }
     }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
+  <script>try { if (!location.hash && !sessionStorage.getItem('ohayo_listen_in') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('enter'); sessionStorage.setItem('ohayo_listen_in', '1'); } } catch (e) {}</script>
   <script src="nav-dropdown.js" defer></script>
   <link rel="stylesheet" href="site-common.css">
 </head>
@@ -122,36 +214,42 @@
   </nav>
   <script src="site-common.js"></script>
 
-  <main>
-    <section class="hero">
-      <img src="book-audio/cover.webp" alt="Cover of the book Pocket Japanese: Travel &amp; Everyday Life" width="420" height="595">
-      <div>
+  <header class="hero">
+    <div class="noren" lang="ja" aria-hidden="true"><span style="--i:0"><b>き</b></span><span style="--i:1"><b>い</b></span><span style="--i:2"><b>て</b></span><span style="--i:3"><b>ね</b></span></div>
+    <div class="hero-grid">
+      <div class="left">
         <p class="kicker">FREE AUDIO · NO SIGN-UP</p>
-        <h1>Pocket Japanese: Travel &amp; Everyday Life</h1>
-        <p>Hear every phrase in the book, read by the author, Shinya.</p>
-        <button type="button" class="hello" data-src="greet-en" data-t="Hello from Shinya">Hello from Shinya</button>
+        <h1>Pocket Japanese <small>Travel &amp; Everyday Life</small></h1>
+        <p class="lead">Hear every phrase in the book, read by the author, Shinya.</p>
+        <form class="pform"><label for="goto0">Page</label><input id="goto0" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="1–96" autocomplete="off"><button type="submit">Go</button></form>
+        <button type="button" class="hello" data-src="greet-en" data-t="Hello from Shinya"><i class="ply"></i>Hello from Shinya</button>
       </div>
-    </section>
-
-    <section class="card">
-      <ol class="how">
-        <li>Open your book to any page.</li>
-        <li>Find the same page here. Type it in the Page box, or scroll.</li>
-        <li>Each phrase in the book has a small number <span class="num">3</span>. Tap the same number here.</li>
-      </ol>
-      <div class="key"><span><i></i>Phrases you say</span><span><i class="s"></i>You will hear (shop staff)</span><span><i class="c"></i>Friends only (casual)</span></div>
-      <p class="soon" id="soon" hidden>Recording in progress. New audio is added page by page. Pages marked “Coming soon” will be ready shortly.</p>
-    </section>
-
-    <div class="bar">
-      <div class="seg" role="group" aria-label="Speed">
-        <button type="button" data-rate="1" aria-pressed="true">Normal</button>
-        <button type="button" data-rate="0.75" aria-pressed="false">Slow</button>
-      </div>
-      <label class="go">Page <input id="goto" type="number" inputmode="numeric" min="1" max="96" placeholder="15" aria-label="Go to page number"></label>
-      <nav class="parts" id="parts" aria-label="Parts of the book"></nav>
+      <div class="right"><div class="boom"><div class="boom-in" aria-hidden="true">
+        <div class="boom-top"><b>OHAYO SOUND</b><span class="lcd" id="lcd">Pick a tape</span></div>
+        <div class="boom-mid"><div class="spk"></div><div class="slot" id="slot"></div><div class="spk"></div></div>
+      </div></div></div>
     </div>
+  </header>
 
+  <main>
+    <section class="case" aria-label="Tapes: choose a part of the book">
+      <div class="crown" aria-hidden="true"><span class="sign">PICK A TAPE</span></div>
+      <div class="row" id="row"></div>
+      <div class="base" aria-hidden="true"></div>
+    </section>
+
+    <ol class="how">
+      <li>Open your book to any page.</li>
+      <li>Type the page number and press Go.</li>
+      <li><span>Tap the same number <span class="num">3</span> as in your book.</span></li>
+    </ol>
+    <p class="soon" id="soon" hidden>Recording in progress. New audio is added page by page. Pages marked “Coming soon” will be ready shortly.</p>
+
+    <div class="find">
+      <form class="pform"><label for="goto">Page</label><input id="goto" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="1–96" autocomplete="off"><button type="submit">Go</button></form>
+      <span class="where" id="where"></span>
+    </div>
+    <div class="key"><span><i></i>Phrases you say</span><span><i class="s"></i>You will hear (shop staff)</span><span><i class="c"></i>Friends only (casual)</span></div>
     <div id="list"></div>
   </main>
 
@@ -182,92 +280,201 @@
   </div>
 
   <footer class="site-footer">&copy; OHAYO CENTER</footer>
+  <div id="petals" aria-hidden="true"></div>
   <div id="toast" role="status" aria-live="polite"></div>
-  <div id="now" aria-label="Now playing"><span class="t" id="nowt"></span><button type="button" id="rep" aria-pressed="false">Repeat</button><button type="button" id="stop">Stop</button></div>
+  <div id="deck" role="group" aria-label="Player">
+    <span class="scr"><i class="reel"></i><span id="nowt">Ready</span></span>
+    <button type="button" id="prev" aria-label="Previous phrase"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button type="button" id="pp" aria-label="Play"></button>
+    <button type="button" id="next" aria-label="Next phrase"><svg viewBox="0 0 24 24"><path d="M16 5h3v14h-3zM4 5v14l11-7z"/></svg></button>
+    <button type="button" id="rep" aria-pressed="false" aria-label="Repeat: off">Repeat</button>
+    <button type="button" id="slow" aria-pressed="false">Slow</button>
+  </div>
 
   <script>
   (function () {
     'use strict';
     // [parts: [first page, name]], [pages: [page, name, [[file number, voice: ""|"s"|"c", ready 1|0], ...], tracks ready]]
     var DATA = /*BOOK_AUDIO_DATA*/{"parts":[[1,"Getting started"],[14,"Part 1 · Short trip pack"],[44,"Part 2 · Daily life"],[60,"Part 3 · Kanji signs"],[70,"Part 4 · Words & easy grammar"],[84,"Part 5 · Emergency & trouble"],[90,"Bonus"]],"pages":[[2,"Hello & welcome",[["0001","",1],["0002","",1]],2],[3,"How to use this book",[["0003","",1],["0004","",1],["0005","",1],["0006","",1]],4],[5,"Basic greetings",[["0007","",1],["0001","",1],["0008","",1],["0002","",1],["0009","",1],["0010","",1],["0011","c",1],["0012","c",1]],8],[6,"Magic words",[["0013","",1],["0014","",1],["0015","",1],["0016","",1],["0017","",1],["0018","",1],["0019","c",1],["0020","c",1]],8],[7,"Introduce yourself",[["0021","",1],["0022","",1],["0023","",1],["0024","",1],["0025","",1],["0026","",1],["0027","",1],["0028","",1],["0029","",1],["0030","",1],["0031","",1],["0032","",1],["0033","",1],["0034","",1],["0035","",1],["0036","",1],["0037","c",1],["0038","c",1]],18],[8,"Talk about the weather",[["0039","",1],["0040","",1],["0041","",1],["0042","",1],["0043","",1],["0044","",1],["0045","",1],["0046","",1],["0047","",1],["0048","",1]],10],[9,"Keep the chat going",[["0049","",1],["0050","",1],["0051","",1],["0052","",1],["0053","",1],["0054","",1],["0055","s",1],["0056","",1],["0057","s",1]],9],[11,"Katakana tips",[["0058","",1],["0059","",1],["0060","",1],["0061","",1],["0062","",1],["0063","",1]],6],[12,"Numbers & people",[["0064","",1],["0065","",1],["0066","",1],["0067","",1],["0068","",1],["0069","",1],["0070","",1],["0071","",1],["0072","",1],["0073","",1],["0074","",1],["0075","",1],["0076","",1],["0077","",1],["0787","",1],["0788","",1],["0789","",1],["0790","",1],["0791","",1],["0792","",1],["0793","",1],["0794","",1],["0795","",1],["0796","",1],["0797","",1],["0798","",1],["0078","",1],["0079","",1],["0080","",1],["0081","",1],["0082","",1],["0083","",1],["0084","",1],["0085","",1],["0086","",1],["0087","",1],["0088","s",1],["0089","",1]],38],[13,"Time & money",[["0090","",1],["0091","",1],["0092","",1],["0093","",1],["0094","",1],["0095","",1],["0096","",1],["0097","",1],["0098","",1],["0099","",1],["0100","",1],["0101","",1],["0102","",1],["0103","",1],["0104","",1],["0105","",1],["0106","",1],["0107","",1],["0108","",1],["0109","",1],["0110","",1],["0111","",1],["0112","",1]],23],[15,"Airport & immigration",[["0113","",1],["0114","",1],["0115","",1],["0116","",1],["0117","",1]],5],[16,"Arrivals lobby",[["0118","",1],["0119","",1],["0120","",1],["0121","",1],["0122","",1]],5],[17,"Trains 1: tickets & IC cards",[["0123","",1],["0124","",1],["0125","",1],["0126","",1],["0127","",1]],5],[18,"Trains 2: on the platform",[["0128","",1],["0129","",1],["0130","",1],["0131","",1],["0132","",1],["0133","",1],["0134","",1],["0135","",1]],8],[20,"Yamanote Line 2: JY01–10",[["0136","",1],["0137","",1],["0138","",1],["0139","",1],["0140","",1],["0141","",1],["0142","",1],["0143","",1],["0144","",1],["0145","",1]],10],[21,"Yamanote Line 3: JY11–20",[["0146","",1],["0147","",1],["0148","",1],["0149","",1],["0150","",1],["0151","",1],["0152","",1],["0153","",1],["0154","",1],["0155","",1]],10],[22,"Yamanote Line 4: JY21–30",[["0156","",1],["0157","",1],["0158","",1],["0159","",1],["0160","",1],["0161","",1],["0162","",1],["0163","",1],["0164","",1],["0165","",1]],10],[23,"Yamanote Line 5: phrases",[["0166","",1],["0167","",1],["0168","",1],["0169","",1],["0170","",1],["0171","",1]],6],[24,"Bus & taxi",[["0172","",1],["0173","",1],["0174","",1],["0175","",1],["0176","",1]],5],[25,"Hotel 1: check-in",[["0177","",1],["0178","",1],["0179","",1],["0180","",1],["0181","",1],["0182","s",1],["0183","s",1],["0184","",1],["0185","",1],["0186","",1],["0187","",1]],11],[26,"Hotel 2: problems & requests",[["0188","",1],["0189","",1],["0190","",1],["0191","",1],["0192","",1],["0193","",1],["0194","",1],["0195","",1],["0196","",1],["0058","",1],["0197","",1]],11],[27,"Hot springs & ryokan",[["0198","",1],["0199","",1],["0200","",1],["0201","",1],["0202","",1]],5],[28,"Convenience store",[["0203","",1],["0204","",1],["0205","",1],["0206","",1],["0207","",1],["0208","s",1],["0209","s",1],["0210","",1],["0211","",1]],9],[29,"Supermarket & drugstore",[["0212","",1],["0213","",1],["0214","",1],["0215","",1],["0216","",1],["0217","",1],["0218","",1],["0219","",1],["0220","",1],["0221","",1],["0222","",1]],11],[30,"What do you want to eat?",[["0223","",1],["0224","",1],["0225","",1],["0226","",1],["0227","",1],["0228","",1],["0229","",1],["0230","",1],["0231","",1],["0232","",1],["0233","",1],["0234","",1],["0235","",1]],13],[31,"Restaurant 1: ordering",[["0236","",1],["0237","",1],["0238","",1],["0239","",1],["0240","",1],["0241","",1],["0242","s",1],["0243","s",1],["0244","",1],["0245","",1],["0246","",1],["0247","",1],["0248","",1]],13],[32,"Restaurant 2: allergies",[["0249","",1],["0250","",1],["0251","",1],["0252","",1],["0253","",1],["0254","",1],["0255","",1],["0256","",1],["0257","",1],["0258","",1],["0259","",1],["0260","",1],["0261","",1],["0262","",1],["0263","",1],["0264","",1],["0265","",1],["0266","",1]],18],[33,"Restaurant 3: special requests",[["0267","",1],["0268","",1],["0269","",1],["0270","",1],["0271","",1],["0272","",1],["0273","",1],["0274","",1],["0275","",1],["0276","",1],["0277","",1],["0278","",1]],12],[34,"Restaurant 4: tickets & paying",[["0799","",1],["0800","",1],["0280","",1],["0281","",1],["0282","",1],["0283","",1],["0284","",1],["0285","s",1],["0286","s",1],["0287","",1]],10],[35,"Café",[["0288","",1],["0289","",1],["0290","",1],["0291","",1],["0292","",1],["0293","s",1],["0294","s",1]],7],[36,"Fluffy! 12 desserts",[["0295","",1],["0296","",1],["0297","",1],["0298","",1],["0299","",1],["0300","",1],["0301","",1],["0302","",1],["0303","",1],["0304","",1],["0305","",1],["0306","",1],["0307","",1],["0308","",1],["0309","",1],["0310","",1],["0311","",1]],17],[37,"Shopping: clothes & souvenirs",[["0312","",1],["0313","",1],["0314","",1],["0315","",1],["0316","",1],["0317","s",1],["0318","s",1],["0319","",1],["0320","",1],["0321","",1],["0322","",1],["0323","",1],["0324","",1],["0325","",1],["0326","",1],["0327","",1],["0328","",1],["0329","",1],["0330","",1],["0331","",1],["0332","",1]],21],[38,"You will hear: restaurants & cafés",[["0333","s",1],["0334","s",1],["0335","s",1],["0336","s",1],["0337","s",1],["0338","s",1],["0339","s",1],["0340","s",1],["0341","s",1],["0342","s",1]],10],[39,"You will hear: paying",[["0343","s",1],["0344","s",1],["0345","s",1],["0346","s",1],["0347","s",1],["0348","s",1],["0349","s",1],["0350","s",1],["0351","s",1],["0352","s",1]],10],[40,"Tax-free shopping",[["0353","",1],["0354","",1],["0355","",1],["0356","",1]],4],[41,"Directions & restrooms",[["0357","",1],["0358","",1],["0359","",1],["0360","",1],["0361","",1],["0362","c",1],["0363","",1],["0364","",1],["0365","",1],["0366","",1],["0367","",1],["0368","",1],["0369","",1],["0370","",1],["0371","",1],["0372","",1],["0373","",1],["0374","",1],["0375","",1],["0376","",1]],20],[42,"Shrines & temples",[["0377","",1],["0378","",1],["0379","",1],["0380","",1],["0381","",1],["0382","",1],["0383","",1],["0384","",1],["0106","",1]],9],[43,"Comic: all the way around",[["0385","",1]],1],[45,"Finding a room",[["0386","",1],["0387","",1],["0388","",1],["0389","",1],["0390","",1]],5],[46,"Moving in",[["0391","",1],["0392","",1],["0393","",1],["0394","",1],["0395","",1],["0396","",1],["0397","",1],["0398","",1],["0399","",1],["0400","",1]],10],[47,"Trouble at home",[["0401","",1],["0402","",1],["0403","",1],["0404","",1],["0405","",1],["0406","",1],["0407","",1],["0058","",1],["0408","",1],["0193","",1]],10],[48,"Garbage 1: sorting",[["0409","",1],["0410","",1],["0411","",1],["0412","",1],["0413","",1]],5],[49,"Garbage 2: which day?",[["0414","",1],["0415","",1],["0416","",1],["0417","",1],["0418","",1]],5],[50,"Post office",[["0419","",1],["0420","",1],["0421","",1],["0422","",1],["0423","",1]],5],[51,"Deliveries & missed-delivery slips",[["0424","",1],["0425","",1],["0426","",1],["0427","",1],["0428","",1]],5],[52,"Bank & ATM",[["0429","",1],["0430","",1],["0431","",1],["0432","",1],["0433","",1],["0434","",1],["0435","",1],["0436","",1],["0437","",1],["0438","",1]],10],[53,"Clinic 1: check-in",[["0439","",1],["0440","",1],["0441","",1],["0442","",1],["0443","",1],["0444","",1],["0445","",1],["0446","",1],["0447","",1],["0448","",1],["0449","",1],["0450","",1]],12],[54,"Clinic 2: show where it hurts",[["0451","",1],["0452","",1],["0453","",1],["0454","",1],["0455","",1],["0456","",1],["0457","",1],["0458","",1],["0459","",1],["0460","",1],["0461","",1],["0462","",1],["0463","",1],["0464","",1],["0465","",1],["0466","",1],["0467","",1],["0468","",1],["0106","",1],["0108","",1],["0469","",1],["0470","",1],["0471","",1],["0064","",1],["0065","",1],["0066","",1],["0068","",1],["0069","",1],["0070","",1],["0072","",1],["0073","",1],["0074","",1],["0077","",1]],33],[55,"Pharmacy",[["0472","",1],["0473","",1],["0474","",1],["0475","",1],["0476","",1],["0477","",1],["0478","",1],["0479","",1],["0480","",1],["0481","",1],["0482","",1],["0483","",1],["0484","",1],["0485","",1],["0486","",1]],15],[56,"City hall",[["0487","",1],["0488","",1],["0489","",1],["0490","",1],["0491","",1],["0492","",1],["0493","",1],["0494","",1],["0495","",1],["0496","",1],["0497","",1]],11],[57,"Small talk",[["0039","",1],["0498","",1],["0499","",1],["0500","",1],["0501","",1],["0502","",1],["0503","c",1],["0504","c",1]],8],[58,"Commuting: late or sick",[["0505","",1],["0506","",1],["0507","",1],["0508","",1],["0509","",1]],5],[59,"Comic: garbage day",[["0510","",1]],1],[60,"Kanji signs",[["0511","",1],["0512","",1],["0513","",1],["0514","",1]],4],[61,"Station signs",[["0515","",1],["0516","",1],["0517","",1],["0518","",1],["0519","",1],["0520","",1],["0521","",1],["0522","",1]],8],[62,"Train types & status",[["0523","",1],["0274","",1],["0524","",1],["0801","",1],["0525","",1],["0526","",1],["0527","",1],["0528","",1],["0529","",1],["0530","",1]],10],[63,"Restroom & door signs",[["0531","",1],["0532","",1],["0533","",1],["0534","",1],["0535","",1],["0536","",1],["0537","",1],["0511","",1]],8],[64,"Shop signs",[["0538","",1],["0539","",1],["0540","",1],["0541","",1],["0542","",1],["0543","",1],["0544","",1],["0512","",1]],8],[65,"Money & price signs",[["0545","",1],["0546","",1],["0547","",1],["0548","",1],["0549","",1],["0550","",1],["0551","",1],["0552","",1]],8],[66,"Food labels",[["0553","",1],["0554","",1],["0555","",1],["0556","",1],["0557","",1],["0558","",1],["0559","",1],["0560","",1]],8],[67,"Home & garbage signs",[["0409","",1],["0410","",1],["0561","",1],["0413","",1],["0562","",1],["0563","",1],["0564","",1],["0565","",1]],8],[68,"Warning signs",[["0513","",1],["0566","",1],["0567","",1],["0568","",1],["0569","",1],["0570","",1],["0514","",1],["0571","",1]],8],[69,"Find the signs!",[["0516","",1],["0514","",1],["0529","",1],["0567","",1],["0537","",1],["0570","",1],["0539","",1],["0545","",1],["0538","",1],["0409","",1]],10],[70,"Words & easy grammar",[["0572","",1]],1],[71,"Adjectives: taste",[["0573","",1],["0574","",1],["0575","",1],["0278","",1],["0576","",1],["0577","",1],["0578","",1],["0579","",1],["0580","",1],["0581","",1],["0582","",1],["0583","",1],["0584","",1],["0585","",1],["0573","c",1],["0586","c",1]],16],[72,"Adjectives: shopping",[["0587","",1],["0588","",1],["0589","",1],["0590","",1],["0591","",1],["0592","",1],["0593","",1],["0594","",1],["0595","",1],["0596","",1],["0597","",1],["0598","",1],["0599","",1],["0600","",1]],14],[73,"Adjectives: places & weather",[["0601","",1],["0602","",1],["0603","",1],["0604","",1],["0576","",1],["0605","",1],["0606","",1],["0607","",1],["0608","",1],["0609","",1],["0610","",1],["0611","",1],["0612","",1],["0613","",1],["0577","",1]],15],[74,"Adjectives: feelings & life",[["0614","",1],["0615","",1],["0616","",1],["0617","",1],["0618","",1],["0619","",1],["0620","",1],["0621","",1],["0622","",1],["0623","",1],["0624","",1],["0625","",1],["0626","",1],["0627","",1],["0628","",1]],15],[75,"Verbs: eat & buy",[["0629","",1],["0630","",1],["0631","",1],["0632","",1],["0633","",1],["0634","",1],["0635","",1],["0636","",1],["0637","",1],["0638","",1],["0639","",1],["0640","",1],["0641","",1],["0642","",1],["0643","",1],["0644","",1],["0645","",1],["0646","",1],["0647","",1],["0648","",1],["0649","",1],["0650","",1],["0651","",1],["0652","",1],["0653","",1]],25],[76,"Verbs: travel",[["0654","",1],["0655","",1],["0656","",1],["0657","",1],["0658","",1],["0659","",1],["0660","",1],["0661","",1],["0662","",1],["0663","",1],["0664","",1],["0665","",1],["0666","",1],["0667","",1],["0668","",1],["0669","",1],["0670","",1],["0671","",1],["0672","",1],["0673","",1],["0674","",1],["0675","",1],["0676","",1],["0677","",1],["0678","",1]],25],[77,"Verbs: daily life",[["0679","",1],["0680","",1],["0681","",1],["0682","",1],["0683","",1],["0684","",1],["0685","",1],["0686","",1],["0687","",1],["0688","",1],["0689","",1],["0690","",1],["0691","",1],["0692","",1],["0693","",1],["0694","",1],["0695","",1],["0696","",1],["0697","",1],["0698","",1],["0699","",1],["0700","",1],["0701","",1],["0702","",1],["0703","",1]],25],[78,"Verb groups & te-form chart",[["0637","",1],["0634","",1],["0681","",1],["0704","",1],["0687","",1],["0631","",1],["0705","",1]],7],[79,"I want to… / I want to try…",[["0706","",1],["0707","",1],["0708","",1],["0709","",1],["0710","c",1],["0711","c",1]],6],[80,"May I…?",[["0712","",1],["0292","",1],["0713","",1],["0714","",1],["0715","c",1],["0716","c",1],["0717","",1],["0718","",1],["0719","",1]],9],[81,"Is … OK?",[["0720","",1],["0721","",1],["0722","",1],["0723","",1],["0724","",1],["0720","",1],["0721","",1],["0725","",1],["0726","",1],["0722","",1]],10],[82,"… please / Do you have …?",[["0727","",1],["0728","",1],["0729","",1],["0730","",1],["0731","",1],["0732","",1],["0802","",1],["0803","",1],["0804","",1]],9],[83,"The 6 patterns at a café",[["0733","",1],["0734","",1],["0735","",1],["0726","",1],["0736","",1],["0737","",1]],6],[84,"Emergency numbers",[["0738","",1],["0739","",1]],2],[85,"Lost / wrong train",[["0740","",1],["0741","",1],["0358","",1],["0742","",1],["0743","",1],["0744","",1],["0363","",1],["0364","",1],["0365","",1],["0366","",1]],10],[86,"Lost something",[["0745","",1],["0746","",1],["0747","",1],["0748","",1],["0749","",1],["0750","",1],["0751","",1],["0185","",1],["0331","",1],["0197","",1],["0752","",1],["0753","",1],["0754","",1],["0755","",1],["0060","",1],["0756","",1],["0757","",1]],17],[87,"Sick or hurt",[["0758","",1],["0759","",1],["0760","",1],["0761","",1],["0762","",1],["0763","",1]],6],[88,"Wi-Fi, battery, booking",[["0764","",1],["0765","",1],["0766","",1],["0767","",1],["0768","",1],["0769","",1],["0770","",1],["0771","",1],["0772","",1]],9],[89,"Show-this-screen cards",[["0773","",1],["0774","",1],["0775","",1]],3],[90,"Your top 10 phrases",[["0013","",1],["0014","",1],["0002","",1],["0016","",1],["0017","",1],["0109","",1],["0357","",1],["0239","",1],["0176","",1],["0738","",1]],10],[92,"Role-play practice",[["0776","s",1],["0777","s",1],["0778","s",1],["0779","s",1]],4],[93,"Bonus: Meet Shinya ① Inagekaigan",[["0780","",1],["0781","",1],["0782","",1]],3],[94,"Bonus: Meet Shinya ② Inage",[["0783","",1],["0784","",1],["0785","",1],["0786","",1]],4]]}/*END_BOOK_AUDIO_DATA*/;
-    var list = document.getElementById('list'), parts = document.getElementById('parts'), toast = document.getElementById('toast');
-    var audio = new Audio(), rate = 1, queue = [], cur = null, tt;
+    var $ = function (id) { return document.getElementById(id); };
+    var list = $('list'), row = $('row'), toast = $('toast'), nowt = $('nowt'), lcd = $('lcd'), rep = $('rep'), slow = $('slow'), pp = $('pp');
     var VOICE = { s: ' (shop staff)', c: ' (casual)' };
     // Short spoken messages from the author, shown above the page's numbered tracks (P96 has no other audio).
     var MSG = { 2: ['greet', 'A message from Shinya'], 96: ['thanks', 'Thank you from Shinya'] };
     if (!DATA.pages.some(function (p) { return p[0] === 96; })) DATA.pages.push([96, 'Thank you', [], 0]);
+    // One cassette for each part: [shell colour, label picture, picture position]
+    var TAPE = [
+      ['#c93a72', 'trip-comics-img/book-vol3-cover.webp', '58%'], ['#d9691a', 'trip-comics-img/book-vol1-cover.webp', '64%'],
+      ['#2b7fb8', 'trip-comics-img/book-vol5-cover.webp', '60%'], ['#2c8a5b', 'trip-comics-img/book-vol4-cover.webp', '64%'],
+      ['#7a56b8', 'images/perapera.webp', '30%'], ['#b8342c', 'trip-comics-img/book-vol2-cover.webp', '58%'], ['#11808a', 'images/wakuwaku.webp', '12%']];
+    var PLAY = '<svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg>', STOP = '<svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>';
+    var HANKO = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#d7263d"><circle cx="50" cy="50" r="45" stroke-width="5"/><circle cx="50" cy="50" r="38" stroke-width="1.8"/></g><text x="52" y="51" text-anchor="middle" font-size="17" font-weight="900" fill="#d7263d" font-family="Noto Sans JP, sans-serif">できた！</text><text x="50" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d7263d" font-family="Noto Sans JP, sans-serif">I did it!</text></svg>';
 
-    function say(t) { toast.textContent = t; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('show'); }, 2400); }
-    function partOf(pg) { var p = DATA.parts[0]; DATA.parts.forEach(function (x) { if (pg >= x[0]) p = x; }); return p; }
+    // What has been heard is kept in this browser only.
+    var KEY = 'ohayo_pj_heard', heard = {};
+    try { heard = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { heard = {}; }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(heard)); } catch (e) {} }
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    var total = 0, ready = 0, html = '', lastPart = null;
-    DATA.pages.forEach(function (p) {
-      var pg = p[0], name = p[1], tr = p[2], ok = p[3] > 0, part = partOf(pg), m = MSG[pg];
-      total += tr.length; ready += p[3];
-      if (part && part !== lastPart) {
-        html += '<h2 class="part" id="part-' + part[0] + '">' + part[1] + '</h2>';
-        parts.insertAdjacentHTML('beforeend', '<a href="#part-' + part[0] + '">' + part[1].replace(/ · .*/, '') + '</a>');
-        lastPart = part;
+    var tt, side = -1, cur = null;
+    function say(t) { toast.textContent = t; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('show'); }, 2600); }
+    function partOf(pg) { var k = 0; DATA.parts.forEach(function (x, i) { if (pg >= x[0]) k = i; }); return k; }
+    function short(i) { return DATA.parts[i][1].replace(/ · .*/, ''); }
+    function long(i) { return DATA.parts[i][1].replace(/.* · /, ''); }
+    function tape(i, tag, cls) {
+      var t = TAPE[i];
+      return '<' + tag + ' class="tape ' + (cls || '') + '" style="--c:' + t[0] + ';--y:' + t[2] + '"><span class="lab"><img src="' + t[1] + '" alt=""><span class="ttl">' + long(i) + '</span></span><span class="win"><i class="reel"></i><i class="reel"></i></span><span class="foot"></span></' + tag + '>';
+    }
+
+    var total = 0, ready = 0, by = DATA.parts.map(function () { return []; });
+    DATA.pages.forEach(function (p) { total += p[2].length; ready += p[3]; by[partOf(p[0])].push(p); });
+    if (ready < total) $('soon').hidden = false;
+    var stampPages = DATA.pages.filter(function (p) { return p[2].length; });
+
+    list.innerHTML = by.map(function (pages, i) {
+      return '<section class="side" id="side' + i + '" style="--c:' + TAPE[i][0] + '" hidden><h2 class="part" id="part-' + DATA.parts[i][0] + '">' + DATA.parts[i][1] + '</h2><div class="grid">' + pages.map(function (p) {
+        var pg = p[0], tr = p[2], ok = p[3] > 0, m = MSG[pg];
+        return '<section class="pg" id="p' + pg + '" data-pg="' + pg + '"><header><span class="no">P' + pg + '</span><h3>' + p[1] + '</h3>' +
+          (tr.length ? '<button type="button" class="all"' + (ok ? '' : ' disabled') + ' aria-label="Play all of page ' + pg + '">' + (ok ? 'Play all' : 'Coming soon') + '</button>' : '') + '</header>' +
+          (m ? '<div class="msgs"><span class="mlabel">' + m[1] + '</span><button type="button" class="msg" data-src="' + m[0] + '-en" aria-label="' + m[1] + ', in English"><i class="ply"></i>English</button>' +
+            '<button type="button" class="msg" data-src="' + m[0] + '-ja" aria-label="' + m[1] + ', in Japanese"><i class="ply"></i>日本語</button></div>' : '') +
+          '<div class="tks">' + tr.map(function (t, k) {
+            return '<button type="button" class="tk ' + t[1] + '" data-f="' + t[0] + '" aria-label="Page ' + pg + ', track ' + (k + 1) + (VOICE[t[1]] || '') + '"' + (t[2] ? '' : ' disabled') + '>' + (k + 1) + '</button>';
+          }).join('') + '</div></section>';
+      }).join('') + '</div><p class="turn"><button type="button" data-to="' + (i + 1) % by.length + '">' + (i + 1 < by.length ? 'Next tape: ' : 'Back to the first tape: ') + long((i + 1) % by.length) + '</button></p></section>';
+    }).join('');
+
+    row.innerHTML = by.map(function (pages, i) {
+      return '<button type="button" class="bay" data-to="' + i + '" style="--i:' + i + '" aria-pressed="false" aria-label="' + DATA.parts[i][1] + ', pages ' + pages[0][0] + ' to ' + pages[pages.length - 1][0] + '">' + tape(i, 'span') + '<span class="edge"><span class="tag">P' + pages[0][0] + '–' + pages[pages.length - 1][0] + '</span></span></button>';
+    }).join('') + '<div class="bay card-bay"><div class="rally"><b id="count"></b><span>stamps collected. Listen to a whole page to get one!</span></div><span class="edge"><span class="tag">STAMP RALLY</span></span></div>';
+
+    /* ---- tapes ---- */
+
+    function load(i, move) {
+      if (i !== side) {
+        side = i;
+        by.forEach(function (_, k) { $('side' + k).hidden = k !== i; });
+        row.querySelectorAll('button.bay').forEach(function (b, k) {
+          b.setAttribute('aria-pressed', k === i ? 'true' : 'false');
+          if (k === i && row.scrollWidth > row.clientWidth) row.scrollTo({ left: b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
+        });
+        $('slot').innerHTML = tape(i, 'div', 'in');
+        $('where').textContent = DATA.parts[i][1];
+        if (!cur) lcd.textContent = DATA.parts[i][1];
       }
-      html += '<section class="pg" id="p' + pg + '"><header><span class="no">P' + pg + '</span><h3>' + name + '</h3>' +
-        (tr.length ? '<button type="button" class="all" data-pg="' + pg + '"' + (ok ? '' : ' disabled') + '>' + (ok ? 'Play all' : 'Coming soon') + '</button>' : '') + '</header>' +
-        (m ? '<div class="msgs"><span class="mlabel">' + m[1] + '</span><button type="button" class="msg" data-src="' + m[0] + '-en" aria-label="' + m[1] + ', in English">English</button>' +
-          '<button type="button" class="msg" data-src="' + m[0] + '-ja" aria-label="' + m[1] + ', in Japanese">日本語</button></div>' : '') +
-        '<div class="tks">' +
-        tr.map(function (t, i) {
-          return '<button type="button" class="tk ' + t[1] + '" data-f="' + t[0] + '" aria-label="Page ' + pg + ', track ' + (i + 1) + (VOICE[t[1]] || '') + '"' + (t[2] ? '' : ' disabled') + '>' + (i + 1) + '</button>';
-        }).join('') + '</div></section>';
-    });
-    list.innerHTML = html;
-    if (ready < total) document.getElementById('soon').hidden = false;
+      if (move) document.querySelector('#side' + i + ' .part').scrollIntoView({ behavior: 'auto', block: 'start' });
+    }
+    document.addEventListener('click', function (e) { var b = e.target.closest('[data-to]'); if (b) load(+b.dataset.to, !b.classList.contains('bay')); });
 
-    var nowt = document.getElementById('nowt'), rep = document.getElementById('rep'), repeat = false;
-    function label(btn) {
-      if (btn.dataset.t) return btn.dataset.t;
-      var pg = btn.closest('.pg'), no = pg ? pg.querySelector('.no').textContent : '';
-      return btn.classList.contains('msg') ? no + ' · ' + btn.textContent : no + ' · ' + btn.textContent;
-    }
-    function stop() { audio.pause(); queue = []; if (cur) cur.classList.remove('on'); cur = null; document.body.classList.remove('playing'); }
-    function play(btn) {
-      if (cur) cur.classList.remove('on');
-      cur = btn; btn.classList.add('on');
-      nowt.textContent = label(btn); document.body.classList.add('playing');
-      audio.src = 'book-audio/' + (btn.dataset.src || 'a' + btn.dataset.f) + '.mp3?v=2';
-      audio.playbackRate = rate;
-      audio.play().catch(function () { next(true); });
-    }
-    function next(failed) {
-      if (cur) cur.classList.remove('on');
-      if (failed) { say('This audio is coming soon.'); queue = []; cur = null; document.body.classList.remove('playing'); return; }
-      if (repeat && cur && !failed) { var r = cur; setTimeout(function () { if (cur === r) play(r); }, 700); return; }
-      var b = queue.shift();
-      if (b) setTimeout(function () { play(b); }, 700); else { cur = null; document.body.classList.remove('playing'); }
-    }
-    audio.addEventListener('ended', function () { next(false); });
-    audio.addEventListener('error', function () { if (cur) next(true); });
-
-    list.addEventListener('click', function (e) {
-      var b = e.target.closest('.tk, .msg'), a = e.target.closest('.all');
-      if (b) { var again = b === cur && !audio.paused; stop(); if (!again) play(b); return; }
-      if (a) { stop(); var bs = [].slice.call(document.querySelectorAll('#p' + a.dataset.pg + ' .tk:not(:disabled)')); queue = bs.slice(1); if (bs[0]) play(bs[0]); }
-    });
-    document.querySelector('.hello').addEventListener('click', function (e) { var b = e.currentTarget, again = b === cur && !audio.paused; stop(); if (!again) play(b); });
-    document.getElementById('stop').addEventListener('click', stop);
-    rep.addEventListener('click', function () { repeat = !repeat; rep.setAttribute('aria-pressed', repeat ? 'true' : 'false'); say(repeat ? 'Repeat on: the same phrase plays again.' : 'Repeat off.'); });
-    document.querySelectorAll('.seg button').forEach(function (b) {
-      b.addEventListener('click', function () {
-        rate = +b.dataset.rate; audio.playbackRate = rate;
-        document.querySelectorAll('.seg button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    /* ---- stamps ---- */
+    function tks(pg) { return [].slice.call(document.querySelectorAll('#p' + pg + ' .tk')); }
+    function pageDone(p) { return p[2].length > 0 && p[2].every(function (_, k) { return heard[p[0] + '.' + (k + 1)]; }); }
+    function counts() {
+      var n = stampPages.filter(pageDone).length;
+      $('count').innerHTML = n + '<small> / ' + stampPages.length + '</small>';
+      by.forEach(function (pages, i) {
+        var ps = pages.filter(function (p) { return p[2].length; }), full = ps.every(pageDone), bay = row.children[i], f = bay.querySelector('.full');
+        if (full && !f) bay.insertAdjacentHTML('beforeend', '<span class="full">' + HANKO.replace('<circle ', '<circle fill="#fff8ec" ') + '</span>');
       });
+      return n;
+    }
+    function stampPage(pg, fresh) {
+      var s = $('p' + pg); if (s.classList.contains('done')) return;
+      s.classList.add('done'); s.insertAdjacentHTML('beforeend', '<span class="hanko' + (fresh ? ' new' : '') + '">' + HANKO + '</span>');
+      if (!fresh) return;
+      var n = counts(); say('できた！ Page ' + pg + ' stamped. ' + n + ' of ' + stampPages.length);
+      if (calm) return;
+      var r = s.querySelector('.hanko').getBoundingClientRect();
+      for (var i = 0; i < 16; i++) {
+        var d = document.createElement('i'); d.className = 'petal'; d.style.left = r.left + r.width / 2 + 'px'; d.style.top = r.top + r.height / 2 + 'px';
+        d.style.setProperty('--dx', (Math.random() * 260 - 130) + 'px'); d.style.setProperty('--dy', (Math.random() * 220 - 150) + 'px'); d.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+        $('petals').appendChild(d); setTimeout(function (x) { x.remove(); }, 1750, d);
+      }
+    }
+    function mark(btn) {
+      if (!btn.classList.contains('tk')) return;
+      var pg = +btn.closest('.pg').dataset.pg, k = pg + '.' + btn.textContent;
+      btn.classList.add('heard'); if (!heard[k]) { heard[k] = 1; save(); }
+      var p = DATA.pages.filter(function (x) { return x[0] === pg; })[0]; if (pageDone(p)) stampPage(pg, true);
+    }
+    stampPages.forEach(function (p) { tks(p[0]).forEach(function (b, k) { if (heard[p[0] + '.' + (k + 1)]) b.classList.add('heard'); }); if (pageDone(p)) stampPage(p[0], false); });
+    counts();
+
+    /* ---- player: "run" changes on every start and stop, so a late timer or a cancelled play() can never touch a newer one ---- */
+    var audio = new Audio(), rate = 1, queue = [], last = null, run = 0, mode = 0, wait = null, whole = false;
+    function label(b) { return b.dataset.t || b.closest('.pg').querySelector('.no').textContent + ' · ' + b.textContent; }
+    function ui() {
+      var on = !!cur; document.body.classList.toggle('playing', on);
+      pp.innerHTML = on ? STOP : PLAY; pp.setAttribute('aria-label', on ? 'Stop' : 'Play');
+      nowt.textContent = cur ? label(cur) : last ? label(last) : 'Ready';
+      lcd.textContent = cur ? (cur.dataset.t || label(cur) + '  ' + (cur.closest('.pg').querySelector('h3').textContent)) : DATA.parts[Math.max(side, 0)][1];
+    }
+    function unlight() { if (cur) { cur.classList.remove('on'); var p = cur.closest('.pg'); if (p) p.classList.remove('now'); } }
+    function stop() { run++; clearTimeout(wait); audio.pause(); queue = []; whole = false; unlight(); cur = null; ui(); }
+    function play(btn) {
+      var me = ++run; clearTimeout(wait); unlight(); cur = last = btn; btn.classList.add('on');
+      var card = btn.closest('.pg');
+      if (card) {
+        card.classList.add('now'); load(partOf(+card.dataset.pg));
+        var r = btn.getBoundingClientRect(); if (r.top < 140 || r.bottom > innerHeight - 90) btn.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+      }
+      ui();
+      audio.src = 'book-audio/' + (btn.dataset.src || 'a' + btn.dataset.f) + '.mp3?v=2'; audio.playbackRate = rate;
+      audio.play().catch(function (e) {
+        if (me !== run) return;                      // another phrase was started: nothing to report
+        stop(); say(e.name === 'NotAllowedError' ? 'Tap the number again to play.' : 'This audio could not be played. Please check your connection.');
+      });
+    }
+    audio.addEventListener('ended', function () {
+      if (!cur) return;
+      var b = cur, me = run; mark(b);
+      var nx = mode === 1 ? b : queue.shift();
+      if (!nx && mode === 2 && b.classList.contains('tk')) { queue = tks(b.closest('.pg').dataset.pg).filter(function (x) { return !x.disabled; }); nx = queue.shift(); }
+      if (nx) wait = setTimeout(function () { if (me === run) play(nx); }, 700); else { unlight(); cur = null; whole = false; ui(); }
     });
-    var go = document.getElementById('goto');
-    go.addEventListener('change', function () {
-      var n = parseInt(go.value, 10), el = null;
-      for (var i = n; i >= 1 && !el; i--) el = document.getElementById('p' + i);
-      if (!el) return;
-      if (el.id !== 'p' + n) say('Page ' + n + ' has no audio. Showing P' + el.id.slice(1) + '.');
-      location.hash = el.id;
+    function playPage(pg) { stop(); var bs = tks(pg).filter(function (x) { return !x.disabled; }); if (bs.length) { whole = true; queue = bs.slice(1); play(bs[0]); } }
+    function tap(b) { var again = b === cur; stop(); if (!again) play(b); }
+    list.addEventListener('click', function (e) { var b = e.target.closest('.tk, .msg'), a = e.target.closest('.all'); if (b) tap(b); else if (a) playPage(a.closest('.pg').dataset.pg); });
+    document.querySelector('.hello').addEventListener('click', function (e) { tap(e.currentTarget); });
+    function step(d) {
+      var all = [].slice.call(list.querySelectorAll('.tk:not(:disabled)')), i = last ? all.indexOf(last) : -1;
+      var b = i < 0 ? all.indexOf(list.querySelector('.side:not([hidden]) .tk')) : i + d; b = all[Math.min(all.length - 1, Math.max(0, b))];
+      var keep = whole && b.closest('.pg') === (last && last.closest('.pg')); stop();
+      if (keep) { var t = tks(b.closest('.pg').dataset.pg); whole = true; queue = t.slice(t.indexOf(b) + 1); }
+      play(b);
+    }
+    $('prev').addEventListener('click', function () { step(-1); });
+    $('next').addEventListener('click', function () { step(1); });
+    pp.addEventListener('click', function () {
+      if (cur) return stop();
+      if (last && (last.dataset.t || !last.closest('.side').hidden)) return play(last);
+      var t = document.querySelector('.pg:target'), c = t && !t.closest('.side').hidden && t.querySelector('.tk') ? t : list.querySelector('.side:not([hidden]) .tk').closest('.pg'); playPage(c.dataset.pg);
     });
+    rep.addEventListener('click', function () {
+      mode = (mode + 1) % 3; rep.innerHTML = ['Repeat', 'Repeat<br>1', 'Repeat<br>page'][mode]; rep.setAttribute('aria-pressed', mode ? 'true' : 'false');
+      rep.setAttribute('aria-label', 'Repeat: ' + ['off', 'one phrase', 'whole page'][mode]); say(['Repeat off', 'Repeat one phrase', 'Repeat the whole page'][mode]);
+    });
+    function setSlow(on) { rate = on ? .75 : 1; audio.playbackRate = rate; slow.setAttribute('aria-pressed', on ? 'true' : 'false'); try { localStorage.setItem('ohayo_pj_slow', on ? '1' : ''); } catch (e) {} }
+    slow.addEventListener('click', function () { setSlow(rate === 1); say(rate === 1 ? 'Normal speed' : 'Slow speed'); });
+    try { if (localStorage.getItem('ohayo_pj_slow')) setSlow(true); } catch (e) {}
+
+    /* ---- find a page: the Go box, and the QR codes in the book (book-audio.html#p15) ---- */
+    function show(n) {
+      var el = null; for (var i = n; i >= 1 && !el; i--) el = $('p' + i); if (!el) el = $('p2');
+      load(partOf(+el.dataset.pg)); if (el.id !== 'p' + n) say('Page ' + n + ' has no audio. Showing P' + el.dataset.pg + '.');
+      if (location.hash !== '#' + el.id) location.hash = el.id; else el.scrollIntoView();
+    }
+    function fromHash() {
+      var m = /^#p(\d+)$/.exec(location.hash), q = /^#part-(\d+)$/.exec(location.hash);
+      if (m) { var el = $('p' + m[1]); if (!el) return show(+m[1]); load(partOf(+m[1])); el.scrollIntoView(); }
+      else if (q) load(partOf(+q[1]), true); else if (side < 0) load(0);
+    }
+    document.querySelectorAll('.pform').forEach(function (f) {
+      f.addEventListener('submit', function (e) { e.preventDefault(); var x = f.querySelector('input'), n = parseInt(x.value, 10); if (!(n >= 1 && n <= 96)) { say('Type a page number from 1 to 96.'); x.focus(); return; } x.blur(); x.value = ''; show(n); });
+    });
+    addEventListener('hashchange', fromHash);
+    fromHash(); ui();
+    if (location.hash) addEventListener('load', function () { var t = document.querySelector(':target'); if (t && !cur) t.scrollIntoView(); });
   })();
   </script>
 </body>
