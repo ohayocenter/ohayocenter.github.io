@@ -92,7 +92,7 @@
 
     /* ---- walnut shelf ---- */
     main { max-width: 1080px; margin: 0 auto; padding: 26px 18px 8px; }
-    .hello { margin: 0 6px 8px 0; } .hello[hidden] { display: none; }
+    .hello { margin: 0 6px 8px 0; } .pair { display: inline-block; white-space: nowrap; } .hello[hidden] { display: none; }
     .case { --post: 20px; scroll-margin-top: 84px; position: relative; padding: 0 var(--post); margin: 14px 6px 30px; border-radius: 6px; background: linear-gradient(var(--shade), var(--shade)), var(--wood-v) 0 0 / 420px auto; box-shadow: 0 2px 4px rgba(50,28,10,.3), 0 26px 48px -12px rgba(68,40,15,.42); }
     .crown, .base, .plank { position: relative; z-index: 3; background: linear-gradient(180deg, rgba(255,226,186,.34) 0, rgba(255,226,186,.06) 5px, transparent 60%, rgba(20,8,0,.42) 100%), linear-gradient(var(--shade), var(--shade)), var(--wood-h) 0 0 / auto 340px; box-shadow: 0 5px 9px rgba(20,8,0,.45); }
     .crown { height: 46px; margin: 0 calc(var(--post) * -1 - 6px); border-radius: 5px 5px 2px 2px; display: grid; place-items: center; }
@@ -235,7 +235,7 @@
         <p class="lead">Hear every phrase in the book, read by the author, Shinya.</p>
         <form class="pform"><label for="goto0">Page</label><input id="goto0" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="1–96" autocomplete="off"><button type="submit">Go</button></form>
         <button type="button" class="hello" id="cont" hidden><i class="ply"></i><span></span></button>
-        <button type="button" class="hello" data-src="greet-en" data-t="Hello from Shinya"><i class="ply"></i>Hello from Shinya</button>
+        <span class="pair"><button type="button" class="hello" data-src="greet-en" data-v="3" data-t="Hello from Shinya" data-s="Hello"><i class="ply"></i>Hello from Shinya</button><button type="button" class="hello" data-src="greet-ja" data-v="3" data-t="Hello from Shinya · 日本語" data-s="こんにちは" lang="ja" aria-label="Hello from Shinya, in Japanese"><i class="ply"></i>日本語</button></span>
       </div>
       <div class="right"><div class="boom"><div class="boom-in" aria-hidden="true">
         <div class="boom-top"><b>OHAYO SOUND</b><span class="lcd" id="lcd">Pick a tape</span></div>
@@ -423,7 +423,7 @@
 
     /* ---- player: "run" changes on every start and stop, so a late timer or a cancelled play() can never touch a newer one ---- */
     var audio = new Audio(), rate = 1, queue = [], last = null, run = 0, mode = 0, wait = null, whole = false;
-    function label(b) { return b.dataset.t || b.closest('.pg').querySelector('.no').textContent + ' · ' + b.textContent; }
+    function label(b) { return b.dataset.s || b.closest('.pg').querySelector('.no').textContent + ' · ' + b.textContent; }
     function ui() {
       var on = !!cur; document.body.classList.toggle('playing', on);
       pp.innerHTML = on ? STOP : PLAY; pp.setAttribute('aria-label', on ? 'Stop' : 'Play');
@@ -445,7 +445,7 @@
         }
       }
       ui();
-      audio.src = 'book-audio/' + (btn.dataset.src || 'a' + btn.dataset.f) + '.mp3?v=2'; audio.playbackRate = rate;
+      audio.src = 'book-audio/' + (btn.dataset.src || 'a' + btn.dataset.f) + '.mp3?v=' + (btn.dataset.v || 2); audio.playbackRate = rate;
       audio.play().catch(function (e) {
         if (me !== run) return;                      // another phrase was started: nothing to report
         stop(); say(e.name === 'NotAllowedError' ? 'Tap the number again to play.' : 'This audio could not be played. Please check your connection.');
@@ -461,7 +461,7 @@
     function playPage(pg) { stop(); var bs = tks(pg).filter(function (x) { return !x.disabled; }); if (bs.length) { whole = true; queue = bs.slice(1); play(bs[0]); } }
     function tap(b) { var again = b === cur; stop(); if (!again) play(b); }
     list.addEventListener('click', function (e) { var b = e.target.closest('.tk, .msg'), a = e.target.closest('.all'); if (b) tap(b); else if (a) playPage(a.closest('.pg').dataset.pg); });
-    document.querySelector('.hello[data-src]').addEventListener('click', function (e) { tap(e.currentTarget); });
+    document.querySelectorAll('.hello[data-src]').forEach(function (b) { b.addEventListener('click', function () { tap(b); }); });
     function step(d) {
       var all = [].slice.call(list.querySelectorAll('.tk:not(:disabled)')), i = last ? all.indexOf(last) : -1;
       var b = i < 0 ? all.indexOf(list.querySelector('.side:not([hidden]) .tk')) : i + d; b = all[Math.min(all.length - 1, Math.max(0, b))];
