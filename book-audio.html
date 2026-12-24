@@ -38,16 +38,9 @@
     :focus-visible { outline: 3px solid #ff9f43; outline-offset: 2px; }
     footer.site-footer { text-align: center; font-size: .78rem; color: #94a3b8; padding: 0 16px 28px; }
 
-    /* ---- entrance: noren curtain, title and the cassette player ---- */
-    .hero { --noren: 92px; position: relative; overflow: hidden; padding: calc(var(--noren) + 34px) 20px 44px;
+    /* ---- entrance: title and the cassette player ---- */
+    .hero { position: relative; overflow: hidden; padding: 44px 20px 44px;
       background: radial-gradient(ellipse 34% 62% at 24% 12%, rgba(255,214,140,.42), transparent 72%), radial-gradient(ellipse 40% 74% at 72% 14%, rgba(255,214,140,.55), transparent 74%), linear-gradient(rgba(34,17,7,.62), rgba(34,17,7,.78)), var(--wood-v) 0 0 / 420px auto; }
-    .noren { position: absolute; inset: 0; z-index: 6; display: flex; gap: 5px; pointer-events: none; }
-    .noren::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 9px; z-index: 1; background: linear-gradient(180deg, #d9b98a, #8a5a2b); }
-    .noren span { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; transform: translateY(calc(-100% + var(--noren)));
-      background: linear-gradient(90deg, rgba(90,0,40,.26), transparent 14%, rgba(255,255,255,.14) 36%, transparent 58%, rgba(90,0,40,.2) 82%, transparent), #c93a72; }
-    .noren b { font-size: 3.1rem; line-height: 1; font-weight: 900; color: #fff; padding-bottom: 13px; }
-    .enter .noren span { animation: norenUp 1.1s cubic-bezier(.6,0,.2,1) backwards; animation-delay: calc(.35s + var(--i) * .09s); }
-    @keyframes norenUp { 0% { transform: translateY(0); } 80% { transform: translateY(calc(-100% + var(--noren) - 14px)); } 100% { transform: translateY(calc(-100% + var(--noren))); } }
     .hero-grid { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: 40px; align-items: center; }
     .kicker { display: inline-block; margin: 0 0 10px; font-size: .78rem; font-weight: 700; letter-spacing: .06em; color: #ffe9b8; background: #2c3e50; border-radius: 999px; padding: 4px 14px; }
     h1 { font-family: 'Sawarabi Mincho', serif; color: #fff4dd; font-size: clamp(1.8rem, 3.8vw, 2.8rem); line-height: 1.2; margin: 0 0 10px; }
@@ -185,8 +178,7 @@
     @keyframes fall { to { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 0; } }
 
     @media (max-width: 760px) {
-      .hero { --noren: 58px; padding: calc(var(--noren) + 20px) 14px 24px; }
-      .noren b { font-size: 2rem; padding-bottom: 9px; }
+      .hero { padding: 24px 14px 24px; }
       .hero-grid { grid-template-columns: minmax(0,1fr); gap: 36px; }
       .kicker { margin-bottom: 6px; } h1 small { margin-top: 2px; }
       .hero .pform { margin: 0 auto 10px; }
@@ -227,7 +219,6 @@
   <script src="site-common.js"></script>
 
   <header class="hero">
-    <div class="noren" lang="ja" aria-hidden="true"><span style="--i:0"><b>き</b></span><span style="--i:1"><b>い</b></span><span style="--i:2"><b>て</b></span><span style="--i:3"><b>ね</b></span></div>
     <div class="hero-grid">
       <div class="left">
         <p class="kicker">FREE AUDIO · NO SIGN-UP</p>
