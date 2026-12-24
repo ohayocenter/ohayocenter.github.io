@@ -314,8 +314,9 @@
     var $ = function (id) { return document.getElementById(id); };
     var list = $('list'), row = $('row'), toast = $('toast'), nowt = $('nowt'), lcd = $('lcd'), rep = $('rep'), slow = $('slow'), pp = $('pp');
     var VOICE = { s: ' (shop staff)', c: ' (casual)' };
-    // Short spoken messages from the author, shown above the page's numbered tracks (P96 has no other audio).
+    // Short spoken messages from the author, shown above the page's numbered tracks (P2 and P96 have no other audio, so they are added here).
     var MSG = { 2: ['why', 'Read by Shinya'], 96: ['thanks', 'Thank you from Shinya'] };
+    if (DATA.pages[0][0] !== 2) DATA.pages.unshift([2, 'Why I wrote this book', [], 0]);
     if (!DATA.pages.some(function (p) { return p[0] === 96; })) DATA.pages.push([96, 'Thank you', [], 0]);
     // One cassette for each part, in its own colour. The label shows the hero in the costume of that part of the book.
     var TAPE = ['#c93a72', '#d9691a', '#2b7fb8', '#2f4a86', '#2c8a5b', '#e0a800', '#7a56b8'];
