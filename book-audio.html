@@ -87,6 +87,8 @@
     .reel { width: 11.5cqw; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(#fff 0 9%, #9b8c7d 9% 33%, #fff 33% 42%, #9b8c7d 42% 66%, #fff 66% 75%, #9b8c7d 75%); -webkit-mask: radial-gradient(circle, transparent 22%, #000 24%); mask: radial-gradient(circle, transparent 22%, #000 24%); }
     .playing .slot .reel, .playing #deck .reel { animation: spin 1.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
+    .tape .win b { color: #fff4dd; font-size: max(10.5px, 6.6cqw); line-height: 1; white-space: nowrap; }
+    @container (max-width: 145px) { .tape .win b { display: none; } }   /* small tapes: the brass tag says it */
     .tape .foot { position: absolute; left: 20%; right: 20%; bottom: 0; height: 13%; background: rgba(0,0,0,.24); clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%); }
 
     /* ---- walnut shelf ---- */
@@ -121,7 +123,11 @@
     .pform input { width: 82px; height: 46px; border: 2px solid var(--book); border-radius: 12px; padding: 0 8px; text-align: center; font-weight: 700; font-size: 1.05rem; background: var(--card); color: var(--dark); }
     .pform input::placeholder { color: #8a94a3; font-weight: 500; font-size: .95rem; }
     .pform button { height: 46px; min-width: 56px; border: 0; border-radius: 12px; background: var(--book); color: #fff; font-weight: 700; font-size: 1rem; }
-    .find .where { min-width: 0; margin-left: auto; font-size: .88rem; font-weight: 700; color: var(--dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .find .where { min-width: 0; margin-left: auto; text-align: right; font-size: .88rem; line-height: 1.35; font-weight: 700; color: var(--dark); white-space: nowrap; }
+    .find .where span { display: block; overflow: hidden; text-overflow: ellipsis; }
+    .find .where i { font-style: normal; }
+    .find .where small { font-size: .82rem; color: #c8203a; } body.dark-mode .find .where small { color: #ff97a5; }
+    .find .where small::before { content: ''; display: inline-block; width: 11px; height: 11px; border: 2px solid currentColor; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
     .key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .84rem; color: var(--muted); margin: 14px 0 4px; }
     .key i { display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--book); vertical-align: -4px; margin-right: 6px; }
     .key i.s { border-style: dashed; border-color: #3d9be0; } .key i.c { border-color: #e67e22; background: var(--primary-light); }
@@ -192,7 +198,7 @@
       #deck button { width: 44px; } #deck #slow { width: 48px; }
       .how { grid-template-columns: 1fr; gap: 8px; }
       .grid { columns: 1; }
-      .find .where { font-size: .8rem; }
+      .find .where { font-size: .9rem; } .find .where i { display: none; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
@@ -232,22 +238,23 @@
   </header>
 
   <main>
+    <ol class="how">
+      <li>Open your book to any page.</li>
+      <li>Type the page number and press Go.</li>
+      <li><span>Tap the same number <span class="num">3</span> as in your book.</span></li>
+    </ol>
+
     <section class="case" aria-label="Tapes: choose a part of the book">
       <div class="crown" aria-hidden="true"><span class="sign">PICK A TAPE</span></div>
       <div class="row" id="row"></div>
       <div class="base" aria-hidden="true"></div>
     </section>
 
-    <ol class="how">
-      <li>Open your book to any page.</li>
-      <li>Type the page number and press Go.</li>
-      <li><span>Tap the same number <span class="num">3</span> as in your book.</span></li>
-    </ol>
     <p class="soon" id="soon" hidden>Recording in progress. New audio is added page by page. Pages marked “Coming soon” will be ready shortly.</p>
 
     <div class="find">
       <form class="pform"><label for="goto">Page</label><input id="goto" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="1–96" autocomplete="off"><button type="submit">Go</button></form>
-      <span class="where" id="where"></span>
+      <span class="where"><span id="where"></span><small id="mini"></small></span>
     </div>
     <div class="key"><span><i></i>Phrases you say</span><span><i class="s"></i>You will hear (shop staff)</span><span><i class="c"></i>Friends only (casual)</span></div>
     <div id="list"></div>
@@ -316,14 +323,14 @@
     function save() { try { localStorage.setItem(KEY, JSON.stringify(heard)); } catch (e) {} }
     var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    var tt, side = -1, cur = null;
+    var tt, go, side = -1, cur = null;
     function say(t) { toast.textContent = t; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('show'); }, 2600); }
     function partOf(pg) { var k = 0; DATA.parts.forEach(function (x, i) { if (pg >= x[0]) k = i; }); return k; }
     function short(i) { return DATA.parts[i][1].replace(/ · .*/, ''); }
     function long(i) { return DATA.parts[i][1].replace(/.* · /, ''); }
     function tape(i, tag, cls) {
       var t = TAPE[i];
-      return '<' + tag + ' class="tape ' + (cls || '') + '" style="--c:' + t[0] + ';--y:' + t[2] + '"><span class="lab"><img src="' + t[1] + '" alt=""><span class="ttl">' + long(i) + '</span></span><span class="win"><i class="reel"></i><i class="reel"></i></span><span class="foot"></span></' + tag + '>';
+      return '<' + tag + ' class="tape ' + (cls || '') + '" style="--c:' + t[0] + ';--y:' + t[2] + '"><span class="lab"><img src="' + t[1] + '" alt=""><span class="ttl">' + long(i) + '</span></span><span class="win"><i class="reel"></i><b>' + (/^Part/.test(DATA.parts[i][1]) ? short(i) : '') + '</b><i class="reel"></i></span><span class="foot"></span></' + tag + '>';
     }
 
     var total = 0, ready = 0, by = DATA.parts.map(function () { return []; });
@@ -345,7 +352,7 @@
     }).join('');
 
     row.innerHTML = by.map(function (pages, i) {
-      return '<button type="button" class="bay" data-to="' + i + '" style="--i:' + i + '" aria-pressed="false" aria-label="' + DATA.parts[i][1] + ', pages ' + pages[0][0] + ' to ' + pages[pages.length - 1][0] + '">' + tape(i, 'span') + '<span class="edge"><span class="tag">P' + pages[0][0] + '–' + pages[pages.length - 1][0] + '</span></span></button>';
+      return '<button type="button" class="bay" data-to="' + i + '" style="--i:' + i + '" aria-pressed="false" aria-label="' + DATA.parts[i][1] + ', pages ' + pages[0][0] + ' to ' + pages[pages.length - 1][0] + '">' + tape(i, 'span') + '<span class="edge"><span class="tag">' + (/^Part/.test(DATA.parts[i][1]) ? short(i) + ' · ' : '') + 'P' + pages[0][0] + '–' + pages[pages.length - 1][0] + '</span></span></button>';
     }).join('') + '<div class="bay card-bay"><div class="rally"><b id="count"></b><span>stamps collected. Listen to a whole page to get one!</span></div><span class="edge"><span class="tag">STAMP RALLY</span></span></div>';
 
     /* ---- tapes ---- */
@@ -359,18 +366,24 @@
           if (k === i && row.scrollWidth > row.clientWidth) row.scrollTo({ left: b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
         });
         $('slot').innerHTML = tape(i, 'div', 'in');
-        $('where').textContent = DATA.parts[i][1];
+        $('where').innerHTML = DATA.parts[i][1].replace(/( · .*)/, '<i>$1</i>');
         if (!cur) lcd.textContent = DATA.parts[i][1];
       }
       if (move) document.querySelector('#side' + i + ' .part').scrollIntoView({ behavior: 'auto', block: 'start' });
     }
-    document.addEventListener('click', function (e) { var b = e.target.closest('[data-to]'); if (b) load(+b.dataset.to, !b.classList.contains('bay')); });
+    document.addEventListener('click', function (e) { var b = e.target.closest('[data-to]'); if (!b) return; clearTimeout(go);
+      if (!b.classList.contains('bay')) return load(+b.dataset.to, true);
+      load(+b.dataset.to);                           // from the shelf: show the tape going in, then move down to its pages
+      go = setTimeout(function () { $('side' + side).querySelector('.part').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); }, calm ? 0 : 750);
+    });
+    ['wheel', 'touchmove', 'keydown'].forEach(function (t) { addEventListener(t, function () { clearTimeout(go); }, { passive: true }); });
 
     /* ---- stamps ---- */
     function tks(pg) { return [].slice.call(document.querySelectorAll('#p' + pg + ' .tk')); }
     function pageDone(p) { return p[2].length > 0 && p[2].every(function (_, k) { return heard[p[0] + '.' + (k + 1)]; }); }
     function counts() {
       var n = stampPages.filter(pageDone).length;
+      $('mini').textContent = n + ' / ' + stampPages.length + ' stamps';
       $('count').innerHTML = n + '<small> / ' + stampPages.length + '</small>';
       by.forEach(function (pages, i) {
         var ps = pages.filter(function (p) { return p[2].length; }), full = ps.every(pageDone), bay = row.children[i], f = bay.querySelector('.full');
