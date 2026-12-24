@@ -79,21 +79,21 @@
     @keyframes load { from { transform: translateY(-120%) rotate(-7deg); opacity: 0; } }
 
     /* cassette (same drawing on the shelf and in the player) */
-    .tape { position: relative; display: block; width: 100%; aspect-ratio: 1.58; padding: 5% 6% 0; border: 0; border-radius: 9px; background: linear-gradient(160deg, rgba(255,255,255,.28), transparent 30%, rgba(0,0,0,.2)), var(--c); box-shadow: inset 0 0 0 2px rgba(255,255,255,.2), inset 0 -3px 0 rgba(0,0,0,.28); container-type: inline-size; text-align: left; }
-    .tape .lab { position: relative; display: block; height: 72%; border-radius: 5px; overflow: hidden; background: #fffaf0; }
-    .tape .lab img { position: absolute; left: 0; top: 22%; width: 100%; height: 78%; object-fit: cover; object-position: 50% var(--y, 62%); }
+    .tape { position: relative; display: block; width: 100%; aspect-ratio: 1.5; padding: 5% 6% 0; border: 0; border-radius: 9px; background: linear-gradient(160deg, rgba(255,255,255,.28), transparent 30%, rgba(0,0,0,.2)), var(--c); box-shadow: inset 0 0 0 2px rgba(255,255,255,.2), inset 0 -3px 0 rgba(0,0,0,.28); container-type: inline-size; text-align: left; }
+    .tape .lab { position: relative; display: block; height: 70%; border-radius: 5px; overflow: hidden; background: #fffaf0; }
+    .tape .lab img { position: absolute; left: 0; top: 22%; width: 100%; height: 78%; object-fit: cover; object-position: 50% 40%; }
     .tape .ttl { position: absolute; left: 0; right: 0; top: 0; padding: 2.5cqw 4cqw; background: rgba(255,250,240,.94); color: #2c3e50; border-bottom: 1.4cqw solid var(--c); font-weight: 900; font-size: max(11px, 7.4cqw); line-height: 1.2; white-space: nowrap; }
-    .tape .win { position: absolute; left: 50%; bottom: 16.5%; transform: translateX(-50%); width: 56cqw; height: 14cqw; border-radius: 99px; background: rgba(36,26,20,.88); display: flex; justify-content: space-between; align-items: center; padding: 0 2cqw; box-shadow: 0 0 0 1cqw rgba(255,255,255,.8); }
-    .reel { width: 11.5cqw; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(#fff 0 9%, #9b8c7d 9% 33%, #fff 33% 42%, #9b8c7d 42% 66%, #fff 66% 75%, #9b8c7d 75%); -webkit-mask: radial-gradient(circle, transparent 22%, #000 24%); mask: radial-gradient(circle, transparent 22%, #000 24%); }
+    .tape .win { position: absolute; left: 50%; bottom: 5.5%; transform: translateX(-50%); width: 58cqw; height: 12cqw; border-radius: 99px; background: rgba(36,26,20,.88); display: flex; justify-content: space-between; align-items: center; padding: 0 2cqw; box-shadow: 0 0 0 1cqw rgba(255,255,255,.8); }
+    .reel { width: 9.6cqw; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(#fff 0 9%, #9b8c7d 9% 33%, #fff 33% 42%, #9b8c7d 42% 66%, #fff 66% 75%, #9b8c7d 75%); -webkit-mask: radial-gradient(circle, transparent 22%, #000 24%); mask: radial-gradient(circle, transparent 22%, #000 24%); }
     .playing .slot .reel, .playing #deck .reel { animation: spin 1.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
     .tape .win b { color: #fff4dd; font-size: max(10.5px, 6.6cqw); line-height: 1; white-space: nowrap; }
     @container (max-width: 145px) { .tape .win b { display: none; } }   /* small tapes: the brass tag says it */
-    .tape .foot { position: absolute; left: 20%; right: 20%; bottom: 0; height: 13%; background: rgba(0,0,0,.24); clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%); }
 
     /* ---- walnut shelf ---- */
     main { max-width: 1080px; margin: 0 auto; padding: 26px 18px 8px; }
-    .case { --post: 20px; position: relative; padding: 0 var(--post); margin: 14px 6px 30px; border-radius: 6px; background: linear-gradient(var(--shade), var(--shade)), var(--wood-v) 0 0 / 420px auto; box-shadow: 0 2px 4px rgba(50,28,10,.3), 0 26px 48px -12px rgba(68,40,15,.42); }
+    .hello { margin: 0 6px 8px 0; } .hello[hidden] { display: none; }
+    .case { --post: 20px; scroll-margin-top: 84px; position: relative; padding: 0 var(--post); margin: 14px 6px 30px; border-radius: 6px; background: linear-gradient(var(--shade), var(--shade)), var(--wood-v) 0 0 / 420px auto; box-shadow: 0 2px 4px rgba(50,28,10,.3), 0 26px 48px -12px rgba(68,40,15,.42); }
     .crown, .base, .plank { position: relative; z-index: 3; background: linear-gradient(180deg, rgba(255,226,186,.34) 0, rgba(255,226,186,.06) 5px, transparent 60%, rgba(20,8,0,.42) 100%), linear-gradient(var(--shade), var(--shade)), var(--wood-h) 0 0 / auto 340px; box-shadow: 0 5px 9px rgba(20,8,0,.45); }
     .crown { height: 46px; margin: 0 calc(var(--post) * -1 - 6px); border-radius: 5px 5px 2px 2px; display: grid; place-items: center; }
     .base { height: 22px; margin: 0 calc(var(--post) * -1 - 4px); border-radius: 1px 1px 4px 4px; }
@@ -123,11 +123,13 @@
     .pform input { width: 82px; height: 46px; border: 2px solid var(--book); border-radius: 12px; padding: 0 8px; text-align: center; font-weight: 700; font-size: 1.05rem; background: var(--card); color: var(--dark); }
     .pform input::placeholder { color: #8a94a3; font-weight: 500; font-size: .95rem; }
     .pform button { height: 46px; min-width: 56px; border: 0; border-radius: 12px; background: var(--book); color: #fff; font-weight: 700; font-size: 1rem; }
-    .find .where { min-width: 0; margin-left: auto; text-align: right; font-size: .88rem; line-height: 1.35; font-weight: 700; color: var(--dark); white-space: nowrap; }
+    .find .where { min-width: 0; text-align: right; font-size: .88rem; line-height: 1.35; font-weight: 700; color: var(--dark); white-space: nowrap; }
     .find .where span { display: block; overflow: hidden; text-overflow: ellipsis; }
     .find .where i { font-style: normal; }
     .find .where small { font-size: .82rem; color: #c8203a; } body.dark-mode .find .where small { color: #ff97a5; }
     .find .where small::before { content: ''; display: inline-block; width: 11px; height: 11px; border: 2px solid currentColor; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+    #up { flex: none; margin-left: auto; height: 46px; padding: 0 14px; border: 2px solid var(--border); border-radius: 12px; background: var(--card); color: var(--dark); font-weight: 700; font-size: .92rem; display: inline-flex; align-items: center; gap: 5px; }
+    #up svg { width: 16px; height: 16px; fill: var(--book); }
     .key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .84rem; color: var(--muted); margin: 14px 0 4px; }
     .key i { display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--book); vertical-align: -4px; margin-right: 6px; }
     .key i.s { border-style: dashed; border-color: #3d9be0; } .key i.c { border-color: #e67e22; background: var(--primary-light); }
@@ -140,7 +142,7 @@
     .pg { position: relative; break-inside: avoid; background: var(--card); border: 1px solid var(--border); border-top: 6px solid var(--c); border-radius: 12px; padding: 12px 14px 15px; margin: 0 0 14px; scroll-margin-top: 150px; box-shadow: 0 3px 8px rgba(68,40,15,.08); }
     .pg:target, .pg.now { box-shadow: 0 0 0 3px var(--c), 0 8px 18px rgba(68,40,15,.16); }
     .pg header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .pg .no { flex: none; background: var(--c); color: #fff; font-weight: 700; font-size: .88rem; border-radius: 6px; padding: 3px 9px; }
+    .pg .no { flex: none; background: var(--c); color: var(--ink, #fff); font-weight: 700; font-size: .88rem; border-radius: 6px; padding: 3px 9px; }
     .pg h3 { margin: 0; font-size: 1rem; color: var(--dark); flex: 1; min-width: 0; line-height: 1.35; }
     .all { flex: none; border: 2px solid var(--primary); background: var(--primary-light); color: var(--dark); font-weight: 700; font-size: .85rem; border-radius: 999px; min-height: 42px; padding: 0 14px; }
     .tks { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -162,18 +164,20 @@
     body.dark-mode .hanko { filter: brightness(1.45); }
     .hanko.new { animation: stamp .5s cubic-bezier(.3,1.5,.5,1); }
     @keyframes stamp { 0% { transform: rotate(14deg) scale(1.9); opacity: 0; } 60% { transform: rotate(-12deg) scale(.9); opacity: 1; } }
-    .turn { display: flex; justify-content: center; margin: 8px 0 18px; }
+    .turn { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 8px 0 18px; }
     .turn button { min-height: 50px; padding: 0 24px; border: 0; border-radius: 999px; background: #2c3e50; color: #fff; font-weight: 700; font-size: .98rem; }
+
+    .turn .back { background: var(--card); color: var(--dark); border: 2px solid #2c3e50; } body.dark-mode .turn .back { border-color: #94a3b8; }
 
     /* ---- player bar, always at the bottom ---- */
     #deck { position: fixed; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 15; width: min(560px, calc(100% - 16px)); display: flex; align-items: center; gap: 6px; padding: 7px 9px; border-radius: 18px; color: #fff; background: linear-gradient(rgba(34,17,7,.55), rgba(34,17,7,.75)), var(--wood-h) 0 0 / auto 340px; box-shadow: 0 10px 26px rgba(20,8,0,.5), inset 0 1px 0 rgba(255,226,186,.4); }
-    #deck .scr { flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px; height: 46px; padding: 0 10px; border-radius: 10px; background: #243b35; color: #b8f5cf; font-weight: 700; font-size: .92rem; white-space: nowrap; overflow: hidden; }
+    #deck .scr { border: 0; text-align: left; flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px; height: 46px; padding: 0 10px; border-radius: 10px; background: #243b35; color: #b8f5cf; font-weight: 700; font-size: .92rem; white-space: nowrap; overflow: hidden; }
     #deck .reel { width: 20px; flex: none; }
-    #deck button { flex: none; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 12px; background: rgba(255,244,221,.16); color: #fff4dd; font-weight: 700; font-size: .78rem; line-height: 1.15; display: grid; place-items: center; }
+    #deck button:not(.scr) { flex: none; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 12px; background: rgba(255,244,221,.16); color: #fff4dd; font-weight: 700; font-size: .78rem; line-height: 1.15; display: grid; place-items: center; }
     #deck button svg { width: 20px; height: 20px; fill: currentColor; }
-    #deck #pp { background: var(--primary); color: #2c3e50; }
-    #deck button[aria-pressed="true"] { background: #fff4dd; color: #2c3e50; }
-    #deck #slow { width: 54px; }
+    #deck button#pp { background: var(--primary); color: #2c3e50; }
+    #deck button.tg[aria-pressed="true"] { background: #fff4dd; color: #2c3e50; }
+    #deck button#slow { width: 54px; }
     #toast { position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%); background: #2c3e50; color: #fff; padding: 10px 18px; border-radius: 14px; font-size: .92rem; font-weight: 700; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20; width: max-content; max-width: calc(100% - 32px); text-align: center; }
     #toast.show { opacity: 1; }
     #petals { position: fixed; inset: 0; z-index: 30; overflow: hidden; pointer-events: none; }
@@ -195,10 +199,12 @@
       .bay { flex: 0 0 44%; scroll-snap-align: center; }
       .card-bay { flex-basis: 62%; padding-top: 14px; } .rally { padding-bottom: 6px; } .rally b { font-size: 1.4rem; } .rally span { font-size: .8rem; line-height: 1.35; }
       #deck { gap: 5px; padding: 6px 7px; } #deck .scr { padding: 0 4px; justify-content: center; font-size: .86rem; } #deck .scr .reel { display: none; }
-      #deck button { width: 44px; } #deck #slow { width: 48px; }
+      #deck button:not(.scr) { width: 44px; } #deck button#slow { width: 48px; }
       .how { grid-template-columns: 1fr; gap: 8px; }
       .grid { columns: 1; }
-      .find .where { font-size: .9rem; } .find .where i { display: none; }
+      .find { gap: 8px; } .find .pform { gap: 6px; } .find .pform input { width: 66px; } .find .pform button { min-width: 50px; } #up { padding: 0 9px; font-size: .85rem; gap: 3px; }
+      .find .where { font-size: .73rem; letter-spacing: -.02em; } .find .where span i { display: none; } .find .where small { font-size: .78rem; } .find .where small::before { display: none; }
+      .hello { margin: 0 3px 8px; padding: 0 16px; font-size: .9rem; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
@@ -228,6 +234,7 @@
         <h1>Pocket Japanese <small>Travel &amp; Everyday Life</small></h1>
         <p class="lead">Hear every phrase in the book, read by the author, Shinya.</p>
         <form class="pform"><label for="goto0">Page</label><input id="goto0" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="1–96" autocomplete="off"><button type="submit">Go</button></form>
+        <button type="button" class="hello" id="cont" hidden><i class="ply"></i><span></span></button>
         <button type="button" class="hello" data-src="greet-en" data-t="Hello from Shinya"><i class="ply"></i>Hello from Shinya</button>
       </div>
       <div class="right"><div class="boom"><div class="boom-in" aria-hidden="true">
@@ -240,11 +247,11 @@
   <main>
     <ol class="how">
       <li>Open your book to any page.</li>
-      <li>Type the page number and press Go.</li>
+      <li>Type the page number, or pick a tape.</li>
       <li><span>Tap the same number <span class="num">3</span> as in your book.</span></li>
     </ol>
 
-    <section class="case" aria-label="Tapes: choose a part of the book">
+    <section class="case" id="tapes" aria-label="Tapes: choose a part of the book">
       <div class="crown" aria-hidden="true"><span class="sign">PICK A TAPE</span></div>
       <div class="row" id="row"></div>
       <div class="base" aria-hidden="true"></div>
@@ -254,6 +261,7 @@
 
     <div class="find">
       <form class="pform"><label for="goto">Page</label><input id="goto" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="1–96" autocomplete="off"><button type="submit">Go</button></form>
+      <button type="button" id="up" aria-label="Back to all tapes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l8 9h-5v6H9v-6H4z"/></svg>Tapes</button>
       <span class="where"><span id="where"></span><small id="mini"></small></span>
     </div>
     <div class="key"><span><i></i>Phrases you say</span><span><i class="s"></i>You will hear (shop staff)</span><span><i class="c"></i>Friends only (casual)</span></div>
@@ -290,12 +298,12 @@
   <div id="petals" aria-hidden="true"></div>
   <div id="toast" role="status" aria-live="polite"></div>
   <div id="deck" role="group" aria-label="Player">
-    <span class="scr"><i class="reel"></i><span id="nowt">Ready</span></span>
+    <button type="button" class="scr" id="scr" aria-label="Show the phrase in the player"><i class="reel"></i><span id="nowt">Ready</span></button>
     <button type="button" id="prev" aria-label="Previous phrase"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
     <button type="button" id="pp" aria-label="Play"></button>
     <button type="button" id="next" aria-label="Next phrase"><svg viewBox="0 0 24 24"><path d="M16 5h3v14h-3zM4 5v14l11-7z"/></svg></button>
-    <button type="button" id="rep" aria-pressed="false" aria-label="Repeat: off">Repeat</button>
-    <button type="button" id="slow" aria-pressed="false">Slow</button>
+    <button type="button" id="rep" class="tg" aria-pressed="false" aria-label="Repeat: off">Repeat</button>
+    <button type="button" id="slow" class="tg" aria-pressed="false">Slow</button>
   </div>
 
   <script>
@@ -309,11 +317,8 @@
     // Short spoken messages from the author, shown above the page's numbered tracks (P96 has no other audio).
     var MSG = { 2: ['greet', 'A message from Shinya'], 96: ['thanks', 'Thank you from Shinya'] };
     if (!DATA.pages.some(function (p) { return p[0] === 96; })) DATA.pages.push([96, 'Thank you', [], 0]);
-    // One cassette for each part: [shell colour, label picture, picture position]
-    var TAPE = [
-      ['#c93a72', 'trip-comics-img/book-vol3-cover.webp', '58%'], ['#d9691a', 'trip-comics-img/book-vol1-cover.webp', '64%'],
-      ['#2b7fb8', 'trip-comics-img/book-vol5-cover.webp', '60%'], ['#2c8a5b', 'trip-comics-img/book-vol4-cover.webp', '64%'],
-      ['#7a56b8', 'images/perapera.webp', '30%'], ['#b8342c', 'trip-comics-img/book-vol2-cover.webp', '58%'], ['#11808a', 'images/wakuwaku.webp', '12%']];
+    // One cassette for each part, in its own colour. The label shows the hero in the costume of that part of the book.
+    var TAPE = ['#c93a72', '#d9691a', '#2b7fb8', '#2f4a86', '#2c8a5b', '#e0a800', '#7a56b8'];
     var PLAY = '<svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg>', STOP = '<svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>';
     var HANKO = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#d7263d"><circle cx="50" cy="50" r="45" stroke-width="5"/><circle cx="50" cy="50" r="38" stroke-width="1.8"/></g><text x="52" y="51" text-anchor="middle" font-size="17" font-weight="900" fill="#d7263d" font-family="Noto Sans JP, sans-serif">できた！</text><text x="50" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d7263d" font-family="Noto Sans JP, sans-serif">I did it!</text></svg>';
 
@@ -329,8 +334,7 @@
     function short(i) { return DATA.parts[i][1].replace(/ · .*/, ''); }
     function long(i) { return DATA.parts[i][1].replace(/.* · /, ''); }
     function tape(i, tag, cls) {
-      var t = TAPE[i];
-      return '<' + tag + ' class="tape ' + (cls || '') + '" style="--c:' + t[0] + ';--y:' + t[2] + '"><span class="lab"><img src="' + t[1] + '" alt=""><span class="ttl">' + long(i) + '</span></span><span class="win"><i class="reel"></i><b>' + (/^Part/.test(DATA.parts[i][1]) ? short(i) : '') + '</b><i class="reel"></i></span><span class="foot"></span></' + tag + '>';
+      return '<' + tag + ' class="tape ' + (cls || '') + '" style="--c:' + TAPE[i] + '"><span class="lab"><img src="book-audio/tape-' + (i + 1) + '.webp" alt=""><span class="ttl">' + long(i) + '</span></span><span class="win"><i class="reel"></i><b>' + (/^Part/.test(DATA.parts[i][1]) ? short(i) : '') + '</b><i class="reel"></i></span></' + tag + '>';
     }
 
     var total = 0, ready = 0, by = DATA.parts.map(function () { return []; });
@@ -339,7 +343,7 @@
     var stampPages = DATA.pages.filter(function (p) { return p[2].length; });
 
     list.innerHTML = by.map(function (pages, i) {
-      return '<section class="side" id="side' + i + '" style="--c:' + TAPE[i][0] + '" hidden><h2 class="part" id="part-' + DATA.parts[i][0] + '">' + DATA.parts[i][1] + '</h2><div class="grid">' + pages.map(function (p) {
+      return '<section class="side" id="side' + i + '" style="--c:' + TAPE[i] + (i === 5 ? ';--ink:#2c3e50' : '') + '" hidden><h2 class="part" id="part-' + DATA.parts[i][0] + '">' + DATA.parts[i][1] + '</h2><div class="grid">' + pages.map(function (p) {
         var pg = p[0], tr = p[2], ok = p[3] > 0, m = MSG[pg];
         return '<section class="pg" id="p' + pg + '" data-pg="' + pg + '"><header><span class="no">P' + pg + '</span><h3>' + p[1] + '</h3>' +
           (tr.length ? '<button type="button" class="all"' + (ok ? '' : ' disabled') + ' aria-label="Play all of page ' + pg + '">' + (ok ? 'Play all' : 'Coming soon') + '</button>' : '') + '</header>' +
@@ -348,7 +352,7 @@
           '<div class="tks">' + tr.map(function (t, k) {
             return '<button type="button" class="tk ' + t[1] + '" data-f="' + t[0] + '" aria-label="Page ' + pg + ', track ' + (k + 1) + (VOICE[t[1]] || '') + '"' + (t[2] ? '' : ' disabled') + '>' + (k + 1) + '</button>';
           }).join('') + '</div></section>';
-      }).join('') + '</div><p class="turn"><button type="button" data-to="' + (i + 1) % by.length + '">' + (i + 1 < by.length ? 'Next tape: ' : 'Back to the first tape: ') + long((i + 1) % by.length) + '</button></p></section>';
+      }).join('') + '</div><p class="turn"><button type="button" data-to="' + (i + 1) % by.length + '">' + (i + 1 < by.length ? 'Next tape: ' : 'Back to the first tape: ') + long((i + 1) % by.length) + '</button><button type="button" class="back" data-up>All tapes</button></p></section>';
     }).join('');
 
     row.innerHTML = by.map(function (pages, i) {
@@ -371,10 +375,13 @@
       }
       if (move) document.querySelector('#side' + i + ' .part').scrollIntoView({ behavior: 'auto', block: 'start' });
     }
-    document.addEventListener('click', function (e) { var b = e.target.closest('[data-to]'); if (!b) return; clearTimeout(go);
-      if (!b.classList.contains('bay')) return load(+b.dataset.to, true);
+    // Each tape has its own address (#part-14), so the browser's Back button returns to the shelf.
+    function address(i) { var h = '#part-' + DATA.parts[i][0]; if (location.hash !== h) history.pushState(null, '', h); }
+    function shelf() { clearTimeout(go); $('tapes').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); }
+    document.addEventListener('click', function (e) { if (e.target.closest('[data-up], #up')) return shelf(); var b = e.target.closest('[data-to]'); if (!b) return; clearTimeout(go);
+      if (!b.classList.contains('bay')) { address(+b.dataset.to); return load(+b.dataset.to, true); }
       load(+b.dataset.to);                           // from the shelf: show the tape going in, then move down to its pages
-      go = setTimeout(function () { $('side' + side).querySelector('.part').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); }, calm ? 0 : 750);
+      go = setTimeout(function () { address(side); $('side' + side).querySelector('.part').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); }, calm ? 0 : 750);
     });
     ['wheel', 'touchmove', 'keydown'].forEach(function (t) { addEventListener(t, function () { clearTimeout(go); }, { passive: true }); });
 
@@ -383,7 +390,7 @@
     function pageDone(p) { return p[2].length > 0 && p[2].every(function (_, k) { return heard[p[0] + '.' + (k + 1)]; }); }
     function counts() {
       var n = stampPages.filter(pageDone).length;
-      $('mini').textContent = n + ' / ' + stampPages.length + ' stamps';
+      $('mini').innerHTML = n + ' / ' + stampPages.length + '<i> stamps</i>';
       $('count').innerHTML = n + '<small> / ' + stampPages.length + '</small>';
       by.forEach(function (pages, i) {
         var ps = pages.filter(function (p) { return p[2].length; }), full = ps.every(pageDone), bay = row.children[i], f = bay.querySelector('.full');
@@ -424,12 +431,17 @@
     }
     function unlight() { if (cur) { cur.classList.remove('on'); var p = cur.closest('.pg'); if (p) p.classList.remove('now'); } }
     function stop() { run++; clearTimeout(wait); audio.pause(); queue = []; whole = false; unlight(); cur = null; ui(); }
-    function play(btn) {
+    function seen(b) { var r = b.getBoundingClientRect(); return r.height > 0 && r.bottom > 140 && r.top < innerHeight - 60; }
+    function goTo(b) { load(partOf(+b.closest('.pg').dataset.pg)); b.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); }
+    function play(btn, stay) {
       var me = ++run; clearTimeout(wait); unlight(); cur = last = btn; btn.classList.add('on');
       var card = btn.closest('.pg');
       if (card) {
-        card.classList.add('now'); load(partOf(+card.dataset.pg));
-        var r = btn.getBoundingClientRect(); if (r.top < 140 || r.bottom > innerHeight - 90) btn.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+        card.classList.add('now'); if (btn.classList.contains('tk')) { try { localStorage.setItem('ohayo_pj_last', card.dataset.pg + '.' + btn.textContent); } catch (e) {} }
+        if (!stay) {                                 // when the reader has moved on to another page, the audio plays on without pulling them back
+          load(partOf(+card.dataset.pg));
+          var r = btn.getBoundingClientRect(); if (r.top < 140 || r.bottom > innerHeight - 90) goTo(btn);
+        }
       }
       ui();
       audio.src = 'book-audio/' + (btn.dataset.src || 'a' + btn.dataset.f) + '.mp3?v=2'; audio.playbackRate = rate;
@@ -443,12 +455,12 @@
       var b = cur, me = run; mark(b);
       var nx = mode === 1 ? b : queue.shift();
       if (!nx && mode === 2 && b.classList.contains('tk')) { queue = tks(b.closest('.pg').dataset.pg).filter(function (x) { return !x.disabled; }); nx = queue.shift(); }
-      if (nx) wait = setTimeout(function () { if (me === run) play(nx); }, 700); else { unlight(); cur = null; whole = false; ui(); }
+      if (nx) wait = setTimeout(function () { if (me === run) play(nx, !seen(b)); }, 700); else { unlight(); cur = null; whole = false; ui(); }
     });
     function playPage(pg) { stop(); var bs = tks(pg).filter(function (x) { return !x.disabled; }); if (bs.length) { whole = true; queue = bs.slice(1); play(bs[0]); } }
     function tap(b) { var again = b === cur; stop(); if (!again) play(b); }
     list.addEventListener('click', function (e) { var b = e.target.closest('.tk, .msg'), a = e.target.closest('.all'); if (b) tap(b); else if (a) playPage(a.closest('.pg').dataset.pg); });
-    document.querySelector('.hello').addEventListener('click', function (e) { tap(e.currentTarget); });
+    document.querySelector('.hello[data-src]').addEventListener('click', function (e) { tap(e.currentTarget); });
     function step(d) {
       var all = [].slice.call(list.querySelectorAll('.tk:not(:disabled)')), i = last ? all.indexOf(last) : -1;
       var b = i < 0 ? all.indexOf(list.querySelector('.side:not([hidden]) .tk')) : i + d; b = all[Math.min(all.length - 1, Math.max(0, b))];
@@ -471,16 +483,24 @@
     slow.addEventListener('click', function () { setSlow(rate === 1); say(rate === 1 ? 'Normal speed' : 'Slow speed'); });
     try { if (localStorage.getItem('ohayo_pj_slow')) setSlow(true); } catch (e) {}
 
+    $('scr').addEventListener('click', function () { if (last && last.closest('.pg')) goTo(last); else if (last) scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); else shelf(); });
+    // Next visit: one tap back to the last phrase
+    try {
+      var was = (localStorage.getItem('ohayo_pj_last') || '').split('.'), wb = was[1] && tks(+was[0])[was[1] - 1];
+      if (wb) { $('cont').hidden = false; $('cont').lastElementChild.textContent = 'Continue: P' + was[0] + ' · ' + was[1]; $('cont').addEventListener('click', function () { stop(); address(partOf(+was[0])); goTo(wb); play(wb); }); }
+    } catch (e) {}
+
     /* ---- find a page: the Go box, and the QR codes in the book (book-audio.html#p15) ---- */
     function show(n) {
-      var el = null; for (var i = n; i >= 1 && !el; i--) el = $('p' + i); if (!el) el = $('p2');
+      var el = null, k = partOf(n), i; for (i = n; i >= 1 && !el && partOf(i) === k; i--) el = $('p' + i);
+      for (i = n; i <= 96 && !el; i++) el = $('p' + i);          // a title page: the first page of its own part
       load(partOf(+el.dataset.pg)); if (el.id !== 'p' + n) say('Page ' + n + ' has no audio. Showing P' + el.dataset.pg + '.');
       if (location.hash !== '#' + el.id) location.hash = el.id; else el.scrollIntoView();
     }
     function fromHash() {
       var m = /^#p(\d+)$/.exec(location.hash), q = /^#part-(\d+)$/.exec(location.hash);
       if (m) { var el = $('p' + m[1]); if (!el) return show(+m[1]); load(partOf(+m[1])); el.scrollIntoView(); }
-      else if (q) load(partOf(+q[1]), true); else if (side < 0) load(0);
+      else if (q) load(partOf(+q[1]), true); else if (side < 0) load(0); else if (!location.hash) $('tapes').scrollIntoView();
     }
     document.querySelectorAll('.pform').forEach(function (f) {
       f.addEventListener('submit', function (e) { e.preventDefault(); var x = f.querySelector('input'), n = parseInt(x.value, 10); if (!(n >= 1 && n <= 96)) { say('Type a page number from 1 to 96.'); x.focus(); return; } x.blur(); x.value = ''; show(n); });
