@@ -296,7 +296,7 @@
 
     bg.innerHTML =
       '<div class="ohayo-pwa-modal">' +
-        '<img src="/icon-512.png" alt="OHAYO CENTER">' +
+        '<img src="/images/street/icons/app-icon.webp" alt="OHAYO CENTER">' +
         '<h3>Add OHAYO CENTER as an App</h3>' +
         '<p class="sub">Access lessons &amp; 40+ study materials in one tap from your home screen.</p>' +
         '<div class="ohayo-pwa-steps">' + stepsHtml + '</div>' +
@@ -344,7 +344,7 @@
     wrap.className = 'ohayo-pwa-float';
     wrap.innerHTML =
       '<button type="button" class="ohayo-pwa-float-btn" id="ohayoPwaFloatOpen" aria-label="Add OHAYO CENTER as an App">' +
-        '<img src="/icon-512.png" alt="">' +
+        '<img src="/images/street/icons/app-icon.webp" alt="">' +
         '<span>Add App</span>' +
       '</button>' +
       '<button type="button" class="ohayo-pwa-float-x" id="ohayoPwaFloatClose" aria-label="Dismiss">✕</button>';

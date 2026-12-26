@@ -29,7 +29,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="OHAYO">
-    <script src="pwa-app.js?v=5" defer></script>
+    <script src="pwa-app.js?v=6" defer></script>
 
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -1817,10 +1817,10 @@ body.dark-mode .profile-head .jp-sign { color: #fff; } body.dark-mode .profile-h
 .omk-slip { position: relative; flex: 1; min-width: 0; padding: 12px 20px 14px; background: #fffefa; border: 2px solid #d8432f; border-radius: 6px; box-shadow: inset 0 0 0 4px #fffefa, inset 0 0 0 5px #f0b3a6, 0 4px 8px rgba(90,50,15,.14); }
 .omk-slip::before { content: ''; position: absolute; left: -11px; bottom: 42px; width: 18px; height: 18px; background: #fffefa; border: solid #d8432f; border-width: 0 0 2px 2px; transform: rotate(45deg); }
 .omk-no { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 9px; margin-bottom: 8px; padding-bottom: 7px; border-bottom: 2px dashed #f0b3a6; font-size: .76rem; color: #7a4a35; } .omk-no b { font-size: 1.02rem; color: #c23420; } .omk-no i { margin-left: auto; font-style: normal; font-weight: 800; color: #c23420; }
-#dailyChallenge .daily-q { font-size: 1.22rem; } #dailyChallenge .daily-sub { margin: 0; font-size: .9rem; }
+#dailyChallenge .daily-q { font-size: 1.22rem; margin-bottom: 2px; } .omk-ro, .daily-opt small { font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif; } .omk-ro { margin-bottom: 6px; font-size: .92rem; font-weight: 600; line-height: 1.45; color: #a3391f; } .daily-opt small { display: block; margin-top: 1px; font-size: .84rem; font-weight: 600; line-height: 1.3; } #dailyChallenge .daily-sub { margin: 0; font-size: .9rem; }
 .omk-stamp { display: none; } .omk-stamp.show { position: absolute; right: 14px; bottom: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 92px; height: 92px; border: 3px solid #c23420; border-radius: 50%; background: rgba(255,254,250,.94); color: #c23420; line-height: 1.15; text-align: center; transform: rotate(-10deg); animation: omkStamp .32s ease-out; }
 .omk-stamp b { font-size: 1.5rem; } .omk-stamp i { font-style: normal; font-size: .72rem; font-weight: 700; } .omk-stamp span { max-width: 68px; font-size: .68rem; font-weight: 700; } .omk-stamp.small { border-color: #3a6ea5; color: #2f5d8f; }
-@media (min-width: 601px) { .omk-slip { min-height: 142px; } .omk-slip :is(.daily-q, .daily-sub) { padding-right: 104px; } }
+@media (min-width: 601px) { .omk-slip { min-height: 142px; } .omk-slip :is(.daily-q, .omk-ro, .daily-sub) { padding-right: 104px; } }
 @keyframes omkStamp { from { transform: rotate(8deg) scale(1.9); opacity: 0; } } @keyframes omkDraw { 20%, 60% { transform: rotate(-7deg); } 40%, 80% { transform: rotate(7deg); } } @keyframes omkSlip { from { transform: translateY(-14px); opacity: 0; } }
 .omk-row.draw .omk-oni { animation: omkDraw .5s; } .omk-row.draw .omk-slip { animation: omkSlip .4s ease-out; }
 /* answers = 絵馬 (wooden wish plaques) */
@@ -3031,6 +3031,7 @@ nav :is(.theme-btn, .ls-btn)::before { content: ''; position: absolute; inset: -
                 <div class="omk-slip">
                     <div class="omk-no"><b class="jp-sign" lang="ja">おみくじ</b><span data-no-i18n>omikuji</span><span>Paper fortune</span><i id="omkNo" data-no-i18n></i></div>
                     <div class="daily-q" id="dailyQ"></div>
+                    <div class="omk-ro" id="dailyRo" lang="ja-Latn" data-no-i18n></div>
                     <div class="daily-sub" id="dailySub"></div>
                     <div class="omk-stamp" id="omkStamp" aria-hidden="true"><b class="jp-sign" lang="ja"></b><i data-no-i18n></i><span></span></div>
                 </div>
@@ -3122,7 +3123,7 @@ nav :is(.theme-btn, .ls-btn)::before { content: ''; position: absolute; inset: -
 
 <div class="ohayo-pwa-banner" aria-label="Install app">
     <div class="ohayo-pwa-banner-left">
-        <img class="ohayo-pwa-banner-icon" src="icon-512.png" alt="OHAYO CENTER App Icon">
+        <img class="ohayo-pwa-banner-icon" src="images/street/icons/app-icon.webp" width="160" height="160" loading="lazy" alt="OHAYO CENTER App Icon">
         <div>
             <div class="ohayo-pwa-banner-title">📱 Use OHAYO CENTER like an App</div>
             <div class="ohayo-pwa-banner-sub">Add to your iPhone or Android home screen for 1-tap study &amp; lessons.</div>
@@ -3135,7 +3136,7 @@ nav :is(.theme-btn, .ls-btn)::before { content: ''; position: absolute; inset: -
     <div class="msg-modal">
         <div class="msg-head">
             <div class="msg-head-left">
-                <img class="msg-avatar" src="icon-512.png" alt="Shinya Sensei">
+                <img class="msg-avatar" src="images/street/icons/app-icon.webp" width="160" height="160" loading="lazy" alt="Shinya Sensei">
                 <div>
                     <div class="msg-title" id="msgModalTitle">Message Shinya Sensei</div>
                     <div class="msg-status"><span class="msg-status-dot"></span> Usually replies within 24h</div>
@@ -3775,36 +3776,36 @@ nav :is(.theme-btn, .ls-btn)::before { content: ''; position: absolute; inset: -
 
     /* ====== Today's 1-Minute Japanese (30 Date-Rotated Mini Quizzes) ====== */
     const DAILY_ITEMS = [
-        { tag: 'Idiom', q: '「猫の手も借りたい」(ねこのてもかりたい)', sub: 'What does this everyday idiom mean?', opts: ['Extremely busy!', 'Love cats deeply', 'Very sleepy'], ans: 0, exp: 'Literally "want to borrow even a cat’s paw" = swamped with work!', href: 'idioms.html', label: 'Idioms & Slang (40)' },
-        { tag: 'Onomatopoeia', q: 'テストのまえで、むねが（　　　）しています。', sub: 'Choose the sound word for a pounding / nervous heart!', opts: ['ペコペコ', 'ドキドキ', 'ピカピカ'], ans: 1, exp: 'ドキドキ = heart pounding with excitement or nervousness!', href: 'onomato.html', label: 'Onomatopoeia (42)' },
-        { tag: 'Travel', q: 'レストランで「お会計（かいけい）おねがいします」', sub: 'When do you say this in Japan?', opts: ['Asking for the menu', 'Asking for the check', 'Ordering water'], ans: 1, exp: 'お会計お願いします = "Check, please!" — essential in every restaurant.', href: 'trip-flashcards.html', label: 'Travel Flashcards' },
-        { tag: 'N4→N3 RPG', q: 'きのうは いそがしくて、3時間（　　　）。', sub: '"I could ONLY sleep 3 hours!"', opts: ['しか ねられませんでした', 'しか ねました', 'だけ ねられませんでした'], ans: 0, exp: 'しか ALWAYS pairs with a negative verb (~ない / ~ませんでした)!', href: 'grammar-quest.html', label: 'OHAYO Grammar Quest' },
-        { tag: 'JLPT N3', q: 'せっかくのピザが さめない（　　　）、はやく食べよう！', sub: '"Before the pizza gets cold!"', opts: ['ために', 'うちに', 'といっても'], ans: 1, exp: '〜ないうちに = before the state changes (while it is still warm)!', href: 'n3-grammar.html', label: 'JLPT N3 Grammar' },
-        { tag: 'Idiom', q: '「目からうろこ」(めからうろこ)', sub: 'When do Japanese people say this?', opts: ['When eyes hurt', 'Having an "Aha!" moment', 'Crying at a movie'], ans: 1, exp: '目からうろこ = suddenly understanding something clearly ("scales falling from eyes")!', href: 'idioms.html', label: 'Idioms & Slang (40)' },
-        { tag: 'Onomatopoeia', q: 'おなかが（　　　）です！なにか食べよう。', sub: 'Choose the sound word for "starving hungry"!', opts: ['ペコペコ', 'フワフワ', 'ニコニコ'], ans: 0, exp: 'ペコペコ = super hungry (stomach totally empty)!', href: 'onomato.html', label: 'Onomatopoeia (42)' },
-        { tag: 'Travel', q: 'カフェで「もちかえり できますか？」', sub: 'What are you asking the staff?', opts: ['Can I sit here?', 'Can I get this to go?', 'Is Wi-Fi free?'], ans: 1, exp: '持ち帰り（もちかえり）= takeout / to go!', href: 'trip-listen.html', label: 'Listen in Japan' },
-        { tag: 'N4→N3 RPG', q: '日本語は 話せば（　　　）楽しくなります。', sub: '"The more you speak, the more fun it gets!"', opts: ['話すほど', '話したほど', '話してほど'], ans: 0, exp: 'V-ば + V-dict + ほど = "the more A, the more B"!', href: 'grammar-quest.html', label: 'OHAYO Grammar Quest' },
-        { tag: 'JLPT N3', q: 'みなさんの協力の（　　　）、イベントは大成功でした！', sub: '"Thanks to everyone’s help..."', opts: ['せいで', 'おかげで', 'において'], ans: 1, exp: 'おかげで = thanks to (positive result); せいで = because of (negative).', href: 'n3-grammar.html', label: 'JLPT N3 Grammar' },
-        { tag: 'JLPT N2', q: '強い雨（　　　）、スタジアムは満員だった。', sub: '"Despite the heavy rain, the stadium was packed."', opts: ['にもかかわらず', 'ものの', 'ことか'], ans: 0, exp: 'N + にもかかわらず = in spite of / despite ~!', href: 'n2-grammar.html', label: 'JLPT N2 Grammar' },
-        { tag: 'Idiom', q: '「朝飯前」(あさめしまえ)', sub: 'Literally "before breakfast" — what does it mean?', opts: ['A piece of cake!', 'Waking up early', 'Skipping breakfast'], ans: 0, exp: '朝飯前 = super easy, effortless ("a piece of cake")!', href: 'idioms.html', label: 'Idioms & Slang (40)' },
-        { tag: 'Onomatopoeia', q: 'でんしゃに（　　　）まにあいました！', sub: '"I made the train just in the nick of time!"', opts: ['ギリギリ', 'のんびり', 'ペラペラ'], ans: 0, exp: 'ギリギリ = barely / just in time!', href: 'onomato.html', label: 'Onomatopoeia (42)' },
-        { tag: 'N4→N3 RPG', q: '手を 洗っ（　　　）、ごはんを食べます。', sub: '"After washing my hands, I eat."', opts: ['てから', 'るから', 'たばかり'], ans: 0, exp: 'V-て + から clearly shows step 1 → step 2 ("after doing A")!', href: 'grammar-quest.html', label: 'OHAYO Grammar Quest' },
-        { tag: 'JLPT N3', q: '駅に着いた（　　　）、電車が出発してしまった。', sub: '"The very instant I arrived, the train left!"', opts: ['最中に', 'とたんに', 'ついでに'], ans: 1, exp: 'V-た + とたんに = the very moment A happened, unexpected B happened!', href: 'n3-grammar.html', label: 'JLPT N3 Grammar' },
-        { tag: 'Idiom', q: '「花より団子」(はなよりだんご)', sub: 'What does "dumplings over flowers" mean?', opts: ['Food/practicality over looks', 'Spring is coming', 'Sweets are expensive'], ans: 0, exp: 'Choosing tasty food or practical benefits over aesthetics!', href: 'idioms.html', label: 'Idioms & Slang (40)' },
-        { tag: 'Travel', q: 'お店で「おすすめは なんですか？」', sub: 'What does this useful travel phrase mean?', opts: ['Where is the restroom?', 'What do you recommend?', 'How much is this?'], ans: 1, exp: 'おすすめ = recommendation — great at ramen shops & izakayas!', href: 'trip-quiz.html', label: 'Travel Quiz (25)' },
-        { tag: 'JLPT N2', q: '大雪で欠航になったため、出張を延期（　　　）。', sub: '"Had no choice but to postpone the trip."', opts: ['せざるを得ない', 'しがたい', 'つつある'], ans: 0, exp: 'する → せざるを得ない = have no choice but to do ~!', href: 'n2-grammar.html', label: 'JLPT N2 Grammar' },
-        { tag: 'Onomatopoeia', q: 'あつい日に 冷たい水を（　　　）飲みました。', sub: 'Choose the sound of gulping down a cold drink!', opts: ['ゴクゴク', 'モグモグ', 'シトシト'], ans: 0, exp: 'ゴクゴク = gulping liquids; モグモグ = chewing food!', href: 'onomato.html', label: 'Onomatopoeia (42)' },
-        { tag: 'JLPT N3', q: '郵便局へ行く（　　　）、スーパーで牛乳を買った。', sub: '"While I was heading to the post office anyway..."', opts: ['ついでに', 'くせに', '次第'], ans: 0, exp: 'ついでに = doing B while already doing main task A!', href: 'n3-grammar.html', label: 'JLPT N3 Grammar' },
-        { tag: 'Idiom', q: '「サバを読む」(さばをよむ)', sub: 'What does "counting mackerel" mean in slang?', opts: ['Fudging / lying about your age or numbers', 'Going fishing', 'Reading fast'], ans: 0, exp: 'サバを読む = fudging numbers (especially making yourself sound younger)!', href: 'idioms.html', label: 'Idioms & Slang (40)' },
-        { tag: 'JLPT N2', q: 'お気に入りの靴を履いた日（　　　）、どしゃ降りになる。', sub: '"Of all days, it pours on the day I wear my favorite shoes!"', opts: ['に限って', 'に限らず', 'にそって'], ans: 0, exp: '〜に限って (2) = "of all times/days" (Murphy’s law)!', href: 'n2-grammar.html', label: 'JLPT N2 Grammar' },
-        { tag: 'Onomatopoeia', q: '一日じゅう歩いて、もう（　　　）です。', sub: 'Choose the word for "totally exhausted"!', opts: ['クタクタ', 'ワクワク', 'ツルツル'], ans: 0, exp: 'クタクタ = completely worn out / exhausted!', href: 'onomato.html', label: 'Onomatopoeia (42)' },
-        { tag: 'JLPT N3', q: 'インターネット（　　　）あれば、どこでも仕事ができる。', sub: '"As long as I just have internet..."', opts: ['さえ', 'に比べて', 'に応じて'], ans: 0, exp: '〜さえ〜ば = if only / as long as this one condition is met!', href: 'n3-grammar.html', label: 'JLPT N3 Grammar' },
-        { tag: 'Travel', q: 'レジで「カードは つかえますか？」', sub: 'What are you asking at checkout?', opts: ['Do you have a bag?', 'Can I pay by card?', 'Is tax included?'], ans: 1, exp: 'カードは使えますか？ = "Can I use a credit/debit card?"', href: 'trip-flashcards.html', label: 'Travel Flashcards' },
-        { tag: 'JLPT N2', q: 'この旅館は 料金が安い（　　　）、食事がとても豪華だ。', sub: '"Considering how cheap it is, the food is luxurious!"', opts: ['わりに', 'もかまわず', 'に対して'], ans: 0, exp: '〜わりに = considering ~ / for a ~ (surprising contrast)!', href: 'n2-grammar.html', label: 'JLPT N2 Grammar' },
-        { tag: 'Idiom', q: '「頭が固い」(あたまがかたい)', sub: 'What does "having a hard head" describe?', opts: ['Stubborn / inflexible thinker', 'Very smart', 'Having a headache'], ans: 0, exp: '頭が固い = rigid, inflexible, stubborn!', href: 'idioms.html', label: 'Idioms & Slang (40)' },
-        { tag: 'N4→N3 RPG', q: '私（　　　）、家族はいちばん大切です。', sub: '"For me / from my point of view..."', opts: ['にとって', 'について', 'のかわりに'], ans: 0, exp: 'にとって = "for [person]" (expressing value or opinion)!', href: 'grammar-quest.html', label: 'OHAYO Grammar Quest' },
-        { tag: 'JLPT N2', q: '万が一に備えて、保険には 入っておく（　　　）。', sub: '"Nothing beats having insurance just in case!"', opts: ['に越したことはない', 'にすぎない', 'ものだ'], ans: 0, exp: '〜に越したことはない = "it’s always best to ~ / nothing beats ~"!', href: 'n2-grammar.html', label: 'JLPT N2 Grammar' },
-        { tag: 'Onomatopoeia', q: '明日の日本旅行が楽しみで（　　　）しています！', sub: 'Choose the word for "thrilled / excited"!', opts: ['ワクワク', 'イライラ', 'ボロボロ'], ans: 0, exp: 'ワクワク = excited and looking forward to something fun!', href: 'onomato.html', label: 'Onomatopoeia (42)' }
+        { tag: 'Idiom', q: '「猫の手も借りたい」(ねこのてもかりたい)', ro: 'neko no te mo karitai', sub: 'What does this everyday idiom mean?', opts: ['Extremely busy!', 'Love cats deeply', 'Very sleepy'], ans: 0, exp: 'Literally "want to borrow even a cat’s paw" = swamped with work!', href: 'idioms.html', label: 'Idioms & Slang (40)' },
+        { tag: 'Onomatopoeia', q: 'テストのまえで、むねが（　　　）しています。', ro: 'Tesuto no mae de, mune ga ( ? ) shite imasu.', optsRo: ['pekopeko', 'dokidoki', 'pikapika'], sub: 'Choose the sound word for a pounding / nervous heart!', opts: ['ペコペコ', 'ドキドキ', 'ピカピカ'], ans: 1, exp: 'ドキドキ = heart pounding with excitement or nervousness!', href: 'onomato.html', label: 'Onomatopoeia (42)' },
+        { tag: 'Travel', q: 'レストランで「お会計（かいけい）おねがいします」', ro: 'Resutoran de “Okaikei onegai shimasu”', sub: 'When do you say this in Japan?', opts: ['Asking for the menu', 'Asking for the check', 'Ordering water'], ans: 1, exp: 'お会計お願いします = "Check, please!" — essential in every restaurant.', href: 'trip-flashcards.html', label: 'Travel Flashcards' },
+        { tag: 'N4→N3 RPG', q: 'きのうは いそがしくて、3時間（　　　）。', ro: 'Kinō wa isogashikute, san-jikan ( ? ).', optsRo: ['shika neraremasen deshita', 'shika nemashita', 'dake neraremasen deshita'], sub: '"I could ONLY sleep 3 hours!"', opts: ['しか ねられませんでした', 'しか ねました', 'だけ ねられませんでした'], ans: 0, exp: 'しか ALWAYS pairs with a negative verb (~ない / ~ませんでした)!', href: 'grammar-quest.html', label: 'OHAYO Grammar Quest' },
+        { tag: 'JLPT N3', q: 'せっかくのピザが さめない（　　　）、はやく食べよう！', ro: 'Sekkaku no piza ga samenai ( ? ), hayaku tabeyō!', optsRo: ['tame ni', 'uchi ni', 'to itte mo'], sub: '"Before the pizza gets cold!"', opts: ['ために', 'うちに', 'といっても'], ans: 1, exp: '〜ないうちに = before the state changes (while it is still warm)!', href: 'n3-grammar.html', label: 'JLPT N3 Grammar' },
+        { tag: 'Idiom', q: '「目からうろこ」(めからうろこ)', ro: 'me kara uroko', sub: 'When do Japanese people say this?', opts: ['When eyes hurt', 'Having an "Aha!" moment', 'Crying at a movie'], ans: 1, exp: '目からうろこ = suddenly understanding something clearly ("scales falling from eyes")!', href: 'idioms.html', label: 'Idioms & Slang (40)' },
+        { tag: 'Onomatopoeia', q: 'おなかが（　　　）です！なにか食べよう。', ro: 'Onaka ga ( ? ) desu! Nanika tabeyō.', optsRo: ['pekopeko', 'fuwafuwa', 'nikoniko'], sub: 'Choose the sound word for "starving hungry"!', opts: ['ペコペコ', 'フワフワ', 'ニコニコ'], ans: 0, exp: 'ペコペコ = super hungry (stomach totally empty)!', href: 'onomato.html', label: 'Onomatopoeia (42)' },
+        { tag: 'Travel', q: 'カフェで「もちかえり できますか？」', ro: 'Kafe de “Mochikaeri dekimasu ka?”', sub: 'What are you asking the staff?', opts: ['Can I sit here?', 'Can I get this to go?', 'Is Wi-Fi free?'], ans: 1, exp: '持ち帰り（もちかえり）= takeout / to go!', href: 'trip-listen.html', label: 'Listen in Japan' },
+        { tag: 'N4→N3 RPG', q: '日本語は 話せば（　　　）楽しくなります。', ro: 'Nihongo wa hanaseba ( ? ) tanoshiku narimasu.', optsRo: ['hanasu hodo', 'hanashita hodo', 'hanashite hodo'], sub: '"The more you speak, the more fun it gets!"', opts: ['話すほど', '話したほど', '話してほど'], ans: 0, exp: 'V-ば + V-dict + ほど = "the more A, the more B"!', href: 'grammar-quest.html', label: 'OHAYO Grammar Quest' },
+        { tag: 'JLPT N3', q: 'みなさんの協力の（　　　）、イベントは大成功でした！', ro: 'Mina-san no kyōryoku no ( ? ), ibento wa daiseikō deshita!', optsRo: ['sei de', 'okage de', 'ni oite'], sub: '"Thanks to everyone’s help..."', opts: ['せいで', 'おかげで', 'において'], ans: 1, exp: 'おかげで = thanks to (positive result); せいで = because of (negative).', href: 'n3-grammar.html', label: 'JLPT N3 Grammar' },
+        { tag: 'JLPT N2', q: '強い雨（　　　）、スタジアムは満員だった。', ro: 'Tsuyoi ame ( ? ), sutajiamu wa man’in datta.', optsRo: ['ni mo kakawarazu', 'mono no', 'koto ka'], sub: '"Despite the heavy rain, the stadium was packed."', opts: ['にもかかわらず', 'ものの', 'ことか'], ans: 0, exp: 'N + にもかかわらず = in spite of / despite ~!', href: 'n2-grammar.html', label: 'JLPT N2 Grammar' },
+        { tag: 'Idiom', q: '「朝飯前」(あさめしまえ)', ro: 'asameshimae', sub: 'Literally "before breakfast" — what does it mean?', opts: ['A piece of cake!', 'Waking up early', 'Skipping breakfast'], ans: 0, exp: '朝飯前 = super easy, effortless ("a piece of cake")!', href: 'idioms.html', label: 'Idioms & Slang (40)' },
+        { tag: 'Onomatopoeia', q: 'でんしゃに（　　　）まにあいました！', ro: 'Densha ni ( ? ) ma ni aimashita!', optsRo: ['girigiri', 'nonbiri', 'perapera'], sub: '"I made the train just in the nick of time!"', opts: ['ギリギリ', 'のんびり', 'ペラペラ'], ans: 0, exp: 'ギリギリ = barely / just in time!', href: 'onomato.html', label: 'Onomatopoeia (42)' },
+        { tag: 'N4→N3 RPG', q: '手を 洗っ（　　　）、ごはんを食べます。', ro: 'Te o arat ( ? ), gohan o tabemasu.', optsRo: ['te kara', 'ru kara', 'ta bakari'], sub: '"After washing my hands, I eat."', opts: ['てから', 'るから', 'たばかり'], ans: 0, exp: 'V-て + から clearly shows step 1 → step 2 ("after doing A")!', href: 'grammar-quest.html', label: 'OHAYO Grammar Quest' },
+        { tag: 'JLPT N3', q: '駅に着いた（　　　）、電車が出発してしまった。', ro: 'Eki ni tsuita ( ? ), densha ga shuppatsu shite shimatta.', optsRo: ['saichū ni', 'totan ni', 'tsuide ni'], sub: '"The very instant I arrived, the train left!"', opts: ['最中に', 'とたんに', 'ついでに'], ans: 1, exp: 'V-た + とたんに = the very moment A happened, unexpected B happened!', href: 'n3-grammar.html', label: 'JLPT N3 Grammar' },
+        { tag: 'Idiom', q: '「花より団子」(はなよりだんご)', ro: 'hana yori dango', sub: 'What does "dumplings over flowers" mean?', opts: ['Food/practicality over looks', 'Spring is coming', 'Sweets are expensive'], ans: 0, exp: 'Choosing tasty food or practical benefits over aesthetics!', href: 'idioms.html', label: 'Idioms & Slang (40)' },
+        { tag: 'Travel', q: 'お店で「おすすめは なんですか？」', ro: 'Omise de “Osusume wa nan desu ka?”', sub: 'What does this useful travel phrase mean?', opts: ['Where is the restroom?', 'What do you recommend?', 'How much is this?'], ans: 1, exp: 'おすすめ = recommendation — great at ramen shops & izakayas!', href: 'trip-quiz.html', label: 'Travel Quiz (25)' },
+        { tag: 'JLPT N2', q: '大雪で欠航になったため、出張を延期（　　　）。', ro: 'Ōyuki de kekkō ni natta tame, shutchō o enki ( ? ).', optsRo: ['sezaru o enai', 'shigatai', 'tsutsu aru'], sub: '"Had no choice but to postpone the trip."', opts: ['せざるを得ない', 'しがたい', 'つつある'], ans: 0, exp: 'する → せざるを得ない = have no choice but to do ~!', href: 'n2-grammar.html', label: 'JLPT N2 Grammar' },
+        { tag: 'Onomatopoeia', q: 'あつい日に 冷たい水を（　　　）飲みました。', ro: 'Atsui hi ni tsumetai mizu o ( ? ) nomimashita.', optsRo: ['gokugoku', 'mogumogu', 'shitoshito'], sub: 'Choose the sound of gulping down a cold drink!', opts: ['ゴクゴク', 'モグモグ', 'シトシト'], ans: 0, exp: 'ゴクゴク = gulping liquids; モグモグ = chewing food!', href: 'onomato.html', label: 'Onomatopoeia (42)' },
+        { tag: 'JLPT N3', q: '郵便局へ行く（　　　）、スーパーで牛乳を買った。', ro: 'Yūbinkyoku e iku ( ? ), sūpā de gyūnyū o katta.', optsRo: ['tsuide ni', 'kuse ni', 'shidai'], sub: '"While I was heading to the post office anyway..."', opts: ['ついでに', 'くせに', '次第'], ans: 0, exp: 'ついでに = doing B while already doing main task A!', href: 'n3-grammar.html', label: 'JLPT N3 Grammar' },
+        { tag: 'Idiom', q: '「サバを読む」(さばをよむ)', ro: 'saba o yomu', sub: 'What does "counting mackerel" mean in slang?', opts: ['Fudging / lying about your age or numbers', 'Going fishing', 'Reading fast'], ans: 0, exp: 'サバを読む = fudging numbers (especially making yourself sound younger)!', href: 'idioms.html', label: 'Idioms & Slang (40)' },
+        { tag: 'JLPT N2', q: 'お気に入りの靴を履いた日（　　　）、どしゃ降りになる。', ro: 'Okiniiri no kutsu o haita hi ( ? ), doshaburi ni naru.', optsRo: ['ni kagitte', 'ni kagirazu', 'ni sotte'], sub: '"Of all days, it pours on the day I wear my favorite shoes!"', opts: ['に限って', 'に限らず', 'にそって'], ans: 0, exp: '〜に限って (2) = "of all times/days" (Murphy’s law)!', href: 'n2-grammar.html', label: 'JLPT N2 Grammar' },
+        { tag: 'Onomatopoeia', q: '一日じゅう歩いて、もう（　　　）です。', ro: 'Ichinichijū aruite, mō ( ? ) desu.', optsRo: ['kutakuta', 'wakuwaku', 'tsurutsuru'], sub: 'Choose the word for "totally exhausted"!', opts: ['クタクタ', 'ワクワク', 'ツルツル'], ans: 0, exp: 'クタクタ = completely worn out / exhausted!', href: 'onomato.html', label: 'Onomatopoeia (42)' },
+        { tag: 'JLPT N3', q: 'インターネット（　　　）あれば、どこでも仕事ができる。', ro: 'Intānetto ( ? ) areba, doko demo shigoto ga dekiru.', optsRo: ['sae', 'ni kurabete', 'ni ōjite'], sub: '"As long as I just have internet..."', opts: ['さえ', 'に比べて', 'に応じて'], ans: 0, exp: '〜さえ〜ば = if only / as long as this one condition is met!', href: 'n3-grammar.html', label: 'JLPT N3 Grammar' },
+        { tag: 'Travel', q: 'レジで「カードは つかえますか？」', ro: 'Reji de “Kādo wa tsukaemasu ka?”', sub: 'What are you asking at checkout?', opts: ['Do you have a bag?', 'Can I pay by card?', 'Is tax included?'], ans: 1, exp: 'カードは使えますか？ = "Can I use a credit/debit card?"', href: 'trip-flashcards.html', label: 'Travel Flashcards' },
+        { tag: 'JLPT N2', q: 'この旅館は 料金が安い（　　　）、食事がとても豪華だ。', ro: 'Kono ryokan wa ryōkin ga yasui ( ? ), shokuji ga totemo gōka da.', optsRo: ['wari ni', 'mo kamawazu', 'ni taishite'], sub: '"Considering how cheap it is, the food is luxurious!"', opts: ['わりに', 'もかまわず', 'に対して'], ans: 0, exp: '〜わりに = considering ~ / for a ~ (surprising contrast)!', href: 'n2-grammar.html', label: 'JLPT N2 Grammar' },
+        { tag: 'Idiom', q: '「頭が固い」(あたまがかたい)', ro: 'atama ga katai', sub: 'What does "having a hard head" describe?', opts: ['Stubborn / inflexible thinker', 'Very smart', 'Having a headache'], ans: 0, exp: '頭が固い = rigid, inflexible, stubborn!', href: 'idioms.html', label: 'Idioms & Slang (40)' },
+        { tag: 'N4→N3 RPG', q: '私（　　　）、家族はいちばん大切です。', ro: 'Watashi ( ? ), kazoku wa ichiban taisetsu desu.', optsRo: ['ni totte', 'ni tsuite', 'no kawari ni'], sub: '"For me / from my point of view..."', opts: ['にとって', 'について', 'のかわりに'], ans: 0, exp: 'にとって = "for [person]" (expressing value or opinion)!', href: 'grammar-quest.html', label: 'OHAYO Grammar Quest' },
+        { tag: 'JLPT N2', q: '万が一に備えて、保険には 入っておく（　　　）。', ro: 'Man ga ichi ni sonaete, hoken ni wa haitte oku ( ? ).', optsRo: ['ni koshita koto wa nai', 'ni suginai', 'mono da'], sub: '"Nothing beats having insurance just in case!"', opts: ['に越したことはない', 'にすぎない', 'ものだ'], ans: 0, exp: '〜に越したことはない = "it’s always best to ~ / nothing beats ~"!', href: 'n2-grammar.html', label: 'JLPT N2 Grammar' },
+        { tag: 'Onomatopoeia', q: '明日の日本旅行が楽しみで（　　　）しています！', ro: 'Ashita no Nihon ryokō ga tanoshimi de ( ? ) shite imasu!', optsRo: ['wakuwaku', 'iraira', 'boroboro'], sub: 'Choose the word for "thrilled / excited"!', opts: ['ワクワク', 'イライラ', 'ボロボロ'], ans: 0, exp: 'ワクワク = excited and looking forward to something fun!', href: 'onomato.html', label: 'Onomatopoeia (42)' }
     ];
 
     function initDailyChallenge() {
@@ -3825,6 +3826,7 @@ nav :is(.theme-btn, .ls-btn)::before { content: ''; position: absolute; inset: -
 
             tagEl.textContent = (isBonus ? '🎲 Bonus · ' : '📅 Today · ') + it.tag;
             qEl.textContent = it.q;
+            document.getElementById('dailyRo').textContent = it.ro;
             subEl.textContent = it.sub;
             fbEl.classList.remove('show');
             optsEl.innerHTML = '';
@@ -3834,7 +3836,7 @@ nav :is(.theme-btn, .ls-btn)::before { content: ''; position: absolute; inset: -
             document.getElementById('omkNo').textContent = 'No. ' + (idx + 1);
 
             var shuffled = it.opts.map(function(txt, origIdx) {
-                return { txt: txt, isCorrect: origIdx === it.ans };
+                return { txt: txt, ro: it.optsRo && it.optsRo[origIdx], isCorrect: origIdx === it.ans };
             });
             for (var si = shuffled.length - 1; si > 0; si--) {
                 var sj = (isBonus ? Math.floor(Math.random() * (si + 1)) : ((seed + idx + si) % (si + 1)));
@@ -3847,6 +3849,11 @@ nav :is(.theme-btn, .ls-btn)::before { content: ''; position: absolute; inset: -
                 b.type = 'button';
                 b.className = 'daily-opt';
                 b.textContent = itemOpt.txt;
+                if (itemOpt.ro) {
+                    var ro = document.createElement('small');
+                    ro.lang = 'ja-Latn'; ro.textContent = itemOpt.ro;
+                    b.setAttribute('data-no-i18n', ''); b.append(ro);
+                }
                 b.onclick = function() {
                     var all = optsEl.querySelectorAll('.daily-opt');
                     all.forEach(function(x) { x.disabled = true; });

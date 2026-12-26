@@ -1,11 +1,11 @@
 /* OHAYO CENTER — Lightweight Network-First Service Worker for PWA */
-const CACHE_NAME = 'ohayo-pwa-v3';
+const CACHE_NAME = 'ohayo-pwa-v4';
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
   '/icon.png',
-  '/icon-512.png'
+  '/images/street/icons/app-icon.webp'
 ];
 
 self.addEventListener('install', (event) => {
