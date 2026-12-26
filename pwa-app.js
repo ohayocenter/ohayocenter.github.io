@@ -40,29 +40,29 @@
   style.textContent = [
     /* Bottom Tab Bar (App mode only) */
     'body.ohayo-app-mode { padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important; }',
+    /* Same look as the street map at the bottom of the top page */
     '.ohayo-app-tabbar {',
     '  position: fixed; top: auto; left: 0; right: 0; bottom: 0; height: auto; z-index: 9998;',
-    '  display: grid; grid-template-columns: repeat(4, 1fr); align-items: center;',
-    '  background: rgba(255, 255, 255, 0.97);',
-    '  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);',
-    '  border-top: 1px solid rgba(44, 62, 80, 0.1);',
-    '  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.05);',
-    '  padding: 8px 6px max(14px, calc(8px + env(safe-area-inset-bottom, 0px)));',
+    '  display: grid; grid-template-columns: repeat(4, 1fr); align-items: start;',
+    '  background: #fffaf0; border-top: 2px solid #e5b57a;',
+    '  box-shadow: 0 -4px 14px rgba(20, 30, 45, 0.25);',
+    '  padding: 7px 4px calc(6px + env(safe-area-inset-bottom, 0px));',
     '  font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;',
     '}',
-    'body.dark-mode .ohayo-app-tabbar, body[data-theme="dark"] .ohayo-app-tabbar {',
-    '  background: rgba(15, 23, 42, 0.96); border-top-color: rgba(148, 163, 184, 0.18);',
-    '}',
     '.ohayo-app-tab {',
-    '  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;',
-    '  background: none; border: none; text-decoration: none; cursor: pointer;',
-    '  color: #64748b; font-size: 0.66rem; font-weight: 700; padding: 2px; line-height: 1.15;',
-    '  letter-spacing: 0.02em; -webkit-tap-highlight-color: transparent;',
+    '  display: block; min-width: 0; margin: 0 6px; padding: 4px 2px 3px; border: none; border-radius: 11px; background: none;',
+    '  color: #3d2a17; font: inherit; font-size: 0.7rem; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none;',
+    '  cursor: pointer; -webkit-tap-highlight-color: transparent;',
     '}',
-    'body.dark-mode .ohayo-app-tab, body[data-theme="dark"] .ohayo-app-tab { color: #94a3b8; }',
-    '.ohayo-app-tab svg { width: 21px; height: 21px; display: block; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }',
-    '.ohayo-app-tab.is-active, .ohayo-app-tab:active { color: #e67e22; }',
-    'body.dark-mode .ohayo-app-tab.is-active, body[data-theme="dark"] .ohayo-app-tab.is-active { color: #ff9f43; }',
+    '.ohayo-app-tab i {',
+    '  display: grid; place-items: center; width: 36px; height: 32px; margin: 0 auto 3px; border-radius: 9px 9px 4px 4px;',
+    '  background: var(--c); color: #fff; font-style: normal; font-size: 1.2rem; font-weight: 700; line-height: 1;',
+    '}',
+    '.ohayo-app-tab svg { width: 20px; height: 20px; display: block; stroke: currentColor; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }',
+    '.ohayo-app-tab.is-active, .ohayo-app-tab:active { background: #ffdfae; }',
+    'body.dark-mode .ohayo-app-tabbar, body[data-theme="dark"] .ohayo-app-tabbar { background: #1b2130; border-top-color: #5b4a36; }',
+    'body.dark-mode .ohayo-app-tab, body[data-theme="dark"] .ohayo-app-tab { color: #fff; }',
+    'body.dark-mode .ohayo-app-tab.is-active, body[data-theme="dark"] .ohayo-app-tab.is-active { background: #ffdfae; color: #3d2a17; }',
 
     /* Install Banner Button on index.html */
     '.ohayo-pwa-banner {',
@@ -165,6 +165,22 @@
     var isHome = (path === '/' || path === '/index.html');
     var isBooking = (path === '/booking-recurring.html');
 
+    // The top page has its own street map at the bottom: use that one instead of a second bar
+    if (isHome && document.getElementById('streetMap')) {
+      if (location.hash === '#matSearchInput') setTimeout(function () { if (window.OhayoSearch) window.OhayoSearch.open(); }, 300);
+      return;
+    }
+
+    var LABELS = {
+      en: ['Back', 'Study', 'Search', 'Lessons'], ja: ['戻る', '教材', '検索', '予約'],
+      es: ['Volver', 'Material', 'Buscar', 'Clases'], it: ['Indietro', 'Materiali', 'Cerca', 'Lezioni'],
+      pt: ['Voltar', 'Material', 'Buscar', 'Aulas'], yue: ['返回', '教材', '搜尋', '預約'],
+      'zh-Hans': ['返回', '教材', '搜索', '预约'], 'zh-Hant': ['返回', '教材', '搜尋', '預約']
+    };
+    var lang = 'en';
+    try { lang = localStorage.getItem('ohayo_site_lang') || 'en'; } catch (e) {}
+    var label = LABELS[lang] || LABELS.en;
+
     var bar = document.createElement('div');
     bar.id = 'ohayoAppTabbar';
     bar.className = 'ohayo-app-tabbar';
@@ -172,20 +188,20 @@
     bar.setAttribute('aria-label', 'App navigation');
     bar.innerHTML =
       '<button type="button" class="ohayo-app-tab" id="ohayoAppBack">' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>' +
-        '<span>Back</span>' +
+        '<i style="--c:#6b421d" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></i>' +
+        '<span>' + label[0] + '</span>' +
       '</button>' +
       '<a class="ohayo-app-tab" data-app-tab="study" href="/index.html#resources">' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22V5.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5a2.5 2.5 0 0 1 2.5 2V5.5z"/></svg>' +
-        '<span>Study</span>' +
+        '<i lang="ja" style="--c:#27a05c" aria-hidden="true">学</i>' +
+        '<span>' + label[1] + '</span>' +
       '</a>' +
       '<a class="ohayo-app-tab" data-app-tab="search" id="ohayoAppSearch" href="/index.html#matSearchInput">' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
-        '<span>Search</span>' +
+        '<i style="--c:#6b421d" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></i>' +
+        '<span>' + label[2] + '</span>' +
       '</a>' +
       '<a class="ohayo-app-tab" data-app-tab="lessons" href="/booking-recurring.html">' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>' +
-        '<span>Lessons</span>' +
+        '<i lang="ja" style="--c:#d8432f" aria-hidden="true">予</i>' +
+        '<span>' + label[3] + '</span>' +
       '</a>';
 
     document.body.appendChild(bar);

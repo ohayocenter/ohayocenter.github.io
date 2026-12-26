@@ -598,6 +598,9 @@
     .status-banner.info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; }
     .status-banner.success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
     .status-banner.error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+    .status-banner.moved { background: #fff5eb; border: 1px solid #ffd9a8; color: #7c2d12; }
+    .next-open-time { display: block; margin: 8px 0 10px; font-size: 1.1rem; }
+    .next-open-btn { display: block; width: 100%; max-width: 320px; min-height: 44px; padding: 10px 16px; border: none; border-radius: 999px; background: #ff9f43; color: #2c1a05; font: inherit; font-weight: 700; cursor: pointer; }
 
     /* --- Top Mode Tabs (Book vs Cancel/Reschedule) --- */
     .mode-tabs {
@@ -864,7 +867,7 @@
   </style>
 <script src="i18n/lang-carry.js"></script>
 <script src="nav-dropdown.js?v=street1" defer></script>
-<script src="pwa-app.js?v=6" defer></script>
+<script src="pwa-app.js?v=7" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -1165,6 +1168,9 @@
         msgChecking: 'Checking Google Calendar availability for all weeks...',
         errCheckFail: 'Could not check availability.',
         errConflict: 'Some weeks are already booked. Enable "Auto-skip busy weeks" or pick another time.',
+        msgNotOpen: 'Sorry, this time is not open.', msgPickOther: 'Please choose another time.',
+        msgNextOpen: 'The next open time is:', btnTakeNext: 'Book this time instead',
+        msgMoved: 'Sorry, some weeks are already booked, so we moved those lessons to the next open week. First lesson:',
         msgAllOk: n => `All ${n} weekly slots are available! Review below and click Confirm.`,
         errConn: m => `Connection error: ${m}`,
         errInvalidInfo: 'Please enter your name and a valid email address.',
@@ -1259,6 +1265,9 @@
         msgChecking: 'Googleカレンダーの全週の空き状況を確認しています...',
         errCheckFail: '空き状況の確認に失敗しました。',
         errConflict: '一部の週が埋まっています。「自動で翌週にスライド」をオンにするか、別の日時をお選びください。',
+        msgNotOpen: 'すみません、この時間は空いていません。', msgPickOther: 'ほかの時間を選んでください。',
+        msgNextOpen: 'いちばん早く空いている時間は、こちらです：', btnTakeNext: 'この時間を選ぶ',
+        msgMoved: 'すみません、埋まっている週がありました。その分は、次に空いている週に変えました。最初のレッスン：',
         msgAllOk: n => `全${n}回分の空きを確認しました！下の予定を確認して確定ボタンを押してください。`,
         errConn: m => `通信エラー: ${m}`,
         errInvalidInfo: 'お名前と正しいメールアドレスを入力してください。',
@@ -1353,6 +1362,9 @@
         msgChecking: '正在檢查 Google 日曆每週空位...',
         errCheckFail: '無法查詢空位，請稍後再試。',
         errConflict: '部分星期已經約滿。請剔選「自動順延去下星期」或揀選其他時間。',
+        msgNotOpen: '唔好意思，呢個時間冇空位。', msgPickOther: '請揀第二個時間。',
+        msgNextOpen: '最快有空位嘅時間：', btnTakeNext: '揀呢個時間',
+        msgMoved: '唔好意思，有啲星期已經約滿，嗰啲課堂已經改到下一個有空位嘅星期。第一堂：',
         msgAllOk: n => `全部 ${n} 堂都有空位！請核對以下日期再按確認預約。`,
         errConn: m => `連線錯誤：${m}`,
         errInvalidInfo: '請輸入你嘅姓名同有效電郵地址。',
@@ -1447,6 +1459,9 @@
         msgChecking: '正在查询 Google 日历每周空闲情况...',
         errCheckFail: '查询失败，请稍后重试。',
         errConflict: '部分日期已被预约。请勾选“自动顺延至下一周”或选择其他时段。',
+        msgNotOpen: '抱歉，这个时间没有空位。', msgPickOther: '请选择其他时间。',
+        msgNextOpen: '最早的空闲时间：', btnTakeNext: '选择这个时间',
+        msgMoved: '抱歉，有些星期已被预约，这些课已改到下一个有空的星期。第一节课：',
         msgAllOk: n => `全部 ${n} 节课均有空位！请核对下方日期后点击确认预约。`,
         errConn: m => `连接错误：${m}`,
         errInvalidInfo: '请输入您的姓名和有效的电子邮箱。',
@@ -1541,6 +1556,9 @@
         msgChecking: 'Vérification des disponibilités sur Google Agenda...',
         errCheckFail: 'Impossible de vérifier les disponibilités.',
         errConflict: 'Certaines semaines sont déjà prises. Activez le décalage automatique ou choisissez un autre créneau.',
+        msgNotOpen: 'Désolé, cet horaire n’est pas libre.', msgPickOther: 'Choisissez-en un autre.',
+        msgNextOpen: 'Prochain horaire libre :', btnTakeNext: 'Choisir cet horaire',
+        msgMoved: 'Désolé, certaines semaines sont déjà prises. Ces cours ont été déplacés à la prochaine semaine libre. Premier cours :',
         msgAllOk: n => `Les ${n} créneaux sont disponibles ! Vérifiez ci-dessous puis confirmez.`,
         errConn: m => `Erreur de connexion : ${m}`,
         errInvalidInfo: 'Veuillez saisir votre nom et une adresse e-mail valide.',
@@ -1635,6 +1653,9 @@
         msgChecking: 'Comprobando disponibilidad en Google Calendar...',
         errCheckFail: 'No se pudo comprobar la disponibilidad.',
         errConflict: 'Algunas semanas están ocupadas. Activa "Saltar automáticamente semanas ocupadas" o elige otro horario.',
+        msgNotOpen: 'Lo sentimos, este horario no está libre.', msgPickOther: 'Elige otro, por favor.',
+        msgNextOpen: 'El próximo horario libre es:', btnTakeNext: 'Elegir este horario',
+        msgMoved: 'Lo sentimos, algunas semanas ya están ocupadas. Pasamos esas clases a la siguiente semana libre. Primera clase:',
         msgAllOk: n => `¡Las ${n} clases están disponibles! Revisa abajo y pulsa Confirmar.`,
         errConn: m => `Error de conexión: ${m}`,
         errInvalidInfo: 'Introduce tu nombre y un correo electrónico válido.',
@@ -1729,6 +1750,9 @@
         msgChecking: 'Verificando disponibilidade no Google Agenda...',
         errCheckFail: 'Não foi possível verificar a disponibilidade.',
         errConflict: 'Algumas semanas estão ocupadas. Ative "Pular automaticamente semanas ocupadas" ou escolha outro horário.',
+        msgNotOpen: 'Desculpe, este horário não está livre.', msgPickOther: 'Escolha outro, por favor.',
+        msgNextOpen: 'O próximo horário livre é:', btnTakeNext: 'Escolher este horário',
+        msgMoved: 'Desculpe, algumas semanas já estão ocupadas. Passamos essas aulas para a próxima semana livre. Primeira aula:',
         msgAllOk: n => `Todos os ${n} horários estão disponíveis! Revise abaixo e clique em Confirmar.`,
         errConn: m => `Erro de conexão: ${m}`,
         errInvalidInfo: 'Digite seu nome e um endereço de e-mail válido.',
@@ -2146,6 +2170,75 @@
       return slots;
     }
 
+    // Teacher's busy times and days off (same feed as the calendar on the top page).
+    // Single lessons only offer free times; weekly packs keep every time because busy weeks are skipped later.
+    // "Is this time open?" still asks the booking server, so the page also works when this feed fails.
+    const BUSY_FEED_URL = 'https://script.google.com/macros/s/AKfycbw4u0CGA0L8v4BPIwKBNuyf6qgt2SscK_zidZAiEX2GTgb5_3vOoD26YhgIX4y91Ehmmw/exec';
+    let busyRanges = [];
+
+    function getFreeSlotsForLocalDate(localDateStr) {
+      const durMs = selectedDuration * 60000;
+      return getSlotsForLocalDate(localDateStr).filter(s => {
+        const st = s.dtStart.getTime();
+        return !busyRanges.some(b => st < b.end && b.start < st + durMs);
+      });
+    }
+
+    // Soonest open time for a single lesson (daytime for the student when possible), confirmed by the booking server
+    async function findNextOpenSlot() {
+      if (!busyRanges.length) await loadBusyTimes();
+      if (!busyRanges.length) return null;
+      const first = getFirstBookableDate();
+      let free = [];
+      for (let i = 0; i < 34; i++) free = free.concat(getFreeSlotsForLocalDate(addDaysToDateStr(first, i)));
+      const daytime = free.filter(s => s.localHour >= 7 && s.localHour <= 22);
+      for (const s of (daytime.length ? daytime : free).slice(0, 4)) {
+        const r = await callGas({
+          action: 'check', startDate: s.jstDateStr, startTimeJst: s.jstTimeStr,
+          durationMin: selectedDuration, count: 1, autoSkip: false, email: ''
+        });
+        if (r.ok && r.slots && r.slots[0] && r.slots[0].status === 'ok') return s;
+      }
+      return null;
+    }
+
+    function showNotOpen(next) {
+      const dict = T();
+      setBanner('error', dict.msgNotOpen + ' ' + (next ? dict.msgNextOpen : dict.msgPickOther));
+      if (!next) return;
+      const when = document.createElement('strong');
+      when.className = 'next-open-time';
+      when.textContent = formatLocalRange(next.dtStart, selectedDuration);
+      const take = document.createElement('button');
+      take.type = 'button';
+      take.className = 'next-open-btn';
+      take.textContent = dict.btnTakeNext;
+      take.addEventListener('click', () => {
+        startDateEl.value = new Intl.DateTimeFormat('en-CA', { timeZone: userTz }).format(next.dtStart);
+        populateTimeOptions();
+        startTimeEl.value = next.value;
+        updateLocalTimePreview();
+        clearPreview();
+        btnCheck.click();
+      });
+      statusBanner.append(when, take);
+    }
+
+    async function loadBusyTimes() {
+      try {
+        const from = new Date();
+        const to = new Date(from.getTime() + 35 * 24 * 60 * 60 * 1000);
+        const res = await fetch(`${BUSY_FEED_URL}?start=${encodeURIComponent(from.toISOString())}&end=${encodeURIComponent(to.toISOString())}`);
+        busyRanges = (await res.json()).map(e => ({ start: Date.parse(e.start), end: Date.parse(e.end) }));
+      } catch (_) { return; }
+      if (lastCheckedSlots.length || btnCheck.disabled) return;
+      if (getLessonCount() === 1 && !getFreeSlotsForLocalDate(startDateEl.value).length) {
+        const next = [1, 2, 3, 4, 5, 6].map(i => addDaysToDateStr(startDateEl.value, i)).find(d => getFreeSlotsForLocalDate(d).length);
+        if (next) startDateEl.value = next;
+      }
+      populateTimeOptions();
+    }
+
     function parseSlotValue(val) {
       if (!val || !val.includes('|')) return null;
       const [jstDateStr, jstTimeStr, jstDowStr] = val.split('|');
@@ -2166,6 +2259,10 @@
         btn.type = 'button';
         btn.className = 'wd-btn' + (dow === 0 || dow === 6 ? ' weekend' : '') + (dow === activeDow ? ' active' : '');
         btn.innerHTML = `<span class="wd-name">${dict.weekdaysShort[dow]}</span><span class="wd-date">${parseInt(mm, 10)}/${parseInt(dd, 10)}</span>`;
+        if (getLessonCount() === 1 && !getFreeSlotsForLocalDate(nextStr).length) {
+          btn.disabled = true;
+          btn.style.opacity = '0.32';
+        }
         btn.addEventListener('click', () => {
           startDateEl.value = nextStr;
           populateTimeOptions();
@@ -2175,10 +2272,11 @@
       });
     }
 
-    function fillTimeSelect(selectEl, localDateStr, durOverride) {
+    function fillTimeSelect(selectEl, localDateStr, durOverride, freeOnly) {
       const prevParsed = parseSlotValue(selectEl.value);
       const prevTimeJst = prevParsed ? prevParsed.jstTimeStr : '';
-      const slots = getSlotsForLocalDate(localDateStr, durOverride);
+      const free = freeOnly ? getFreeSlotsForLocalDate(localDateStr) : [];
+      const slots = free.length ? free : getSlotsForLocalDate(localDateStr, durOverride);
       selectEl.innerHTML = '';
 
       slots.forEach(s => {
@@ -2257,7 +2355,7 @@
       weekdayHint.textContent = hintTxt;
       if (weekdayHint1Top) weekdayHint1Top.textContent = hintTxt;
       renderWeekdayPicker(localDow);
-      fillTimeSelect(startTimeEl, localDateStr);
+      fillTimeSelect(startTimeEl, localDateStr, undefined, isSingle);
       updateLocalTimePreview();
       if (selectedFreq === 2) renderWeekdayPicker2(localDow);
     }
@@ -2692,8 +2790,16 @@
         }
         const data = await callGas(payload);
         if (!data.ok) {
-          setBanner('error', data.error || dict.errCheckFail);
           clearPreview();
+          setBanner('error', data.error || dict.errCheckFail);
+        } else if (count === 1 && (data.slots || []).some(s => s.status !== 'ok')) {
+          // Never offer another day as if it were the chosen one: say it is taken and show the soonest open time
+          clearPreview();
+          setBanner('info', dict.msgChecking);
+          let next = null;
+          try { next = await findNextOpenSlot(); } catch (_) {}
+          if (startTimeEl.value !== `${slot1.jstDateStr}|${slot1.jstTimeStr}|${slot1.jstDow}`) { clearPreview(); return; } // another time was picked meanwhile
+          showNotOpen(next);
         } else {
           renderPreview(data.slots || [], false);
           renderExistingWarn(data.existingCount || 0);
@@ -2702,6 +2808,8 @@
           renderCreditStatus();
           if ((data.slots || []).some(s => s.status === 'conflict')) {
             setBanner('error', dict.errConflict);
+          } else if ((data.slots || []).some(s => s.status === 'shifted')) {
+            setBanner('moved', `${dict.msgMoved} ${formatLocalRange(new Date(data.slots[0].startIso), selectedDuration)}`);
           } else {
             setBanner('success', dict.msgAllOk(data.slots.length));
           }
@@ -3033,6 +3141,7 @@
     // Apply initial language & prefill on load
     loadStudentPrefill();
     applyLanguage(currentLang);
+    loadBusyTimes();
     if ((URL_PARAMS.get('tab') || '').toLowerCase() === 'manage') {
       switchModeTab('manage');
       if (manageEmailEl && manageEmailEl.value) loadMyBookings(false);

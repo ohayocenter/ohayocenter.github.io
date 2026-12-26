@@ -342,7 +342,7 @@
   // Load shared PWA app shell (standalone bottom tab bar + service worker)
   if (!window.__ohayoPwaLoaded) {
     var pwaScript = document.createElement('script');
-    pwaScript.src = 'pwa-app.js?v=5';
+    pwaScript.src = 'pwa-app.js?v=7';
     pwaScript.defer = true;
     document.head.appendChild(pwaScript);
   }
