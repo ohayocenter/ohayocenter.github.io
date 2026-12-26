@@ -47,8 +47,12 @@
   var sp = function (n) { return Math.floor((n + 1) / 2); };
   var shown = function (n) { if (!two) return [n]; var s = sp(n); return s === 0 ? [0] : [2 * s - 1, 2 * s].filter(function (i) { return i < N; }); };
   var step = function (d) { return two ? (sp(cur) + d <= 0 ? (sp(cur) + d < 0 ? -1 : 0) : 2 * (sp(cur) + d) - 1) : cur + d; };
+  /* tablets: the buttons move to the empty space beside the page, so the page can use the full height */
+  var touch = matchMedia('(pointer: coarse)');
   function layout() {
     if (turn) finish();
+    var DW = dlg.clientWidth, DH = dlg.clientHeight, both = DW >= 900 && DW > DH;
+    dlg.classList.toggle('pl-full', touch.matches && Math.min(DW, DH) >= 600 && (DW - (DH - 8) * 9 / 16 * (both ? 2 : 1)) / 2 >= 68);
     var W = stage.clientWidth, H = stage.clientHeight;
     two = W >= 900 && W > H;
     var w = Math.min(two ? W / 2 - 8 : W - 16, (H - 8) * 9 / 16), h = w * 16 / 9;
@@ -207,7 +211,11 @@
     var b = e.target.closest('.pl-say'); if (b) { say(b); return; }
     if (e.target.closest('a, button')) return;
     var f = e.target.closest('.pl-frame');
-    if (!f) { if (e.target === stage) dlg.close(); return; }
+    if (!f) {
+      if (dlg.classList.contains('pl-full')) go(step(e.clientX < stage.clientWidth / 2 ? -1 : 1));   /* beside the page, next to the arrows */
+      else if (e.target === stage) dlg.close();
+      return;
+    }
     if (e.pointerType === 'touch') return;
     var r = stage.getBoundingClientRect(); go(step(e.clientX < r.left + r.width / 2 ? -1 : 1));
   });
