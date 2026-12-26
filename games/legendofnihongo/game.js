@@ -1938,7 +1938,7 @@
       playPhraseAudio(q.audio, getSpeakText(q));
     };
     const isLast = formationCleared && state.battleIdx >= totalBattles() - 1;
-    btnNextBattle.textContent = !formationCleared ? '次の敵へ追撃 ▶' : (isLast ? '勝利リザルト ▶' : 'つぎのステージ ▶');
+    btnNextBattle.textContent = !formationCleared ? '次の敵へ追撃 ▶︎' : (isLast ? '勝利リザルト ▶︎' : 'つぎのステージ ▶︎');
     if (state.challenge) btnNextBattle.textContent = challengeNextText();
     feedbackWin.classList.remove('hidden');
 
@@ -2390,7 +2390,7 @@
       playPhraseAudio(q.audio, getSpeakText(q));
     };
     const isLast = formationCleared && state.battleIdx >= totalBattles() - 1;
-    btnNextBattle.textContent = !formationCleared ? '追撃する ▶' : (isLast ? '勝利リザルト ▶' : 'つぎのステージ ▶');
+    btnNextBattle.textContent = !formationCleared ? '追撃する ▶︎' : (isLast ? '勝利リザルト ▶︎' : 'つぎのステージ ▶︎');
     feedbackWin.classList.remove('hidden');
 
     scheduleNext(q);
@@ -2532,12 +2532,12 @@
         ? '⏰ 時間切れ！ Enterキー またはクリックで次へ'
         : '💥 ミス！ Enterキー またはクリックで次へ';
       typingInput.placeholder = (window.LegendLang && window.LegendLang.get() === 'en')
-        ? 'Press Enter or click here to continue ▶'
-        : 'Enterキー または ここをクリックで次へ ▶';
+        ? 'Press Enter or click here to continue ▶︎'
+        : 'Enterキー または ここをクリックで次へ ▶︎';
 
       choiceNextCue.textContent = isTimeout
-        ? '⏰ 時間切れ！ タップ または Enter で次へ ▶'
-        : '💥 ミス！ タップ または Enter で次へ ▶';
+        ? '⏰ 時間切れ！ タップ または Enter で次へ ▶︎'
+        : '💥 ミス！ タップ または Enter で次へ ▶︎';
       if (state.playMode === 'choice') {
         choiceNextCue.classList.remove('hidden');
         cmdWin.classList.add('is-choice-feedback');
@@ -2554,7 +2554,7 @@
 
     const isGameOver = state.hp <= 0;
     const isLast = formationCleared && state.battleIdx >= totalBattles() - 1;
-    btnNextBattle.textContent = isGameOver ? 'リザルトへ ▶' : (!formationCleared ? '次の敵へ追撃 ▶' : (isLast ? '勝利リザルト ▶' : 'つぎのステージ ▶'));
+    btnNextBattle.textContent = isGameOver ? 'リザルトへ ▶︎' : (!formationCleared ? '次の敵へ追撃 ▶︎' : (isLast ? '勝利リザルト ▶︎' : 'つぎのステージ ▶︎'));
     if (state.challenge) btnNextBattle.textContent = challengeNextText();
     btnNextBattle.classList.toggle('needs-action', !isCorrect || isGameOver);
     feedbackWin.classList.remove('hidden');
@@ -2603,7 +2603,7 @@
     fbHeadline.textContent = ok ? `⭕ 正解！「${answerLabel(q)}」 +${pts}点` : `${isTimeout ? '⏰ 時間切れ！' : '❌ ざんねん！'} 正解「${answerLabel(q)}」`;
   }
 
-  const challengeNextText = () => (state.battleIdx >= totalBattles() - 1 ? '結果を見る ▶' : 'つぎの問題 ▶');
+  const challengeNextText = () => (state.battleIdx >= totalBattles() - 1 ? '結果を見る ▶︎' : 'つぎの問題 ▶︎');
 
   // Back to the normal game settings; returns the finished run
   function leaveChallenge() {

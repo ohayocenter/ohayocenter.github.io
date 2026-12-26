@@ -35,7 +35,7 @@
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'pl-say'; b.dataset.a = h[0];
       b.style.cssText = 'left:' + h[1] + '%;top:' + h[2] + '%;width:' + h[3] + '%;height:' + h[4] + '%';
-      b.setAttribute('aria-label', '\u25B6 ' + h[5]); b.lang = 'ja-Latn'; b.setAttribute('data-no-i18n', '');
+      b.setAttribute('aria-label', '\u25B6\uFE0E ' + h[5]); b.lang = 'ja-Latn'; b.setAttribute('data-no-i18n', '');
       el.firstChild.appendChild(b);
     });
     stage.insertBefore(el, end);
