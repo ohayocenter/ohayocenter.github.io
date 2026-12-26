@@ -5,7 +5,7 @@
 
   var ITEMS = [
     { href: 'index.html#section-travel', color: '#e67e22', key: 'trv', name: 'Travel & Manga', sub: 'Trip Japan & Daily Manga' },
-    { href: 'trip-comics-books.html', color: '#d97706', key: 'bks', name: '📚 Manga Books', sub: 'Vol.1–2 · VIP Free' },
+    { href: 'trip-comics-books.html', color: '#d97706', key: 'bks', name: '📚 Manga Books', sub: 'Vol.1–5 · VIP Free' },
     { href: 'index.html#section-games', color: '#e84393', key: 'gam', name: 'Games', sub: 'Story & typing RPG' },
     { href: 'index.html#section-culture', color: '#ff9f43', key: 'spk', name: 'Speaking & Fun', sub: 'Pitch, audio, idioms' },
     { sep: true },
@@ -16,37 +16,37 @@
 
   var I18N = {
     ja: {
-      trv: ['旅行＆マンガ', 'Trip Japan・毎日マンガ'], bks: ['📚 マンガ電子ブック', 'Vol.1–2・試し読み/生徒無料'],
+      trv: ['旅行＆マンガ', 'Trip Japan・毎日マンガ'], bks: ['📚 マンガ電子ブック', 'Vol.1–5・試し読み/生徒無料'],
       gam: ['ゲーム', 'ストーリー＆RPG'], spk: ['スピーキング＆お楽しみ', '発音・音声・慣用句'],
       beg: ['初級', 'N5–N4'], int: ['中級', 'N4→N2'], adv: ['上級', 'N1+']
     },
     es: {
-      trv: ['Viajes y Manga', 'Trip Japan y Manga diario'], bks: ['📚 Libros de Manga', 'Vol.1–2 · Gratis VIP'],
+      trv: ['Viajes y Manga', 'Trip Japan y Manga diario'], bks: ['📚 Libros de Manga', 'Vol.1–5 · Gratis VIP'],
       gam: ['Juegos', 'Historia y RPG'], spk: ['Conversación y diversión', 'Tono, audio, modismos'],
       beg: ['Principiante', 'N5–N4'], int: ['Intermedio', 'N4→N2'], adv: ['Avanzado', 'N1+']
     },
     it: {
-      trv: ['Viaggi e Manga', 'Trip Japan e Manga'], bks: ['📚 Libri Manga', 'Vol.1–2 · Gratis VIP'],
+      trv: ['Viaggi e Manga', 'Trip Japan e Manga'], bks: ['📚 Libri Manga', 'Vol.1–5 · Gratis VIP'],
       gam: ['Giochi', 'Storia e RPG'], spk: ['Parlato e divertimento', 'Tono, audio, modi di dire'],
       beg: ['Principiante', 'N5–N4'], int: ['Intermedio', 'N4→N2'], adv: ['Avanzato', 'N1+']
     },
     pt: {
-      trv: ['Viagem & Mangá', 'Trip Japan e Mangá'], bks: ['📚 Livros de Mangá', 'Vol.1–2 · Grátis VIP'],
+      trv: ['Viagem & Mangá', 'Trip Japan e Mangá'], bks: ['📚 Livros de Mangá', 'Vol.1–5 · Grátis VIP'],
       gam: ['Jogos', 'História e RPG'], spk: ['Conversação & Diversão', 'Tom, áudio, expressões'],
       beg: ['Iniciante', 'N5–N4'], int: ['Intermediário', 'N4→N2'], adv: ['Avançado', 'N1+']
     },
     yue: {
-      trv: ['旅遊同漫畫', 'Trip Japan・每日漫畫'], bks: ['📚 漫畫電子書', 'Vol.1–2・免費試閱/VIP'],
+      trv: ['旅遊同漫畫', 'Trip Japan・每日漫畫'], bks: ['📚 漫畫電子書', 'Vol.1–5・免費試閱/VIP'],
       gam: ['遊戲', '故事同打字RPG'], spk: ['會話同趣味', '音調、音頻、慣用語'],
       beg: ['初級', 'N5–N4'], int: ['中級', 'N4→N2'], adv: ['高級', 'N1+']
     },
     'zh-Hans': {
-      trv: ['旅行与漫画', 'Trip Japan・每日漫画'], bks: ['📚 漫画电子书', 'Vol.1–2・免费试读/VIP'],
+      trv: ['旅行与漫画', 'Trip Japan・每日漫画'], bks: ['📚 漫画电子书', 'Vol.1–5・免费试读/VIP'],
       gam: ['游戏', '剧情与打字RPG'], spk: ['口语与趣味', '音调、音频、惯用语'],
       beg: ['初级', 'N5–N4'], int: ['中级', 'N4→N2'], adv: ['高级', 'N1+']
     },
     'zh-Hant': {
-      trv: ['旅行與漫畫', 'Trip Japan・每日漫畫'], bks: ['📚 漫畫電子書', 'Vol.1–2・免費試閱/VIP'],
+      trv: ['旅行與漫畫', 'Trip Japan・每日漫畫'], bks: ['📚 漫畫電子書', 'Vol.1–5・免費試閱/VIP'],
       gam: ['遊戲', '劇情與打字RPG'], spk: ['口說與趣味', '音調、音訊、慣用語'],
       beg: ['初級', 'N5–N4'], int: ['中級', 'N4→N2'], adv: ['高級', 'N1+']
     }

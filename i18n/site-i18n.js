@@ -114,6 +114,7 @@
     const stack = [root];
     while (stack.length) {
       const el = stack.pop();
+      if (el.tagName === 'TEXTAREA' && !el.hasAttribute('data-no-i18n')) doAttrs(el);  // placeholder only, never the typed text
       if (SKIP_TAGS.has(el.tagName) || el.hasAttribute('data-no-i18n')) continue;
       doAttrs(el);
       if (origHTML.has(el) || isHtmlUnit(el)) {
@@ -223,6 +224,7 @@
       mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
     });
   }
-  window.OhayoI18n = { setLang, get lang() { return lang; }, LANGS, isHtmlUnit, norm, skipped };
+  window.OhayoI18n = { setLang, get lang() { return lang; }, LANGS, isHtmlUnit, norm, skipped,
+    t: s => { const x = lang === 'en' ? null : lookup(norm(s)); return x == null ? s : x; } };  // for alert() messages
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

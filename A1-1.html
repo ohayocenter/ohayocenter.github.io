@@ -17,7 +17,7 @@
     <meta name="twitter:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
     <link rel="icon" href="icon.png" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="icon.png" sizes="192x192">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Sawarabi+Mincho&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@700;900&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
@@ -108,7 +108,7 @@
             flex-wrap: wrap;
             margin-bottom: 12px;
         }
-        h1 { font-family: 'Sawarabi Mincho', serif; font-size: 1.65rem; color: var(--dark); margin-bottom: 3px; }
+        h1 { font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif; font-size: 1.65rem; color: var(--dark); margin-bottom: 3px; }
         .hero-sub { font-size: 0.84rem; color: var(--muted); }
         .hero-toggles { display: flex; gap: 7px; flex-wrap: wrap; }
         .pill-toggle {
@@ -383,8 +383,8 @@
     }
   }
   </script>
-<link rel="stylesheet" href="site-common.css">
-<script src="nav-dropdown.js" defer></script>
+<link rel="stylesheet" href="site-common.css?v=street1">
+<script src="nav-dropdown.js?v=street1" defer></script>
 </head>
 <body>
 
@@ -399,7 +399,7 @@
     <button type="button" class="theme-btn" data-ohayo-theme="" aria-label="Toggle dark mode">🌙</button>
   </div>
 </nav>
-<script src="site-common.js"></script>
+<script src="site-common.js?v=street1"></script>
 
 <div class="container">
     <div class="series-bar" aria-label="Marugoto Kanji Series">
@@ -471,7 +471,7 @@
     <!-- 2. SPEED RUN PANEL -->
     <div class="panel" id="panel-speed">
         <div class="quiz-stage" id="speed-start-view">
-            <h2 style="font-family:'Sawarabi Mincho',serif; color:var(--dark); margin-bottom:6px;">⚡ 60-Second Kanji Speed Run</h2>
+            <h2 style="font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif; color:var(--dark); margin-bottom:6px;">⚡ 60-Second Kanji Speed Run</h2>
             <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">Answer as many Kanji → Reading questions as you can in 60 seconds!</p>
             <div style="margin-bottom:14px; font-weight:700; color:#b45309;" id="speed-best-txt">🏆 Personal Best: 0</div>
             <div class="chip-group" style="justify-content:center; margin-bottom:18px;">
@@ -810,6 +810,7 @@
             } else {
                 btn.textContent = opt.k;
             }
+            if (opt.n === item.n) btn.dataset.answer = '1';
             btn.onclick = () => checkQuizAnswer(opt, btn, item);
             grid.appendChild(btn);
         });
@@ -829,6 +830,7 @@
             fb.textContent = `✅ Correct! ${target.k} = ${target.h} (${target.r}) — ${target.e}`;
         } else {
             btnEl.classList.add('wrong');
+            document.querySelectorAll('#quiz-opts [data-answer]').forEach(b => b.classList.add('correct'));
             quizStreak = 0;
             addWeak(target.n);
             fb.style.color = 'var(--err)';
@@ -983,6 +985,7 @@
             btn.type = 'button';
             btn.className = 'opt-btn';
             btn.innerHTML = `<span>${opt.h}</span><span class="opt-romaji">${opt.e}</span>`;
+            if (opt.n === wkCurrent.n) btn.dataset.answer = '1';
             btn.onclick = () => {
                 if (wkLocked) return;
                 wkLocked = true;
@@ -996,6 +999,7 @@
                     fb.textContent = `✅ Cleared from Weak! ${wkCurrent.k} = ${wkCurrent.h} (${wkCurrent.e})`;
                 } else {
                     btn.classList.add('wrong');
+                    document.querySelectorAll('#wk-opts [data-answer]').forEach(b => b.classList.add('correct'));
                     fb.style.color = 'var(--err)';
                     fb.textContent = `🔁 Keep practicing: ${wkCurrent.k} = ${wkCurrent.h} (${wkCurrent.e})`;
                 }

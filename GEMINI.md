@@ -36,7 +36,7 @@
   - 薄い背景オレンジ: `#fff5eb`（`--primary-light`）
   - 見出し・ロゴ文字: `#2c3e50`（`--dark`）
   - 本文文字: `#444`（`--text`）
-- **フォント**: Google Fonts の `Noto Sans JP`（本文）と `Sawarabi Mincho`（ロゴ・見出し）を使用。
+- **フォント**: Google Fonts の `Noto Sans JP`（本文・ボタン）と `Zen Maru Gothic`（ロゴ・見出し）を使用。学習用の日本語（漢字・例文など）の明朝体は `Sawarabi Mincho` のまま残す。
 - **ファビコン**: すべてのページで共通の `icon.png` を指定する（`rel="icon"`, `rel="apple-touch-icon"`, `sizes="192x192"`）。
 - **上部ナビゲーション（新規ページ作成時は必ず共通仕様で統一すること）**:
   - `index.html` / `trip-comics.html` 等と **完全に同じ共通ヘッダー** を使用する。

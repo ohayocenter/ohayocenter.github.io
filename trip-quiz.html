@@ -22,7 +22,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Sawarabi+Mincho&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -98,7 +98,7 @@
       border-bottom: 1px solid var(--border);
     }
     .site-logo a {
-      font-family: 'Sawarabi Mincho', serif;
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
       font-weight: bold;
       color: var(--dark);
       font-size: 1.2rem;
@@ -176,7 +176,7 @@
     .top-bar h1 {
       margin: 0;
       font-size: clamp(1.3rem, 3.6vw, 1.72rem);
-      font-family: 'Sawarabi Mincho', serif;
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
       color: var(--dark);
       line-height: 1.25;
     }
@@ -855,7 +855,7 @@
       font-size: 1.05rem;
       color: var(--dark);
       line-height: 1.4;
-      font-family: 'Sawarabi Mincho', serif;
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
     }
     .ohayo-cta-lesson p {
       margin: 0;
@@ -943,8 +943,8 @@
   }
   </script>
 <script src="i18n/lang-carry.js"></script>
-<script src="nav-dropdown.js" defer></script>
-<link rel="stylesheet" href="site-common.css">
+<script src="nav-dropdown.js?v=street1" defer></script>
+<link rel="stylesheet" href="site-common.css?v=street1">
 </head>
 <body>
 
@@ -959,7 +959,7 @@
     <button type="button" class="theme-btn" id="themeBtn" data-ohayo-theme="page" aria-label="Toggle dark mode">🌙</button>
   </div>
 </nav>
-<script src="site-common.js"></script>
+<script src="site-common.js?v=street1"></script>
 
 <main class="wrap">
   <div class="top-bar">
@@ -2428,6 +2428,7 @@
     var q = state.deck[state.index];
     var isListen = state.mode === 'listen';
 
+    document.body.setAttribute('data-scene', q.scene); // the shop person of this scene (site-common.css)
     document.getElementById('qSceneBadge').textContent = sceneLabelFor(q.scene) + ' · Q' + q.id;
     document.getElementById('listenBox').classList.toggle('hidden', !isListen);
     document.getElementById('qPrompt').classList.toggle('hidden', isListen);

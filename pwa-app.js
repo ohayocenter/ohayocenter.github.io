@@ -77,7 +77,7 @@
     '.ohayo-pwa-banner-title { font-size: 0.92rem; font-weight: 800; color: #2c3e50; line-height: 1.35; }',
     '.ohayo-pwa-banner-sub { font-size: 0.78rem; color: #555; line-height: 1.4; margin-top: 2px; }',
     '.ohayo-pwa-install-btn {',
-    '  border: none; background: #ff9f43; color: #fff; font-weight: 800; font-size: 0.84rem;',
+    '  border: none; background: #ff9f43; color: #3d2200; font-weight: 800; font-size: 0.84rem;',
     '  padding: 10px 18px; border-radius: 999px; cursor: pointer; white-space: nowrap;',
     '  box-shadow: 0 4px 12px rgba(255, 159, 67, 0.35); transition: 0.15s; font-family: inherit;',
     '}',
@@ -191,6 +191,7 @@
     document.body.appendChild(bar);
 
     function focusSearchBox() {
+      if (window.OhayoSearch) { window.OhayoSearch.open(); return true; }
       var inp = document.getElementById('matSearchInput');
       if (!inp) return false;
       inp.scrollIntoView({ behavior: 'smooth', block: 'center' });

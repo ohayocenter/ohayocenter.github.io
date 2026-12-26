@@ -20,7 +20,7 @@
     <link rel="apple-touch-icon" href="icon.png" sizes="192x192">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Sawarabi+Mincho&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
@@ -91,7 +91,7 @@
             box-shadow: 0 2px 15px rgba(0,0,0,0.05);
         }
         body.dark-mode nav { background: rgba(22, 24, 29, 0.95); }
-        .logo { font-family: 'Sawarabi Mincho', serif; font-weight: bold; color: var(--dark); font-size: 1.2rem; white-space: nowrap; }
+        .logo { font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif; font-weight: bold; color: var(--dark); font-size: 1.2rem; white-space: nowrap; }
         .logo a { text-decoration: none; color: inherit; }
         .nav-links { list-style: none; display: flex; gap: 1.2rem; align-items: center; }
         .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; font-size: 0.8rem; letter-spacing: 1px; transition: color 0.2s; cursor: pointer; }
@@ -119,7 +119,7 @@
 
         h2 {
             text-align: center;
-            font-family: 'Sawarabi Mincho', serif;
+            font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
             font-size: 1.65rem;
             margin-bottom: 6px;
             color: var(--dark);
@@ -558,12 +558,10 @@
             font-size: 0.7rem;
             font-weight: 700;
             color: var(--muted);
-            background: rgba(255,255,255,0.85);
             padding: 3px 8px;
             border-radius: 999px;
             pointer-events: none;
         }
-        body.dark-mode .stroke-counter { background: rgba(34,38,46,0.85); }
 
         .guide-txt {
             position: absolute;
@@ -935,8 +933,8 @@
     }
   }
   </script>
-<script src="nav-dropdown.js" defer></script>
-<link rel="stylesheet" href="site-common.css">
+<script src="nav-dropdown.js?v=street1" defer></script>
+<link rel="stylesheet" href="site-common.css?v=street1">
 </head>
 <body>
 
@@ -951,7 +949,7 @@
     <button type="button" class="theme-btn" data-ohayo-theme="toggleDarkMode" aria-label="Toggle dark mode">🌙</button>
   </div>
 </nav>
-<script src="site-common.js"></script>
+<script src="site-common.js?v=street1"></script>
 
 <div class="container">
     <!-- MENU SCREEN -->
@@ -1496,6 +1494,71 @@
         document.getElementById('stroke-counter').textContent = `Stroke ${strokes.length} / ${target}`;
     }
 
+    /* The pale guide letter, the numbers and the accuracy check all come from STROKE_PATHS
+       (109 x 109 units), so they match the stroke animation on every device. */
+    const GUIDE_WIDTH = 7.6;
+    const CHECK_WIDTH = 3.5;
+
+    function drawGuide(item) {
+        const el = document.getElementById('guide-char');
+        const paths = STROKE_PATHS[item.c];
+        if (!paths) { el.textContent = item.c; return; }
+        el.innerHTML = `<svg viewBox="0 0 109 109" width="320" height="320" role="img" aria-label="${item.c}" style="position:absolute; top:0; left:0;" fill="none" stroke="currentColor" stroke-width="${GUIDE_WIDTH}" stroke-linecap="round" stroke-linejoin="round">${paths.map(d => `<path d="${d}"/>`).join('')}</svg>`;
+    }
+
+    function strokeNumbers(item) {
+        const lines = document.querySelectorAll('#guide-char path');
+        if (!lines.length) return item.h;
+        const placed = [];
+        lines.forEach((line, i) => {
+            const k = 320 / 109;
+            const a = line.getPointAtLength(0);
+            const b = line.getPointAtLength(Math.min(6, line.getTotalLength()));
+            const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+            const back = Math.atan2(-(b.y - a.y) / len, -(b.x - a.x) / len);
+            const free = p => p.x > 14 && p.y > 14 && p.x < 298 && p.y < 298 && !(p.x > 215 && p.y < 45)
+                && placed.every(q => Math.hypot(p.x - q.x, p.y - q.y) > 25);
+            let spot = null;
+            // just before the start of the stroke; if another number is there, turn around the start
+            for (const dist of [22, 30, 38]) {
+                for (const turn of [0, 0.5, -0.5, 1, -1, 1.5, -1.5, 2, -2]) {
+                    const p = { x: a.x * k + Math.cos(back + turn) * dist, y: a.y * k + Math.sin(back + turn) * dist };
+                    if (free(p)) { spot = p; break; }
+                }
+                if (spot) break;
+            }
+            spot = spot || { x: a.x * k, y: a.y * k };
+            placed.push({ x: spot.x, y: spot.y, n: i + 1 });
+        });
+        return placed;
+    }
+
+    function drawReference(item) {
+        hCtx.clearRect(0, 0, 320, 320);
+        hCtx.shadowBlur = 20 * hCanvas.width / 320; // same check on sharp phone screens
+        hCtx.shadowColor = 'black';
+        const paths = STROKE_PATHS[item.c];
+        if (paths) {
+            hCtx.save();
+            hCtx.scale(320 / 109, 320 / 109);
+            hCtx.strokeStyle = 'black';
+            hCtx.lineWidth = CHECK_WIDTH;
+            hCtx.lineCap = 'round';
+            hCtx.lineJoin = 'round';
+            const letter = new Path2D();
+            paths.forEach(d => letter.addPath(new Path2D(d)));
+            hCtx.stroke(letter);
+            hCtx.restore();
+        } else {
+            hCtx.fillStyle = 'black';
+            hCtx.font = "260px 'YuKyokasho', 'Yu Kyokasho', 'UD Digi Kyokasho', 'Klee One', sans-serif";
+            hCtx.textAlign = 'center';
+            hCtx.textBaseline = 'middle';
+            hCtx.fillText(item.c, 160, 160);
+        }
+        hCtx.shadowBlur = 0;
+    }
+
     function loadChar() {
         const item = activeRow[charIdx];
         const romaji = (KANA_AUDIO[item.c] || '').toUpperCase();
@@ -1503,7 +1566,7 @@
 
         renderCharStrip();
 
-        document.getElementById('guide-char').innerText = item.c;
+        drawGuide(item);
         document.getElementById('info-kana').innerText = item.c;
         document.getElementById('info-romaji').innerText = romaji;
         document.getElementById('info-strokes').innerText = `${strokeCount} ${strokeCount === 1 ? 'stroke' : 'strokes'}`;
@@ -1522,7 +1585,7 @@
 
         const layer = document.getElementById('hints-layer');
         layer.innerHTML = '';
-        item.h.forEach(p => {
+        strokeNumbers(item).forEach(p => {
             const d = document.createElement('div');
             d.className = 'num-hint';
             d.style.left = p.x + 'px';
@@ -1534,15 +1597,7 @@
         applyGuideVisuals();
 
         // Render hidden reference character for pixel accuracy check
-        hCtx.clearRect(0, 0, 320, 320);
-        hCtx.fillStyle = 'black';
-        hCtx.font = "260px 'YuKyokasho', 'Yu Kyokasho', 'UD Digi Kyokasho', 'Klee One', sans-serif";
-        hCtx.textAlign = 'center';
-        hCtx.textBaseline = 'middle';
-        hCtx.shadowBlur = 20;
-        hCtx.shadowColor = 'black';
-        hCtx.fillText(item.c, 160, 160);
-        hCtx.shadowBlur = 0;
+        drawReference(item);
 
         resetCanvas();
         if (guideMode === 'memory') {

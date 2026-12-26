@@ -18,15 +18,15 @@
 <meta name="twitter:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
 <link rel="icon" href="icon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="icon.png" sizes="192x192">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Sawarabi+Mincho&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Sawarabi+Mincho&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<script src="nav-dropdown.js" defer></script>
-<script src="i18n/site-i18n.js" defer></script>
-<link rel="stylesheet" href="site-common.css">
+<script src="nav-dropdown.js?v=street1" defer></script>
+<script src="i18n/site-i18n.js?v=street1" defer></script>
+<link rel="stylesheet" href="site-common.css?v=street1">
 <style>
 :root {
   --primary: #ff9f43;
-  --primary-deep: #e67e22;
+  --primary-deep: #b4530a;
   --primary-light: #fff5eb;
   --dark: #2c3e50;
   --text: #374151;
@@ -36,6 +36,7 @@
   --border: #e7dfd1;
 }
 body.dark-mode {
+  --primary-deep: #ffb066;
   --dark: #f8fafc;
   --text: #e2e8f0;
   --muted: #94a3b8;
@@ -79,7 +80,7 @@ body.dark-mode nav {
   border-bottom: 1px solid #334155;
 }
 .logo {
-  font-family: 'Sawarabi Mincho', serif;
+  font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
   font-weight: bold;
   color: var(--dark);
   font-size: 1.2rem;
@@ -219,7 +220,7 @@ body.dark-mode .hero {
   letter-spacing: 0.05em;
 }
 .hero h1 {
-  font-family: 'Sawarabi Mincho', serif;
+  font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
   font-size: clamp(1.75rem, 3.4vw, 2.55rem);
   line-height: 1.18;
   color: var(--dark);
@@ -304,81 +305,71 @@ body.dark-mode .hero-owned { background: rgba(16, 185, 129, 0.18); color: #6ee7b
 /* fa-sparkles is not in the free Font Awesome set: show the emoji instead of a blank */
 .fa-sparkles::before { content: "✨"; font-family: inherit; }
 
-/* ===== 3D Book Fan in Hero ===== */
-.hero-fan-stage {
-  perspective: 1100px;
-  height: 270px;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: visible;
+/* ===== Shop entrance: noren curtain, lamps and talking comic scenes ===== */
+.hero, body.dark-mode .hero {
+  --noren: 104px;
+  padding: calc(var(--noren) + 40px) 20px 54px;
+  border-bottom: 0;
+  background:
+    radial-gradient(ellipse 34% 62% at 22% 12%, rgba(255, 214, 140, 0.42), transparent 72%),
+    radial-gradient(ellipse 40% 70% at 74% 12%, rgba(255, 214, 140, 0.55), transparent 74%),
+    linear-gradient(rgba(34, 17, 7, 0.66), rgba(34, 17, 7, 0.78)),
+    url('trip-comics-img/wood-walnut-v.webp') 0 0 / 420px auto;
 }
-.hero-fan {
-  position: relative;
-  width: 390px;
-  height: 245px;
+.hero-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 40px; }
+.hero h1 { color: #fff4dd; font-size: clamp(2rem, 4.4vw, 3.3rem); }
+.hero-sub { color: #f1dfc4; font-size: 1rem; }
+.hero-buy-note { color: #e6cfae; }
+.hero .hero-preview-link { background: #fff4dd; color: #2c3e50; border-color: #fff4dd; }
+.noren { position: absolute; inset: 0; z-index: 6; display: flex; gap: 5px; pointer-events: none; }
+.noren::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 9px; z-index: 1; background: linear-gradient(180deg, #d9b98a, #8a5a2b); }
+.noren span {
+  flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center;
+  background: linear-gradient(90deg, rgba(120, 50, 0, 0.26), transparent 14%, rgba(255, 255, 255, 0.14) 36%, transparent 58%, rgba(120, 50, 0, 0.2) 82%, transparent), #e8781e;
+  transform: translateY(calc(-100% + var(--noren)));
+  transform-origin: 50% 0;
 }
-.fan-book {
-  position: absolute;
-  bottom: 10px;
-  left: 50%;
-  width: 146px;
-  aspect-ratio: 3 / 4;
-  border-radius: 4px 12px 12px 4px;
-  background-size: cover;
-  background-position: center top;
-  box-shadow:
-    -6px 0 0 var(--sp, #b85a08),
-    4px 0 0 #f8f5ef,
-    6px 0 0 #dfd7ca,
-    0 18px 32px rgba(44, 62, 80, 0.28);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
-  transform-origin: center bottom;
-  text-decoration: none;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-}
-.fan-book::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(120deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 42%, rgba(0,0,0,0.12) 100%);
-  pointer-events: none;
-}
-.fan-book span {
-  position: absolute;
-  bottom: 8px;
-  left: 8px;
-  right: 8px;
-  background: rgba(15, 23, 42, 0.82);
-  color: #fff;
-  font-size: 0.66rem;
-  font-weight: 800;
-  padding: 3px 6px;
-  border-radius: 6px;
-  text-align: left;
-  backdrop-filter: blur(3px);
-}
-.fan-book.b1 { --sp: #b85a08; transform: translateX(-182px) translateY(16px) rotateZ(-14deg) rotateY(-14deg); z-index: 1; }
-.fan-book.b2 { --sp: #0f766e; transform: translateX(-124px) translateY(5px) rotateZ(-7deg) rotateY(-10deg); z-index: 2; }
-.fan-book.b3 { --sp: #b91c1c; transform: translateX(-73px) translateY(-4px) rotateZ(0deg) rotateY(-8deg); z-index: 3; }
-.fan-book.b4 { --sp: #15803d; transform: translateX(-20px) translateY(5px) rotateZ(7deg) rotateY(-10deg); z-index: 4; }
-.fan-book.b5 { --sp: #1d4ed8; transform: translateX(34px) translateY(16px) rotateZ(14deg) rotateY(-14deg); z-index: 5; }
-.fan-book:hover {
-  z-index: 12 !important;
-  transform: translateX(-73px) translateY(-20px) rotateZ(0deg) rotateY(-18deg) scale(1.12);
-  box-shadow:
-    -9px 0 0 var(--sp, #b85a08),
-    5px 0 0 #fff,
-    8px 0 0 #dfd7ca,
-    0 26px 40px rgba(44, 62, 80, 0.36);
-}
-.fan-book.b1:hover { transform: translateX(-182px) translateY(-10px) rotateZ(-8deg) rotateY(-18deg) scale(1.1); }
-.fan-book.b2:hover { transform: translateX(-124px) translateY(-16px) rotateZ(-3deg) rotateY(-18deg) scale(1.1); }
-.fan-book.b4:hover { transform: translateX(-20px) translateY(-16px) rotateZ(3deg) rotateY(-18deg) scale(1.1); }
-.fan-book.b5:hover { transform: translateX(34px) translateY(-10px) rotateZ(8deg) rotateY(-18deg) scale(1.1); }
+.noren b { font-size: 3.5rem; line-height: 1; font-weight: 900; color: #fff; padding-bottom: 14px; }
+.scene-stage { position: relative; height: 470px; }
+.scene { position: absolute; padding: 0; border: 7px solid #fff; border-radius: 5px; background: #fff; cursor: pointer; box-shadow: 0 18px 34px rgba(15, 6, 0, 0.55); transform: translate(var(--px, 0), var(--py, 0)) rotate(var(--r)); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.scene img { display: block; width: 100%; height: auto; }
+.scene.s1 .scene-play { right: auto; left: 8px; bottom: 51%; }
+.scene.s1 { --r: -3deg; left: 0; top: 0; width: 60%; z-index: 2; }
+.scene.s2 { --r: 4deg; right: 0; top: 14px; width: 50%; z-index: 1; }
+.scene.s3 { --r: -2deg; right: 1%; top: 214px; width: 54%; z-index: 3; }
+.scene:hover, .scene.is-on { transform: translate(var(--px, 0), var(--py, 0)) rotate(0deg) scale(1.06); z-index: 5; }
+.scene:focus-visible { outline: 4px solid #ffd58a; outline-offset: 3px; z-index: 5; }
+.scene.is-on { border-color: #ff9f43; }
+.scene-play { position: absolute; right: 8px; bottom: 8px; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #e8781e; color: #fff; font-size: 0.95rem; }
+.scene-line { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 0.95rem; line-height: 1.45; font-weight: 700; color: #fff4dd; min-height: 2.9em; display: flex; flex-direction: column; justify-content: center; }
+.scene-line b { font-size: 1.3rem; }
+.scene-line span { font-weight: 500; }
+/* The entrance plays once per visit; without it everything is simply in place */
+.shop-enter .noren span { animation: norenUp 1.15s cubic-bezier(0.6, 0, 0.2, 1) backwards; animation-delay: calc(0.45s + var(--i) * 0.09s); }
+.shop-enter .noren b { animation: norenChar 1.15s ease backwards; animation-delay: calc(0.45s + var(--i) * 0.09s); }
+.noren span:nth-child(1) { --i: 0; } .noren span:nth-child(2) { --i: 1; } .noren span:nth-child(3) { --i: 2; } .noren span:nth-child(4) { --i: 3; }
+@keyframes norenUp { 0% { transform: translateY(0); } 78% { transform: translateY(calc(-100% + var(--noren) - 16px)) skewX(-2deg); } 90% { transform: translateY(calc(-100% + var(--noren) + 5px)) skewX(1deg); } 100% { transform: translateY(calc(-100% + var(--noren))); } }
+@keyframes norenChar { 0% { transform: translateY(calc(var(--drop, -200px))) scale(2.1); } 80%, 100% { transform: none; } }
+.shop-enter .scene { animation: scenePop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) backwards; }
+.shop-enter .scene.s1 { animation-delay: 1.15s; } .shop-enter .scene.s2 { animation-delay: 1.35s; } .shop-enter .scene.s3 { animation-delay: 1.55s; }
+@keyframes scenePop { from { opacity: 0; transform: translateY(60px) rotate(0deg) scale(0.6); } }
+/* Star shelf: the spotlight comes on, then the book lands */
+.star-wait .book-3d, .star-wait .star-seal { opacity: 0; }
+.star-lit { animation: spotOn 0.7s ease-out; }
+.star-lit .book-3d { animation: starLand 0.8s cubic-bezier(0.3, 1.4, 0.5, 1) 0.25s backwards; }
+.star-lit .star-seal { animation: starNew 0.45s cubic-bezier(0.3, 1.8, 0.5, 1) 0.95s backwards; }
+@keyframes spotOn { from { filter: brightness(0.25); } }
+@keyframes starLand { from { opacity: 0; transform: translateY(-120px) rotateY(75deg); } }
+@keyframes starNew { from { opacity: 0; transform: rotate(-40deg) scale(0.2); } }
+/* Shelf: lamps go on one by one and the books land on the board */
+.shelf-wait .book-3d { opacity: 0; }
+.shelf-wait .book-3d-stage::before, .shelf-lit .book-3d-stage::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(15, 6, 0, 0.72); }
+.shelf-lit .book-3d-stage::before { opacity: 0; animation: lampOn 0.5s steps(3, end) backwards; animation-delay: calc(var(--b, 0) * 0.13s); }
+.shelf-lit .book-3d { animation: bookLand 0.6s cubic-bezier(0.3, 1.35, 0.5, 1) backwards; animation-delay: calc(0.12s + var(--b, 0) * 0.13s); }
+@keyframes lampOn { from { opacity: 1; } }
+@keyframes bookLand { from { opacity: 0; transform: translateY(-70px) rotateY(27deg); } }
+.shelf-cards.is-ready .book-caption { animation: cardIn 0.28s ease; }
+@keyframes cardIn { from { opacity: 0; transform: translateY(-8px); } }
 
 /* ===== Main Bookshelf Area ===== */
 .wrap {
@@ -395,7 +386,7 @@ body.dark-mode .hero-owned { background: rgba(16, 185, 129, 0.18); color: #6ee7b
   margin-bottom: 18px;
 }
 .shelf-header h2 {
-  font-family: 'Sawarabi Mincho', serif;
+  font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
   font-size: 1.5rem;
   color: var(--dark);
 }
@@ -640,7 +631,7 @@ body.dark-mode .bookshelf-row {
 
 /* Picking a book off the shelf turns its cover to you */
 .book-3d:focus-visible { outline: 3px solid #ffd58a; outline-offset: 5px; }
-.book-item:focus-within .book-3d { transform: translateY(-7px) translateZ(26px) rotateY(3deg); }
+.book-item:has(:focus-visible) .book-3d { transform: translateY(-7px) translateZ(26px) rotateY(3deg); }
 @media (hover: hover) {
   .book-item:hover .book-3d { transform: translateY(-7px) translateZ(26px) rotateY(3deg); }
   .book-item:hover .book-3d-stage::after { transform: scaleX(0.9); opacity: 0.6; }
@@ -692,7 +683,7 @@ body.dark-mode .bookshelf-row {
 }
 body.dark-mode .book-caption { background: #2b221b; box-shadow: 0 0 0 1px rgba(255, 220, 170, 0.12), 0 7px 14px rgba(0, 0, 0, 0.5); }
 .book-caption h3 {
-  font-family: 'Sawarabi Mincho', serif;
+  font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
   font-size: 1rem;
   line-height: 1.4;
   min-height: 2.8em;
@@ -804,7 +795,7 @@ body.dark-mode .book-contents { color: #f5bd7c; border-color: rgba(255, 220, 170
   margin-bottom: 18px;
 }
 .peek-head h2 {
-  font-family: 'Sawarabi Mincho', serif;
+  font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
   font-size: 1.38rem;
   color: var(--dark);
 }
@@ -944,7 +935,7 @@ body.dark-mode .book-contents { color: #f5bd7c; border-color: rgba(255, 220, 170
   padding: 20px 22px;
 }
 .faq-box h3 {
-  font-family: 'Sawarabi Mincho', serif;
+  font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
   font-size: 1.15rem;
   color: var(--dark);
   margin-bottom: 10px;
@@ -1042,7 +1033,248 @@ body.dark-mode .book-contents { color: #f5bd7c; border-color: rgba(255, 220, 170
 @media (prefers-reduced-motion: reduce) {
   .book-3d, .book-3d-stage::after { transition: none; }
 }
+/* ===== Little bookshop: two labelled shelves, one card at a time ===== */
+.shelf-label { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; padding: 13px 18px; background: linear-gradient(rgba(30, 15, 5, 0.62), rgba(30, 15, 5, 0.62)); scroll-margin-top: 80px; }
+.shelf-label h2 { font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif; font-size: 1.2rem; line-height: 1.3; color: #fff4dd; }
+.price-tag { font-size: 0.82rem; font-weight: 700; line-height: 1.3; color: #3d290b; background: #fff4dd; padding: 5px 13px; border-radius: 3px; }
+.books-grid .book-item::after { display: none; }
+.book-3d[aria-selected="true"] { transform: translateX(8px) translateY(-8px) rotateY(27deg); }
+.book-item:has([aria-selected="true"]) .vol-tag { background: #fff4dd; box-shadow: 0 0 0 2px var(--primary); }
+.shelf-cards { background: linear-gradient(rgba(30, 15, 5, 0.42), rgba(30, 15, 5, 0.42)); padding: 20px 18px 22px; }
+.shelf-cards .book-caption { margin: 0 auto; max-width: 860px; }
+.shelf-cards .book-caption + .book-caption { margin-top: 12px; }
+.shelf-cards.is-ready .book-caption { margin-top: 0; }
+.shelf-cards .book-caption[hidden] { display: none; }
+.shelf-cards .book-caption { display: grid; grid-template-columns: 1fr auto; column-gap: 26px; align-items: center; text-align: left; padding: 18px 22px; }
+.shelf-cards .book-caption h3 { min-height: 0; justify-content: flex-start; font-size: 1.2rem; margin-bottom: 4px; }
+.shelf-cards .book-caption h3, .shelf-cards .book-caption p, .shelf-cards .book-contents { grid-column: 1; }
+.shelf-cards .book-caption p { font-size: 0.9rem; line-height: 1.6; margin-bottom: 6px; flex: none; }
+.shelf-cards .book-contents { border-top: 0; padding: 0; font-size: 0.82rem; }
+.shelf-cards .open-btn { grid-column: 2; grid-row: 1 / span 3; width: auto; margin: 0; padding: 12px 22px; font-size: 0.9rem; border-radius: 999px; }
+.case-plank { height: 20px; position: relative; z-index: 3; margin: 0 calc(var(--post) * -1 + 4px); background: linear-gradient(180deg, rgba(255, 232, 196, 0.6) 0, rgba(255, 226, 186, 0.12) 2px, transparent 55%, rgba(20, 8, 0, 0.45) 100%), linear-gradient(var(--shade), var(--shade)), var(--wood-h) 0 0 / auto 340px; box-shadow: 0 5px 9px rgba(20, 8, 0, 0.45); }
+.book-3d.pj-spine { --spine: #b02a63; --tint: 176, 42, 99; }
+.pj-spine .bk-cover::before { display: none; }
+.star-shelf { position: relative; display: grid; grid-template-columns: minmax(300px, 0.8fr) 1fr; align-items: center; scroll-margin-top: 90px; background: radial-gradient(ellipse 46% 120% at 24% 0%, rgba(255, 236, 190, 0.95) 0%, rgba(255, 205, 215, 0.55) 44%, transparent 74%), radial-gradient(ellipse 80% 90% at 70% 40%, rgba(214, 60, 120, 0.5), transparent 78%), linear-gradient(rgba(92, 18, 50, 0.8), rgba(60, 14, 34, 0.86)), var(--wood-v) 90px 0 / 300px auto; }
+body.dark-mode .star-shelf { background: radial-gradient(ellipse 46% 120% at 24% 0%, rgba(255, 225, 170, 0.62) 0%, rgba(255, 170, 195, 0.3) 44%, transparent 74%), linear-gradient(rgba(80, 16, 44, 0.86), rgba(48, 12, 28, 0.92)), var(--wood-v) 90px 0 / 300px auto; }
+.star-stage { position: relative; z-index: 2; align-self: end; display: flex; justify-content: center; padding: 44px 20px 0; perspective: 1200px; perspective-origin: 50% 42%; }
+.star-stage::after { content: ""; position: absolute; left: 16%; right: 12%; bottom: -17px; height: 18px; z-index: -1; background: radial-gradient(ellipse at center, rgba(18, 7, 0, 0.85) 0%, rgba(18, 7, 0, 0.4) 45%, transparent 72%); }
+.star-stage .book-3d { --depth: 40px; width: min(318px, 82%); max-width: none; aspect-ratio: 560 / 765; transform: translateX(10px) rotateY(22deg); }
+.star-stage:hover .book-3d { transform: translateY(-10px) translateZ(36px) rotateY(2deg); }
+.star-seal { position: absolute; z-index: 3; left: calc(50% + min(92px, 24%)); top: 12px; width: 138px; transform: rotate(8deg); filter: drop-shadow(0 6px 8px rgba(15, 6, 0, 0.45)); }
+.star-seal svg { display: block; width: 100%; height: auto; }
+.star-seal span { position: absolute; left: 15%; right: 15%; top: 0; height: 80.6%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #4a2600; }
+.star-seal b { font-size: 1.5rem; line-height: 1.02; font-weight: 900; }
+.star-seal i { font-size: 0.82rem; font-style: normal; font-weight: 700; margin-top: 5px; line-height: 1.1; }
+.star-copy { padding: 34px 34px 28px 10px; color: #fff; }
+.star-copy h2 { font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.12; font-weight: 900; }
+.star-copy h2 small { display: block; font-size: 1.15rem; font-weight: 700; margin-top: 8px; color: #ffd9e6; }
+.star-lead { text-wrap: balance; font-size: 1.4rem; font-weight: 900; line-height: 1.35; margin: 14px 0 6px; }
+.star-copy ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; }
+.star-copy li { background: #fff; color: #2c3e50; font-size: 0.88rem; font-weight: 700; line-height: 1.3; padding: 8px 14px; border-radius: 12px; }
+.star-copy li b { color: #b02a63; font-size: 1.12rem; }
+.star-shelf .shelf-board { grid-column: 1 / -1; margin-right: 0; height: 40px; }
+.star-copy .star-lead { margin-bottom: 14px; }
+.star-copy .pj-note { text-wrap: balance; font-size: 0.82rem; line-height: 1.6; margin-top: 14px; color: #ffe3ec; }
+.shelf-label .shelf-sub { color: #f1dfc4; }
+.shelf-foot { text-align: center; padding: 0 12px 18px; background: linear-gradient(rgba(30, 15, 5, 0.42), rgba(30, 15, 5, 0.42)); }
+.shelf-foot a { color: #ffd9a3; font-size: 0.9rem; font-weight: 700; }
+.hero-pj { display: inline-flex; align-items: center; gap: 14px; margin-top: 20px; padding: 9px 20px 9px 10px; border-radius: 14px; background: #b02a63; color: #fff; text-decoration: none; text-align: left; font-size: 0.86rem; line-height: 1.45; transition: background 0.2s ease; }
+.hero-pj:hover { background: #c5346f; }
+.hero-pj:focus-visible { outline: 3px solid #ffd58a; outline-offset: 3px; }
+.hero-pj img { width: 50px; height: auto; border-radius: 4px; }
+.hero-pj b { display: block; font-size: 1.05rem; }
+.pj-note a, .pj-audio { color: #fff; font-weight: 700; }
+.pj-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; margin-top: 8px; }
+.pj-buy { width: auto; margin: 0; padding: 16px 30px; font-size: 1.08rem; border-radius: 999px; background: #ffd23f; color: #2c3e50; box-shadow: 0 8px 20px rgba(15, 6, 0, 0.4); }
+.pj-audio { font-size: 0.88rem; }
+.star-shelf [data-offer][hidden] { display: none; }
+.pj-inside { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.05fr) repeat(3, minmax(0, 200px)); gap: 18px 26px; align-items: center; justify-content: center; padding: 30px 34px 26px; scroll-margin-top: 90px; color: #fff; }
+.pj-inside h3 { font-size: 1.6rem; line-height: 1.25; font-weight: 900; }
+.pj-inside-head p { margin-top: 8px; font-size: 0.95rem; line-height: 1.6; text-wrap: pretty; color: #ffe3ec; }
+.pj-page { display: block; width: 100%; padding: 0; border: 0; background: none; color: #fff; font: inherit; font-size: 0.92rem; font-weight: 700; line-height: 1.35; text-align: center; cursor: zoom-in; }
+.pj-page img { display: block; width: 100%; height: auto; margin-bottom: 9px; border-radius: 8px; background: #fff; box-shadow: 0 10px 22px rgba(15, 6, 0, 0.5); transition: transform 0.2s ease; }
+.pj-page:hover img { transform: translateY(-5px); }
+.pj-page:focus-visible, .pj-open:focus-visible { outline: 3px solid #ffd23f; outline-offset: 4px; border-radius: 8px; }
+/* badge: the sample turns its pages like a real book */
+.pj-inside-head .pj-real { position: relative; display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 12px; margin: 20px 0 0; padding: 9px 18px 10px 13px; border-radius: 14px; background: #ffd23f; color: #4a1430; text-align: left; line-height: 1.35; box-shadow: 0 8px 18px rgba(15, 6, 0, 0.4); transform: rotate(-2deg); }
+.pj-real::after { content: ''; position: absolute; left: 62px; bottom: -11px; border: solid transparent; border-width: 12px 11px 0; border-top-color: #ffd23f; }
+.pj-real b { display: block; font-size: 1.1rem; font-weight: 900; }
+.pj-real small { display: block; font-size: 0.84rem; font-weight: 700; }
+.pj-flip { position: relative; flex-shrink: 0; width: 46px; height: 32px; perspective: 130px; border-radius: 3px; background: linear-gradient(90deg, #fff 0 46%, #d9c4cd 50%, #fff 54%); box-shadow: 0 0 0 3px #b02a63; }
+.pj-flip i { position: absolute; left: 50%; top: 0; width: 50%; height: 100%; background: linear-gradient(90deg, #e6d2da, #fff 40%); border-radius: 0 3px 3px 0; transform-origin: 0 50%; animation: pjFlip 2.8s ease-in-out infinite; }
+@keyframes pjFlip { 0%, 25% { transform: rotateY(0); } 75%, 100% { transform: rotateY(-180deg); } }
+@media (prefers-reduced-motion: reduce) { .pj-flip i { animation: none; transform: rotateY(-50deg); } }
+@media (max-width: 760px) { .pj-inside-head .pj-real { margin: 16px auto 0; } .pj-real::after { left: calc(50% - 11px); } }
+.pj-open { width: auto; margin-top: 16px; padding: 13px 26px; border: 0; font: inherit; font-size: 1rem; font-weight: 800; border-radius: 999px; background: #fff; color: #b02a63; box-shadow: 0 8px 20px rgba(15, 6, 0, 0.4); cursor: pointer; }
+.pl-open { overflow: hidden; }
+.pl { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #2a150a; color: #fff; overflow: hidden; }
+.pl[open] { display: flex; flex-direction: column; }
+.pl::backdrop { background: #2a150a; }
+.pl [data-offer][hidden] { display: none; }
+.pl-stage { position: relative; flex: 1; min-height: 0; margin-top: 6px; overflow: hidden; isolation: isolate; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; }
+.pl-page, .pl-layer { position: absolute; inset: 0; pointer-events: none; transform-origin: 0 0; }
+.pl-page { visibility: hidden; }
+.pl-page.on { visibility: visible; }
+.pl-page.on .pl-frame { pointer-events: auto; }
+.pl-page.is-turning { will-change: transform; }
+.pl-frame { position: absolute; overflow: hidden; background: #fff; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); }
+.pl-frame > img { display: block; width: 100%; height: 100%; }
+.pl-page.is-back .pl-frame::after { content: ""; position: absolute; inset: 0; background: rgba(253, 249, 243, 0.88); }
+.pl-say { position: absolute; padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer; }
+.pl-say.is-on { box-shadow: 0 0 0 3px #d94a80; background: rgba(217, 74, 128, 0.12); }
+.pl-layer > i { position: absolute; left: 0; top: 0; display: block; width: 100px; transform-origin: 0 50%; }
+.pl-shade > i { background: linear-gradient(90deg, rgba(40, 28, 14, 0.32), rgba(40, 28, 14, 0.11) 7%, rgba(255, 255, 255, 0.42) 17%, rgba(255, 255, 255, 0) 34%, rgba(40, 28, 14, 0.03) 65%, rgba(40, 28, 14, 0.13)); }
+.pl-fall > i { background: linear-gradient(90deg, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.15) 40%, rgba(0, 0, 0, 0)); }
+.pl-bar { flex: none; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); }
+.pl-bar button { min-width: 48px; min-height: 48px; border: 0; border-radius: 999px; background: #57331c; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.pl-bar button:disabled { opacity: 0.35; cursor: default; }
+.pl-bar svg { display: block; width: 24px; height: 24px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.pl-close { padding: 0 20px; margin-right: 8px; }
+.pl .pl-next { background: #ffd23f; color: #2c3e50; }
+.pl-count { min-width: 5.4em; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pl button:focus-visible, .pl a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.pl .pl-say:focus-visible { outline-color: #b02a63; outline-offset: -3px; }
+.pl-end .pl-frame { container-type: size; background: linear-gradient(#9c2458, #5c1232); }
+.pl-end-in { height: 100%; box-sizing: border-box; padding: 5cqw 6cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 4.3cqw; line-height: 1.5; }
+.pl-end-in img { width: 46cqw; height: auto; border-radius: 2cqw; box-shadow: 0 3cqw 6cqw rgba(0, 0, 0, 0.35); }
+.pl-end-in h3 { margin: 6cqw 0 1cqw; font-size: 7.4cqw; line-height: 1.25; font-weight: 900; text-wrap: balance; }
+.pl-end-in > p { text-wrap: balance; }
+.pl-end-in .pj-offer { margin: 4cqw 0 3.5cqw; font-size: 4cqw; }
+.pl-end-in .pj-offer b { font-size: 5cqw; }
+.pl-end-in .pj-buy { width: 100%; box-sizing: border-box; justify-content: center; padding: 4cqw 1cqw; font-size: 4.15cqw; white-space: nowrap; }
+.pl-end-in .pj-buy[data-offer="off"] { margin-top: 5cqw; }
+.pl-end-in small { margin-top: 3.5cqw; font-size: 3.4cqw; color: #ffe3ec; text-wrap: balance; }
+.pj-offer { margin: 0 0 12px; font-size: 0.92rem; line-height: 1.5; text-wrap: balance; }
+.pj-offer b { display: block; font-size: 1.12rem; font-weight: 900; color: #ffd23f; }
+.pj-offer span { display: block; font-weight: 700; }
+@media (max-width: 1080px) { .books-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 1000px) and (min-width: 761px) { .star-seal { left: calc(50% + 54px); width: 104px; } .star-seal b { font-size: 1.12rem; } .star-seal i { font-size: 0.7rem; margin-top: 3px; } .pj-buy { padding: 15px 22px; font-size: 1rem; white-space: nowrap; } }
+@media (max-width: 760px) {
+  .hero, body.dark-mode .hero { --noren: 66px; padding: calc(var(--noren) + 24px) 14px 30px; }
+  .hero-sub { display: none; }
+  .noren b { font-size: 2.2rem; padding-bottom: 9px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .scene-stage { height: calc(56vw + 76px); order: -1; }
+  .scene { border-width: 5px; }
+  .scene.s2 { top: 6px; } .scene.s3 { top: 27vw; }
+  .scene-play { width: 32px; height: 32px; font-size: 0.8rem; right: 5px; bottom: 5px; }
+  .books-grid { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .books-grid::-webkit-scrollbar { display: none; }
+  .books-grid::after { display: none; }
+  .book-item { flex: 0 0 41%; scroll-snap-align: center; }
+  .shelf-label { padding: 11px 12px; }
+  .shelf-cards { padding: 16px 8px 18px; }
+  .shelf-cards .book-caption { display: flex; align-items: stretch; padding: 15px 14px; }
+  .shelf-cards .book-contents { margin-bottom: 10px; }
+  .shelf-cards .open-btn { width: 100%; justify-content: center; text-align: center; }
+  .star-shelf { grid-template-columns: 1fr; background: radial-gradient(ellipse 90% 52% at 50% 0%, rgba(255, 236, 190, 0.95) 0%, rgba(255, 205, 215, 0.5) 46%, transparent 78%), linear-gradient(rgba(92, 18, 50, 0.8), rgba(60, 14, 34, 0.86)), var(--wood-v) 90px 0 / 300px auto; }
+  .star-stage { padding-top: 30px; }
+  .star-stage .book-3d { --depth: 26px; width: 196px; }
+  .star-seal { left: calc(50% + 56px); top: 8px; width: 104px; }
+  .star-seal b { font-size: 1.12rem; }
+  .star-seal i { font-size: 0.7rem; margin-top: 3px; }
+  .star-shelf .shelf-board { grid-row: 2; height: 34px; }
+  .star-copy { padding: 18px 14px 22px; text-align: center; }
+  .star-lead { font-size: 1.25rem; }
+  .star-copy ul { justify-content: center; gap: 8px; }
+  .star-copy li { font-size: 0.8rem; padding: 6px 11px; }
+  .pj-actions { justify-content: center; }
+  .pj-inside { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; align-items: start; padding: 4px 14px 24px; }
+  .pj-inside-head { grid-column: 1 / -1; text-align: center; }
+  .pj-inside h3 { font-size: 1.35rem; }
+  .pj-inside-head p { margin-top: 4px; font-size: 0.88rem; }
+  .pj-page { font-size: 0.8rem; }
+  .pj-buy { width: 100%; justify-content: center; text-align: center; padding: 15px 12px; font-size: 1rem; }
+  .hero-pj { margin-top: 16px; }
+}
+@media (max-width: 900px) and (min-width: 761px) { .hero-grid { grid-template-columns: 1fr; } .scene-stage { max-width: 620px; width: 100%; margin: 0 auto; } }
+@media (prefers-reduced-motion: reduce) {
+  .shop-enter .noren span, .shop-enter .noren b, .shop-enter .scene, .star-lit, .star-lit .book-3d, .star-lit .star-seal, .shelf-lit .book-3d, .shelf-lit .book-3d-stage::before, .shelf-cards.is-ready .book-caption { animation: none; }
+  .scene { transition: none; }
+}
+.series-info.is-single { grid-template-columns: 1fr; }
+@media (max-width: 760px) {
+  .peek-visuals { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin: 0 -14px; padding: 0 14px 6px; }
+  .peek-visuals::-webkit-scrollbar { display: none; }
+  .peek-shot, .peek-shot.wide { flex: 0 0 82%; scroll-snap-align: center; }
+}
+/* Narrow phones: keep the price on the same line as the button text */
+@media (max-width: 385px) { .pj-buy { font-size: 0.9rem; padding: 15px 6px; } .hero .hero-buy-btn { font-size: 0.86rem; padding-left: 12px; padding-right: 12px; } }
+@media (max-width: 1000px) { .books-grid .bk-spine { font-size: 0.5rem; letter-spacing: 0; padding: 8px 0; } }
+@media (max-width: 385px) { .books-grid .bk-spine { font-size: 0.42rem; padding: 6px 0; } .books-grid .bk-spine b { font-size: 0.68rem; } }
+/* Badge: four Chinese characters need a little less size; very narrow phones need it closer to the book */
+.star-seal b:lang(zh) { font-size: 0.95rem; }
+@media (max-width: 1000px) { .star-seal b:lang(zh) { font-size: 0.95rem; } }
+@media (max-width: 350px) { .star-seal { left: calc(50% + 44px); } }
+/* Pocket Japanese shelf: compact size, so the manga shelf is near */
+.star-stage { padding-top: 26px; }
+.star-stage .book-3d { --depth: 30px; width: min(214px, 82%); }
+.star-seal { left: calc(50% + min(62px, 20%)); top: 6px; width: 104px; }
+.star-seal b { font-size: 1.12rem; }
+.star-seal i { font-size: 0.7rem; margin-top: 3px; }
+.star-copy { padding: 22px 30px 16px 6px; }
+.star-copy h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); }
+.star-copy h2 small { display: inline-block; font-size: 1rem; margin: 0 0 0 8px; }
+.star-lead { font-size: 1.15rem; margin-top: 8px; }
+.star-copy .star-lead { margin-bottom: 10px; }
+.star-copy ul { gap: 8px; margin-bottom: 12px; }
+.star-copy li { font-size: 0.82rem; padding: 5px 11px; }
+.star-copy li b { font-size: 1rem; }
+.star-copy .pj-note { margin-top: 8px; }
+.pj-actions .pj-buy { padding: 13px 26px; font-size: 1.02rem; }
+.star-shelf .shelf-board { height: 28px; }
+.pj-inside { grid-template-columns: minmax(0, 1fr) repeat(3, 116px); gap: 10px 20px; padding: 16px 34px 16px; }
+.pj-inside h3 { font-size: 1.3rem; }
+.pj-inside-head { display: grid; grid-template-columns: 1fr auto; gap: 2px 20px; align-items: center; }
+.pj-inside-head h3, .pj-inside-head > p:not(.pj-real) { grid-column: 1; margin: 0; }
+.pj-inside-head .pj-real { grid-column: 1; margin-top: 10px; }
+.pj-inside-head .pj-open { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+.pj-real::after { display: none; }
+.pj-page { font-size: 0.8rem; }
+.pj-page img { margin-bottom: 5px; }
+@media (max-width: 1000px) and (min-width: 761px) { .pj-inside { grid-template-columns: minmax(0, 1fr) repeat(3, 92px); gap: 10px 12px; } .pj-inside-head { display: block; } .pj-inside-head .pj-open { margin-top: 10px; } }
+@media (max-width: 760px) {
+  .star-stage { padding-top: 18px; }
+  .star-stage .book-3d { --depth: 18px; width: 128px; }
+  .star-seal { left: calc(50% + 40px); top: 4px; width: 78px; }
+  .star-seal b { font-size: 0.86rem; }
+  .star-seal i { font-size: 0.56rem; }
+  .star-copy { padding: 10px 12px 14px; }
+  .star-copy h2 { font-size: 1.6rem; }
+  .star-copy h2 small { display: block; margin: 2px 0 0; font-size: 0.92rem; }
+  .star-lead { font-size: 1.05rem; margin-top: 6px; }
+  .star-copy ul { gap: 6px; }
+  .star-copy li { font-size: 0.76rem; padding: 4px 9px; }
+  .pj-actions .pj-buy { padding: 13px 10px; }
+  .star-shelf .shelf-board { height: 22px; }
+  .pj-inside { grid-template-columns: repeat(3, minmax(0, 92px)); justify-content: center; gap: 12px; padding: 2px 12px 16px; }
+  .pj-inside-head { display: block; }
+  .pj-inside-head .pj-real { margin: 8px auto 0; padding: 6px 14px 7px 10px; }
+  .pj-inside-head .pj-open { margin-top: 10px; padding: 11px 24px; }
+}
+@media (max-width: 760px) { .star-seal b:lang(zh) { font-size: 0.8rem; } }
+@media (max-width: 760px) {
+  /* phone: the book stands beside its name */
+  .star-shelf { grid-template-columns: 150px minmax(0, 1fr); }
+  .star-copy { display: contents; }
+  .star-stage { grid-column: 1; grid-row: 1 / span 2; padding: 22px 0 0 6px; }
+  .star-stage .book-3d { width: 118px; }
+  .star-seal { left: auto; right: -14px; top: 6px; width: 62px; }
+  .star-seal b { font-size: 0.68rem; }
+  .star-seal i { font-size: 0.46rem; margin-top: 2px; }
+  .star-copy h2, .star-copy .star-lead { grid-column: 2; padding: 0 10px 0 20px; color: #fff; }
+  .star-copy h2 { grid-row: 1; align-self: end; font-size: 1.45rem; }
+  .star-copy .star-lead { grid-row: 2; align-self: start; font-size: 0.98rem; }
+  .star-shelf .shelf-board { grid-row: 3; }
+  .star-copy ul, .star-copy > .pj-offer, .star-copy .pj-actions, .star-copy .pj-note { grid-column: 1 / -1; margin-left: 12px; margin-right: 12px; text-align: center; color: #fff; }
+  .star-copy ul { margin-top: 14px; }
+  .star-copy .pj-note { margin-bottom: 14px; }
+}
 </style>
+<script>
+// Shop entrance animation: once per visit, never with reduced motion
+try { if (!sessionStorage.getItem('ohayo_shop_in') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('shop-enter'); sessionStorage.setItem('ohayo_shop_in', '1'); } } catch (e) {}
+</script>
 </head>
 <body>
 
@@ -1062,175 +1294,240 @@ body.dark-mode .book-contents { color: #f5bd7c; border-color: rgba(255, 220, 170
     <button type="button" class="theme-btn" id="themeBtn" data-ohayo-theme="" aria-label="Toggle dark mode">🌙</button>
   </div>
 </nav>
-<script src="site-common.js"></script>
+<script src="site-common.js?v=street1"></script>
 
 <header class="hero">
+  <div class="noren" lang="ja" aria-hidden="true"><span><b>お</b></span><span><b>は</b></span><span><b>よ</b></span><span><b>う</b></span></div>
   <div class="hero-grid">
     <div class="hero-copy">
       <div class="vip-pill"><i class="fa-solid fa-crown"></i> EARLY BIRD PRICE • LESSON STUDENTS FREE</div>
       <h1>Japan Travel Manga Books</h1>
       <p class="hero-sub">Learn real travel Japanese with comedy manga. Each volume has 10 comics, 10 illustrated survival guides, Japanese MP3 audio, an EN / Easy Japanese toggle and a printable PDF.</p>
 
-      <div class="hero-stats" aria-label="What is included">
-        <span class="stat-chip"><i class="fa-solid fa-book"></i> All Volumes Included</span>
-        <span class="stat-chip"><i class="fa-solid fa-palette"></i> Visual Survival Guides</span>
-        <span class="stat-chip"><i class="fa-solid fa-volume-high"></i> Japanese MP3 Audio</span>
-      </div>
-
       <div class="hero-buy" id="heroBuy">
         <div class="hero-buy-row">
           <a class="hero-buy-btn" href="https://buy.stripe.com/5kQ5kC51ca6SbiD23DbjW0d" target="_blank" rel="noopener"><i class="fa-solid fa-unlock-keyhole"></i> Unlock All Volumes &amp; Episodes — ¥500</a>
-          <a class="hero-preview-link" href="#shelf"><i class="fa-solid fa-book-open"></i> Try Free Preview</a>
+          <a class="hero-preview-link" href="#manga-shelf"><i class="fa-solid fa-book-open"></i> Try Free Preview</a>
         </div>
         <span class="hero-buy-note">One-time All-Access Pass • Unlocks all volumes &amp; future updates • Card or Apple Pay</span>
       </div>
       <div class="hero-owned" id="heroOwned" hidden><i class="fa-solid fa-circle-check"></i> All-Access Pass Active</div>
+      <a class="hero-pj" href="#pocket-japanese">
+        <img src="images/pocket-japanese-cover.webp" width="560" height="765" alt="">
+        <span><b>New: Pocket Japanese</b>Shinya’s first book, with audio in the author’s real voice</span>
+      </a>
     </div>
 
-    <div class="hero-fan-stage" aria-label="Japan Travel Manga Vol.1 to Vol.5 3D showcase">
-      <div class="hero-fan">
-        <a href="trip-comics-book-vol1.html" class="fan-book b1" style="background-image:url('trip-comics-img/book-vol1-cover.webp');" aria-label="Open Vol.1"><span>VOL.1</span></a>
-        <a href="trip-comics-book-vol2.html" class="fan-book b2" style="background-image:url('trip-comics-img/book-vol2-cover.webp');" aria-label="Open Vol.2"><span>VOL.2</span></a>
-        <a href="trip-comics-book-vol3.html" class="fan-book b3" style="background-image:url('trip-comics-img/book-vol3-cover.webp');" aria-label="Open Vol.3"><span>VOL.3</span></a>
-        <a href="trip-comics-book-vol4.html" class="fan-book b4" style="background-image:url('trip-comics-img/book-vol4-cover.webp');" aria-label="Open Vol.4"><span>VOL.4 • NEW</span></a>
-        <a href="trip-comics-book-vol5.html" class="fan-book b5" style="background-image:url('trip-comics-img/book-vol5-cover.webp');" aria-label="Open Vol.5"><span>VOL.5 • NEW</span></a>
-      </div>
+    <div class="scene-stage" id="sceneStage">
+      <button type="button" class="scene s1" data-scene-audio="trip-comics-audio-vol2/ep11.mp3" data-jp="ホテルまでお願いします！" data-ro="Hoteru made onegaishimasu!" data-en="To the hotel, please!">
+        <img src="trip-comics-img/bookshop-taxi.webp" width="672" height="670" alt="A taxi door opens by itself and a traveler falls over. Then he tells the driver where to go">
+        <span class="scene-play" aria-hidden="true"><i class="fa-solid fa-volume-high"></i></span>
+      </button>
+      <button type="button" class="scene s2" data-scene-audio="trip-comics-audio-vol3/ep21.mp3" data-jp="麺はかためでお願いします。" data-ro="Men wa katame de onegaishimasu." data-en="Firm noodles, please.">
+        <img src="trip-comics-img/bookshop-ramen.webp" width="675" height="352" alt="A traveler learns how to order firm ramen noodles">
+        <span class="scene-play" aria-hidden="true"><i class="fa-solid fa-volume-high"></i></span>
+      </button>
+      <button type="button" class="scene s3" data-scene-audio="trip-comics-audio-vol4/ep39.mp3?v=3" data-jp="鹿せんべいをください。" data-ro="Shika senbei o kudasai." data-en="Deer crackers, please.">
+        <img src="trip-comics-img/bookshop-deer.webp" width="675" height="351" alt="A traveler in Nara buys deer crackers while the deer look on">
+        <span class="scene-play" aria-hidden="true"><i class="fa-solid fa-volume-high"></i></span>
+      </button>
+      <p class="scene-line" id="sceneLine" aria-live="polite">Tap a scene to hear the Japanese</p>
     </div>
   </div>
 </header>
 
 <main class="wrap" id="shelf">
-  <div class="shelf-header">
-    <div>
-      <h2><i class="fa-solid fa-book-bookmark" style="color:var(--primary)"></i> Series Shelf</h2>
-      <p class="shelf-sub">Preview the first 2 episodes &amp; 2 visual guides of every volume for free!</p>
-    </div>
-    <a href="trip-comics.html" style="color:var(--primary-deep);font-weight:700;font-size:0.84rem;text-decoration:none;">
-      <i class="fa-solid fa-film"></i> Watch Free Daily Manga Videos →
-    </a>
-  </div>
-
   <section class="bookshelf-row" aria-label="Travel Manga 3D Bookshelf">
-    <div class="case-crown" aria-hidden="true"><span class="case-sign">JAPAN TRAVEL MANGA</span></div>
-    <div class="books-grid">
+    <div class="case-crown" aria-hidden="true"><span class="case-sign">OHAYO BOOKSHOP</span></div>
+    <div class="star-shelf" id="pocket-japanese">
+      <div class="star-stage">
+        <div class="book-3d pj-spine" role="img" aria-label="Cover of Pocket Japanese">
+          <span class="bk-spine" aria-hidden="true">Pocket Japanese</span>
+          <span class="bk-cover" style="background-image:url('images/pocket-japanese-cover.webp');"></span>
+        </div>
+        <p class="star-seal">
+          <svg viewBox="0 0 100 124" aria-hidden="true"><path d="M30 80 18 122l15-7 10 9 9-38zM70 80l12 42-15-7-10 9-9-38z" fill="#b02a63"/><polygon points="50.0,1.0 55.8,5.9 62.7,2.7 67.0,8.9 74.5,7.6 77.1,14.7 84.6,15.4 85.3,22.9 92.4,25.5 91.1,33.0 97.3,37.3 94.1,44.2 99.0,50.0 94.1,55.8 97.3,62.7 91.1,67.0 92.4,74.5 85.3,77.1 84.6,84.6 77.1,85.3 74.5,92.4 67.0,91.1 62.7,97.3 55.8,94.1 50.0,99.0 44.2,94.1 37.3,97.3 33.0,91.1 25.5,92.4 22.9,85.3 15.4,84.6 14.7,77.1 7.6,74.5 8.9,67.0 2.7,62.7 5.9,55.8 1.0,50.0 5.9,44.2 2.7,37.3 8.9,33.0 7.6,25.5 14.7,22.9 15.4,15.4 22.9,14.7 25.5,7.6 33.0,8.9 37.3,2.7 44.2,5.9" fill="#f7bf2b"/><circle cx="50" cy="50" r="39.5" fill="#ffe07a"/><circle cx="50" cy="50" r="36.5" fill="none" stroke="#a86a00" stroke-width="1.2"/></svg>
+          <span><b>First book</b><i>by Shinya</i></span>
+        </p>
+      </div>
+      <div class="star-copy">
+        <h2>Pocket Japanese <small>Travel &amp; Everyday Life</small></h2>
+        <p class="star-lead">Say what you really want to say.</p>
+        <ul>
+          <li><b>96</b> illustrated pages</li>
+          <li><b>800+</b> clips in Shinya’s voice</li>
+          <li><b>Easy to read</b> in English letters</li>
+        </ul>
+        <p class="pj-offer" data-offer="on" hidden><b>First Book Celebration</b><span>¥1,500 until January 31, Japan time (¥1,980 from February 1)</span></p>
+        <div class="pj-actions">
+          <a href="https://buy.stripe.com/7sYcN41P0frc1I30ZzbjW0e?prefilled_promo_code=POCKET1500" class="open-btn pj-buy" data-offer="on" hidden>Buy the web book · ¥1,500 (≈ $10)</a>
+          <a href="https://buy.stripe.com/7sYcN41P0frc1I30ZzbjW0e" class="open-btn pj-buy" data-offer="off">Buy the web book · ¥1,980 (≈ $13)</a>
+          <a href="book-audio.html" class="pj-audio">Hear the audio for free</a>
+        </div>
+        <p class="pj-note">Not a printed book · Instant access code · Up to 3 devices · No refunds<br><a href="https://book.ohayocenter.com/">Sign in with a code</a></p>
+      </div>
+      <div class="shelf-board" aria-hidden="true"></div>
+      <div class="pj-inside" id="look-inside">
+        <div class="pj-inside-head">
+          <h3>Look inside</h3>
+          <p>Read 13 pages for free, with audio.</p>
+          <p class="pj-real"><span class="pj-flip" aria-hidden="true"><i></i></span><span><b>Feels like a real book!</b><small>Turn the pages with your finger.</small></span></p>
+          <button type="button" class="open-btn pj-open" data-look="1">Open the sample</button>
+        </div>
+        <button type="button" class="pj-page" data-look="30"><img src="images/pocket-japanese-look/p30.webp" width="900" height="1600" loading="lazy" alt="Page 30: What do you want to eat?"><span>On your trip</span></button>
+        <button type="button" class="pj-page" data-look="43"><img src="images/pocket-japanese-look/p43.webp" width="900" height="1600" loading="lazy" alt="Page 43: a four-panel comic about the Yamanote Line"><span>Just for fun</span></button>
+        <button type="button" class="pj-page" data-look="57"><img src="images/pocket-japanese-look/p57.webp" width="900" height="1600" loading="lazy" alt="Page 57: Small talk"><span>In daily life</span></button>
+      </div>
+    </div>
+    <!-- free sample: the pages and the page turn are in pocket-japanese-look.js -->
+    <dialog class="pl" id="pjLook" aria-label="Look inside">
+      <div class="pl-stage">
+        <div class="pl-page pl-end">
+          <div class="pl-frame">
+            <div class="pl-end-in">
+              <img src="images/pocket-japanese-cover.webp" width="560" height="765" loading="lazy" alt="">
+              <h3>The rest is in the book.</h3>
+              <p>82 more pages, with audio in Shinya’s voice.</p>
+              <p class="pj-offer" data-offer="on" hidden><b>First Book Celebration</b><span>¥1,500 until January 31, Japan time (¥1,980 from February 1)</span></p>
+              <a href="https://buy.stripe.com/7sYcN41P0frc1I30ZzbjW0e?prefilled_promo_code=POCKET1500" class="open-btn pj-buy" data-offer="on" hidden>Buy the web book · ¥1,500 (≈ $10)</a>
+              <a href="https://buy.stripe.com/7sYcN41P0frc1I30ZzbjW0e" class="open-btn pj-buy" data-offer="off">Buy the web book · ¥1,980 (≈ $13)</a>
+              <small>Works on up to 3 devices. No refunds after purchase.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pl-bar">
+        <button type="button" class="pl-close">Close</button>
+        <button type="button" class="pl-prev" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span class="pl-count" data-no-i18n></span>
+        <button type="button" class="pl-next" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </dialog>
+    <script>
+/* Pocket Japanese launch price: Stripe code POCKET1500 works until Jan 31, 2027 (Japan time). After that the regular price shows by itself. */
+(function () { var on = Date.now() < Date.parse('2027-02-01T00:00:00+09:00'); document.querySelectorAll('[data-offer]').forEach(function (el) { el.hidden = (el.dataset.offer === 'on') !== on; }); })();
+</script>
+    <script src="pocket-japanese-look.js" defer></script>
+    <div class="case-plank" aria-hidden="true"></div>
+
+    <div class="shelf-label" id="manga-shelf">
+      <div>
+        <h2>Japan Travel Manga</h2>
+        <p class="shelf-sub">Preview the first 2 episodes &amp; 2 visual guides of every volume for free!</p>
+      </div>
+      <span class="price-tag">All volumes ¥500 · One-time</span>
+    </div>
+    <div class="books-grid" id="booksGrid">
 
       <!-- VOL. 1 -->
       <article class="book-item">
         <div class="book-3d-stage">
-          <a href="trip-comics-book-vol1.html" class="book-3d vol1-spine" aria-label="Open Vol.1">
+          <a href="trip-comics-book-vol1.html" class="book-3d vol1-spine" id="tab-vol1" data-vol="1" aria-label="Vol.1">
             <span class="bk-spine" aria-hidden="true">Japan Travel Manga <b>1</b></span>
             <span class="bk-cover" style="background-image:url('trip-comics-img/book-vol1-cover.webp');">
-              <span class="book-3d-title">Japan Travel Manga</span>
+              <span class="book-3d-title" data-no-i18n>Japan Travel Manga</span>
               <span class="book-3d-jp" lang="ja"><span>第1〜10話</span><span>空港・食・買い物</span></span>
               <span class="progress-pill" data-vol-progress="ohayo_travel_book_vol1_v1"></span>
             </span>
           </a>
         </div>
         <div class="shelf-board"><span class="vol-tag">VOL.1</span></div>
-        <div class="book-caption">
-          <h3>Vol.1: First Trip Essentials</h3>
-          <p>Airport, Hotel Check-in, Konbini, Restaurant, Ramen, Drugstore Tax-Free, Shrine &amp; Taxi (Ep. 1–10).</p>
-          <div class="book-contents">10 Comics + 10 Guides + 92 MP3</div>
-          <a href="trip-comics-book-vol1.html" class="open-btn"><i class="fa-solid fa-book-open"></i> Open Vol.1 (Free Preview)</a>
-        </div>
       </article>
 
       <!-- VOL. 2 -->
       <article class="book-item">
         <div class="book-3d-stage">
-          <a href="trip-comics-book-vol2.html" class="book-3d vol2-spine" aria-label="Open Vol.2">
+          <a href="trip-comics-book-vol2.html" class="book-3d vol2-spine" id="tab-vol2" data-vol="2" aria-label="Vol.2">
             <span class="bk-spine" aria-hidden="true">Japan Travel Manga <b>2</b></span>
             <span class="bk-cover" style="background-image:url('trip-comics-img/book-vol2-cover.webp');">
-              <span class="book-3d-title">Japan Travel Manga</span>
+              <span class="book-3d-title" data-no-i18n>Japan Travel Manga</span>
               <span class="book-3d-jp" lang="ja"><span>第11〜20話</span><span>電車・バス・街歩き</span></span>
               <span class="progress-pill" data-vol-progress="ohayo_travel_book_vol2_v1"></span>
             </span>
           </a>
         </div>
         <div class="shelf-board"><span class="vol-tag">VOL.2</span></div>
-        <div class="book-caption">
-          <h3>Vol.2: Train, Bus &amp; City Survival</h3>
-          <p>Auto Taxi Doors, Suica Top-Up, Tokyo Station Maze, Rush Hour, Lockers, Local Bus &amp; Directions (Ep. 11–20).</p>
-          <div class="book-contents">10 Comics + 10 Transit Guides + 90 MP3</div>
-          <a href="trip-comics-book-vol2.html" class="open-btn"><i class="fa-solid fa-book-open"></i> Open Vol.2 (Free Preview)</a>
-        </div>
       </article>
 
       <!-- VOL. 3 -->
       <article class="book-item">
         <div class="book-3d-stage">
-          <a href="trip-comics-book-vol3.html" class="book-3d vol3-spine" aria-label="Open Vol.3">
+          <a href="trip-comics-book-vol3.html" class="book-3d vol3-spine" id="tab-vol3" data-vol="3" aria-label="Vol.3">
             <span class="bk-spine" aria-hidden="true">Japan Travel Manga <b>3</b></span>
             <span class="bk-cover" style="background-image:url('trip-comics-img/book-vol3-cover.webp');">
-              <span class="book-3d-title">Japan Travel Manga</span>
+              <span class="book-3d-title" data-no-i18n>Japan Travel Manga</span>
               <span class="book-3d-jp" lang="ja"><span>第21〜30話</span><span>グルメ＆カフェ編</span></span>
               <span class="progress-pill" data-vol-progress="ohayo_travel_book_vol3_v1"></span>
             </span>
           </a>
         </div>
         <div class="shelf-board"><span class="vol-tag">VOL.3</span></div>
-        <div class="book-caption">
-          <h3>Vol.3: Foodie &amp; Café Adventures</h3>
-          <p>Ramen firmness, conveyor-belt sushi, allergies, cashless payment &amp; café ordering (Ep. 21–30).</p>
-          <div class="book-contents">10 Comics + 10 Dining Guides + 110 MP3</div>
-          <a href="trip-comics-book-vol3.html" class="open-btn"><i class="fa-solid fa-book-open"></i> Open Vol.3 (Free Preview)</a>
-        </div>
       </article>
 
       <!-- VOL. 4 -->
       <article class="book-item">
         <div class="book-3d-stage">
-          <a href="trip-comics-book-vol4.html" class="book-3d vol4-spine" aria-label="Open Vol.4">
+          <a href="trip-comics-book-vol4.html" class="book-3d vol4-spine" id="tab-vol4" data-vol="4" aria-label="Vol.4">
             <span class="bk-spine" aria-hidden="true">Japan Travel Manga <b>4</b></span>
             <span class="bk-cover" style="background-image:url('trip-comics-img/book-vol4-cover.webp');">
-              <span class="book-3d-title">Japan Travel Manga</span>
+              <span class="book-3d-title" data-no-i18n>Japan Travel Manga</span>
               <span class="book-3d-jp" lang="ja"><span>第31〜40話</span><span>京都＆日本文化編</span></span>
               <span class="progress-pill" data-vol-progress="ohayo_travel_book_vol4_v1"></span>
             </span>
           </a>
         </div>
         <div class="shelf-board"><span class="vol-tag">✨ NEW • VOL.4</span></div>
-        <div class="book-caption">
-          <h3>Vol.4: Kyoto &amp; Cultural Adventures</h3>
-          <p>Shinkansen, Mt. Fuji, shrine etiquette, kimono, temples, tea ceremony, Nara deer &amp; souvenirs (Ep. 31–40).</p>
-          <div class="book-contents">10 Comics + 10 Culture Guides + 110 MP3</div>
-          <a href="trip-comics-book-vol4.html" class="open-btn"><i class="fa-solid fa-book-open"></i> Open Vol.4 (Free Preview)</a>
-        </div>
       </article>
 
       <!-- VOL. 5 -->
       <article class="book-item">
         <div class="book-3d-stage">
-          <a href="trip-comics-book-vol5.html" class="book-3d vol5-spine" aria-label="Open Vol.5">
+          <a href="trip-comics-book-vol5.html" class="book-3d vol5-spine" id="tab-vol5" data-vol="5" aria-label="Vol.5">
             <span class="bk-spine" aria-hidden="true">Japan Travel Manga <b>5</b></span>
             <span class="bk-cover" style="background-image:url('trip-comics-img/book-vol5-cover.webp');">
-              <span class="book-3d-title">Japan Travel Manga</span>
+              <span class="book-3d-title" data-no-i18n>Japan Travel Manga</span>
               <span class="book-3d-jp" lang="ja"><span>第41〜50話</span><span>お買い物＆コンビニ編</span></span>
               <span class="progress-pill" data-vol-progress="ohayo_travel_book_vol5_v1"></span>
             </span>
           </a>
         </div>
         <div class="shelf-board"><span class="vol-tag">✨ NEW • VOL.5</span></div>
-        <div class="book-caption">
-          <h3>Vol.5: Shopping &amp; Konbini Adventures</h3>
-          <p>Konbini bento, eco-bags, ATMs, discount stores, fitting rooms, sizes, 100-yen shops, electronics &amp; gachapon (Ep. 41–50).</p>
-          <div class="book-contents">10 Comics + 10 Shopping Guides + 110 MP3</div>
-          <a href="trip-comics-book-vol5.html" class="open-btn"><i class="fa-solid fa-book-open"></i> Open Vol.5 (Free Preview)</a>
-        </div>
-      </article>
-
-      <!-- Sixth bay: fills the last row on tablet / phone (hidden on wide screens) -->
-      <article class="book-item extra-item">
-        <div class="book-3d-stage" aria-hidden="true">
-          <div class="spine-row"><span style="--c:#b85a08">1</span><span style="--c:#0f766e">2</span><span style="--c:#b91c1c">3</span><span style="--c:#15803d">4</span><span style="--c:#1d4ed8">5</span></div>
-        </div>
-        <div class="shelf-board"></div>
-        <div class="book-caption">
-          <a href="trip-comics.html" class="open-btn"><i class="fa-solid fa-film"></i> Watch Free Daily Manga Videos →</a>
-        </div>
       </article>
 
     </div>
+    <div class="shelf-cards" id="shelfCards">
+      <div class="book-caption" id="card-vol1">
+        <h3>Vol.1: First Trip Essentials</h3>
+        <p>Airport, Hotel Check-in, Konbini, Restaurant, Ramen, Drugstore Tax-Free, Shrine &amp; Taxi (Ep. 1–10).</p>
+        <div class="book-contents">10 Comics + 10 Guides + 92 MP3</div>
+        <a href="trip-comics-book-vol1.html" class="open-btn"><i class="fa-solid fa-book-open"></i> Open Vol.1 (Free Preview)</a>
+      </div>
+      <div class="book-caption" id="card-vol2">
+        <h3>Vol.2: Train, Bus &amp; City Survival</h3>
+        <p>Auto Taxi Doors, Suica Top-Up, Tokyo Station Maze, Rush Hour, Lockers, Local Bus &amp; Directions (Ep. 11–20).</p>
+        <div class="book-contents">10 Comics + 10 Transit Guides + 90 MP3</div>
+        <a href="trip-comics-book-vol2.html" class="open-btn"><i class="fa-solid fa-book-open"></i> Open Vol.2 (Free Preview)</a>
+      </div>
+      <div class="book-caption" id="card-vol3">
+        <h3>Vol.3: Foodie &amp; Café Adventures</h3>
+        <p>Ramen firmness, conveyor-belt sushi, allergies, cashless payment &amp; café ordering (Ep. 21–30).</p>
+        <div class="book-contents">10 Comics + 10 Dining Guides + 110 MP3</div>
+        <a href="trip-comics-book-vol3.html" class="open-btn"><i class="fa-solid fa-book-open"></i> Open Vol.3 (Free Preview)</a>
+      </div>
+      <div class="book-caption" id="card-vol4">
+        <h3>Vol.4: Kyoto &amp; Cultural Adventures</h3>
+        <p>Shinkansen, Mt. Fuji, shrine etiquette, kimono, temples, tea ceremony, Nara deer &amp; souvenirs (Ep. 31–40).</p>
+        <div class="book-contents">10 Comics + 10 Culture Guides + 110 MP3</div>
+        <a href="trip-comics-book-vol4.html" class="open-btn"><i class="fa-solid fa-book-open"></i> Open Vol.4 (Free Preview)</a>
+      </div>
+      <div class="book-caption" id="card-vol5">
+        <h3>Vol.5: Shopping &amp; Konbini Adventures</h3>
+        <p>Konbini bento, eco-bags, ATMs, discount stores, fitting rooms, sizes, 100-yen shops, electronics &amp; gachapon (Ep. 41–50).</p>
+        <div class="book-contents">10 Comics + 10 Shopping Guides + 110 MP3</div>
+        <a href="trip-comics-book-vol5.html" class="open-btn"><i class="fa-solid fa-book-open"></i> Open Vol.5 (Free Preview)</a>
+      </div>
+    </div>
+    <div class="shelf-foot"><a href="trip-comics.html"><i class="fa-solid fa-film"></i> Watch Free Daily Manga Videos →</a></div>
     <div class="case-base" aria-hidden="true"></div>
   </section>
 
@@ -1288,19 +1585,7 @@ body.dark-mode .book-contents { color: #f5bd7c; border-color: rgba(255, 220, 170
     </div>
   </section>
 
-  <section class="series-info">
-    <div class="info-card">
-      <h4><i class="fa-solid fa-volume-high" style="color:var(--primary)"></i> Japanese MP3 Audio Included</h4>
-      <p>Every key phrase, comic dialogue line, and visual guide word comes with normal-speed &amp; slow Japanese MP3 audio—works on iPhone, Android, and PC.</p>
-    </div>
-    <div class="info-card">
-      <h4><i class="fa-solid fa-language" style="color:var(--primary)"></i> Bilingual EN &amp; Easy Japanese</h4>
-      <p>Switch anytime between English travel tips and Easy Japanese with toggleable furigana—great for both first-time travelers and JLPT N5–N3 learners.</p>
-    </div>
-    <div class="info-card">
-      <h4><i class="fa-solid fa-crown" style="color:#d97706"></i> Free for OHAYO VIP Students</h4>
-      <p>Taking 1-on-1 Japanese lessons with OHAYO CENTER? Enter your student VIP key inside any volume to unlock the full book for free!</p>
-    </div>
+  <section class="series-info is-single">
     <div class="info-card">
       <h4><i class="fa-solid fa-key" style="color:var(--primary)"></i> Already Bought? Restore Your Pass</h4>
       <p>New phone or browser? Open any volume and enter the access key from your purchase to unlock everything again. <a href="trip-comics-book-vol1.html?restore=1">Restore with my key →</a></p>
@@ -1311,7 +1596,7 @@ body.dark-mode .book-contents { color: #f5bd7c; border-color: rgba(255, 220, 170
     <h3><i class="fa-regular fa-circle-question" style="color:var(--primary)"></i> Quick Questions</h3>
     <details class="faq-item">
       <summary>Is ¥500 a subscription or a one-time payment?</summary>
-      <p>It is a one-time ¥500 All-Access Pass—no recurring fees. You unlock all current volumes, episodes, visual guides, MP3 audio, printable PDFs, and future updates.</p>
+      <p>It is a one-time ¥500 All-Access Pass—no recurring fees. You unlock all current volumes, episodes, visual guides, MP3 audio, printable PDFs, and future updates. Pocket Japanese is sold separately.</p>
     </details>
     <details class="faq-item">
       <summary>Can I read on both my phone and computer?</summary>
@@ -1319,15 +1604,19 @@ body.dark-mode .book-contents { color: #f5bd7c; border-color: rgba(255, 220, 170
     </details>
     <details class="faq-item">
       <summary>I take OHAYO CENTER lessons—do I need to pay?</summary>
-      <p>No! OHAYO CENTER lesson students receive a VIP access key that unlocks all volumes completely free.</p>
+      <p>No! OHAYO CENTER lesson students receive a VIP access key that unlocks all Travel Manga volumes completely free. Pocket Japanese is sold separately.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Are the books in English or Japanese?</summary>
+      <p>Switch anytime between English travel tips and Easy Japanese with toggleable furigana—great for both first-time travelers and JLPT N5–N3 learners.</p>
     </details>
   </section>
 
   <section class="cta-box">
     <div>
       <div style="font-size:0.74rem;font-weight:900;color:var(--primary-deep);letter-spacing:0.06em;">PRACTICE BEFORE YOUR TRIP</div>
-      <div style="font-family:'Sawarabi Mincho',serif;font-size:1.15rem;font-weight:700;color:var(--dark);margin:2px 0;">Want to practice these travel phrases out loud with a native teacher?</div>
-      <div style="font-size:0.84rem;color:var(--muted);">Lesson students also get VIP access to all Travel Manga Interactive Books!</div>
+      <div style="font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:1.15rem;font-weight:700;color:var(--dark);margin:2px 0;">Want to practice these travel phrases out loud with a native teacher?</div>
+      <div style="font-size:0.84rem;color:var(--muted);">Lesson students read all Travel Manga books for free. Pocket Japanese is sold separately.</div>
     </div>
     <a href="https://ohayocenter.com/#lessons" class="open-btn" style="padding:12px 22px;font-size:0.88rem;">
       <i class="fa-solid fa-calendar-check"></i> Book a Trial Lesson
@@ -1358,13 +1647,101 @@ body.dark-mode .book-contents { color: #f5bd7c; border-color: rgba(255, 220, 170
     });
   } catch (e) {}
 
-  // Sample audio player in "Peek Inside the Books"
+  // Shelf: tap a book to show its card (without JavaScript every card stays visible and the books are plain links)
+  const tabs = [...document.querySelectorAll('.book-3d[data-vol]')];
+  const cards = tabs.map(t => document.getElementById('card-vol' + t.dataset.vol));
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const grid = document.getElementById('booksGrid');
+  const pick = (i, focus) => {
+    tabs.forEach((t, k) => {
+      t.setAttribute('aria-selected', k === i);
+      t.tabIndex = k === i ? 0 : -1;
+      cards[k].hidden = k !== i;
+    });
+    if (focus) tabs[i].focus({ preventScroll: true });
+    if (grid.scrollWidth > grid.clientWidth) {
+      const b = tabs[i].closest('.book-item');
+      grid.scrollTo({ left: b.offsetLeft - (grid.clientWidth - b.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
+    }
+  };
+  grid.setAttribute('role', 'tablist');
+  grid.setAttribute('aria-label', 'Choose a volume');
+  tabs.forEach((t, i) => {
+    t.setAttribute('role', 'tab');
+    t.setAttribute('aria-controls', cards[i].id);
+    cards[i].setAttribute('role', 'tabpanel');
+    cards[i].setAttribute('aria-labelledby', t.id);
+    t.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      pick(i);
+    });
+    t.addEventListener('keydown', e => {
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); pick((to + tabs.length) % tabs.length, true); }
+      else if (e.key === ' ') { e.preventDefault(); pick(i); }
+    });
+  });
+  document.getElementById('shelfCards').classList.add('is-ready');
+  pick(0);
+
+  // Lamps and books: play when the shelf comes into view
+  if (document.documentElement.classList.contains('shop-enter') && 'IntersectionObserver' in window) {
+    grid.querySelectorAll('.book-item').forEach((b, i) => b.style.setProperty('--b', i));
+    const reveal = (el, name) => {
+      el.classList.add(name + '-wait');
+      const io = new IntersectionObserver(es => {
+        if (!es.some(e => e.isIntersecting)) return;
+        io.disconnect();
+        el.classList.replace(name + '-wait', name + '-lit');
+      }, { threshold: 0.3 });
+      io.observe(el);
+    };
+    reveal(document.getElementById('pocket-japanese'), 'star');
+    reveal(grid, 'shelf');
+  }
+
+  // Sample audio player in "Peek Inside the Books" and the comic scenes at the entrance
   let sampleAudio = null;
+  const stage = document.getElementById('sceneStage');
+  const line = document.getElementById('sceneLine');
+  const scenes = [...stage.querySelectorAll('.scene')];
+  const quiet = () => {
+    if (sampleAudio) { sampleAudio.pause(); sampleAudio = null; }
+    document.querySelectorAll('.sample-btn.is-playing').forEach(b => b.classList.remove('is-playing'));
+    scenes.forEach(b => b.classList.remove('is-on'));
+  };
+  scenes.forEach(b => b.addEventListener('click', () => {
+    const was = b.classList.contains('is-on');
+    quiet();
+    if (was) return;
+    b.classList.add('is-on');
+    line.replaceChildren();
+    [['b', b.dataset.jp, 'ja'], ['span', b.dataset.ro + ' · ' + b.dataset.en, '']].forEach(([t, x, l]) => {
+      const el = document.createElement(t); el.textContent = x; if (l) el.lang = l; line.append(el);
+    });
+    const a = new Audio(b.dataset.sceneAudio);
+    sampleAudio = a;
+    const off = () => b.classList.remove('is-on');
+    a.onended = off; a.onerror = off;
+    a.play().catch(off);
+  }));
+  // The scenes shift a little with the mouse, like things standing at different depths
+  if (matchMedia('(hover: hover)').matches && !calm) {
+    stage.parentElement.addEventListener('pointermove', e => {
+      const r = stage.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      scenes.forEach((b, i) => {
+        const d = [10, 5, 18][i];
+        b.style.setProperty('--px', (-x * d).toFixed(1) + 'px');
+        b.style.setProperty('--py', (-y * d).toFixed(1) + 'px');
+      });
+    });
+  }
   document.querySelectorAll('[data-sample-audio]').forEach(btn => {
     btn.addEventListener('click', () => {
       const wasPlaying = btn.classList.contains('is-playing');
-      if (sampleAudio) { sampleAudio.pause(); sampleAudio = null; }
-      document.querySelectorAll('.sample-btn.is-playing').forEach(b => b.classList.remove('is-playing'));
+      quiet();
       if (wasPlaying) return;
       const a = new Audio(btn.dataset.sampleAudio);
       sampleAudio = a;

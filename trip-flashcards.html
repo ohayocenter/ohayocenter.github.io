@@ -7,20 +7,20 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OHAYO CENTER">
   <meta property="og:title" content="Travel Japanese Flashcards &amp; Quiz | OHAYO CENTER">
-  <meta property="og:description" content="Learn 50 useful travel phrases and 50 verbs with native audio: flashcards, a listening quiz and a pocket phrasebook in English, Portuguese, Italian and Spanish.">
+  <meta property="og:description" content="Learn 50 useful travel phrases and 50 verbs with natural Japanese audio: flashcards, a listening quiz and a pocket phrasebook in English, Portuguese, Italian and Spanish.">
   <meta property="og:url" content="https://ohayocenter.com/trip-flashcards.html">
   <meta property="og:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Travel Japanese Flashcards &amp; Quiz | OHAYO CENTER">
-  <meta name="twitter:description" content="Learn 50 useful travel phrases and 50 verbs with native audio: flashcards, a listening quiz and a pocket phrasebook in English, Portuguese, Italian and Spanish.">
+  <meta name="twitter:description" content="Learn 50 useful travel phrases and 50 verbs with natural Japanese audio: flashcards, a listening quiz and a pocket phrasebook in English, Portuguese, Italian and Spanish.">
   <meta name="twitter:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
-  <meta name="description" content="Learn 50 useful travel phrases and 50 verbs with native audio: flashcards, a listening quiz and a pocket phrasebook in English, Portuguese, Italian and Spanish.">
+  <meta name="description" content="Learn 50 useful travel phrases and 50 verbs with natural Japanese audio: flashcards, a listening quiz and a pocket phrasebook in English, Portuguese, Italian and Spanish.">
   <link rel="icon" href="icon.png" type="image/png">
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="icon" sizes="192x192" href="icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Noto+Sans+JP:wght@400;700;800&family=Sawarabi+Mincho&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Noto+Sans+JP:wght@400;700;800&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -89,7 +89,7 @@
       border-bottom: 1px solid var(--border);
     }
     .site-logo a {
-      font-family: 'Sawarabi Mincho', serif;
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
       font-weight: bold;
       color: var(--dark);
       font-size: 1.2rem;
@@ -151,7 +151,7 @@
     .top-bar h1 {
       margin: 0;
       font-size: clamp(1.22rem, 3.2vw, 1.58rem);
-      font-family: 'Sawarabi Mincho', serif;
+      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
       color: var(--dark);
     }
     .mode-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -484,7 +484,7 @@
     "@context": "https://schema.org",
     "@type": "LearningResource",
     "name": "Ohayo Center - Traveler's Japanese Flashcards & Quiz",
-    "description": "Travel Japanese flashcards, 10-question listening quiz, and searchable pocket phrasebook: 50 essential phrases and 50 verbs with native audio in English, Portuguese, Italian and Spanish.",
+    "description": "Travel Japanese flashcards, 10-question listening quiz, and searchable pocket phrasebook: 50 essential phrases and 50 verbs with natural Japanese audio in English, Portuguese, Italian and Spanish.",
     "url": "https://ohayocenter.com/trip-flashcards.html",
     "learningResourceType": "Interactive exercise",
     "isAccessibleForFree": true,
@@ -497,8 +497,8 @@
   }
   </script>
 <script src="i18n/lang-carry.js"></script>
-<script src="nav-dropdown.js" defer></script>
-<link rel="stylesheet" href="site-common.css">
+<script src="nav-dropdown.js?v=street1" defer></script>
+<link rel="stylesheet" href="site-common.css?v=street1">
 </head>
 <body>
   <nav class="ohayo-site-nav" aria-label="Main navigation">
@@ -512,12 +512,12 @@
       <button type="button" class="theme-btn" id="themeBtn" data-ohayo-theme="page" aria-label="Toggle dark mode">🌙</button>
     </div>
   </nav>
-  <script src="site-common.js"></script>
+  <script src="site-common.js?v=street1"></script>
 
   <main class="wrap">
     <!-- Compact Header + 3 Clear Modes -->
     <header class="top-bar">
-      <h1>✈️ Travel Japanese Flashcards</h1>
+      <h1>Travel Japanese Flashcards</h1>
       <div class="mode-tabs">
         <button class="mode-tab active" data-mode="cards">🃏 Flashcards</button>
         <button class="mode-tab" data-mode="quiz">🎧 10-Q Quiz</button>
@@ -1953,6 +1953,7 @@
       if (idx >= list.length) idx = 0;
       const item = list[idx];
       document.getElementById('cardStage').classList.remove('flipped');
+      document.body.dataset.scene = item.scene; // the shop person of this scene (site-common.css)
       const sc = SCENES[deck].find(s => s.key === item.scene);
       document.getElementById('sceneChip').textContent = sc ? sc.label : '✈️ Travel';
       document.getElementById('frontJp').textContent = hideRomaji ? item.kana : item.jp;
@@ -1995,6 +1996,7 @@
         return;
       }
       const item = qList[qIdx];
+      document.body.dataset.scene = item.scene;
       document.getElementById('qProg').textContent = `Question ${qIdx + 1} / ${qList.length}`;
       document.getElementById('qScore').textContent = `⭐ ${qScore} · 🔥 ${qCombo}`;
       document.getElementById('quizQ').textContent = quizMode === 'listen' ? '🎧 Listen & choose the meaning!' : item.jp;

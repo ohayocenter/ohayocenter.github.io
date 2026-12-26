@@ -42,7 +42,7 @@ nav.ohayo-site-nav *::before,
 nav.ohayo-site-nav *::after { box-sizing: border-box; }
 
 nav.ohayo-site-nav .logo {
-  font-family: 'Sawarabi Mincho', serif;
+  font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
   font-weight: bold;
   font-size: 1.2rem;
   letter-spacing: normal;
@@ -199,7 +199,7 @@ body[data-theme="dark"] nav.ohayo-site-nav .theme-btn { background: #1e293b; bor
 .ohayo-cta-arrow { font-size: 1.1rem; font-weight: 700; color: #ff9f43; flex-shrink: 0; }
 .ohayo-cta-lesson { background: #fff5eb; border: 2px solid #ffd8b3; border-radius: 18px; padding: 20px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; box-shadow: 0 6px 20px rgba(255,159,67,0.1); }
 .ohayo-cta-lesson-eyebrow { font-size: 0.72rem; font-weight: 700; color: #e67e22; letter-spacing: 0.05em; margin: 0 0 4px; }
-.ohayo-cta-lesson h3 { margin: 0 0 6px; font-size: 1.05rem; color: #2c3e50; line-height: 1.4; font-family: 'Sawarabi Mincho', serif; }
+.ohayo-cta-lesson h3 { margin: 0 0 6px; font-size: 1.05rem; color: #2c3e50; line-height: 1.4; font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif; }
 .ohayo-cta-lesson p { margin: 0; font-size: 0.84rem; color: #555; line-height: 1.5; }
 .ohayo-cta-btn { display: inline-block; background: #ff9f43; color: #ffffff !important; text-decoration: none; font-weight: 700; font-size: 0.86rem; padding: 12px 22px; border-radius: 50px; white-space: nowrap; box-shadow: 0 4px 12px rgba(255,159,67,0.35); transition: 0.2s; }
 .ohayo-cta-btn:hover { background: #ee8a2e; transform: translateY(-2px); }
@@ -226,3 +226,421 @@ body[data-theme="dark"] .ohayo-support p, body[data-theme="dark"] .ohayo-support
   .ohayo-cta-lesson { flex-direction: column; text-align: center; padding: 18px 16px; }
   .ohayo-cta-btn { width: 100%; text-align: center; box-sizing: border-box; white-space: normal; }
 }
+
+/* ---------- Shop colours: each material page matches its shop on the top page ---------- */
+body[data-shop="travel"]   { --shop: #d9701c; --shop-bg: #dceef4; }
+body[data-shop="speak"]    { --shop: #c23b2e; --shop-bg: #dcebe4; }
+body[data-shop="beginner"] { --shop: #23754a; --shop-bg: #e6f1d9; }
+body[data-shop="books"]    { --shop: #2f6aa0; --shop-bg: #f5e4cc; }
+body[data-shop="dojo"]     { --shop: #a3201a; --shop-bg: #f6e2d3; }
+body[data-shop]:not(.dark-mode):not([data-theme="dark"]) { background: var(--shop-bg); --muted: #4d5a6b; }
+/* small grey text stays readable on the coloured ground */
+body[data-shop]:not(.dark-mode):not([data-theme="dark"]) :is(.ohayo-support p, .ohayo-support-extra, .reset-link, .intro-text, footer, footer p) { color: #4d5a6b; }
+body[data-shop].dark-mode, body[data-shop][data-theme="dark"] { background: #0f172a; }
+body[data-shop]:not(.dark-mode):not([data-theme="dark"]) nav.ohayo-site-nav { background: rgba(255, 243, 222, 0.97); }
+/* the shop's awning, as a thin stripe inside the header */
+body[data-shop] nav.ohayo-site-nav::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; pointer-events: none; background: repeating-linear-gradient(90deg, var(--shop) 0 18px, #fff 18px 36px); }
+
+/* ---------- Quick start: on a phone the question comes first ----------
+   site-common.js adds body.quick to the quiz pages and a ⚙️ button (.quick-gear) next to the title.
+   The parts folded here (description, scores, settings) open and close with that button.
+   Tabs, themes and filters become one line that slides sideways. */
+.quick-gear { display: none; }
+@media (max-width: 600px) {
+  body.quick .quick-gear { display: inline-flex; align-items: center; gap: 4px; position: absolute; top: 50%; right: 0; transform: translateY(-50%); z-index: 3; min-height: 34px; padding: 0 11px; border: 1.5px solid #ffd9ae; border-radius: 99px; background: #fff5eb; color: #8a4300; font: 700 .85rem/1 'Noto Sans JP', sans-serif; cursor: pointer; }
+  body.quick .quick-gear::after { content: '▾'; }
+  body.quick.quick-open .quick-gear::after { content: '▴'; }
+  body.quick .quick-gear:focus-visible { outline: 3px solid #2f6aa0; outline-offset: 2px; }
+  body.quick:is(.dark-mode, [data-theme="dark"]) .quick-gear { background: #3e362e; border-color: #7a5a35; color: #ffd9ae; }
+
+  body.quick:not(.quick-open) :is(.hero, .hero-card, .hero-box, .dash-card, header.top-bar) :is(.eyebrow, .level-pill, .hero-sub, .hero-lead, .lesson-kicker, .stats-grid, .stats-row, .progress-scope, .controls-row, .hero-controls-row, .hero-controls, .hero-toggles, .hero-stats, .font-bar, .prog-row, .mastery-stats, .dash-badges, .teacher-toggles),
+  body.quick:not(.quick-open) :is(.helper-card, .control-bar, .filter-bar#filter-bar, .learning-steps, .lesson-bar .prog-row, .lesson-bar .prog-track, .deck-bar .seg-group + .seg-group),
+  body.quick:not(.quick-open) .top-bar .eyebrow { display: none !important; }
+
+  body.quick :is(.wrap, .container, .app-wrap) { padding-top: 12px !important; }
+  body.quick :is(.hero, .hero-card, .hero-box, .dash-card) { padding: 12px 14px !important; margin: 0 0 10px !important; }
+  body.quick .quick-host { position: relative; width: 100%; }
+  body.quick :is(.hero-top, .dash-top, .top-bar) > div:has(> .quick-host) { flex: 1 1 100%; width: 100%; min-width: 0; }
+  body.quick .quick-host h1 { font-size: 1.06rem !important; line-height: 1.35 !important; margin: 0 !important; padding: 5px 70px 5px 0 !important; text-align: left; }
+  body.quick:not(.quick-open) .hero-top { gap: 6px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+  body.quick:not(.quick-open) :is(.hero, .hero-card, .dash-card) :is(.mastery-bar, .prog-track) { margin: 8px 0 0 !important; height: 6px !important; }
+  body.quick .top-bar { gap: 8px !important; margin-bottom: 8px !important; }
+  body.quick .top-bar > * { width: 100%; }
+  body.quick :is(.deck-bar, .lesson-bar) { padding: 8px 10px !important; margin-bottom: 10px !important; }
+
+  /* one line that slides sideways */
+  body.quick :is(.mode-tabs, .tabs, .mode-grid, .step-tabs, .series-bar, .scene-row, .theme-bar, .slide-bar, .part-row, .lesson-btns, .theme-chips, .quiz-mode-bar, .sub-controls, .panel-head:has(.chip-group), .filter-bar:not(#filter-bar), .patterns-row) { display: flex !important; flex-flow: row nowrap !important; justify-content: flex-start !important; align-items: center; gap: 7px !important; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin-top: 0 !important; margin-bottom: 9px !important; padding: 3px 2px !important; }
+  body.quick :is(.mode-tabs, .tabs, .mode-grid, .step-tabs, .series-bar, .scene-row, .theme-bar, .slide-bar, .part-row, .lesson-btns, .theme-chips, .quiz-mode-bar, .sub-controls, .panel-head, .filter-bar)::-webkit-scrollbar { display: none; }
+  body.quick :is(.mode-tabs, .tabs, .mode-grid, .step-tabs, .series-bar, .scene-row, .theme-bar, .slide-bar, .part-row, .lesson-btns, .theme-chips, .quiz-mode-bar) > :is(button, a) { flex: 0 0 auto !important; width: auto !important; min-height: 40px; padding: 6px 13px !important; margin: 0 !important; white-space: nowrap; }
+  body.quick :is(.sub-controls, .panel-head, .filter-bar:not(#filter-bar)) > :is(.chip-group, .filter-group) { display: flex !important; flex: 0 0 auto; flex-wrap: nowrap !important; gap: 6px !important; margin: 0 !important; }
+  body.quick :is(.sub-controls, .panel-head, .filter-bar:not(#filter-bar)) :is(.chip, button) { flex: 0 0 auto; white-space: nowrap; }
+  body.quick :is(.tab-sub, .mode-sub), body.quick .mode-tabs .mode-tab > strong + span { display: none !important; }
+  body.quick .theme-panel { padding: 8px 10px !important; margin: 0 0 10px !important; }
+  body.quick .theme-panel .theme-chips { margin-bottom: 0 !important; }
+  body.quick .theme-panel .tp-head { margin-bottom: 4px !important; }
+  body.quick:not(.quick-open) .theme-panel .tp-head { display: none !important; }
+
+  /* the "how to begin" boxes stay, but small */
+  body.quick .starter-guide { margin: 0 0 10px !important; }
+  body.quick .starter-guide-summary { padding: 9px 13px !important; }
+  body.quick .starter-guide-kicker { display: none; }
+  body.quick .starter-guide-summary h2 { font-size: .92rem !important; margin: 0 !important; }
+  body.quick .learning-path { padding: 9px 13px !important; margin: 0 0 9px !important; }
+  body.quick .learning-path-header { display: flex; flex-direction: row !important; align-items: center; justify-content: space-between; gap: 10px; margin: 0 !important; }
+  body.quick:not(.quick-open) .learning-path-title { display: none; }
+  body.quick .learning-start-btn { width: 100%; min-height: 38px; padding: 7px 12px !important; }
+  body.quick .learning-steps { margin-top: 12px !important; }
+
+  /* the question card itself: less empty space */
+  body.quick :is(.quiz-card, .panel-card, .card#app, #panel-quiz, .quiz-box) { padding: 13px 14px 15px !important; }
+  body.quick :is(.choice-btn, .opt-btn, .opt-choice, .q-opt, .quiz-opt) { padding-top: 9px !important; padding-bottom: 9px !important; min-height: 48px !important; }
+  body.quick :is(.choices-grid, .opts-grid, .opt-grid, .quiz-opts, .q-opts, .options-list) { gap: 8px !important; }
+  body.quick :is(.prompt-box, .drill-prompt, .kanji-stage, .sentence-box) { padding: 13px 14px !important; margin-top: 8px !important; margin-bottom: 10px !important; min-height: 0 !important; }
+  body.quick :is(.q-meta, .hint-row, .quiz-status, .panel-meta) { margin-bottom: 7px !important; }
+  body.quick .hint-row > span { display: none; }
+  body.quick .word-bank { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; }
+  body.quick .word-bank .chunk-btn { padding: 8px 10px !important; min-height: 50px; }
+  body.quick .qc-top { display: flex; flex-flow: row nowrap !important; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px !important; }
+  body.quick .qc-top .theme-pill { display: none; }
+  body.quick .qc-top .audio-btn { flex: 0 0 auto; white-space: nowrap; }
+  body.quick .q-prompt { margin-bottom: 8px !important; gap: 4px 10px !important; }
+  body.quick .prog-strip { margin-bottom: 7px !important; }
+
+  /* Grammar Quest: map and menu in small size, the card or the battle right below */
+  body.quick-quest .rpg-shell { padding-top: 10px !important; }
+  body.quick-quest .rpg-shell > .stack { gap: 9px !important; }
+  body.quick-quest .quick-prefs { flex-wrap: nowrap !important; }
+  body.quick-quest .quick-prefs > :first-child:not(button):not(:has(button)) { display: none; }
+  body.quick-quest .quest-series-bar { gap: 6px !important; }
+  body.quick-quest .series-tab { padding: 6px 4px !important; min-height: 40px; }
+  body.quick-quest .series-tab-sub, body.quick-quest .rpg-sub, body.quick-quest .mode-tab-sub, body.quick-quest .node-sub { display: none !important; }
+  body.quick-quest .rpg-banner { padding: 10px 12px !important; }
+  body.quick-quest .rpg-title { font-size: 1.05rem !important; }
+  body.quick-quest .lvl-exp-track { display: none; }
+  body.quick-quest .hud-strip { margin-top: 7px !important; gap: 6px !important; }
+  body.quick-quest .map-panel { padding: 9px 10px !important; }
+  body.quick-quest .map-title { display: none !important; }
+  body.quick-quest .map-head { margin-bottom: 12px !important; }
+  body.quick-quest .quest-node { padding: 6px 4px !important; }
+  body.quick-quest .mode-tabs { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 6px !important; }
+  body.quick-quest .mode-tab { padding: 9px 3px !important; min-height: 46px; text-align: center !important; }
+  body.quick-quest .mode-tab-main { font-size: .74rem !important; display: block !important; line-height: 1.35; }
+  body.quick-quest .boss-speech-jp { white-space: normal !important; overflow: visible !important; }
+
+  /* Listening Quests: picture, play button and answers on one screen */
+  body.quick-listen .quest-card { padding: 13px 14px 16px !important; }
+  body.quick-listen .quest-header { margin-bottom: 8px !important; padding-bottom: 6px !important; }
+  body.quick-listen .scene-img { height: 118px !important; object-fit: cover; margin-bottom: 8px !important; }
+  body.quick-listen .context-box { padding: 8px 11px !important; margin-bottom: 8px !important; line-height: 1.5; }
+  body.quick-listen .listen-area { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 14px; margin: 0 0 8px !important; padding: 0 !important; text-align: left; }
+  body.quick-listen .play-big { grid-row: 1 / 3; width: 64px !important; height: 64px !important; margin: 0 !important; }
+  body.quick-listen .listen-label { margin: 0 !important; }
+  body.quick-listen .speed-row { margin: 0 !important; justify-content: flex-start !important; }
+  body.quick-listen .what-label { margin: 0 0 6px !important; }
+}
+/* Grammar Quest N3 / N2: the level badge has its own dark colour, so its letters are white */
+.rpg-banner .level-pill[style*="background"] { color: #fff !important; }
+
+/* ---------- Shop look: the notebook cover by the title, a shop person beside the question ----------
+   Pages are listed in LOOK in site-common.js. The person's picture has three poses side by side:
+   normal, happy (right answer), surprised (wrong answer).
+   Colours: the shop's colour (--shop, --tint) = what is selected, orange = go on. */
+body.look { --tint: #dcefdf; --tint-ink: #14532d; --tint-pale: #f1f8ee; --tint-dark: #1f4a33; --tint-line: #4f9f74; --tint-light: #dff5e6; }
+body.look[data-shop="books"] { --tint: #dbe9f6; --tint-ink: #173f66; --tint-pale: #eef5fb; --tint-dark: #1d3c59; --tint-line: #5b93c4; --tint-light: #dcecfa; --accent: #2f6aa0; --accent-soft: #eaf2fa; }
+body.look[data-shop="books"]:is(.dark-mode, [data-theme="dark"]) { --accent: #8fc1ee; --accent-soft: rgba(47, 106, 160, .32); }
+body.look .quick-host { display: flex; align-items: center; gap: 11px; position: relative; }
+body.look .quick-host h1 { flex: 1 1 auto; min-width: 0; }
+body.look .look-cover { flex: 0 0 auto; width: 48px; height: auto; border-radius: 3px 6px 6px 3px; transform: rotate(-4deg); box-shadow: 2px 3px 7px rgba(44, 62, 80, .28); }
+body.look :is(.prompt-box, .drill-prompt, .kanji-stage, .sentence-box:not(:has(~ .word-bank)), .q-sentence:has(~ * > .q-opts), .fc-box:not(.is-flipped), .fc-card:not(.flipped)) { position: relative; overflow: hidden; padding-right: 104px !important; }
+body.look :is(.prompt-box, .drill-prompt, .kanji-stage, .sentence-box:not(:has(~ .word-bank)), .q-sentence:has(~ * > .q-opts), .fc-box:not(.is-flipped), .fc-card:not(.flipped))::after { content: ''; position: absolute; right: 4px; bottom: 0; width: 95px; height: 104px; background: var(--buddy) 0 100% / 300% 100% no-repeat; pointer-events: none; }
+body.look :is(.prompt-box, .kanji-stage, .drill-prompt, .sentence-box):not(.revealed-border):has(~ * > :is(.opt-btn.correct, .opt-choice.is-correct, .choice-btn.is-correct, .opt-btn.ok))::after,
+body.look .q-sentence:has(~ * .q-opt.ok)::after,
+body.look .sentence-box.correct-border ~ .hint-row ~ .bank-label::after { background-position-x: 50%; animation: look-hop .45s ease-out; }
+body.look :is(.prompt-box, .kanji-stage, .drill-prompt, .sentence-box):not(.revealed-border):has(~ * > :is(.opt-btn.wrong, .opt-choice.is-wrong, .choice-btn.is-wrong, .opt-btn.ng))::after,
+body.look .q-sentence:has(~ * .q-opt.ng)::after,
+body.look .sentence-box.wrong-border ~ .hint-row ~ .bank-label::after { background-position-x: 100%; animation: none; }
+/* sentence building: the sentence needs the full width, so the person stands beside the hint */
+body.look .hint-row:has(~ .word-bank) { padding-right: 96px; }
+body.look .hint-row ~ .bank-label:has(~ .word-bank) { position: relative; min-height: 46px; padding-right: 96px; margin-bottom: 0 !important; padding-bottom: 8px; }
+body.look .hint-row ~ .bank-label::after { content: ''; position: absolute; right: 2px; bottom: 0; width: 84px; height: 92px; background: var(--buddy) 0 100% / 300% 100% no-repeat; pointer-events: none; }
+body.look .hero-box { background: linear-gradient(135deg, #173f66, #2f6aa0) !important; }
+body.look .q-sentence:has(~ * > .q-opts) { min-height: 104px; }
+body.look .hero-box .quick-gear { background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .75); }
+body.look .quiz-card { border-top-color: var(--shop); }
+@keyframes look-hop { 0%, 100% { transform: none; } 45% { transform: translateY(-9px); } }
+@media (prefers-reduced-motion: reduce) { body.look *::after { animation: none !important; } }
+
+body.look :is(.tab-btn, .mode-tab, .mode-btn, .step-tab, .l-btn, .t-chip, .part-btn, .slide-btn, .theme-bar .theme-btn, .chip, .chip-btn, .series-pill).active,
+body.look .mode-btn[class*="active-"] { background: var(--shop) !important; border-color: var(--shop) !important; color: #fff !important; box-shadow: none; }
+body.look :is(.tab-btn, .mode-btn, .mode-tab, .t-chip, .slide-btn, .theme-bar .theme-btn).active :is(span, div, strong):not(.theme-badge):not(.tab-badge) { color: #fff !important; }
+body.look.look :is(.chip-group .chip, .filter-group .chip, .filter-bar .chip-btn, .series-bar .series-pill, .font-bar .font-btn):is(.active, .level-active) { background: var(--tint) !important; color: var(--tint-ink) !important; }
+body.look :is(.pill-toggle, .toggle-pill, .pill-btn):is(.on, .active) { background: var(--tint); border-color: var(--shop); color: var(--tint-ink); }
+body.look :is(.btn-primary, .next-btn, .btn-main:not(.btn-red)) { background: #ff9f43 !important; color: #3d2200 !important; }
+body.look :is(.prog-fill, .mastery-fill, .hs-fill) { background: var(--shop) !important; }
+body.look .quick-gear { background: var(--shop); border-color: var(--shop); color: #fff; }
+body.look .quick-gear svg { width: 17px; height: 17px; display: block; }
+body.look:is(.dark-mode, [data-theme="dark"]) .quick-gear { background: var(--shop); border-color: var(--tint-line); color: #fff; }
+body.look :is(.audio-circle, .stage-tools .tool-pill) { border-color: var(--shop); background: var(--tint-pale); color: var(--tint-ink); }
+body.look .quick-host { margin-bottom: 7px; }
+body.look:is(.dark-mode, [data-theme="dark"]) :is(.audio-circle, .stage-tools .tool-pill, .pill-toggle:is(.on, .active), .toggle-pill.on, .pill-btn.on) { background: var(--tint-dark); border-color: var(--tint-line); color: var(--tint-light); }
+body.look.look:is(.dark-mode, [data-theme="dark"]) :is(.chip-group .chip, .filter-group .chip, .filter-bar .chip-btn, .series-bar .series-pill, .font-bar .font-btn):is(.active, .level-active) { background: var(--tint-dark) !important; border-color: var(--tint-line) !important; color: var(--tint-light) !important; }
+@media (max-width: 600px) {
+  body.look :is(.prompt-box, .drill-prompt, .kanji-stage, .sentence-box:not(:has(~ .word-bank)), .q-sentence:has(~ * > .q-opts), .fc-box:not(.is-flipped), .fc-card:not(.flipped)) { padding-left: 12px !important; padding-right: 94px !important; min-height: 118px !important; }
+  body.look .drill-prompt .target-badge { padding: 6px 9px; font-size: .74rem; line-height: 1.4; word-break: keep-all; text-wrap: balance; }
+  body.look .fc-box:not(.is-flipped) .target-badge { padding: 6px 9px; font-size: .74rem; line-height: 1.4; word-break: keep-all; text-wrap: balance; }
+  /* flashcard buttons: listen and marks in one line, Prev and Next below */
+  body.look .actions:has(> .btn-ghost + div + .btn-primary) { display: grid !important; grid-template-columns: 1fr 1.6fr; gap: 9px !important; margin-top: 11px !important; }
+  body.look .actions > .btn-ghost + div { grid-column: 1 / 3; grid-row: 1; display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 7px !important; }
+  body.look .actions > .btn-ghost + div > button { min-height: 44px; padding: 6px 4px !important; font-size: .78rem; white-space: nowrap; justify-content: center; }
+  body.look .quick-host { margin-bottom: 0; }
+  body.look .look-cover { width: 40px; }
+  body.look :is(.hero, .hero-card, .dash-card) { padding: 9px 13px 10px !important; }
+  body.look > :is(.container, .app-wrap) { margin-top: -12px !important; }
+  body.look .kanji-stage { padding-top: 10px !important; }
+  body.look .stage-prompt { font-size: .69rem; white-space: nowrap; margin-bottom: 2px; }
+  body.look .stage-tools { flex-wrap: nowrap !important; gap: 6px !important; }
+  body.look .stage-tools .tool-pill { padding: 6px 8px !important; font-size: .72rem; white-space: nowrap; min-height: 34px; }
+  body.look .panel-counter { white-space: nowrap; }
+  body.look .q-sentence:has(~ * > .q-opts) { padding-left: 0 !important; min-height: 100px !important; line-height: 1.85; }
+  body.look[data-shop="books"] .prompt-box { font-size: .96rem; line-height: 1.6; }
+  body.look .hero-box .quick-host { margin-top: 7px; }
+  body.look .qc-badges { min-width: 0; }
+  body.look .step-indicator { font-size: .66rem; line-height: 1.35; padding: 4px 8px; }
+  body.look .sentence-text { font-size: 1.05rem; }
+  body.look .top-bar .quick-host h1 { font-size: .94rem !important; }
+  body.look .fc-hint { display: none; }
+}
+
+/* Writing, typing and matching: .look-pal is the shop person (added by lookPlay in site-common.js) */
+body.look.look-play { --accent: #7fb898; --accent-deep: var(--shop); --primary-deep: var(--shop); --soft: var(--tint); }
+body.look.look-play.dark-mode { --accent: #4f9f74; --accent-deep: #3f9569; --primary-deep: #3f9569; --soft: var(--tint-dark); }
+.look-pal { flex: 0 0 auto; width: 84px; height: 92px; background: var(--buddy) 0 100% / 300% 100% no-repeat; pointer-events: none; }
+.look-pal.happy { background-position-x: 50%; }
+body.pal-yes .look-pal { background-position-x: 50%; animation: look-hop .45s ease-out; }
+body.pal-no .look-pal { background-position-x: 100%; }
+@media (prefers-reduced-motion: reduce) { body.pal-yes .look-pal { animation: none; } }
+.look-title { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 8px; }
+.look-title :is(h1, h2) { margin: 0 !important; }
+.top-header .look-title { justify-content: flex-start; margin: 0; }
+body.look-play :is(.quick-btn, .btn-start, .btn-next-row) { background: #ff9f43; color: #3d2200; box-shadow: 0 4px 12px rgba(255, 159, 67, .35); }
+body.look-play .btn-next-row:not(.hidden) + .btn-primary { background: var(--card) !important; color: var(--dark) !important; border: 1.5px solid var(--border); box-shadow: none; }
+body.look-play .row-btn.active { background: var(--tint); border-color: var(--shop); color: var(--tint-ink); }
+/* writing */
+body.look-play footer:has(.ohayo-cta-wrap) { background: transparent; }
+body.look-play .mastery-card { position: relative; padding-right: 100px; }
+body.look-play .mastery-card .look-pal { position: absolute; right: 8px; bottom: 0; }
+.look-say { display: flex; align-items: flex-end; gap: 10px; width: 320px; margin-top: 4px; }
+.look-say .look-pal { width: 57px; height: 62px; }
+.look-say .feedback-bar { position: relative; flex: 1; width: auto; min-height: 46px; margin: 0 0 6px; border: 1.5px solid var(--soft); background: var(--card); color: var(--text); }
+.look-say .feedback-bar::after { content: ''; position: absolute; right: -7px; bottom: 12px; width: 10px; height: 10px; background: inherit; border: solid var(--soft); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+body.look-play .boss-card { position: relative; overflow: hidden; }
+body.look-play .boss-card .look-pal { position: absolute; right: 6px; top: 92px; }
+/* typing */
+body.look-play .game-card > .look-pal { position: absolute; right: 10px; top: 74px; z-index: 1; }
+body.look-play .game-card .target-char.long { padding-right: 70px; }
+body.look-play .result-header .look-pal { width: 70px; height: 76px; }
+/* matching */
+body.look-play .guide-bar { border-color: var(--shop); }
+body.look-play #boardView .guide-bar { position: relative; padding-right: 98px; min-height: 92px; }
+body.look-play .guide-bar .look-pal { position: absolute; right: 8px; bottom: 0; width: 80px; height: 87px; }
+body.look-play .blitz-target { position: relative; overflow: hidden; }
+body.look-play .blitz-target .look-pal { position: absolute; right: 6px; bottom: 0; }
+body.look-play .modal .look-pal { margin: 0 auto -2px; }
+body.look-play :is(.guide-pill, .pill.active:not(.trap):not(.weak), .row-chip.active, .size-btn.active, .mini-btn.on) { background: var(--tint); border-color: var(--shop); color: var(--tint-ink); }
+body.look-play.dark-mode :is(.guide-pill, .pill.active:not(.trap):not(.weak), .row-chip.active, .size-btn.active, .mini-btn.on, .row-btn.active) { background: var(--tint-dark); border-color: var(--tint-line); color: var(--tint-light); }
+body.look-play.dark-mode :is(.script-switch-link, .row-name, .row-badge, .kana-badge, .boss-kicker, .quiz-audio-btn, .sound-toggle.on, .timer-pill:not(.urgent), .hint-text, .result-header h2, .word-jp mark, .practice-top span, .badge b, .badge span) { color: var(--tint-light) !important; }
+@media (max-width: 600px) {
+  .look-title :is(h1, h2) { font-size: 1.4rem !important; }
+  .top-header .look-title h1 { font-size: 1.15rem !important; }
+  /* one sliding line each, so START is in view */
+  body.look-play :is(.mode-selector, .row-selector) { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-bottom: 10px; }
+  body.look-play :is(.mode-selector, .row-selector)::-webkit-scrollbar { display: none; }
+  body.look-play :is(.mode-selector, .row-selector) > button { flex: 0 0 auto; white-space: nowrap; }
+  body.look-play .mastery-card { padding-right: 92px; }
+  body.look-play .mastery-card .look-pal { right: 4px; }
+  body.look-play .mastery-top { white-space: nowrap; gap: 4px; }
+  body.look-play .mastery-count { font-size: .84rem; }
+  body.look-play .mastery-stars { font-size: .72rem; padding: 3px 7px; }
+  body.look-play #blitzStartBox .look-pal { bottom: auto; top: 8px; }
+  body.look-play .result-header .look-pal { width: 56px; height: 61px; }
+  body.look-play .result-header h2 { font-size: 1.08rem !important; white-space: nowrap; }
+  body.look-play #start-overlay .look-pal { width: 74px; height: 81px; }
+  /* writing: the Check button is in view under the writing box */
+  body.look-play .container:has(> #practice) { padding-top: 92px; }
+  body.look-play .stat-pill { white-space: nowrap; padding-left: 10px; padding-right: 10px; }
+  body.look-play .top-header .mode-tabs { flex-wrap: nowrap; gap: 5px; }
+  body.look-play .top-header .mode-tab { white-space: nowrap; padding-left: 10px; padding-right: 10px; font-size: .78rem; }
+  body.look-play .practice-top { margin-bottom: 5px; }
+  body.look-play .char-strip { margin-bottom: 7px; }
+  body.look-play .info-card { padding: 7px 12px; margin-bottom: 7px; }
+  body.look-play .info-main { margin-bottom: 5px; }
+  body.look-play .kana-badge { width: 38px; height: 38px; font-size: 1.45rem; }
+  body.look-play .word-anchor { padding-top: 5px; }
+  body.look-play .mode-bar { margin-bottom: 6px; padding: 3px; }
+  body.look-play .look-say { margin-top: 3px; }
+  .look-say .look-pal { width: 55px; height: 60px; }
+  .look-say .feedback-bar { min-height: 44px; padding: 5px 10px; font-size: .78rem; margin-bottom: 6px; }
+  body.look-play .btn-area { margin-top: 6px; }
+  body.look-play .action-btn { flex-direction: row; justify-content: center; gap: 4px; padding: 9px 3px; min-height: 40px; }
+  body.look-play .btn-check-wrap { margin-top: 7px; }
+  body.look-play .btn-main { padding: 12px; }
+}
+
+/* Travel: a photo instead of a book cover, and the person who works in that place.
+   The pages set data-scene on <body>; in Listening Quests the person fits the recorded voice. */
+body.look[data-shop="travel"] { --shop: #1f6f8b; --tint: #d3e9f0; --tint-ink: #134a5e; --tint-pale: #eef7fa; --tint-dark: #1c4454; --tint-line: #5aa6bf; --tint-light: #d8f0f8; }
+body.look[data-shop="travel"] .ohayo-site-nav { --shop: #d9701c; }
+body.look:is([data-scene="station"], [data-scene="transport"]) { --buddy: url("images/street/buddy/sota.webp") !important; }
+body.look:is([data-scene="hotel"], [data-scene="airport"]) { --buddy: url("images/street/buddy/akane.webp") !important; }
+body.look:is([data-scene="konbini"], [data-scene="food"]) { --buddy: url("images/street/buddy/minami.webp") !important; }
+body.look[data-scene="shopping"] { --buddy: url("images/street/buddy/haruka.webp") !important; }
+body.look:is([data-scene="sightseeing"], [data-scene="shrine"]) { --buddy: url("images/street/buddy/yukino.webp") !important; }
+body.look:is([data-scene="restaurant"], [data-scene="daily"]) { --buddy: url("images/street/buddy/fumiko.webp") !important; }
+body.look[data-scene="izakaya"] { --buddy: url("images/street/buddy/koji.webp") !important; }
+body.look[data-scene="taxi"] { --buddy: url("images/street/buddy/gen.webp") !important; }
+body.look[data-scene="basics"] { --buddy: url("images/street/buddy/shinya.webp") !important; }
+body.look[data-scene="move"] { --buddy: url("images/street/buddy/daiki.webp") !important; }
+body.look[data-scene="actions"] { --buddy: url("images/street/buddy/leo.webp") !important; }
+body.look .look-photo { width: 64px; border: 3px solid #fff; border-radius: 3px; }
+body.look[data-shop="travel"] :is(.scene-row .scene-chip.active, .speed-btn.active) { background: var(--shop); border-color: var(--shop); color: #fff; box-shadow: none; }
+body.look[data-shop="travel"] :is(.script-btn, .mini-toggle, .seg-btn, .lang-btn, .chip-row .chip, .filter-head .chip).active { background: var(--tint) !important; border-color: var(--shop) !important; color: var(--tint-ink) !important; }
+body.look[data-shop="travel"].dark-mode :is(.script-btn, .mini-toggle, .seg-btn, .lang-btn, .chip-row .chip, .filter-head .chip).active { background: var(--tint-dark) !important; border-color: var(--tint-line) !important; color: var(--tint-light) !important; }
+body.look[data-shop="travel"] :is(.nav-btn, .nav-action, .audio-pill).primary, body.look[data-shop="travel"] .restart-btn { color: #3d2200; }
+/* the person in the question, on the card and in the 10-question quiz */
+body.look[data-shop="travel"] :is(.prompt-text, .listen-box, .card-face.front, .quiz-q) { position: relative; }
+body.look[data-shop="travel"] :is(.prompt-text, .listen-box, .card-face.front, .quiz-q)::after { content: ''; position: absolute; right: 0; bottom: 0; width: 95px; height: 104px; background: var(--buddy) 0 100% / 300% 100% no-repeat; pointer-events: none; }
+body.look .prompt-text { min-height: 104px; padding: 0 104px 9px 0; margin-bottom: 0; display: flex; align-items: center; }
+body.look .prompt-text.hidden { display: none; }
+body.look .listen-box { padding-right: 104px; min-height: 112px; }
+body.look .listen-box::after { right: 6px !important; }
+body.look .card-face.front::after { right: 12px !important; }
+body.look .quiz-q { min-height: 104px; margin: 0; padding: 0 98px; display: flex; align-items: center; justify-content: center; }
+body.look :is(.prompt-text, .listen-box):has(~ .options-list > .is-correct)::after, body.look .quiz-q:has(~ .quiz-opts > .ok)::after { background-position-x: 50% !important; animation: look-hop .45s ease-out; }
+body.look :is(.prompt-text, .listen-box):has(~ .options-list > .is-wrong)::after, body.look .quiz-q:has(~ .quiz-opts > .ng)::after { background-position-x: 100% !important; animation: none; }
+body.look.dark-mode .quiz-opts .quiz-opt.ok { color: #a7f3c0; }
+body.look.dark-mode .quiz-opts .quiz-opt.ng { color: #fecaca; }
+body.look.dark-mode #quizFeedback { --good: #86efac; --bad: #fca5a5; }
+/* Listening Quests */
+.look-intro { display: flex; align-items: flex-end; justify-content: center; gap: 14px; max-width: 620px; margin: 0 auto 0; }
+.look-intro > :first-child { position: relative; margin: 0 0 14px !important; padding: 11px 15px; border-radius: 16px; background: #fff; color: #4d5a6b; border: 1.5px solid var(--tint-line); text-align: left; }
+.look-intro > :first-child::after { content: ''; position: absolute; right: -7px; bottom: 16px; width: 10px; height: 10px; background: inherit; border: solid var(--tint-line); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+body.dark-mode .look-intro > :first-child { background: #1f2733; color: #e2e8f0; }
+body.look[data-shop="travel"] .listen-area { position: relative; }
+.listen-area .look-pal { position: absolute; right: 0; bottom: 0; width: 95px; height: 104px; }
+body.look #play-area:has(.wrong-choice) .look-pal { background-position-x: 100%; }
+body.look #play-area:has(.correct-choice) .look-pal { background-position-x: 50%; animation: look-hop .45s ease-out; }
+@media (max-width: 600px) {
+  body.look .look-photo { width: 52px; }
+  body.look .card-face.front { padding: 44px 14px 92px; }
+  body.look .card-face.front .jp-main { line-height: 1.22; }
+  body.look .card-face.front .jp-kana { margin-top: 5px; }
+  body.look .card-face.front :is(.jp-main, .tap-hint) { margin-top: 0; }
+  body.look .card-face.front .tap-hint { margin-top: 6px; }
+  body.look .listen-area { min-height: 84px; padding-right: 88px !important; }
+  body.look #speed-label { display: none; }
+  .listen-area .look-pal { width: 84px; height: 92px; bottom: -8px; }
+  body.look .quiz-q { min-height: 92px; padding: 0 84px 0 4px; }
+}
+
+/* Speaking and culture (the café): coffee brown = selected */
+body.look[data-shop="speak"] { --shop: #7b4a2d; --tint: #f0e0cf; --tint-ink: #5a3218; --tint-pale: #faf4ed; --tint-dark: #4a3325; --tint-line: #c4966f; --tint-light: #f8e8d8; --purple: #7b4a2d; --purple-dark: #633a22; --purple-soft: #faf1e7; --purple-bd: #e2cbb3; }
+body.look[data-shop="speak"].dark-mode { --purple: #e3b78f; --purple-dark: #c4966f; --purple-soft: #3a2b22; --purple-bd: #7a5a42; }
+body.look[data-shop="speak"] .ohayo-site-nav { --shop: #c23b2e; }
+.look-title i { display: none; }
+body.look[data-shop="speak"] :is(.chip.active, .toggle-pill.on, .pill-toggle.active, .seg-item.active, .pack-tab.active) { background: var(--tint) !important; border-color: var(--shop) !important; color: var(--tint-ink) !important; }
+body.look[data-shop="speak"].dark-mode :is(.chip.active, .toggle-pill.on, .pill-toggle.active, .seg-item.active, .pack-tab.active) { background: var(--tint-dark) !important; border-color: var(--tint-line) !important; color: var(--tint-light) !important; }
+body.look[data-shop="speak"] :is(.fpill, .ctrl-btn, .pill-btn, .audio-pill.primary).active, body.look[data-shop="speak"] .seg-item.active .seg-num, body.look[data-shop="speak"] .audio-pill.primary { background: var(--shop); border-color: var(--shop); color: #fff; }
+/* idioms and onomatopoeia: the picture stays clear, the person stands next to the words */
+body.look[data-shop="speak"] :is(.quiz-prompt, .quiz-card > .romaji-line, .quiz-sub) { padding-right: 88px; }
+body.look[data-shop="speak"] .quiz-sub { position: relative; min-height: 38px; margin-bottom: 0; padding-bottom: 8px; }
+body.look[data-shop="speak"] .quiz-sub::after { content: ''; position: absolute; right: 0; bottom: 0; width: 80px; height: 87px; background: var(--buddy) 0 100% / 300% 100% no-repeat; pointer-events: none; }
+body.look .quiz-sub:has(~ .quiz-opts > .ok)::after { background-position-x: 50%; animation: look-hop .45s ease-out; }
+body.look .quiz-sub:has(~ .quiz-opts > .ng)::after { background-position-x: 100%; animation: none; }
+body.look[data-shop="speak"] .quiz-card > .audio-pill { margin-right: 88px; }
+body.look #score-banner { position: relative; padding-right: 88px; min-height: 84px; }
+#score-banner .look-pal { position: absolute; right: 8px; bottom: 0; width: 74px; height: 80px; }
+
+/* Advanced (the dojo): indigo = selected, a wooden name tag instead of a cover */
+body.look[data-shop="dojo"] { --shop: #2f3f78; --tint: #dfe4f4; --tint-ink: #223058; --tint-pale: #f1f3fa; --tint-dark: #2a3558; --tint-line: #8294d2; --tint-light: #e3e8fb; }
+body.look[data-shop="dojo"] .ohayo-site-nav { --shop: #a3201a; }
+body.look .look-fuda { width: 30px; box-sizing: border-box; padding: 7px 0; border-radius: 3px; border: 1px solid #a9783f; background: linear-gradient(100deg, #e9c78f, #d9ac68); color: #2c1a0c; font: 700 1.02rem/1.15 'Zen Maru Gothic', 'Noto Sans JP', sans-serif; writing-mode: vertical-rl; text-align: center; letter-spacing: .08em; display: flex; align-items: center; justify-content: center; }
+body.look[data-shop="dojo"] :is(.hero-box, .hero-card) { background: linear-gradient(135deg, #1b2447, #2f3f78) !important; }
+body.look :is(.part-pill.active, .ctrl-pill.on) { background: #fff; border-color: #fff; color: #223058; }
+body.look[data-shop="dojo"] .chip.active { background: var(--shop) !important; border-color: var(--shop) !important; color: #fff !important; }
+body.look[data-shop="dojo"] .topic-item.active { border-color: var(--shop); background: var(--tint-pale); }
+body.look[data-shop="dojo"].dark-mode .topic-item.active { border-color: var(--tint-line); background: var(--tint-dark); }
+body.look[data-shop="dojo"] :is(.next-btn, .gacha-btn) { background: #ff9f43; color: #3d2200; }
+body.look[data-shop="dojo"] .hero-card .look-title { justify-content: flex-start; }
+body.look[data-shop="dojo"] .hero-card .prog-fill { background: #ffd76a !important; }
+/* discussion: the partner listens, and is happy after "話した！" */
+body.look .stage-card .stage-q { position: relative; min-height: 104px; padding-right: 108px; margin-bottom: 0; padding-bottom: 8px; }
+body.look .stage-card .stage-q::after { content: ''; position: absolute; right: 0; bottom: 0; width: 95px; height: 104px; background: var(--buddy) 0 100% / 300% 100% no-repeat; pointer-events: none; }
+body.look .stage-card.is-done .stage-q::after { background-position-x: 50%; animation: look-hop .45s ease-out; }
+@media (max-width: 600px) {
+  body.look .stage-card .stage-q { padding-right: 90px; font-size: 1.08rem; }
+  body.look .stage-card .stage-q::after { width: 84px; height: 92px; }
+}
+body.look[data-shop="dojo"] :is(.sentence-text, .stage-q) { word-break: auto-phrase; text-wrap: balance; }
+body.look[data-shop="dojo"] .stage-q { text-wrap: pretty; }
+body.look[data-shop="dojo"].dark-mode .opt-btn.ok { color: #a7f3c0; }
+body.look[data-shop="dojo"].dark-mode .opt-btn.ng { color: #fecaca; }
+body.look[data-shop="dojo"].dark-mode .audio-btn.playing { color: #ffd9ae; }
+@media (max-width: 600px) {
+  body.look[data-shop="dojo"] .hero-box h1 rt { display: none; }
+  /* discussion: the first topic is in view */
+  body.look[data-shop="dojo"] .hero-card .hero-sub { display: none; }
+  body.look[data-shop="dojo"] .hero-card .look-title { margin-bottom: 10px; }
+  body.look[data-shop="dojo"] .filter-box { padding: 9px 11px; }
+  body.look[data-shop="dojo"] #themeFilters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: 7px; }
+  body.look[data-shop="dojo"] #themeFilters::-webkit-scrollbar { display: none; }
+  body.look[data-shop="dojo"] #themeFilters > * { flex: 0 0 auto; }
+  body.look[data-shop="dojo"] .filter-label { min-width: 34px; }
+}
+
+/* ---------- Easier to read: brown words on orange, deeper orange words on white ---------- */
+.ohayo-cta-btn { color: #3d2200 !important; }
+.ohayo-cta-kicker { color: #64748b; }
+.ohayo-cta-tag, .ohayo-cta-lesson-eyebrow { color: #b4530a; }
+body.dark-mode .ohayo-cta-kicker, body[data-theme="dark"] .ohayo-cta-kicker { color: #a9b6c8; }
+body.dark-mode :is(.ohayo-cta-tag, .ohayo-cta-lesson-eyebrow), body[data-theme="dark"] :is(.ohayo-cta-tag, .ohayo-cta-lesson-eyebrow) { color: #ffb066; }
+body.look :is(.audio-pill.primary, .btn-mem, .vol-badge, .lesson-mini-link, .vol-tag),
+body :is(.map-hero-pin, .gqx-step-num, .game-btn-orange), body .mode-tab.active:has(.mode-tab-main), body .mode-tab.active .mode-tab-main, body .mode-tab.active .mode-tab-main * { color: #3d2200 !important; }
+body.look .part-pill.active { background: #fff; border-color: #fff; color: var(--shop) !important; }
+body.look:not(.dark-mode):not([data-theme="dark"]) :is(.fc-en, .en-mean, .g-num, .g-core, .hint-btn, .badge-theme, .discuss-kicker, .quiz-kicker, .support-details > summary, .beta-pill, .sent-counter, .context-label, .sentence-romaji, .pack-tab-top > span:not(.pack-new-badge), .verb-sub, .fc-box > div[style*="color"], .audio-btn, .slide-btn-cnt, .mastery-stars, .theme-badge, .word-chip > span, .btn-again) { color: #a94c08 !important; }
+body:not(.dark-mode):not([data-theme="dark"]) :is(.example-jp .hl, .gqx-modal-eyebrow) { color: #a94c08 !important; }
+body.look .flashcard-back:has(> .back-kana) { background: #b4530a; }
+body.look:not(.dark-mode):not([data-theme="dark"]) .stage-prompt { color: #64748b; }
+body.look.dark-mode :is(.theme-badge, .slide-btn-cnt), body.look[data-theme="dark"] :is(.theme-badge, .slide-btn-cnt) { color: #8ec5ff !important; }
+.stage-pill[style*="background:#ff9f43"] { color: #3d2200 !important; }
+body:is(.dark-mode, [data-theme="dark"]) .badge-row .stage-pill.stage-pill:not([style*="background"]), body.look.dark-mode :is(.stage-pill, .panel-head #qModeLabel), body.look[data-theme="dark"] :is(.stage-pill, .panel-head #qModeLabel) { color: #ffb066 !important; }
+body.look.dark-mode .card-body > .lit, body.look[data-theme="dark"] .card-body > .lit { color: #ff8fa3; }
+
+/* ---------- Top bar: same look, larger area for a finger ---------- */
+nav.ohayo-site-nav .nav-links > li > a::before { content: ''; position: absolute; inset: -14px -4px -10px; }
+nav.ohayo-site-nav :is(.theme-btn, .ls-btn) { position: relative; }
+nav.ohayo-site-nav :is(.theme-btn, .ls-btn)::before { content: ''; position: absolute; inset: -9px -3px; }
+nav.ohayo-site-nav .logo a { position: relative; }
+nav.ohayo-site-nav .logo a::before { content: ''; position: absolute; inset: -9px 0; }
+
+/* ---------- Grammar lessons on a phone: lesson number, then one line of what it covers ---------- */
+@media (max-width: 600px) {
+  .lesson-sep { display: none; }
+  .lesson-sub { display: block; font-size: .8em; line-height: 1.5; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* ---------- Easier to read: small labels that show only on wide screens ---------- */
+body:not(.dark-mode):not([data-theme="dark"]) :is(.level-pill:not([style*="#eafaf1"]), .streak-pill, .streak-pill > span, .stat-val.orange, .learning-step-number, #weak-summary) { color: #a94c08 !important; }
+body:not(.dark-mode):not([data-theme="dark"]) :is(.stat-val.green, .st-master, .st-master > span) { color: #15713a !important; }
+body:not(.dark-mode):not([data-theme="dark"]) :is(.kbd-tip, .kbd-tip strong, .st-unseen, .st-unseen > span), body:not(.dark-mode):not([data-theme="dark"]) .site-footer { color: #64748b; }
+.level-chip, .info-day > h3, .info-day > h3 :is(ruby, rt) { color: #a94c08 !important; }
+.btn-got { background: #15803d !important; }
+body .level-pill[style*="#eafaf1"][style] { color: #15713a !important; }
+
+body:not(.dark-mode) .ohayo-cta-arrow, body:not(.dark-mode) .hint-toggle-btn:not(:hover), body:not(.dark-mode) .eyebrow { color: #a94c08; }
+/* ā ī ū ē ō: Noto Sans JP draws the long-vowel line beside the letter, so these ten letters use the device font */
+@font-face { font-family: 'Noto Sans JP'; font-weight: 400; src: local('Segoe UI'), local('Roboto'), local('Roboto-Regular'), local('HelveticaNeue'), local('Arial'); unicode-range: U+100-101,U+112-113,U+12A-12B,U+14C-14D,U+16A-16B; }
+@font-face { font-family: 'Noto Sans JP'; font-weight: 500; src: local('Segoe UI'), local('Roboto'), local('Roboto-Regular'), local('HelveticaNeue'), local('Arial'); unicode-range: U+100-101,U+112-113,U+12A-12B,U+14C-14D,U+16A-16B; }
+@font-face { font-family: 'Noto Sans JP'; font-weight: 600; src: local('Segoe UI Bold'), local('Roboto Bold'), local('Roboto-Bold'), local('HelveticaNeue-Bold'), local('Arial Bold'); unicode-range: U+100-101,U+112-113,U+12A-12B,U+14C-14D,U+16A-16B; }
+@font-face { font-family: 'Noto Sans JP'; font-weight: 700; src: local('Segoe UI Bold'), local('Roboto Bold'), local('Roboto-Bold'), local('HelveticaNeue-Bold'), local('Arial Bold'); unicode-range: U+100-101,U+112-113,U+12A-12B,U+14C-14D,U+16A-16B; }
+@font-face { font-family: 'Noto Sans JP'; font-weight: 800; src: local('Segoe UI Bold'), local('Roboto Bold'), local('Roboto-Bold'), local('HelveticaNeue-Bold'), local('Arial Bold'); unicode-range: U+100-101,U+112-113,U+12A-12B,U+14C-14D,U+16A-16B; }
+@font-face { font-family: 'Noto Sans JP'; font-weight: 900; src: local('Segoe UI Bold'), local('Roboto Bold'), local('Roboto-Bold'), local('HelveticaNeue-Bold'), local('Arial Bold'); unicode-range: U+100-101,U+112-113,U+12A-12B,U+14C-14D,U+16A-16B; }
