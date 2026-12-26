@@ -1295,6 +1295,31 @@ body.dark-mode .star-shelf { background: radial-gradient(ellipse 46% 120% at 24%
   .star-copy ul { margin-top: 14px; }
   .star-copy .pj-note { margin-bottom: 14px; }
 }
+/* ===== Small shelf: the English edition on Kindle ===== */
+.kindle-shelf { position: relative; display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 26px; align-items: center; background: linear-gradient(rgba(30, 15, 5, 0.42), rgba(30, 15, 5, 0.42)), linear-gradient(var(--shade), var(--shade)), var(--wood-v) 90px 0 / 300px auto; }
+.kindle-shelf .book-3d-stage { align-self: stretch; align-items: flex-end; background: radial-gradient(ellipse 74% 96% at 50% -4%, var(--lamp) 0%, rgba(255, 214, 150, 0.34) 46%, transparent 78%); padding: 28px 10px 0; }
+.kindle-shelf .book-3d { --depth: 16px; --spine: #b85a08; width: 132px; aspect-ratio: 300 / 480; }
+.kindle-shelf .bk-cover::before { display: none; }
+.kindle-shelf .book-3d-stage:hover .book-3d { transform: translateY(-7px) translateZ(26px) rotateY(3deg); }
+.kindle-shelf .shelf-board { grid-column: 1 / -1; margin-right: 0; }
+.kindle-copy { padding: 22px 26px 22px 0; color: #fff4dd; }
+.kindle-copy h3 { font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif; font-size: 1.2rem; line-height: 1.35; margin-bottom: 8px; }
+.kindle-copy dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; font-size: 0.92rem; line-height: 1.6; margin-bottom: 16px; }
+.kindle-copy dt { font-weight: 700; color: #ffd9a3; }
+.kindle-copy dd { margin: 0; }
+.kindle-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.kindle-buy .open-btn { width: auto; margin: 0; padding: 12px 22px; font-size: 0.9rem; border-radius: 999px; }
+.kindle-buy .kindle-jp { color: #ffd9a3; font-size: 0.88rem; font-weight: 700; padding: 8px 0; }
+@media (max-width: 600px) {
+  .kindle-shelf { grid-template-columns: 116px minmax(0, 1fr); column-gap: 12px; }
+  .kindle-shelf .book-3d-stage { padding: 20px 4px 0; }
+  .kindle-shelf .book-3d { --depth: 12px; width: 84px; }
+  .kindle-copy { padding: 16px 12px 16px 0; }
+  .kindle-copy h3 { font-size: 1.02rem; }
+  .kindle-copy dl { grid-template-columns: 1fr; gap: 0; font-size: 0.84rem; line-height: 1.5; margin-bottom: 12px; }
+  .kindle-copy dd + dt { margin-top: 6px; }
+  .kindle-buy .open-btn { width: 100%; justify-content: center; text-align: center; }
+}
 </style>
 <script>
 // Shop entrance animation: once per visit, never with reduced motion
@@ -1653,6 +1678,31 @@ try { if (!sessionStorage.getItem('ohayo_shop_in') && !matchMedia('(prefers-redu
       </div>
     </div>
     <div class="shelf-foot"><a href="trip-comics.html"><i class="fa-solid fa-film"></i> Watch Free Daily Manga Videos →</a></div>
+    <!-- English edition on Kindle -->
+    <div class="case-plank" aria-hidden="true"></div>
+    <div class="shelf-label" id="kindle">
+      <h2>English Edition on Kindle</h2>
+    </div>
+    <div class="kindle-shelf">
+      <div class="book-3d-stage">
+        <div class="book-3d" role="img" aria-label="Cover of Japan Travel Manga, Vol. 1">
+          <span class="bk-spine" aria-hidden="true"></span>
+          <span class="bk-cover" style="background-image:url('images/kindle-vol1.webp');"></span>
+        </div>
+      </div>
+      <div class="kindle-copy">
+        <h3>Vol. 1: First Trip to Japan</h3>
+        <dl>
+          <dt>Kindle edition</dt><dd>Read the manga all in English.</dd>
+          <dt>Web books above</dt><dd>Study with manga in Japanese and audio.</dd>
+        </dl>
+        <div class="kindle-buy">
+          <a class="open-btn" href="https://www.amazon.com/dp/B0HXT8HJ48" target="_blank" rel="noopener">See it on Amazon</a>
+          <a class="kindle-jp" href="https://www.amazon.co.jp/dp/B0HXT8HJ48" target="_blank" rel="noopener">Amazon Japan</a>
+        </div>
+      </div>
+      <div class="shelf-board"><span class="vol-tag">VOL.1</span></div>
+    </div>
     <div class="case-base" aria-hidden="true"></div>
   </section>
 
