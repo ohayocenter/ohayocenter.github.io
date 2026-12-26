@@ -97,6 +97,18 @@
       padding: 28px 16px 64px;
     }
 
+    /* Trial lesson (?trial=1) */
+    .trial-only { display: none; }
+    .is-trial .trial-only { display: block; }
+    .is-trial .regular-only { display: none; }
+    .is-trial .trial-not { display: inline-block; margin-top: 10px; padding: 6px 4px; color: var(--primary-dark); font-size: 0.9rem; font-weight: 700; }
+    .is-trial #trialPay { margin-top: 18px; padding: 16px; background: var(--primary-light); border: 1.5px solid #ffd3a1; border-radius: 16px; }
+    .is-trial #trialPay .section-label { margin-top: 0; }
+    .trial-pay-text { margin: 0 0 12px; font-size: 0.92rem; line-height: 1.6; }
+    .trial-pay-btn + .trial-pay-text { margin: 12px 0 0; }
+    .trial-pay-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: #b8302a; color: #fff; text-decoration: none; }
+    .is-trial #previewSummary, .is-trial .preview-num, .is-trial .preview-edit-hint { display: none; }
+    body.dark-mode.is-trial #trialPay { background: #2a2118; border-color: #6b4a22; }
     .hero-head {
       text-align: center;
       margin-bottom: 24px;
@@ -885,6 +897,7 @@
       <p class="hero-sub" data-i18n="subtitle">
         For current students &amp; lesson pack members. Reserve the same weekly slot (e.g., every Wednesday 21:00 JST for 10 weeks) in one step — synced directly with Google Calendar.
       </p>
+      <a class="trial-only trial-not" href="booking-recurring.html" data-i18n="trialNot">Not a trial? Book regular lessons →</a>
     </div>
 
     <div class="card">
@@ -899,6 +912,7 @@
       </div>
 
       <div id="bookPanel">
+      <div class="regular-only">
       <!-- 1. Lesson Length -->
       <div class="section-label">
         <span data-i18n="sec1">1. Lesson Length</span>
@@ -924,6 +938,8 @@
           <label for="customCountInput" data-i18n="customCountLabel">Custom Lesson Count (1–12)</label>
           <input type="number" id="customCountInput" min="1" max="12" value="3">
         </div>
+      </div>
+
       </div>
 
       <!-- 3. First Date & Time -->
@@ -995,6 +1011,13 @@
         </div>
         <div class="preview-edit-hint" data-i18n="editHint">Need to adjust one date? Click "✏️ Change" on any row.</div>
         <ul class="preview-list" id="previewList"></ul>
+
+        <div class="trial-only" id="trialPay">
+          <div class="section-label"><span data-i18n="trialPay">2. Pay for the Trial</span></div>
+          <p class="trial-pay-text" data-i18n="trialPayText"></p>
+          <a class="btn trial-pay-btn" href="https://buy.stripe.com/aFa6oG9hs2Eq3QbeQpbjW03" target="_blank" rel="noopener"><span aria-hidden="true">💳</span> <span data-i18n="trialPayBtn">Pay ¥1,500</span></a>
+          <p class="trial-pay-text" data-i18n="trialPaid"></p>
+        </div>
 
         <div class="section-label" style="margin-top:16px;">
           <span data-i18n="sec4">4. Your Details</span>
@@ -1720,6 +1743,155 @@
       }
     };
 
+    // Trial lesson (?trial=1): the texts below replace the regular ones. The time check is free; booking still needs the payment.
+    const IS_TRIAL = new URLSearchParams(window.location.search).get('trial') === '1';
+    const TRIAL = {
+      en: {
+        eyebrow: '🍫 TRIAL LESSON',
+        title: 'Book Your Trial Lesson',
+        subtitle: '30 minutes · ¥1,500 (≈ $10). Checking the open times is free. You pay after you find a time you like.',
+        trialNot: 'Not a trial? Book regular lessons →',
+        sec3Single: '1. Choose a Day & Time',
+        trialPay: '2. Pay for the Trial',
+        trialPayText: 'Pay on a new page, then come back here. Your time is not reserved until you press Confirm in step 3.',
+        trialPayBtn: 'Pay ¥1,500',
+        trialPaid: 'Already paid? Go straight to step 3.',
+        sec4: '3. Your Details',
+        btnCheck: '🔍 Is This Time Open?',
+        notePh: 'e.g. complete beginner, trip to Japan in April',
+        msgChecking: 'Checking the teacher’s calendar...',
+        msgAllOk: () => '✅ This time is open!',
+        errConflict: 'This time is already booked. Please choose another time.',
+        msgBooking: 'Booking your trial lesson...',
+        msgBooked: (n, email) => `🎉 Your trial lesson is booked! The Google Meet link has been sent to ${email}.`,
+        creditPayLink: 'Go to step 2 →',
+      },
+      ja: {
+        eyebrow: '🍫 体験レッスン',
+        title: '体験レッスンを予約',
+        subtitle: '30分・1,500円。空き時間を見るのは無料です。お支払いは、時間を決めてからで大丈夫です。',
+        trialNot: '体験ではない方：通常レッスンの予約へ →',
+        sec3Single: '1. 日時を選ぶ',
+        trialPay: '2. 体験レッスンのお支払い',
+        trialPayText: '新しいページでお支払いのあと、このページに戻ってください。3で「予約確定」を押すまで、予約は完了していません。',
+        trialPayBtn: '1,500円を支払う',
+        trialPaid: 'お支払い済みの方は、3へ進んでください。',
+        sec4: '3. お名前・メールアドレス',
+        btnCheck: '🔍 この時間が空いているか見る',
+        notePh: '例：はじめて日本語を勉強します、4月に日本へ行きます',
+        msgChecking: '先生のカレンダーを確認しています...',
+        msgAllOk: () => '✅ この時間は空いています！',
+        errConflict: 'この時間は予約済みです。ほかの時間を選んでください。',
+        msgBooking: '体験レッスンを予約しています...',
+        msgBooked: (n, email) => `🎉 体験レッスンの予約が完了しました！Google Meetのリンクを ${email} に送りました。`,
+        creditPayLink: '2のお支払いへ →',
+      },
+      yue: {
+        eyebrow: '🍫 體驗課',
+        title: '預約體驗課',
+        subtitle: '30 分鐘 · 1,500 日圓（約 US$10）。睇空檔係免費，揀好時間先至付款。',
+        trialNot: '唔係體驗課？預約一般課堂 →',
+        sec3Single: '1. 選擇日期同時間',
+        trialPay: '2. 支付體驗課費用',
+        trialPayText: '喺新頁面付款之後，請返嚟呢一頁。喺第 3 步按「確認預約」之前，時間仲未留起。',
+        trialPayBtn: '支付 1,500 日圓',
+        trialPaid: '已經付款？直接去第 3 步。',
+        sec4: '3. 聯絡資料',
+        btnCheck: '🔍 睇吓呢個時間有冇空位',
+        notePh: '例如：完全初學、4 月去日本旅行',
+        msgChecking: '正在查閱老師嘅日曆...',
+        msgAllOk: () => '✅ 呢個時間有空位！',
+        errConflict: '呢個時間已經有人預約，請揀第二個時間。',
+        msgBooking: '正在預約體驗課...',
+        msgBooked: (n, email) => `🎉 體驗課預約成功！Google Meet 連結已發送至 ${email}。`,
+        creditPayLink: '去第 2 步付款 →',
+      },
+      zh: {
+        eyebrow: '🍫 体验课',
+        title: '预约体验课',
+        subtitle: '30 分钟 · 1,500 日元（约 10 美元）。查看空闲时间是免费的，选好时间后再付款。',
+        trialNot: '不是体验课？预约常规课程 →',
+        sec3Single: '1. 选择日期与时间',
+        trialPay: '2. 支付体验课费用',
+        trialPayText: '在新页面付款后，请回到本页。在第 3 步点击“确认预约”之前，时间还没有保留。',
+        trialPayBtn: '支付 1,500 日元',
+        trialPaid: '已经付款？请直接进行第 3 步。',
+        sec4: '3. 联系信息',
+        btnCheck: '🔍 查看这个时间是否空闲',
+        notePh: '例如：零基础、4 月去日本旅行',
+        msgChecking: '正在查看老师的日历...',
+        msgAllOk: () => '✅ 这个时间有空！',
+        errConflict: '这个时间已被预约，请选择其他时间。',
+        msgBooking: '正在预约体验课...',
+        msgBooked: (n, email) => `🎉 体验课预约成功！Google Meet 链接已发送至 ${email}。`,
+        creditPayLink: '前往第 2 步付款 →',
+      },
+      fr: {
+        eyebrow: '🍫 COURS D’ESSAI',
+        title: 'Réservez votre cours d’essai',
+        subtitle: '30 minutes · 1 500 ¥ (≈ 9 €). Voir les horaires libres est gratuit. Vous payez après avoir trouvé un horaire.',
+        trialNot: 'Pas un essai ? Réserver des cours réguliers →',
+        sec3Single: '1. Choisissez le jour et l’heure',
+        trialPay: '2. Payez le cours d’essai',
+        trialPayText: 'Payez sur une nouvelle page, puis revenez ici. Votre horaire n’est pas réservé tant que vous n’avez pas confirmé à l’étape 3.',
+        trialPayBtn: 'Payer 1 500 ¥',
+        trialPaid: 'Déjà payé ? Passez directement à l’étape 3.',
+        sec4: '3. Vos coordonnées',
+        btnCheck: '🔍 Cet horaire est-il libre ?',
+        notePh: 'ex. grand débutant, voyage au Japon en avril',
+        msgChecking: 'Vérification du calendrier du professeur...',
+        msgAllOk: () => '✅ Cet horaire est libre !',
+        errConflict: 'Cet horaire est déjà réservé. Choisissez-en un autre.',
+        msgBooking: 'Réservation de votre cours d’essai...',
+        msgBooked: (n, email) => `🎉 Votre cours d’essai est réservé ! Le lien Google Meet a été envoyé à ${email}.`,
+        creditPayLink: 'Aller à l’étape 2 →',
+      },
+      es: {
+        eyebrow: '🍫 CLASE DE PRUEBA',
+        title: 'Reserva tu clase de prueba',
+        subtitle: '30 minutos · ¥1,500 (≈ $10 USD). Ver los horarios libres es gratis. Pagas después de encontrar uno que te guste.',
+        trialNot: '¿No es una prueba? Reserva clases normales →',
+        sec3Single: '1. Elige día y hora',
+        trialPay: '2. Paga la clase de prueba',
+        trialPayText: 'Paga en una página nueva y vuelve aquí. Tu horario no queda reservado hasta que confirmes en el paso 3.',
+        trialPayBtn: 'Pagar ¥1,500',
+        trialPaid: '¿Ya pagaste? Ve directamente al paso 3.',
+        sec4: '3. Tus datos',
+        btnCheck: '🔍 ¿Está libre este horario?',
+        notePh: 'ej. principiante total, viaje a Japón en abril',
+        msgChecking: 'Consultando el calendario del profesor...',
+        msgAllOk: () => '✅ ¡Este horario está libre!',
+        errConflict: 'Este horario ya está reservado. Elige otro.',
+        msgBooking: 'Reservando tu clase de prueba...',
+        msgBooked: (n, email) => `🎉 ¡Tu clase de prueba está reservada! El enlace de Google Meet se ha enviado a ${email}.`,
+        creditPayLink: 'Ir al paso 2 →',
+      },
+      pt: {
+        eyebrow: '🍫 AULA EXPERIMENTAL',
+        title: 'Agende sua aula experimental',
+        subtitle: '30 minutos · ¥1.500 (≈ US$ 10). Ver os horários livres é grátis. Você paga depois de achar um horário.',
+        trialNot: 'Não é experimental? Agende aulas normais →',
+        sec3Single: '1. Escolha o dia e o horário',
+        trialPay: '2. Pague a aula experimental',
+        trialPayText: 'Pague em uma nova página e volte aqui. Seu horário só fica reservado quando você confirmar no passo 3.',
+        trialPayBtn: 'Pagar ¥1.500',
+        trialPaid: 'Já pagou? Vá direto ao passo 3.',
+        sec4: '3. Seus dados',
+        btnCheck: '🔍 Este horário está livre?',
+        notePh: 'ex. iniciante total, viagem ao Japão em abril',
+        msgChecking: 'Consultando o calendário do professor...',
+        msgAllOk: () => '✅ Este horário está livre!',
+        errConflict: 'Este horário já está reservado. Escolha outro.',
+        msgBooking: 'Agendando sua aula experimental...',
+        msgBooked: (n, email) => `🎉 Sua aula experimental está agendada! O link do Google Meet foi enviado para ${email}.`,
+        creditPayLink: 'Ir para o passo 2 →',
+      },
+    };
+    if (IS_TRIAL) {
+      Object.keys(TRIAL).forEach(l => Object.assign(I18N[l], TRIAL[l]));
+      document.body.classList.add('is-trial');
+    }
+
     const LANG_STORAGE_KEY = 'ohayo_booking_lang';
     const PROFILE_STORAGE_KEY = 'ohayo_booking_student_v1';
     const URL_PARAMS = new URLSearchParams(window.location.search);
@@ -2081,6 +2253,7 @@
       try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (_) {}
       document.documentElement.lang = lang === 'yue' ? 'zh-Hant-HK' : lang;
       const dict = T();
+      if (IS_TRIAL) document.title = dict.title + ' | OHAYO CENTER';
 
       document.querySelectorAll('#langBar .lang-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.lang === lang);
@@ -2150,7 +2323,7 @@
         creditStatus.textContent = dict.creditOk(avail, selectedDuration);
       } else {
         creditStatus.className = 'credit-status show locked';
-        creditStatus.innerHTML = `${dict.creditLocked(avail, need, selectedDuration)} <a href="index.html#lessons">${dict.creditPayLink}</a>`;
+        creditStatus.innerHTML = `${dict.creditLocked(avail, need, selectedDuration)} <a href="${IS_TRIAL ? '#trialPay' : 'index.html#lessons'}">${dict.creditPayLink}</a>`;
       }
       updateConfirmEnabled();
     }
@@ -2553,8 +2726,9 @@
             studentCredits[selectedDuration] = data.remainingCredits;
             renderCreditStatus();
           }
-          setBanner('success', dict.msgBooked(data.bookedCount, email) + remTail);
-          if (bookAnotherRow) bookAnotherRow.style.display = 'flex';
+          setBanner('success', dict.msgBooked(data.bookedCount, email) + (IS_TRIAL ? '' : remTail));
+          btnConfirm.dataset.booked = '1';
+          if (bookAnotherRow && !IS_TRIAL) bookAnotherRow.style.display = 'flex';
           btnCheck.disabled = false;
         }
       } catch (err) {
@@ -2831,6 +3005,9 @@
       checkExistingBookingsForEmail();
     });
     studentEmailEl.addEventListener('blur', checkExistingBookingsForEmail);
+
+    // Trial: back from the payment page → look up the payment again
+    if (IS_TRIAL) document.addEventListener('visibilitychange', () => { if (!document.hidden && !btnConfirm.dataset.booked) checkExistingBookingsForEmail(); });
 
     // Apply initial language & prefill on load
     loadStudentPrefill();
