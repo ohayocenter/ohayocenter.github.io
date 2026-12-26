@@ -1317,9 +1317,10 @@ body.dark-mode .star-shelf { background: radial-gradient(ellipse 46% 120% at 24%
 .kindle-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; }
 .store-other { font-size: 0.84rem; color: #f1dfc4; }
 .store { color: #ffd9a3; font-size: 0.86rem; font-weight: 700; padding: 8px 0; }
-.store-go { display: none; }
+.store-go, .store-com, .store.is-main .store-name { display: none; }
 .store.is-main { order: -1; display: flex; flex-direction: column; align-items: center; flex: 0 0 auto; margin: 0 calc(100% - 230px) 8px 0; width: 230px; max-width: 100%; padding: 9px 22px; border-radius: 999px; background: linear-gradient(135deg, #ff9f43, #e67e22); color: #fff; text-decoration: none; line-height: 1.35; font-size: 0.82rem; box-shadow: 0 4px 12px rgba(20, 8, 0, 0.35); }
-.store.is-main .store-go { display: block; font-size: 1rem; }
+.store.is-main .store-go, .store.is-main .store-com { display: block; }
+.store.is-main .store-go { font-size: 1rem; }
 .store.is-main:hover { filter: brightness(1.05); }
 @media (max-width: 600px) {
   .kindle-shelf { grid-template-columns: 116px minmax(0, 1fr); column-gap: 12px; }
@@ -1711,20 +1712,19 @@ try { if (!sessionStorage.getItem('ohayo_shop_in') && !matchMedia('(prefers-redu
           <dt>Web books above</dt><dd>Learn Japanese with manga and audio.</dd>
         </dl>
         <p class="kindle-free">Read the first 2 stories free.</p>
-        <!-- the visitor's own store comes first as the big button; the script below picks it from the time zone (United States if unknown) -->
+        <!-- the visitor's own store comes first as the big button; the script below picks it from the time zone (amazon.com for everywhere else) -->
         <div class="kindle-buy" id="kindleBuy">
           <span class="store-other">Other countries</span>
-          <a class="store is-main" data-store="US" href="https://www.amazon.com/dp/B0HXT8HJ48" target="_blank" rel="noopener"><span class="store-go">See it on Amazon</span><span>United States</span></a>
+          <a class="store is-main" data-store="US" href="https://www.amazon.com/dp/B0HXT8HJ48" target="_blank" rel="noopener"><span class="store-go">See it on Amazon</span><span class="store-name">United States</span><span class="store-com" data-no-i18n>amazon.com</span></a>
           <a class="store" data-store="AU" href="https://www.amazon.com.au/dp/B0HXT8HJ48" target="_blank" rel="noopener"><span class="store-go">See it on Amazon</span><span>Australia</span></a>
           <a class="store" data-store="CA" href="https://www.amazon.ca/dp/B0HXT8HJ48" target="_blank" rel="noopener"><span class="store-go">See it on Amazon</span><span>Canada</span></a>
-          <a class="store" data-store="HK" href="https://www.amazon.com/dp/B0HXT8HJ48" target="_blank" rel="noopener"><span class="store-go">See it on Amazon</span><span>Hong Kong</span></a>
           <a class="store" data-store="JP" href="https://www.amazon.co.jp/dp/B0HXT8HJ48" target="_blank" rel="noopener"><span class="store-go">See it on Amazon</span><span>Japan</span></a>
           <a class="store" data-store="BR" href="https://www.amazon.com.br/dp/B0HXT8HJ48" target="_blank" rel="noopener"><span class="store-go">See it on Amazon</span><span>Brazil</span></a>
         </div>
         <script>
 (function () {
   var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-  var c = /^Australia\//.test(tz) ? 'AU' : /^(Asia\/Tokyo|Japan)$/.test(tz) ? 'JP' : /^(Asia\/Hong_Kong|Hongkong)$/.test(tz) ? 'HK'
+  var c = /^Australia\//.test(tz) ? 'AU' : /^(Asia\/Tokyo|Japan)$/.test(tz) ? 'JP'
     : /^Brazil\/|^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Maceio|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Araguaina|Santarem|Eirunepe|Noronha)$/.test(tz) ? 'BR'
     : /^Canada\/|^America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Moncton|Whitehorse|Yellowknife|Iqaluit|Thunder_Bay|Glace_Bay|Goose_Bay|Swift_Current|Dawson|Dawson_Creek|Fort_Nelson|Creston|Inuvik|Cambridge_Bay|Rankin_Inlet|Resolute|Atikokan|Blanc-Sablon)$/.test(tz) ? 'CA' : 'US';
   document.querySelectorAll('#kindleBuy .store').forEach(function (a) { a.classList.toggle('is-main', a.dataset.store === c); });
