@@ -1307,9 +1307,13 @@ body.dark-mode .star-shelf { background: radial-gradient(ellipse 46% 120% at 24%
 .kindle-copy dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; font-size: 0.92rem; line-height: 1.6; margin-bottom: 16px; }
 .kindle-copy dt { font-weight: 700; color: #ffd9a3; }
 .kindle-copy dd { margin: 0; }
-.kindle-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
-.kindle-buy .open-btn { width: auto; margin: 0; padding: 12px 22px; font-size: 0.9rem; border-radius: 999px; }
-.kindle-buy .kindle-jp { color: #ffd9a3; font-size: 0.88rem; font-weight: 700; padding: 8px 0; }
+.kindle-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; }
+.store-other { font-size: 0.84rem; color: #f1dfc4; }
+.store { color: #ffd9a3; font-size: 0.86rem; font-weight: 700; padding: 8px 0; }
+.store-go { display: none; }
+.store.is-main { order: -1; display: flex; flex-direction: column; align-items: center; flex: 0 0 auto; margin: 0 calc(100% - 230px) 8px 0; width: 230px; max-width: 100%; padding: 9px 22px; border-radius: 999px; background: linear-gradient(135deg, #ff9f43, #e67e22); color: #fff; text-decoration: none; line-height: 1.35; font-size: 0.82rem; box-shadow: 0 4px 12px rgba(20, 8, 0, 0.35); }
+.store.is-main .store-go { display: block; font-size: 1rem; }
+.store.is-main:hover { filter: brightness(1.05); }
 @media (max-width: 600px) {
   .kindle-shelf { grid-template-columns: 116px minmax(0, 1fr); column-gap: 12px; }
   .kindle-shelf .book-3d-stage { padding: 20px 4px 0; }
@@ -1318,7 +1322,9 @@ body.dark-mode .star-shelf { background: radial-gradient(ellipse 46% 120% at 24%
   .kindle-copy h3 { font-size: 1.02rem; }
   .kindle-copy dl { grid-template-columns: 1fr; gap: 0; font-size: 0.84rem; line-height: 1.5; margin-bottom: 12px; }
   .kindle-copy dd + dt { margin-top: 6px; }
-  .kindle-buy .open-btn { width: 100%; justify-content: center; text-align: center; }
+  .kindle-buy { gap: 0 14px; }
+  .store-other { flex-basis: 100%; }
+  .store.is-main { width: 100%; margin-right: 0; padding: 9px 12px; }
 }
 </style>
 <script>
@@ -1696,10 +1702,25 @@ try { if (!sessionStorage.getItem('ohayo_shop_in') && !matchMedia('(prefers-redu
           <dt>Kindle edition</dt><dd>Read the manga all in English.</dd>
           <dt>Web books above</dt><dd>Study with manga in Japanese and audio.</dd>
         </dl>
-        <div class="kindle-buy">
-          <a class="open-btn" href="https://www.amazon.com/dp/B0HXT8HJ48" target="_blank" rel="noopener">See it on Amazon</a>
-          <a class="kindle-jp" href="https://www.amazon.co.jp/dp/B0HXT8HJ48" target="_blank" rel="noopener">Amazon Japan</a>
+        <!-- the visitor's own store comes first as the big button; the script below picks it from the time zone (United States if unknown) -->
+        <div class="kindle-buy" id="kindleBuy">
+          <span class="store-other">Other countries</span>
+          <a class="store is-main" data-store="US" href="https://www.amazon.com/dp/B0HXT8HJ48" target="_blank" rel="noopener"><span class="store-go">See it on Amazon</span><span>United States</span></a>
+          <a class="store" data-store="AU" href="https://www.amazon.com.au/dp/B0HXT8HJ48" target="_blank" rel="noopener"><span class="store-go">See it on Amazon</span><span>Australia</span></a>
+          <a class="store" data-store="CA" href="https://www.amazon.ca/dp/B0HXT8HJ48" target="_blank" rel="noopener"><span class="store-go">See it on Amazon</span><span>Canada</span></a>
+          <a class="store" data-store="HK" href="https://www.amazon.com/dp/B0HXT8HJ48" target="_blank" rel="noopener"><span class="store-go">See it on Amazon</span><span>Hong Kong</span></a>
+          <a class="store" data-store="JP" href="https://www.amazon.co.jp/dp/B0HXT8HJ48" target="_blank" rel="noopener"><span class="store-go">See it on Amazon</span><span>Japan</span></a>
+          <a class="store" data-store="BR" href="https://www.amazon.com.br/dp/B0HXT8HJ48" target="_blank" rel="noopener"><span class="store-go">See it on Amazon</span><span>Brazil</span></a>
         </div>
+        <script>
+(function () {
+  var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var c = /^Australia\//.test(tz) ? 'AU' : /^(Asia\/Tokyo|Japan)$/.test(tz) ? 'JP' : /^(Asia\/Hong_Kong|Hongkong)$/.test(tz) ? 'HK'
+    : /^Brazil\/|^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Maceio|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Araguaina|Santarem|Eirunepe|Noronha)$/.test(tz) ? 'BR'
+    : /^Canada\/|^America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Moncton|Whitehorse|Yellowknife|Iqaluit|Thunder_Bay|Glace_Bay|Goose_Bay|Swift_Current|Dawson|Dawson_Creek|Fort_Nelson|Creston|Inuvik|Cambridge_Bay|Rankin_Inlet|Resolute|Atikokan|Blanc-Sablon)$/.test(tz) ? 'CA' : 'US';
+  document.querySelectorAll('#kindleBuy .store').forEach(function (a) { a.classList.toggle('is-main', a.dataset.store === c); });
+})();
+</script>
       </div>
       <div class="shelf-board"><span class="vol-tag">VOL.1</span></div>
     </div>
