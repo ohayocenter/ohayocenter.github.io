@@ -893,6 +893,21 @@ rt {
 
 
 /* Teacher Note */
+/* Guide that belongs to this story: a button that opens the card in place */
+.ep-guide { margin: 14px 0 16px; border: 1.5px solid #ffd5ab; border-radius: 14px; background: var(--primary-light); overflow: hidden; }
+.ep-guide-btn { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 8px 14px 8px 8px; border: 0; background: none; color: var(--dark); font: inherit; text-align: left; cursor: pointer; }
+.ep-guide-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; border-radius: 13px; }
+.ep-guide-btn img { width: 74px; height: auto; aspect-ratio: 412 / 335; object-fit: cover; border-radius: 8px; flex: none; }
+.ep-guide-btn span { flex: 1; min-width: 0; }
+.ep-guide-btn small { display: block; font-size: 0.74rem; font-weight: 700; color: var(--primary-deep); }
+.ep-guide-btn b { display: block; font-size: 0.94rem; line-height: 1.4; }
+.ep-guide-btn > i { flex: none; color: var(--primary-deep); transition: transform 0.2s; }
+.ep-guide-btn[aria-expanded="true"] > i { transform: rotate(180deg); }
+.ep-guide-btn[aria-expanded="true"] img { display: none; }
+.ep-guide-btn[aria-expanded="true"] { padding-left: 14px; }
+.ep-guide-card { background: #fff; border-top: 1.5px solid #ffd5ab; }
+.ep-guide-card[hidden] { display: none; }
+.ep-guide-card > img { display: block; width: 100%; height: auto; max-width: 412px; margin: 0 auto; cursor: zoom-in; }
 .note-card {
   background: #fff;
   border: 1px solid var(--border);
@@ -2184,6 +2199,9 @@ const UI_TEXT = {
   }
 };
 
+// Guide that matches each story (episode number: guide id). Stories without a match have no button.
+const EP_GUIDES = { 3: 2, 4: 1, 5: 7, 6: 8, 7: 9, 8: 5, 10: 10 };
+let openGuideEp = 0; // the story whose guide card is open
 const FREE_GUIDES = 2; // first 2 visual guides are free
 const FREE_LIMIT = 2; // Vol.1 (10 episodes): Episodes 1-2 free preview; Episode 3+ requires All-Access Pass
 const VALID_KEY_HASHES = [
@@ -2726,6 +2744,7 @@ function render(flipDir = '') {
                 <p class="note-text">${state.lang === 'ja' && ep.noteJa ? ep.noteJa : escapeHtml(ep.note)}</p>
               </div>
             `}
+            ${locked ? '' : epGuideHtml(ep)}
           </div>
 
           <span class="page-num">p. ${rightPageNum}</span>
@@ -2816,6 +2835,7 @@ function render(flipDir = '') {
       card.onclick = () => playSinglePanel(card.dataset.lineAudio, card);
     });
 
+    bindEpGuide(ep);
     bindSwipe(document.getElementById('spreadArea'));
     return;
   }
@@ -2990,6 +3010,59 @@ function render(flipDir = '') {
       btn.onclick = () => handleQuizAnswer(Number(btn.dataset.no), btn);
     });
   }
+}
+
+function epGuideHtml(ep) {
+  const g = VISUAL_GUIDES.find(x => x.id === EP_GUIDES[ep.no]);
+  if (!g) return '';
+  const isJa = state.lang === 'ja';
+  const guideLocked = !state.unlocked && VISUAL_GUIDES.indexOf(g) >= FREE_GUIDES;
+  const open = !guideLocked && openGuideEp === ep.no;
+  const label = guideLocked
+    ? (isJa ? 'この話の図鑑（フル版）' : 'Guide for this story (Full Edition)')
+    : (isJa ? 'この話の図鑑を見る' : 'See the guide for this story');
+  return `
+    <div class="ep-guide">
+      <button type="button" class="ep-guide-btn" id="epGuideBtn" ${guideLocked ? 'data-locked="1"' : `aria-expanded="${open}" aria-controls="epGuideCard"`}>
+        <img src="${g.img}" alt="" width="412" height="335">
+        <span><small>${label}</small><b>${escapeHtml(isJa ? g.titleJa : g.titleEn)}</b></span>
+        <i class="fa-solid fa-${guideLocked ? 'lock' : 'chevron-down'}" aria-hidden="true"></i>
+      </button>
+      ${guideLocked ? '' : `
+      <div class="ep-guide-card" id="epGuideCard" ${open ? '' : 'hidden'}>
+        <img src="${g.img}" alt="${escapeHtml(g.titleEn)}" data-guide-zoom>
+        <div class="guide-body">
+          <div class="guide-desc">${isJa ? g.descJa : g.descEn}</div>
+          <div class="word-chips">
+            ${g.words.map((w, wi) => `
+              <button type="button" class="word-chip ${w.warn ? 'warn' : ''}" data-word-audio="trip-comics-audio/g${String(g.id).padStart(2, '0')}-${wi + 1}.mp3">
+                <i class="fa-solid fa-volume-high" style="font-size:0.7rem;color:var(--primary-deep);"></i>
+                <span>${w.ruby}</span>
+                <span class="wc-en">${escapeHtml(w.en)}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      </div>`}
+    </div>`;
+}
+
+function bindEpGuide(ep) {
+  const btn = document.getElementById('epGuideBtn');
+  if (!btn) return;
+  if (btn.dataset.locked) { btn.onclick = () => openEpisode(FREE_LIMIT); return; }
+  const card = document.getElementById('epGuideCard');
+  btn.onclick = () => {
+    const open = card.hidden;
+    card.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    openGuideEp = open ? ep.no : 0;
+  };
+  const pic = card.querySelector('[data-guide-zoom]');
+  pic.onclick = () => openZoomModal(pic.getAttribute('src'));
+  card.querySelectorAll('[data-word-audio]').forEach(b => {
+    b.onclick = (e) => { stopEpisodePlay(); speakJapanese(b.dataset.wordAudio, 1.0, e.currentTarget); };
+  });
 }
 
 function nextQuizQuestion() {
