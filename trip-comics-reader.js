@@ -263,8 +263,101 @@
   function save() {
     try { localStorage.setItem(opts.storageKey, String(views[viewIndex][0])); } catch (e) {}
   }
+  // ----- zoom: two fingers, a double tap in the middle, the magnifier buttons, the
+  // mouse wheel or + and -; then drag to look around. Turning the page goes back to 1. -----
+  const MAX_ZOOM = 4;
+  let Z = 1, X = 0, Y = 0;
+  let pinch = null, pan = null;
+  let tap = { at: 0, x: 0, y: 0 };
+  const hasMouse = () => !!window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const currentView = () => root.querySelector('.obr-stage > .obr-view:not(.out-next):not(.out-prev)');
+  const canZoom = () => !busy && !turn && !!views[viewIndex] && views[viewIndex].some(i => pages[i].type !== 'lock' && pages[i].type !== 'end');
+  // The pages of this view at normal size, in stage pixels
+  function paperBox() {
+    const els = [...currentView().querySelectorAll('.obr-page > :first-child')].filter(el => el.offsetWidth);
+    const l = Math.min(...els.map(el => el.offsetLeft)), t = Math.min(...els.map(el => el.offsetTop));
+    return { l, t, w: Math.max(...els.map(el => el.offsetLeft + el.offsetWidth)) - l, h: Math.max(...els.map(el => el.offsetTop + el.offsetHeight)) - t };
+  }
+  function placeZoom(glide) {
+    const view = currentView();
+    if (!view) return;
+    if (Z > 1) {
+      const stage = root.querySelector('.obr-stage'), b = paperBox();
+      // keep the page on the screen; above and below there is room for the two bars
+      const fit = (v, all, at, size, before, after) => (size * Z <= all
+        ? (all - size * Z) / 2 - at * Z
+        : Math.min(before - at * Z, Math.max(all - after - (at + size) * Z, v)));
+      X = fit(X, stage.clientWidth, b.l, b.w, 0, 0);
+      Y = fit(Y, stage.clientHeight, b.t, b.h, root.querySelector('.obr-top').offsetHeight, root.querySelector('.obr-bottom').offsetHeight);
+    } else { Z = 1; X = Y = 0; }
+    view.classList.toggle('is-gliding', !!glide && !reducedMotion());
+    view.style.transform = Z > 1 ? `translate(${X}px,${Y}px) scale(${Z})` : '';
+    root.classList.toggle('is-zoomed', Z > 1);
+    root.querySelector('.obr-zout').disabled = Z === 1;
+    root.querySelector('.obr-zin').disabled = Z >= MAX_ZOOM;
+  }
+  // px, py: the point of the stage that stays in place
+  function zoomTo(z, px, py, glide) {
+    if (!canZoom()) return;
+    z = Math.max(1, Math.min(MAX_ZOOM, z));
+    X = px - (px - X) * z / Z;
+    Y = py - (py - Y) * z / Z;
+    Z = z;
+    placeZoom(glide);
+  }
+  function zoomOff(glide) {
+    pinch = pan = null;
+    if (Z === 1) return;
+    Z = 1;
+    placeZoom(glide);
+  }
+  function zoomBy(k) {
+    const stage = root.querySelector('.obr-stage');
+    if (Z * k < 1.05) zoomOff(true);
+    else zoomTo(Z * k, stage.clientWidth / 2, stage.clientHeight / 2, true);
+  }
+  // Phones: one button. It opens on the first panel (top right in a right-to-left book).
+  function zoomButton() {
+    if (Z > 1) { zoomOff(true); return; }
+    if (!canZoom()) return;
+    const b = paperBox();
+    zoomTo(2, isRtl() ? b.l + b.w : b.l, b.t, true);
+  }
+  function twoFingers(e) {
+    const a = e.touches[0], b = e.touches[1], r = root.querySelector('.obr-stage').getBoundingClientRect();
+    return { d: Math.max(20, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)), x: (a.clientX + b.clientX) / 2 - r.left, y: (a.clientY + b.clientY) / 2 - r.top };
+  }
+  function panMove(x, y) {
+    if (!pan.on && Math.hypot(x - pan.x, y - pan.y) < 6) return;
+    pan.on = true;
+    X += x - pan.x; Y += y - pan.y;
+    pan.x = x; pan.y = y;
+    placeZoom();
+  }
+  function panEnd() {
+    if (pan && pan.on) suppressClickUntil = Date.now() + 80;
+    pan = null;
+  }
+  // A mouse wheel moves in steps and zooms; a trackpad zooms with a pinch and moves with two fingers
+  function onWheel(e) {
+    const whole = v => { v = Math.abs(v); return v >= 119 && Math.abs(v / 120 - Math.round(v / 120)) < 0.01; };
+    const notch = !e.deltaX && !e.shiftKey && (e.deltaMode === 1 || whole(e.wheelDeltaY) || whole(e.wheelDeltaY * window.devicePixelRatio));
+    const pinching = e.ctrlKey || e.metaKey;
+    const paper = e.target.closest('.obr-paper');
+    if (!pinching && Z === 1 && paper && paper.scrollHeight > paper.clientHeight + 1) return; // a long text page scrolls
+    e.preventDefault();
+    const m = e.deltaMode === 1 ? 33 : 1, d = e.deltaY * m;
+    const r = root.querySelector('.obr-stage').getBoundingClientRect();
+    if (pinching || notch) {
+      if (Z === 1 && d > 0) return;
+      const z = Z * Math.exp(-Math.max(-150, Math.min(150, d)) * (Math.abs(d) < 30 ? 0.01 : 0.002));
+      if (z < 1.03) zoomOff(); else zoomTo(z, e.clientX - r.left, e.clientY - r.top);
+    } else if (Z > 1) { X -= e.deltaX * m; Y -= d; placeZoom(); }
+  }
+
   function show(idx, dir) {
     if (turn) turn.finish();
+    zoomOff();
     idx = Math.max(0, Math.min(views.length - 1, idx));
     const stage = root.querySelector('.obr-stage');
     const old = stage.querySelector('.obr-view:not(.out-next):not(.out-prev)');
@@ -291,6 +384,7 @@
     save();
   }
   function step(dir) {
+    zoomOff();
     if (turn) { if (!turn.settling) return; turn.finish(); } // quick taps: finish this turn, start the next
     const to = viewIndex + (dir === 'next' ? 1 : -1);
     if (busy || to < 0 || to >= views.length) return;
@@ -546,7 +640,9 @@
     settleTurn(!cancelled && (speed > 0.3 || (done > 0.17 && speed > -0.2)), 460);
   }
   function onMouseDown(e) {
-    if (!curlOn || e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('button, a, input')) return;
+    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('button, a, input')) return;
+    if (Z > 1) { pan = { x: e.clientX, y: e.clientY }; return; }
+    if (!curlOn) return;
     dragStart(e.clientX, e.clientY);
   }
 
@@ -566,9 +662,15 @@
     }
     const r = root.querySelector('.obr-stage').getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width;
+    if (Z > 1 || (x >= 0.3 && x <= 0.7)) { // double tap or double click: closer, and back again
+      const again = Date.now() - tap.at < 350 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 40;
+      tap = { at: again ? 0 : Date.now(), x: e.clientX, y: e.clientY };
+      toggleUi(); // the second tap puts the bars back as they were
+      if (again) { if (Z > 1) zoomOff(true); else zoomTo(2, e.clientX - r.left, e.clientY - r.top, true); }
+      return;
+    }
     if (x < 0.3) step(dirOf(false));
-    else if (x > 0.7) step(dirOf(true));
-    else toggleUi();
+    else step(dirOf(true));
   }
   function handleAct(act, e) {
     if (act === 'buy' || act === 'lesson') return; // the link opens by itself
@@ -577,20 +679,54 @@
     if (act === 'close') { close(); return; }
   }
   function onTouchStart(e) {
+    if (e.touches.length > 1) {
+      touch = null;
+      pan = null;
+      drag = null;
+      if (turn) turn.finish();
+      if (e.touches.length === 2 && canZoom()) pinch = twoFingers(e);
+      return;
+    }
+    if (Z > 1) {
+      touch = null;
+      pan = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      return;
+    }
     if (curlOn) {
       const zoom = window.visualViewport && window.visualViewport.scale > 1.01;
       const p = e.touches[0];
       touch = null;
-      if (e.touches.length !== 1) { dragEnd(true); return; }           // pinch
       if (zoom || p.clientX < 24 || e.target.closest('button, a')) return; // left edge = phone's Back swipe
       dragStart(p.clientX, p.clientY);
       return;
     }
-    if (e.touches.length !== 1) { touch = null; return; }
     const t = e.touches[0];
     touch = { x: t.clientX, y: t.clientY, time: Date.now() };
   }
+  function onTouchMove(e) {
+    if (e.touches.length > 1) {
+      if (e.cancelable) e.preventDefault(); // zoom the page here, not the whole browser window
+      if (!pinch) return;
+      const p = twoFingers(e);
+      X += p.x - pinch.x; Y += p.y - pinch.y;
+      zoomTo(Z * p.d / pinch.d, p.x, p.y);
+      pinch = p;
+      return;
+    }
+    const p = e.touches[0];
+    if (pan) { if (e.cancelable) e.preventDefault(); panMove(p.clientX, p.clientY); return; }
+    dragMove(p.clientX, p.clientY);
+  }
   function onTouchEnd(e) {
+    if (pinch) {
+      if (e.touches.length > 1) { pinch = twoFingers(e); return; }
+      pinch = null;
+      suppressClickUntil = Date.now() + 350;
+      if (Z < 1.06) zoomOff(true);
+      else if (e.touches.length) pan = { x: e.touches[0].clientX, y: e.touches[0].clientY }; // the finger that stays moves the page
+      return;
+    }
+    if (pan) { panEnd(); return; }
     if (curlOn) { dragEnd(false); return; }
     if (!touch || e.changedTouches.length !== 1) { touch = null; return; }
     const t = e.changedTouches[0];
@@ -611,13 +747,16 @@
     else if (k === 'ArrowLeft' || k === 'PageUp') prev();
     else if (k === 'Home') show(0, 'prev');
     else if (k === 'End') show(views.length - 1, 'next');
-    else if (k === 'Escape') close();
+    else if ((k === '+' || k === '=' || k === ';') && !e.ctrlKey && !e.metaKey) zoomBy(1.4);
+    else if (k === '-' && !e.ctrlKey && !e.metaKey) zoomBy(1 / 1.4);
+    else if (k === 'Escape') { if (Z > 1) zoomOff(true); else close(); }
     else handled = false;
     if (handled) { e.preventDefault(); e.stopImmediatePropagation(); }
   }
   function onResize() {
     if (turn) turn.finish();
     if (!root || root.hidden) return;
+    zoomOff();
     const s = wantSpread();
     if (s === spread) { sizeSheet(); return; }
     const page = views[viewIndex] ? views[viewIndex][0] : 0;
@@ -641,6 +780,8 @@
       <div class="obr-bar obr-top">
         <button type="button" class="obr-icon" data-act="close" aria-label="Close"><span aria-hidden="true">✕</span></button>
         <div class="obr-title"><span class="obr-title-main"></span><small class="obr-title-sub"></small></div>
+        <button type="button" class="obr-icon obr-zoom obr-zout" data-act="zoomout" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L21 21M7.7 10.5h5.6"/></svg></button>
+        <button type="button" class="obr-icon obr-zoom obr-zin" data-act="zoomin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L21 21M10.5 7.7v5.6M7.7 10.5h5.6"/></svg></button>
         <button type="button" class="obr-icon obr-turn" data-act="turn" hidden></button>
         <button type="button" class="obr-icon obr-fs" data-act="fullscreen" hidden><span aria-hidden="true">⛶</span> <span class="obr-lbl"></span></button>
       </div>
@@ -660,11 +801,13 @@
     stage.addEventListener('click', onStageClick);
     stage.addEventListener('touchstart', onTouchStart, { passive: true });
     stage.addEventListener('touchend', onTouchEnd, { passive: true });
-    stage.addEventListener('touchmove', e => { if (e.touches.length === 1) dragMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-    stage.addEventListener('touchcancel', () => dragEnd(true), { passive: true });
+    stage.addEventListener('touchmove', onTouchMove, { passive: false });
+    stage.addEventListener('touchcancel', () => { pinch = pan = null; dragEnd(true); }, { passive: true });
+    stage.addEventListener('gesturestart', e => e.preventDefault()); // Safari: no zoom of the whole window
+    stage.addEventListener('wheel', onWheel, { passive: false });
     stage.addEventListener('pointerdown', onMouseDown);
-    window.addEventListener('pointermove', e => { if (drag && e.pointerType === 'mouse') { if (e.buttons & 1) dragMove(e.clientX, e.clientY); else dragEnd(true); } });
-    window.addEventListener('pointerup', e => { if (e.pointerType === 'mouse') dragEnd(false); });
+    window.addEventListener('pointermove', e => { if (pan && e.pointerType === 'mouse') { if (e.buttons & 1) panMove(e.clientX, e.clientY); else panEnd(); return; } if (drag && e.pointerType === 'mouse') { if (e.buttons & 1) dragMove(e.clientX, e.clientY); else dragEnd(true); } });
+    window.addEventListener('pointerup', e => { if (e.pointerType === 'mouse') { if (pan) panEnd(); else dragEnd(false); } });
     root.querySelectorAll('.obr-bar').forEach(bar => bar.addEventListener('click', e => {
       const b = e.target.closest('[data-act]');
       if (!b) return;
@@ -675,6 +818,8 @@
       else if (act === 'study') { const i = Number(b.dataset.ep); close(); if (opts.onStudy) opts.onStudy(i); }
       else if (act === 'fullscreen') toggleFullscreen();
       else if (act === 'turn') toggleCurl();
+      else if (act === 'zoomin') { if (hasMouse()) zoomBy(1.4); else zoomButton(); }
+      else if (act === 'zoomout') { if (hasMouse()) zoomBy(1 / 1.4); else zoomButton(); }
     }));
     root.querySelector('.obr-range').addEventListener('input', e => {
       const v = Number(e.target.value);
@@ -699,7 +844,7 @@
     spread = wantSpread();
     buildViews();
 
-    root.querySelector('.obr-title-main').textContent = L(`${o.volLabel}　読書モード`, `${o.volLabel} · Read Mode`);
+    root.querySelector('.obr-title-main').innerHTML = esc(o.volLabel) + `<span class="obr-mode">${L('　読書モード', ' · Read Mode')}</span>`;
     const rtl = isRtl();
     root.classList.toggle('is-rtl', rtl);
     root.querySelector('.obr-range').dir = rtl ? 'rtl' : 'ltr';
@@ -711,6 +856,11 @@
         : L('右から左へ読みます（←で次へ）', 'Read right to left (← next)'))
       : L('タップ・スワイプ・←→キーでめくる', 'Tap, swipe or use ← → to turn pages');
     root.querySelector('.obr-study').textContent = L('📘 この話を学習モードで', '📘 Study this episode');
+    [['.obr-zin', L('大きくする', 'Zoom in')], ['.obr-zout', L('小さくする', 'Zoom out')]].forEach(([s, text]) => {
+      const b = root.querySelector(s);
+      b.title = text;
+      b.setAttribute('aria-label', text);
+    });
     const fs = root.querySelector('.obr-fs');
     fs.hidden = !root.requestFullscreen;
     fs.querySelector('.obr-lbl').textContent = L('全画面', 'Full screen');
@@ -734,15 +884,15 @@
       if (!(history.state && history.state.obr)) { history.pushState({ obr: 1 }, ''); pushedHistory = true; }
     } catch (e) {}
 
-    const hintKey = isRtl() ? 'ohayo_reader_hint_rtl_v1' : 'ohayo_reader_hint_v1';
+    const hintKey = isRtl() ? 'ohayo_reader_hint_rtl_v2' : 'ohayo_reader_hint_v2';
     let seenHint = false;
     try { seenHint = localStorage.getItem(hintKey) === '1'; } catch (e) {}
     if (!seenHint) {
       const hint = document.createElement('div');
       hint.className = 'obr-hint';
       hint.innerHTML = isRtl() ? `<b>Japanese manga reads right to left</b><br><b lang="ja">日本のマンガは右から左に読みます</b><br>${L(
-        '👈 左側タップ・右へスワイプで次へ<br>👉 右側タップ・左へスワイプで前へ<br>まん中タップでメニュー表示',
-        '👈 Tap left or swipe right: next<br>👉 Tap right or swipe left: back<br>Tap the middle: show/hide menu')}` : L('👉 右側タップ・左スワイプで次へ<br>👈 左側タップ・右スワイプで前へ<br>まん中タップでメニュー表示', '👉 Tap right or swipe left: next<br>👈 Tap left or swipe right: back<br>Tap the middle: show/hide menu');
+        '👈 左側タップ・右へスワイプで次へ<br>👉 右側タップ・左へスワイプで前へ<br>まん中タップでメニュー表示<br>🔍 まん中ダブルタップ・2本指で拡大',
+        '👈 Tap left or swipe right: next<br>👉 Tap right or swipe left: back<br>Tap the middle: show/hide menu<br>🔍 Double-tap the middle or pinch: zoom')}` : L('👉 右側タップ・左スワイプで次へ<br>👈 左側タップ・右スワイプで前へ<br>まん中タップでメニュー表示<br>🔍 まん中ダブルタップ・2本指で拡大', '👉 Tap right or swipe left: next<br>👈 Tap left or swipe right: back<br>Tap the middle: show/hide menu<br>🔍 Double-tap the middle or pinch: zoom');
       root.querySelector('.obr-stage').appendChild(hint);
       setTimeout(() => hint.classList.add('gone'), isRtl() ? 5000 : 2600);
       setTimeout(() => hint.remove(), isRtl() ? 5500 : 3100);
@@ -756,6 +906,7 @@
   function close() {
     if (!root || root.hidden) return;
     clearTimeout(hideTimer);
+    zoomOff();
     drag = null;
     if (turn) turn.finish();
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
