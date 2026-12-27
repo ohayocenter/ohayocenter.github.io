@@ -1110,18 +1110,18 @@ body.dark-mode .star-shelf { background: radial-gradient(ellipse 46% 120% at 24%
 .pj-page { display: block; width: 100%; padding: 0; border: 0; background: none; color: #fff; font: inherit; font-size: 0.92rem; font-weight: 700; line-height: 1.35; text-align: center; cursor: zoom-in; }
 .pj-page img { display: block; width: 100%; height: auto; margin-bottom: 9px; border-radius: 8px; background: #fff; box-shadow: 0 10px 22px rgba(15, 6, 0, 0.5); transition: transform 0.2s ease; }
 .pj-page:hover img { transform: translateY(-5px); }
-.pj-page:focus-visible, .pj-open:focus-visible { outline: 3px solid #ffd23f; outline-offset: 4px; border-radius: 8px; }
-/* badge: the sample turns its pages like a real book */
-.pj-inside-head .pj-real { position: relative; display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 12px; margin: 20px 0 0; padding: 9px 18px 10px 13px; border-radius: 14px; background: #ffd23f; color: #4a1430; text-align: left; line-height: 1.35; box-shadow: 0 8px 18px rgba(15, 6, 0, 0.4); transform: rotate(-2deg); }
-.pj-real::after { content: ''; position: absolute; left: 62px; bottom: -11px; border: solid transparent; border-width: 12px 11px 0; border-top-color: #ffd23f; }
+.pj-page:focus-visible, .pj-real:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 8px; }
+/* button: opens the sample, which turns its pages like a real book */
+.pj-inside-head .pj-real { border: 0; font: inherit; cursor: pointer; transition: transform 0.2s ease, filter 0.2s ease; position: relative; display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 12px; margin: 20px 0 0; padding: 9px 18px 10px 13px; border-radius: 14px; background: #ffd23f; color: #4a1430; text-align: left; line-height: 1.35; box-shadow: 0 8px 18px rgba(15, 6, 0, 0.4); transform: rotate(-2deg); }
+.pj-inside-head .pj-real:hover { filter: brightness(1.05); transform: rotate(0) translateY(-2px); }
+.pj-go { flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; padding-bottom: 3px; border-radius: 50%; background: #b02a63; color: #fff; font-size: 1.5rem; font-weight: 700; line-height: 1; }
 .pj-real b { display: block; font-size: 1.1rem; font-weight: 900; }
 .pj-real small { display: block; font-size: 0.84rem; font-weight: 700; }
 .pj-flip { position: relative; flex-shrink: 0; width: 46px; height: 32px; perspective: 130px; border-radius: 3px; background: linear-gradient(90deg, #fff 0 46%, #d9c4cd 50%, #fff 54%); box-shadow: 0 0 0 3px #b02a63; }
 .pj-flip i { position: absolute; left: 50%; top: 0; width: 50%; height: 100%; background: linear-gradient(90deg, #e6d2da, #fff 40%); border-radius: 0 3px 3px 0; transform-origin: 0 50%; animation: pjFlip 2.8s ease-in-out infinite; }
 @keyframes pjFlip { 0%, 25% { transform: rotateY(0); } 75%, 100% { transform: rotateY(-180deg); } }
 @media (prefers-reduced-motion: reduce) { .pj-flip i { animation: none; transform: rotateY(-50deg); } }
-@media (max-width: 760px) { .pj-inside-head .pj-real { margin: 16px auto 0; } .pj-real::after { left: calc(50% - 11px); } }
-.pj-open { width: auto; margin-top: 16px; padding: 13px 26px; border: 0; font: inherit; font-size: 1rem; font-weight: 800; border-radius: 999px; background: #fff; color: #b02a63; box-shadow: 0 8px 20px rgba(15, 6, 0, 0.4); cursor: pointer; }
+@media (max-width: 760px) { .pj-inside-head .pj-real { margin: 16px auto 0; } }
 .pl-open { overflow: hidden; }
 .pl { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #2a150a; color: #fff; overflow: hidden; }
 .pl[open] { display: flex; flex-direction: column; }
@@ -1257,14 +1257,11 @@ body.dark-mode .star-shelf { background: radial-gradient(ellipse 46% 120% at 24%
 .star-shelf .shelf-board { height: 28px; }
 .pj-inside { grid-template-columns: minmax(0, 1fr) repeat(3, 116px); gap: 10px 20px; padding: 16px 34px 16px; }
 .pj-inside h3 { font-size: 1.3rem; }
-.pj-inside-head { display: grid; grid-template-columns: 1fr auto; gap: 2px 20px; align-items: center; }
-.pj-inside-head h3, .pj-inside-head > p:not(.pj-real) { grid-column: 1; margin: 0; }
-.pj-inside-head .pj-real { grid-column: 1; margin-top: 10px; }
-.pj-inside-head .pj-open { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
-.pj-real::after { display: none; }
+.pj-inside-head h3, .pj-inside-head > p { margin: 0; }
+.pj-inside-head .pj-real { margin-top: 12px; }
 .pj-page { font-size: 0.8rem; }
 .pj-page img { margin-bottom: 5px; }
-@media (max-width: 1000px) and (min-width: 761px) { .pj-inside { grid-template-columns: minmax(0, 1fr) repeat(3, 92px); gap: 10px 12px; } .pj-inside-head { display: block; } .pj-inside-head .pj-open { margin-top: 10px; } }
+@media (max-width: 1000px) and (min-width: 761px) { .pj-inside { grid-template-columns: minmax(0, 1fr) repeat(3, 92px); gap: 10px 12px; } }
 @media (max-width: 760px) {
   .star-stage { padding-top: 18px; }
   .star-stage .book-3d { --depth: 18px; width: 128px; }
@@ -1280,9 +1277,8 @@ body.dark-mode .star-shelf { background: radial-gradient(ellipse 46% 120% at 24%
   .pj-actions .pj-buy { padding: 13px 10px; }
   .star-shelf .shelf-board { height: 22px; }
   .pj-inside { grid-template-columns: repeat(3, minmax(0, 92px)); justify-content: center; gap: 12px; padding: 2px 12px 16px; }
-  .pj-inside-head { display: block; }
-  .pj-inside-head .pj-real { margin: 8px auto 0; padding: 6px 14px 7px 10px; }
-  .pj-inside-head .pj-open { margin-top: 10px; padding: 11px 24px; }
+  .pj-inside-head .pj-real { gap: 10px; margin: 8px auto 4px; padding: 8px 12px 9px 11px; }
+  .pj-real b { font-size: 1rem; }
 }
 @media (max-width: 760px) { .star-seal b:lang(zh) { font-size: 0.8rem; } }
 @media (max-width: 760px) {
@@ -1455,8 +1451,7 @@ try { if (!sessionStorage.getItem('ohayo_shop_in') && !matchMedia('(prefers-redu
         <div class="pj-inside-head">
           <h3>Look inside</h3>
           <p>Read 13 pages for free, with audio.</p>
-          <p class="pj-real"><span class="pj-flip" aria-hidden="true"><i></i></span><span><b>Feels like a real book!</b><small>Turn the pages with your finger.</small></span></p>
-          <button type="button" class="open-btn pj-open" data-look="1">Open the sample</button>
+          <button type="button" class="pj-real" data-look="1"><span class="pj-flip" aria-hidden="true"><i></i></span><span><b>Feels like a real book!</b><small>Read the free sample</small></span><span class="pj-go" aria-hidden="true">›</span></button>
         </div>
         <button type="button" class="pj-page" data-look="30"><img src="images/pocket-japanese-look/p30.webp" width="900" height="1600" loading="lazy" alt="Page 30: What do you want to eat?"><span>On your trip</span></button>
         <button type="button" class="pj-page" data-look="43"><img src="images/pocket-japanese-look/p43.webp" width="900" height="1600" loading="lazy" alt="Page 43: a four-panel comic about the Yamanote Line"><span>Just for fun</span></button>
