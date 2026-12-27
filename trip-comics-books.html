@@ -1127,8 +1127,13 @@ body.dark-mode .star-shelf { background: radial-gradient(ellipse 46% 120% at 24%
 .pl[open] { display: flex; flex-direction: column; }
 .pl::backdrop { background: #2a150a; }
 .pl [data-offer][hidden] { display: none; }
-.pl-stage { position: relative; flex: 1; min-height: 0; margin-top: 6px; overflow: hidden; isolation: isolate; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; }
+.pl-stage { position: relative; flex: 1; min-height: 0; margin-top: 6px; overflow: hidden; isolation: isolate; touch-action: none; user-select: none; -webkit-user-select: none; }
 .pl-page, .pl-layer { position: absolute; inset: 0; pointer-events: none; transform-origin: 0 0; }
+.pl-sheet { position: absolute; inset: 0; pointer-events: none; transform-origin: 0 0; }
+.pl-sheet.is-gliding { transition: transform 0.25s cubic-bezier(0.3, 0.7, 0.3, 1); }
+.pl-zoomed .pl-stage, .pl-zoomed .pl-say { cursor: grab; }
+.pl-zoomed .pl-zin, .pl:not(.pl-zoomed) .pl-zout { display: none; }
+@media (min-width: 700px) and (hover: hover) and (pointer: fine) { .pl .pl-bar .pl-zoom { display: block; } .pl .pl-zout { order: 1; } .pl .pl-zin { order: 2; } }
 .pl-page { visibility: hidden; }
 .pl-page.on { visibility: visible; }
 .pl-page.on .pl-frame { pointer-events: auto; }
@@ -1147,6 +1152,7 @@ body.dark-mode .star-shelf { background: radial-gradient(ellipse 46% 120% at 24%
 .pl-bar svg { display: block; width: 24px; height: 24px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .pl-close { padding: 0 20px; margin-right: 8px; }
 .pl .pl-next { background: #ffd23f; color: #2c3e50; }
+@media (max-width: 480px) { .pl-bar { gap: 7px; } .pl-close { padding: 0 14px; margin-right: 0; } .pl .pl-count { min-width: 4.4em; } }
 .pl-count { min-width: 5.4em; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
 .pl button:focus-visible, .pl a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .pl .pl-say:focus-visible { outline-color: #b02a63; outline-offset: -3px; }
@@ -1158,6 +1164,7 @@ body.dark-mode .star-shelf { background: radial-gradient(ellipse 46% 120% at 24%
 .pl-full .pl-prev { left: 6px; top: calc(50% - 28px); }
 .pl-full .pl-next { right: 6px; top: calc(50% - 28px); }
 .pl-full .pl-bar .pl-close { left: 4px; top: calc(12px + env(safe-area-inset-top, 0px)); width: 60px; height: 48px; margin: 0; font-size: 0.82rem; }
+.pl-full .pl-bar .pl-zoom { right: 6px; top: calc(12px + env(safe-area-inset-top, 0px)); }
 .pl-full .pl-count { right: 2px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 64px; min-width: 0; font-size: 0.82rem; }
 .pl-end .pl-frame { container-type: size; background: linear-gradient(#9c2458, #5c1232); }
 .pl-end-in { height: 100%; box-sizing: border-box; padding: 5cqw 6cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 4.3cqw; line-height: 1.5; }
@@ -1468,6 +1475,8 @@ try { if (!sessionStorage.getItem('ohayo_shop_in') && !matchMedia('(prefers-redu
         <button type="button" class="pl-prev" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <span class="pl-count" data-no-i18n></span>
         <button type="button" class="pl-next" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button type="button" class="pl-zoom pl-zin" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L21 21M10.5 7.7v5.6M7.7 10.5h5.6"/></svg></button>
+        <button type="button" class="pl-zoom pl-zout" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L21 21M7.7 10.5h5.6"/></svg></button>
       </div>
     </dialog>
     <script>

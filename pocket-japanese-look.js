@@ -26,6 +26,9 @@
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   var N = PAGES.length + 1, cur = 0, two = false, q = null, turn = null, raf = 0, pages = [], audio = new Audio(), playing = null;
 
+  var sheet = document.createElement('div');   /* holds the pages; zooming scales this one layer */
+  sheet.className = 'pl-sheet'; stage.appendChild(sheet); sheet.appendChild(end);
+
   PAGES.forEach(function (p) {
     var el = document.createElement('div');
     el.className = 'pl-page';
@@ -38,7 +41,7 @@
       b.setAttribute('aria-label', '\u25B6\uFE0E ' + h[5]); b.lang = 'ja-Latn'; b.setAttribute('data-no-i18n', '');
       el.firstChild.appendChild(b);
     });
-    stage.insertBefore(el, end);
+    sheet.insertBefore(el, end);
     pages.push(el);
   });
   pages.push(end);
@@ -51,6 +54,7 @@
   var touch = matchMedia('(pointer: coarse)');
   function layout() {
     if (turn) finish();
+    zoomOff();
     var DW = dlg.clientWidth, DH = dlg.clientHeight, both = DW >= 900 && DW > DH;
     dlg.classList.toggle('pl-full', touch.matches && Math.min(DW, DH) >= 600 && (DW - (DH - 8) * 9 / 16 * (both ? 2 : 1)) / 2 >= 68);
     var W = stage.clientWidth, H = stage.clientHeight;
@@ -65,6 +69,24 @@
     });
     show();
   }
+
+  /* ----- zoom: two fingers, a double tap, the magnifier button or the mouse wheel; then drag to look around ----- */
+  var zin = dlg.querySelector('.pl-zin'), zout = dlg.querySelector('.pl-zout'), mouse = matchMedia('(min-width: 700px) and (hover: hover) and (pointer: fine)');
+  var Z = 1, X = 0, Y = 0, MAX = 4;
+  function zoomTo(z, px, py, glide) {   /* px, py: the point of the stage that stays in place */
+    z = Math.max(1, Math.min(MAX, z));
+    X = px - (px - X) * z / Z; Y = py - (py - Y) * z / Z; Z = z; place(glide);
+  }
+  function place(glide) {
+    var W = stage.clientWidth, H = stage.clientHeight, bw = q ? q.w * (two ? 2 : 1) : W, bh = q ? q.h : H;
+    var fit = function (v, all, size) { var a = (all - size) / 2; return size * Z <= all ? (all - size * Z) / 2 - a * Z : Math.min(-a * Z, Math.max(all - (a + size) * Z, v)); };
+    X = fit(X, W, bw); Y = fit(Y, H, bh);
+    if (Z === 1) X = Y = 0;
+    sheet.classList.toggle('is-gliding', !!glide && !calm.matches);
+    sheet.style.transform = Z === 1 ? '' : 'translate(' + X + 'px,' + Y + 'px) scale(' + Z + ')';
+    dlg.classList.toggle('pl-zoomed', Z > 1); zout.disabled = mouse.matches && Z === 1;
+  }
+  function zoomOff(glide) { Z = 1; place(glide); }
   function load() {
     for (var i = Math.max(0, cur - 3); i < Math.min(PAGES.length, cur + 5); i++) {
       var im = pages[i].querySelector('img');
@@ -115,9 +137,9 @@
     } else { leaf = pages[back ? n : cur]; under = pages[back ? cur : n]; }
     if (!two) {
       flap = leaf.cloneNode(true); flap.classList.add('is-back'); flap.setAttribute('aria-hidden', 'true'); flap.inert = true;
-      stage.appendChild(flap); extra.push(flap);
+      sheet.appendChild(flap); extra.push(flap);
     }
-    var layer = function (k, z) { var d = document.createElement('div'); d.className = 'pl-layer ' + k; d.style.zIndex = z; d.innerHTML = '<i></i>'; stage.appendChild(d); extra.push(d); return d; };
+    var layer = function (k, z) { var d = document.createElement('div'); d.className = 'pl-layer ' + k; d.style.zIndex = z; d.innerHTML = '<i></i>'; sheet.appendChild(d); extra.push(d); return d; };
     var t = { n: n, dir: dir, back: back, sgn: two ? dir : 1, leaf: leaf, under: under, flap: flap, top: top, dy: 0, extra: extra };
     t.l = two ? (dir > 0 ? q.W / 2 : q.W / 2 - q.w) : (q.W - q.w) / 2; t.hx = two ? q.W / 2 : t.l;
     t.fall = layer('pl-fall', 3); t.shade = layer('pl-shade', 6);
@@ -170,18 +192,38 @@
   function go(n) {
     if (turn) finish();
     if (n < 0 || n >= N) return;
+    zoomOff();
     if (!calm.matches && begin(n, false)) settle(true, 620); else { quiet(); cur = n; show(); }
   }
 
   /* ----- finger, mouse, keys ----- */
+  var clickT = 0, turned = -1e4;
+  var fingers = {}, pinch = null, ptype = '', tapT = 0, tapX = 0, tapY = 0;
+  var two2 = function () { var k = Object.keys(fingers), a = fingers[k[0]], b = fingers[k[1]], r = stage.getBoundingClientRect(); return { d: Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), x: (a.x + b.x) / 2 - r.left, y: (a.y + b.y) / 2 - r.top }; };
   var down = false, sx = 0, sy = 0, lx = 0, lt = 0, vx = 0, axis = '', id = null, moved = false;
   stage.addEventListener('pointerdown', function (e) {
+    ptype = e.pointerType;
+    if (ptype === 'touch') {
+      if (e.isPrimary) fingers = {};
+      fingers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      if (Object.keys(fingers).length === 2) { if (turn) finish(); down = false; moved = true; tapT = 0; pinch = two2(); return; }
+      if (pinch) return;
+    }
     if (e.button || (down && e.pointerId !== id)) { if (down && turn) settle(false, 300); down = false; return; }
     if (turn) finish();
     down = true; id = e.pointerId; sx = lx = e.clientX; sy = e.clientY; lt = performance.now(); vx = 0; axis = ''; moved = false;
   });
   addEventListener('pointermove', function (e) {
+    if (fingers[e.pointerId]) fingers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    if (pinch) {
+      if (Object.keys(fingers).length < 2) return;
+      var p = two2(); X += p.x - pinch.x; Y += p.y - pinch.y; zoomTo(Z * p.d / pinch.d, p.x, p.y); pinch = p; return;
+    }
     if (!down || e.pointerId !== id) return;
+    if (Z > 1) {
+      if (axis !== 'pan' && Math.hypot(e.clientX - sx, e.clientY - sy) < 6) return;
+      axis = 'pan'; moved = true; X += e.clientX - lx; Y += e.clientY - sy; lx = e.clientX; sy = e.clientY; place(); return;
+    }
     var dx = e.clientX - sx, dy = e.clientY - sy;
     if (!axis) {
       if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
@@ -194,6 +236,15 @@
     if (now > lt) { vx = (e.clientX - lx) / (now - lt) * 0.6 + vx * 0.4; lx = e.clientX; lt = now; }
   });
   function up(e) {
+    delete fingers[e.pointerId];
+    if (pinch) {
+      var rest = Object.keys(fingers);
+      if (rest.length >= 2) { pinch = two2(); return; }
+      pinch = null; if (Z < 1.06) zoomOff(true);
+      if (rest.length && Z > 1) { down = true; id = +rest[0]; sx = lx = fingers[id].x; sy = fingers[id].y; axis = 'pan'; }   /* the finger that stays moves the page */
+      setTimeout(function () { if (!down) moved = false; }, 80);
+      return;
+    }
     if (!down || e.pointerId !== id) return;
     down = false;
     setTimeout(function () { moved = false; }, 50);
@@ -208,17 +259,56 @@
   stage.addEventListener('click', function (e) {
     if (moved) { moved = false; e.preventDefault(); return; }      /* a drag is not a click */
     if (turn) return;
+    if (ptype === 'touch' && !e.target.closest('a, button') && (Z > 1 || e.target.closest('.pl-frame'))) {   /* double tap */
+      var now = performance.now(), hit = now - tapT < 350 && Math.hypot(e.clientX - tapX, e.clientY - tapY) < 40, s = stage.getBoundingClientRect();
+      tapT = hit ? 0 : now; tapX = e.clientX; tapY = e.clientY;
+      if (hit) { if (Z > 1) zoomOff(true); else zoomTo(2, e.clientX - s.left, e.clientY - s.top, true); return; }
+    }
+    if (ptype === 'mouse' && e.detail > 1) return;   /* the second click of a double click */
     var b = e.target.closest('.pl-say'); if (b) { say(b); return; }
-    if (e.target.closest('a, button')) return;
+    if (e.target.closest('a, button') || Z > 1) return;
     var f = e.target.closest('.pl-frame');
     if (!f) {
       if (dlg.classList.contains('pl-full')) go(step(e.clientX < stage.clientWidth / 2 ? -1 : 1));   /* beside the page, next to the arrows */
       else if (e.target === stage) dlg.close();
       return;
     }
-    if (e.pointerType === 'touch') return;
-    var r = stage.getBoundingClientRect(); go(step(e.clientX < r.left + r.width / 2 ? -1 : 1));
+    if (ptype === 'touch') return;
+    var r = stage.getBoundingClientRect(), to = e.clientX < r.left + r.width / 2 ? -1 : 1;
+    clearTimeout(clickT); clickT = setTimeout(function () { if (dlg.open && Z === 1) { turned = performance.now(); go(step(to)); } }, 300);   /* wait: it may be a double click */
   });
+  /* mouse: double click = the phrase (or the place) grows, double click again = back */
+  stage.addEventListener('dblclick', function (e) {
+    if (ptype !== 'mouse' || turn || performance.now() - turned < 600 || e.target.closest('a')) return;
+    clearTimeout(clickT);
+    if (Z > 1) { zoomOff(true); return; }
+    if (!e.target.closest('.pl-frame') || e.target.closest('.pl-end')) return;
+    var s = stage.getBoundingClientRect(), b = e.target.closest('.pl-say'), r = b && b.getBoundingClientRect(), W = stage.clientWidth;
+    if (!r) { zoomTo(2, e.clientX - s.left, e.clientY - s.top, true); return; }
+    var z = Math.max(1.5, Math.min(3, W * 0.94 / r.width)), cx = r.left - s.left + r.width / 2, cy = r.top - s.top + r.height / 2;
+    Z = z; X = W / 2 - cx * z; Y = stage.clientHeight / 2 - cy * z; place(true);
+  });
+  /* a mouse wheel zooms (it moves in steps of 120), a trackpad zooms with a pinch and moves with two fingers */
+  stage.addEventListener('wheel', function (e) {
+    var whole = function (v) { v = Math.abs(v); return v >= 119 && Math.abs(v / 120 - Math.round(v / 120)) < 0.01; };   /* on a 125% or 150% display the steps are smaller by that much */
+    var step1 = !e.deltaX && !e.shiftKey && (e.deltaMode === 1 || whole(e.wheelDeltaY) || whole(e.wheelDeltaY * devicePixelRatio));
+    var m = e.deltaMode === 1 ? 33 : 1, r = stage.getBoundingClientRect(), d = e.deltaY * m;
+    e.preventDefault();
+    if (e.ctrlKey || e.metaKey || step1) {
+      if (Z === 1 && d > 0) return;
+      if (turn) finish();
+      zoomTo(Z * Math.exp(-Math.max(-150, Math.min(150, d)) * (Math.abs(d) < 30 ? 0.01 : 0.002)), e.clientX - r.left, e.clientY - r.top);
+    } else if (Z > 1) { X -= e.deltaX * m; Y -= d; place(); }
+  }, { passive: false });
+  dlg.querySelectorAll('.pl-zoom').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (turn) finish();
+      if (mouse.matches) { zoomTo(b === zin ? Z * 1.4 : Z / 1.4 < 1.03 ? 1 : Z / 1.4, stage.clientWidth / 2, stage.clientHeight / 2, true); return; }   /* computers: - and + like the book */
+      if (Z > 1) zoomOff(true); else zoomTo(2, stage.clientWidth / 2, two ? stage.clientHeight / 2 : q.t, true);
+      (Z > 1 ? zout : zin).focus({ preventScroll: true });
+    });
+  });
+  dlg.addEventListener('cancel', function (e) { if (Z > 1) { e.preventDefault(); zoomOff(true); } });   /* Esc: first back to normal size */
   prev.addEventListener('click', function () { go(step(-1)); });
   next.addEventListener('click', function () { go(step(1)); });
   dlg.querySelector('.pl-close').addEventListener('click', function () { dlg.close(); });
@@ -226,7 +316,7 @@
     if (e.key === 'ArrowRight') { e.preventDefault(); go(step(1)); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(step(-1)); }
   });
-  dlg.addEventListener('close', function () { if (turn) finish(); down = false; quiet(); document.documentElement.classList.remove('pl-open'); });
+  dlg.addEventListener('close', function () { if (turn) finish(); zoomOff(); down = false; pinch = null; fingers = {}; quiet(); document.documentElement.classList.remove('pl-open'); });
   addEventListener('resize', function () { if (dlg.open) layout(); });
 
   document.querySelectorAll('[data-look]').forEach(function (b) {
