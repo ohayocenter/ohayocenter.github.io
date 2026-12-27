@@ -1312,10 +1312,13 @@ body.dark-mode .star-shelf { background: radial-gradient(ellipse 46% 120% at 24%
 .kindle-now { background: var(--primary); color: #2b1604; }
 .kindle-free { font-weight: 700; font-size: 1rem; line-height: 1.5; }
 .kindle-app { font-size: 0.86rem; line-height: 1.5; color: #f1dfc4; }
-.kindle-stores { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 14px; padding: 0 12px 12px; }
-.store-other { font-size: 0.84rem; color: #f1dfc4; }
+.kindle-stores { grid-column: 1 / -1; padding: 0 12px 14px; text-align: center; }
+.kindle-stores summary { display: inline-block; padding: 9px 12px; font-size: 0.86rem; color: #ffd9a3; cursor: pointer; }
+.kindle-stores summary::after { content: " ▾"; }
+.store-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; }
 .store-pick { background: none; border: 0; padding: 9px 0; font: inherit; font-size: 0.86rem; font-weight: 700; color: #ffd9a3; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.store-pick[hidden] { display: none; }
+.store-pick[aria-pressed="true"] { color: #fff; text-decoration: none; }
+.store-pick[aria-pressed="true"]::before { content: "✓ "; }
 .kindle-look { display: none; }
 .kindle-books { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .kindle-book { display: flex; flex-direction: column; }
@@ -1326,10 +1329,8 @@ body.dark-mode .star-shelf { background: radial-gradient(ellipse 46% 120% at 24%
 .kindle-shelf .shelf-board { margin-right: 0; }
 .kindle-under { flex: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 12px 20px; text-align: center; color: #fff4dd; }
 .kindle-under h3 { font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif; font-size: 1.05rem; line-height: 1.35; }
-.store { display: none; }
-.store.is-main { display: flex; flex-direction: column; align-items: center; width: 210px; max-width: 100%; padding: 9px 14px; border-radius: 999px; background: linear-gradient(135deg, #ff9f43, #e67e22); color: #fff; text-decoration: none; font-weight: 700; line-height: 1.35; font-size: 0.8rem; box-shadow: 0 4px 12px rgba(20, 8, 0, 0.35); }
-.store-go { font-size: 1rem; }
-.store.is-main:hover { filter: brightness(1.05); }
+.store { width: 210px; max-width: 100%; padding: 12px 14px; border-radius: 999px; background: linear-gradient(135deg, #ff9f43, #e67e22); color: #fff; text-decoration: none; font-weight: 700; line-height: 1.35; font-size: 1rem; box-shadow: 0 4px 12px rgba(20, 8, 0, 0.35); }
+.store:hover { filter: brightness(1.05); }
 @media (max-width: 767px) { /* two on a board; an odd last book stands alone in the middle */
   .kindle-books { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kindle-book:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -1351,8 +1352,7 @@ body.dark-mode .star-shelf { background: radial-gradient(ellipse 46% 120% at 24%
   .kindle-shelf .book-3d { --depth: 12px; width: 104px; }
   .kindle-under { padding: 12px 8px 18px; }
   .kindle-under h3 { font-size: 0.94rem; }
-  .store.is-main { padding: 9px 8px; }
-  .store-go { font-size: 0.88rem; }
+  .store { padding: 12px 8px; font-size: 0.88rem; }
 }
 </style>
 <script>
@@ -1741,11 +1741,7 @@ try { if (!sessionStorage.getItem('ohayo_shop_in') && !matchMedia('(prefers-redu
         <div class="shelf-board"><span class="vol-tag">VOL.1</span></div>
         <div class="kindle-under">
           <h3>Vol. 1: First Trip to Japan</h3>
-          <a class="store is-main" data-store="US" href="https://www.amazon.com/dp/B0HXT8HJ48" target="_blank" rel="noopener" aria-label="Vol. 1, Amazon United States"><span class="store-go">See it on Amazon</span><span>United States</span></a>
-          <a class="store" data-store="AU" href="https://www.amazon.com.au/dp/B0HXT8HJ48" target="_blank" rel="noopener" aria-label="Vol. 1, Amazon Australia"><span class="store-go">See it on Amazon</span><span>Australia</span></a>
-          <a class="store" data-store="CA" href="https://www.amazon.ca/dp/B0HXT8HJ48" target="_blank" rel="noopener" aria-label="Vol. 1, Amazon Canada"><span class="store-go">See it on Amazon</span><span>Canada</span></a>
-          <a class="store" data-store="JP" href="https://www.amazon.co.jp/dp/B0HXT8HJ48" target="_blank" rel="noopener" aria-label="Vol. 1, Amazon Japan"><span class="store-go">See it on Amazon</span><span>Japan</span></a>
-          <a class="store" data-store="BR" href="https://www.amazon.com.br/dp/B0HXT8HJ48" target="_blank" rel="noopener" aria-label="Vol. 1, Amazon Brazil"><span class="store-go">See it on Amazon</span><span>Brazil</span></a>
+          <a class="store" href="https://www.amazon.com/dp/B0HXT8HJ48" target="_blank" rel="noopener" aria-label="Vol. 1, see it on Amazon">See it on Amazon</a>
         </div>
       </div>
       <div class="kindle-book">
@@ -1758,11 +1754,7 @@ try { if (!sessionStorage.getItem('ohayo_shop_in') && !matchMedia('(prefers-redu
         <div class="shelf-board"><span class="vol-tag">VOL.2</span></div>
         <div class="kindle-under">
           <h3>Vol. 2: Getting Around Japan</h3>
-          <a class="store is-main" data-store="US" href="https://www.amazon.com/dp/B0HXWRB89N" target="_blank" rel="noopener" aria-label="Vol. 2, Amazon United States"><span class="store-go">See it on Amazon</span><span>United States</span></a>
-          <a class="store" data-store="AU" href="https://www.amazon.com.au/dp/B0HXWRB89N" target="_blank" rel="noopener" aria-label="Vol. 2, Amazon Australia"><span class="store-go">See it on Amazon</span><span>Australia</span></a>
-          <a class="store" data-store="CA" href="https://www.amazon.ca/dp/B0HXWRB89N" target="_blank" rel="noopener" aria-label="Vol. 2, Amazon Canada"><span class="store-go">See it on Amazon</span><span>Canada</span></a>
-          <a class="store" data-store="JP" href="https://www.amazon.co.jp/dp/B0HXWRB89N" target="_blank" rel="noopener" aria-label="Vol. 2, Amazon Japan"><span class="store-go">See it on Amazon</span><span>Japan</span></a>
-          <a class="store" data-store="BR" href="https://www.amazon.com.br/dp/B0HXWRB89N" target="_blank" rel="noopener" aria-label="Vol. 2, Amazon Brazil"><span class="store-go">See it on Amazon</span><span>Brazil</span></a>
+          <a class="store" href="https://www.amazon.com/dp/B0HXWRB89N" target="_blank" rel="noopener" aria-label="Vol. 2, see it on Amazon">See it on Amazon</a>
         </div>
       </div>
       <div class="kindle-book">
@@ -1775,36 +1767,55 @@ try { if (!sessionStorage.getItem('ohayo_shop_in') && !matchMedia('(prefers-redu
         <div class="shelf-board"><span class="vol-tag">VOL.3</span></div>
         <div class="kindle-under">
           <h3>Vol. 3: Eating Out in Japan</h3>
-          <a class="store is-main" data-store="US" href="https://www.amazon.com/dp/B0HXY5LNR8" target="_blank" rel="noopener" aria-label="Vol. 3, Amazon United States"><span class="store-go">See it on Amazon</span><span>United States</span></a>
-          <a class="store" data-store="AU" href="https://www.amazon.com.au/dp/B0HXY5LNR8" target="_blank" rel="noopener" aria-label="Vol. 3, Amazon Australia"><span class="store-go">See it on Amazon</span><span>Australia</span></a>
-          <a class="store" data-store="CA" href="https://www.amazon.ca/dp/B0HXY5LNR8" target="_blank" rel="noopener" aria-label="Vol. 3, Amazon Canada"><span class="store-go">See it on Amazon</span><span>Canada</span></a>
-          <a class="store" data-store="JP" href="https://www.amazon.co.jp/dp/B0HXY5LNR8" target="_blank" rel="noopener" aria-label="Vol. 3, Amazon Japan"><span class="store-go">See it on Amazon</span><span>Japan</span></a>
-          <a class="store" data-store="BR" href="https://www.amazon.com.br/dp/B0HXY5LNR8" target="_blank" rel="noopener" aria-label="Vol. 3, Amazon Brazil"><span class="store-go">See it on Amazon</span><span>Brazil</span></a>
+          <a class="store" href="https://www.amazon.com/dp/B0HXY5LNR8" target="_blank" rel="noopener" aria-label="Vol. 3, see it on Amazon">See it on Amazon</a>
         </div>
       </div>
       </div>
       <!-- one country for all books: the script below picks it from the time zone (United States for everywhere else), a tap here changes it -->
-      <div class="kindle-stores">
-        <span class="store-other">Other countries</span>
-        <button type="button" class="store-pick" data-store="US" hidden>United States</button>
-        <button type="button" class="store-pick" data-store="AU">Australia</button>
-        <button type="button" class="store-pick" data-store="CA">Canada</button>
-        <button type="button" class="store-pick" data-store="JP">Japan</button>
-        <button type="button" class="store-pick" data-store="BR">Brazil</button>
-      </div>
+      <details class="kindle-stores">
+        <summary>Other countries</summary>
+        <div class="store-list">
+          <button type="button" class="store-pick" data-host="com">United States</button>
+          <button type="button" class="store-pick" data-host="co.uk">United Kingdom</button>
+          <button type="button" class="store-pick" data-host="com.au">Australia</button>
+          <button type="button" class="store-pick" data-host="ca">Canada</button>
+          <button type="button" class="store-pick" data-host="co.jp">Japan</button>
+          <button type="button" class="store-pick" data-host="com.br">Brazil</button>
+          <button type="button" class="store-pick" data-host="com.mx">Mexico</button>
+          <button type="button" class="store-pick" data-host="de">Germany</button>
+          <button type="button" class="store-pick" data-host="fr">France</button>
+          <button type="button" class="store-pick" data-host="es">Spain</button>
+          <button type="button" class="store-pick" data-host="it">Italy</button>
+          <button type="button" class="store-pick" data-host="nl">Netherlands</button>
+          <button type="button" class="store-pick" data-host="in">India</button>
+        </div>
+      </details>
 <script>
+/* The button opens the Amazon store of the visitor's country (by time zone). No own Kindle store: amazon.com. */
 (function () {
   var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-  var c = /^Australia\//.test(tz) ? 'AU' : /^(Asia\/Tokyo|Japan)$/.test(tz) ? 'JP'
-    : /^Brazil\/|^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Maceio|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Araguaina|Santarem|Eirunepe|Noronha)$/.test(tz) ? 'BR'
-    : /^Canada\/|^America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Moncton|Whitehorse|Yellowknife|Iqaluit|Thunder_Bay|Glace_Bay|Goose_Bay|Swift_Current|Dawson|Dawson_Creek|Fort_Nelson|Creston|Inuvik|Cambridge_Bay|Rankin_Inlet|Resolute|Atikokan|Blanc-Sablon)$/.test(tz) ? 'CA' : 'US';
+  var stores = [
+    ['co.jp', /^(Asia\/Tokyo|Japan)$/],
+    ['co.uk', /^(Europe\/(London|Belfast|Jersey|Guernsey|Isle_of_Man|Dublin)|GB|GB-Eire|Eire)$/],
+    ['com.au', /^(Australia\/.+|Pacific\/(Auckland|Chatham)|NZ|NZ-CHAT)$/],
+    ['de', /^Europe\/(Berlin|Busingen|Vienna|Zurich|Vaduz|Luxembourg)$/],
+    ['fr', /^Europe\/(Paris|Monaco|Brussels)$/],
+    ['es', /^(Europe\/(Madrid|Andorra)|Africa\/Ceuta|Atlantic\/Canary)$/],
+    ['it', /^Europe\/(Rome|San_Marino|Vatican)$/],
+    ['nl', /^Europe\/Amsterdam$/],
+    ['in', /^Asia\/(Kolkata|Calcutta)$/],
+    ['com.mx', /^(Mexico\/.+|America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Mazatlan|Chihuahua|Ciudad_Juarez|Ojinaga|Hermosillo|Tijuana|Bahia_Banderas|Ensenada|Santa_Isabel))$/],
+    ['com.br', /^(Brazil\/.+|America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Maceio|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Porto_Acre|Araguaina|Santarem|Eirunepe|Noronha))$/],
+    ['ca', /^(Canada\/.+|America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Moncton|Whitehorse|Yellowknife|Iqaluit|Thunder_Bay|Nipigon|Rainy_River|Pangnirtung|Glace_Bay|Goose_Bay|Swift_Current|Dawson|Dawson_Creek|Fort_Nelson|Creston|Inuvik|Cambridge_Bay|Rankin_Inlet|Resolute|Atikokan|Blanc-Sablon|Coral_Harbour))$/]
+  ];
+  var hit = stores.filter(function (s) { return s[1].test(tz); })[0];
   var box = document.getElementById('kindleBuy');
-  function show(c) {
-    box.querySelectorAll('.store').forEach(function (a) { a.classList.toggle('is-main', a.dataset.store === c); });
-    box.querySelectorAll('.store-pick').forEach(function (b) { b.hidden = b.dataset.store === c; });
+  function show(host) {
+    box.querySelectorAll('.store').forEach(function (a) { a.href = a.href.replace(/amazon\.[a-z.]+/, 'amazon.' + host); });
+    box.querySelectorAll('.store-pick').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.host === host); });
   }
-  box.addEventListener('click', function (e) { var b = e.target.closest('.store-pick'); if (b) show(b.dataset.store); });
-  show(c);
+  box.addEventListener('click', function (e) { var b = e.target.closest('.store-pick'); if (b) show(b.dataset.host); });
+  show(hit ? hit[0] : 'com');
 })();
 </script>
     </div>
