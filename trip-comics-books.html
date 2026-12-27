@@ -1317,7 +1317,7 @@ body.dark-mode .star-shelf { background: radial-gradient(ellipse 46% 120% at 24%
 .store-pick { background: none; border: 0; padding: 9px 0; font: inherit; font-size: 0.86rem; font-weight: 700; color: #ffd9a3; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .store-pick[hidden] { display: none; }
 .kindle-look { display: none; }
-.kindle-books { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.kindle-books { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .kindle-book { display: flex; flex-direction: column; }
 .kindle-shelf .book-3d-stage { align-items: flex-end; background: radial-gradient(ellipse 74% 96% at 50% -4%, var(--lamp) 0%, rgba(255, 214, 150, 0.34) 46%, transparent 78%); padding: 28px 10px 0; }
 .kindle-shelf .book-3d { --depth: 18px; width: 150px; aspect-ratio: 300 / 480; }
@@ -1330,6 +1330,10 @@ body.dark-mode .star-shelf { background: radial-gradient(ellipse 46% 120% at 24%
 .store.is-main { display: flex; flex-direction: column; align-items: center; width: 210px; max-width: 100%; padding: 9px 14px; border-radius: 999px; background: linear-gradient(135deg, #ff9f43, #e67e22); color: #fff; text-decoration: none; font-weight: 700; line-height: 1.35; font-size: 0.8rem; box-shadow: 0 4px 12px rgba(20, 8, 0, 0.35); }
 .store-go { font-size: 1rem; }
 .store.is-main:hover { filter: brightness(1.05); }
+@media (max-width: 767px) { /* two on a board; an odd last book stands alone in the middle */
+  .kindle-books { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kindle-book:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 @media (min-width: 1000px) {
   .kindle-shelf { grid-template-columns: minmax(0, 1fr) 380px; grid-template-rows: auto 1fr auto; }
   .kindle-books, .kindle-stores { grid-column: 1; }
@@ -1343,7 +1347,6 @@ body.dark-mode .star-shelf { background: radial-gradient(ellipse 46% 120% at 24%
   .kindle-copy { padding: 16px 16px 4px; }
   .kindle-copy dl { grid-template-columns: 1fr; gap: 0; font-size: 0.86rem; line-height: 1.5; }
   .kindle-copy dd + dt { margin-top: 6px; }
-  .kindle-books { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kindle-shelf .book-3d-stage { padding: 20px 4px 0; }
   .kindle-shelf .book-3d { --depth: 12px; width: 104px; }
   .kindle-under { padding: 12px 8px 18px; }
@@ -1760,6 +1763,23 @@ try { if (!sessionStorage.getItem('ohayo_shop_in') && !matchMedia('(prefers-redu
           <a class="store" data-store="CA" href="https://www.amazon.ca/dp/B0HXWRB89N" target="_blank" rel="noopener" aria-label="Vol. 2, Amazon Canada"><span class="store-go">See it on Amazon</span><span>Canada</span></a>
           <a class="store" data-store="JP" href="https://www.amazon.co.jp/dp/B0HXWRB89N" target="_blank" rel="noopener" aria-label="Vol. 2, Amazon Japan"><span class="store-go">See it on Amazon</span><span>Japan</span></a>
           <a class="store" data-store="BR" href="https://www.amazon.com.br/dp/B0HXWRB89N" target="_blank" rel="noopener" aria-label="Vol. 2, Amazon Brazil"><span class="store-go">See it on Amazon</span><span>Brazil</span></a>
+        </div>
+      </div>
+      <div class="kindle-book">
+        <div class="book-3d-stage">
+          <div class="book-3d" style="--spine:#7a1f2b" role="img" aria-label="Cover of Japan Travel Manga, Vol. 3">
+            <span class="bk-spine" aria-hidden="true"></span>
+            <span class="bk-cover" style="background-image:url('images/kindle-vol3.webp');"></span>
+          </div>
+        </div>
+        <div class="shelf-board"><span class="vol-tag">VOL.3</span></div>
+        <div class="kindle-under">
+          <h3>Vol. 3: Eating Out in Japan</h3>
+          <a class="store is-main" data-store="US" href="https://www.amazon.com/dp/B0HXY5LNR8" target="_blank" rel="noopener" aria-label="Vol. 3, Amazon United States"><span class="store-go">See it on Amazon</span><span>United States</span></a>
+          <a class="store" data-store="AU" href="https://www.amazon.com.au/dp/B0HXY5LNR8" target="_blank" rel="noopener" aria-label="Vol. 3, Amazon Australia"><span class="store-go">See it on Amazon</span><span>Australia</span></a>
+          <a class="store" data-store="CA" href="https://www.amazon.ca/dp/B0HXY5LNR8" target="_blank" rel="noopener" aria-label="Vol. 3, Amazon Canada"><span class="store-go">See it on Amazon</span><span>Canada</span></a>
+          <a class="store" data-store="JP" href="https://www.amazon.co.jp/dp/B0HXY5LNR8" target="_blank" rel="noopener" aria-label="Vol. 3, Amazon Japan"><span class="store-go">See it on Amazon</span><span>Japan</span></a>
+          <a class="store" data-store="BR" href="https://www.amazon.com.br/dp/B0HXY5LNR8" target="_blank" rel="noopener" aria-label="Vol. 3, Amazon Brazil"><span class="store-go">See it on Amazon</span><span>Brazil</span></a>
         </div>
       </div>
       </div>
