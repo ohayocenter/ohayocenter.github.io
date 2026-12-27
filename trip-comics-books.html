@@ -1318,13 +1318,13 @@ body.dark-mode .star-shelf { background: radial-gradient(ellipse 46% 120% at 24%
 .store-pick[aria-pressed="true"]::before { content: "✓ "; }
 .kindle-look { display: none; }
 .kindle-books { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.kindle-book { display: flex; flex-direction: column; }
+.kindle-book { display: grid; grid-row: span 4; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); } /* cover, board, title, buttons: the same height for all books in a row */
 .kindle-shelf .book-3d-stage { align-items: flex-end; background: radial-gradient(ellipse 74% 96% at 50% -4%, var(--lamp) 0%, rgba(255, 214, 150, 0.34) 46%, transparent 78%); padding: 28px 10px 0; }
 .kindle-shelf .book-3d { --depth: 18px; width: 150px; aspect-ratio: 300 / 480; }
 .kindle-shelf .bk-cover::before { display: none; }
 .kindle-shelf .book-3d-stage:hover .book-3d { transform: translateY(-7px) translateZ(26px) rotateY(3deg); }
 .kindle-shelf .shelf-board { margin-right: 0; }
-.kindle-under { flex: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 12px 20px; text-align: center; color: #fff4dd; }
+.kindle-under { display: grid; grid-row: span 2; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); align-items: start; justify-items: center; gap: 10px; padding: 14px 12px 20px; text-align: center; color: #fff4dd; }
 .kindle-under h3 { font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif; font-size: 1.05rem; line-height: 1.35; }
 .store { width: 210px; max-width: 100%; padding: 12px 14px; border-radius: 999px; background: linear-gradient(135deg, #ff9f43, #e67e22); color: #fff; text-decoration: none; font-weight: 700; line-height: 1.35; font-size: 1rem; box-shadow: 0 4px 12px rgba(20, 8, 0, 0.35); }
 .store:hover { filter: brightness(1.05); }
@@ -1332,7 +1332,11 @@ body.dark-mode .star-shelf { background: radial-gradient(ellipse 46% 120% at 24%
 .kindle-actions { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
 .kindle-read { width: 210px; max-width: 100%; padding: 12px 14px; border: 0; border-radius: 999px; background: #ffd23f; color: #4a1430; font: inherit; font-weight: 700; line-height: 1.35; box-shadow: 0 4px 12px rgba(20, 8, 0, 0.35); }
 .kindle-read:hover { filter: brightness(1.05); }
-.kindle-read:focus-visible, .store:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+/* small text link under the two buttons; only for a volume that has its video */
+.kindle-video { padding: 8px 4px; color: #ffd9a3; font-size: 0.86rem; font-weight: 700; line-height: 1.35; text-decoration: underline; text-underline-offset: 3px; }
+.kindle-video::before { content: "\25B6\FE0E"; display: inline-block; margin-right: 6px; font-size: 0.8em; }
+.kindle-video:hover { color: #fff; }
+.kindle-read:focus-visible, .store:focus-visible, .kindle-video:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .kl-cover { width: 44%; height: auto; margin-left: auto; margin-right: auto; border-radius: 4px; box-shadow: 0 8px 18px rgba(44, 62, 80, 0.35); }
 @media (max-width: 767px) { /* two on a board; an odd last book stands alone in the middle */
   .kindle-books { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1356,6 +1360,7 @@ body.dark-mode .star-shelf { background: radial-gradient(ellipse 46% 120% at 24%
   .kindle-under { padding: 12px 8px 18px; }
   .kindle-under h3 { font-size: 0.94rem; }
   .store, .kindle-read { padding: 12px 8px; font-size: 0.88rem; }
+  .kindle-video { font-size: 0.82rem; }
 }
 </style>
 <script>
@@ -1746,6 +1751,7 @@ try { if (!sessionStorage.getItem('ohayo_shop_in') && !matchMedia('(prefers-redu
           <div class="kindle-actions">
             <button type="button" class="kindle-read" data-kindle-look="1" aria-label="Vol. 1, read the free sample">Read the free sample</button>
             <a class="store" data-vol="1" href="https://www.amazon.com/dp/B0HXT8HJ48" target="_blank" rel="noopener" aria-label="Vol. 1, see it on Amazon">See it on Amazon</a>
+            <a class="kindle-video" href="https://youtu.be/bZCgNNbnm-I" target="_blank" rel="noopener">Watch on YouTube</a>
           </div>
         </div>
       </div>
