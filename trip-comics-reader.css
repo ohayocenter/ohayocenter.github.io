@@ -83,7 +83,7 @@ html.obr-open, html.obr-open body { overflow: hidden !important; }
   min-height: 0;
   overflow: hidden;
   perspective: 1600px;
-  touch-action: pan-y pinch-zoom;
+  touch-action: pan-y;
   cursor: pointer;
 }
 .obr-view {
@@ -121,6 +121,19 @@ html.obr-open, html.obr-open body { overflow: hidden !important; }
 .obr-view.is-spread .obr-page:first-child img.obr-img { border-radius: 4px 0 0 4px; }
 .obr-view.is-spread .obr-page:last-child img.obr-img { border-radius: 0 4px 4px 0; }
 .obr-view.is-spread .obr-page:only-child img.obr-img { border-radius: 4px; }
+
+/* zoom: the current page or spread is scaled, the bars stay the same */
+.obr.is-zoomed .obr-stage { touch-action: none; cursor: grab; }
+.obr.is-zoomed .obr-stage:active { cursor: grabbing; }
+.obr.is-zoomed .obr-view { transform-origin: 0 0; will-change: auto; }
+.obr-view.is-gliding { transform-origin: 0 0; transition: transform 0.24s ease; }
+.obr-zoom { padding: 0; width: 40px; }
+.obr-zoom svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.obr-zoom:disabled { opacity: 0.4; cursor: default; }
+/* touch screens: one button that changes between closer and back */
+@media not all and (hover: hover) and (pointer: fine) {
+  .obr.is-zoomed .obr-zin, .obr:not(.is-zoomed) .obr-zout { display: none; }
+}
 
 /* paper pages: chapter title, guide, lock, end */
 .obr-paper {
@@ -344,6 +357,6 @@ html.obr-open, html.obr-open body { overflow: hidden !important; }
   .obr-view { padding: 6px; }
   .obr-paper { padding: 20px 16px; }
   .obr-title { font-size: 0.8rem; }
-  .obr-icon .obr-lbl { display: none; }
+  .obr-icon .obr-lbl, .obr-mode { display: none; }
 }
 @media print { .obr { display: none !important; } }
