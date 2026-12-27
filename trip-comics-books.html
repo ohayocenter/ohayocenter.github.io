@@ -19,6 +19,7 @@
 <link rel="icon" href="icon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="icon.png" sizes="192x192">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Sawarabi+Mincho&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="trip-comics-reader.css?v=8">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <script src="nav-dropdown.js?v=street1" defer></script>
 <script src="i18n/site-i18n.js?v=street1" defer></script>
@@ -1327,6 +1328,12 @@ body.dark-mode .star-shelf { background: radial-gradient(ellipse 46% 120% at 24%
 .kindle-under h3 { font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif; font-size: 1.05rem; line-height: 1.35; }
 .store { width: 210px; max-width: 100%; padding: 12px 14px; border-radius: 999px; background: linear-gradient(135deg, #ff9f43, #e67e22); color: #fff; text-decoration: none; font-weight: 700; line-height: 1.35; font-size: 1rem; box-shadow: 0 4px 12px rgba(20, 8, 0, 0.35); }
 .store:hover { filter: brightness(1.05); }
+[data-kindle-look] { cursor: pointer; }
+.kindle-actions { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+.kindle-read { width: 210px; max-width: 100%; padding: 12px 14px; border: 0; border-radius: 999px; background: #ffd23f; color: #4a1430; font: inherit; font-weight: 700; line-height: 1.35; box-shadow: 0 4px 12px rgba(20, 8, 0, 0.35); }
+.kindle-read:hover { filter: brightness(1.05); }
+.kindle-read:focus-visible, .store:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.kl-cover { width: 44%; height: auto; margin-left: auto; margin-right: auto; border-radius: 4px; box-shadow: 0 8px 18px rgba(44, 62, 80, 0.35); }
 @media (max-width: 767px) { /* two on a board; an odd last book stands alone in the middle */
   .kindle-books { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kindle-book:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -1348,7 +1355,7 @@ body.dark-mode .star-shelf { background: radial-gradient(ellipse 46% 120% at 24%
   .kindle-shelf .book-3d { --depth: 12px; width: 104px; }
   .kindle-under { padding: 12px 8px 18px; }
   .kindle-under h3 { font-size: 0.94rem; }
-  .store { padding: 12px 8px; font-size: 0.88rem; }
+  .store, .kindle-read { padding: 12px 8px; font-size: 0.88rem; }
 }
 </style>
 <script>
@@ -1724,11 +1731,11 @@ try { if (!sessionStorage.getItem('ohayo_shop_in') && !matchMedia('(prefers-redu
         <p class="kindle-free">Read the first 2 stories of each book free.</p>
         <p class="kindle-app">No Kindle needed. Read it in the free Kindle app.</p>
       </div>
-      <img class="kindle-look" src="images/kindle-vol1-look.webp" width="720" height="366" loading="lazy" alt="Two panels from the English edition. A traveler says: Okay! I’ll ask in Japanese! Then: Excuse me, this hotel...?">
+      <img class="kindle-look" data-kindle-look="1" src="images/kindle-vol1-look.webp" width="720" height="366" loading="lazy" alt="Two panels from the English edition. A traveler says: Okay! I’ll ask in Japanese! Then: Excuse me, this hotel...?">
       <div class="kindle-books">
       <div class="kindle-book">
         <div class="book-3d-stage">
-          <div class="book-3d" style="--spine:#b85a08" role="img" aria-label="Cover of Japan Travel Manga, Vol. 1">
+          <div class="book-3d" style="--spine:#b85a08" data-kindle-look="1" role="img" aria-label="Cover of Japan Travel Manga, Vol. 1">
             <span class="bk-spine" aria-hidden="true"></span>
             <span class="bk-cover" style="background-image:url('images/kindle-vol1.webp');"></span>
           </div>
@@ -1736,12 +1743,15 @@ try { if (!sessionStorage.getItem('ohayo_shop_in') && !matchMedia('(prefers-redu
         <div class="shelf-board"><span class="vol-tag">VOL.1</span></div>
         <div class="kindle-under">
           <h3>Vol. 1: First Trip to Japan</h3>
-          <a class="store" href="https://www.amazon.com/dp/B0HXT8HJ48" target="_blank" rel="noopener" aria-label="Vol. 1, see it on Amazon">See it on Amazon</a>
+          <div class="kindle-actions">
+            <button type="button" class="kindle-read" data-kindle-look="1" aria-label="Vol. 1, read the free sample">Read the free sample</button>
+            <a class="store" data-vol="1" href="https://www.amazon.com/dp/B0HXT8HJ48" target="_blank" rel="noopener" aria-label="Vol. 1, see it on Amazon">See it on Amazon</a>
+          </div>
         </div>
       </div>
       <div class="kindle-book">
         <div class="book-3d-stage">
-          <div class="book-3d" style="--spine:#17456e" role="img" aria-label="Cover of Japan Travel Manga, Vol. 2">
+          <div class="book-3d" style="--spine:#17456e" data-kindle-look="2" role="img" aria-label="Cover of Japan Travel Manga, Vol. 2">
             <span class="bk-spine" aria-hidden="true"></span>
             <span class="bk-cover" style="background-image:url('images/kindle-vol2.webp');"></span>
           </div>
@@ -1749,12 +1759,15 @@ try { if (!sessionStorage.getItem('ohayo_shop_in') && !matchMedia('(prefers-redu
         <div class="shelf-board"><span class="vol-tag">VOL.2</span></div>
         <div class="kindle-under">
           <h3>Vol. 2: Getting Around Japan</h3>
-          <a class="store" href="https://www.amazon.com/dp/B0HXWRB89N" target="_blank" rel="noopener" aria-label="Vol. 2, see it on Amazon">See it on Amazon</a>
+          <div class="kindle-actions">
+            <button type="button" class="kindle-read" data-kindle-look="2" aria-label="Vol. 2, read the free sample">Read the free sample</button>
+            <a class="store" data-vol="2" href="https://www.amazon.com/dp/B0HXWRB89N" target="_blank" rel="noopener" aria-label="Vol. 2, see it on Amazon">See it on Amazon</a>
+          </div>
         </div>
       </div>
       <div class="kindle-book">
         <div class="book-3d-stage">
-          <div class="book-3d" style="--spine:#7a1f2b" role="img" aria-label="Cover of Japan Travel Manga, Vol. 3">
+          <div class="book-3d" style="--spine:#7a1f2b" data-kindle-look="3" role="img" aria-label="Cover of Japan Travel Manga, Vol. 3">
             <span class="bk-spine" aria-hidden="true"></span>
             <span class="bk-cover" style="background-image:url('images/kindle-vol3.webp');"></span>
           </div>
@@ -1762,7 +1775,10 @@ try { if (!sessionStorage.getItem('ohayo_shop_in') && !matchMedia('(prefers-redu
         <div class="shelf-board"><span class="vol-tag">VOL.3</span></div>
         <div class="kindle-under">
           <h3>Vol. 3: Eating Out in Japan</h3>
-          <a class="store" href="https://www.amazon.com/dp/B0HXY5LNR8" target="_blank" rel="noopener" aria-label="Vol. 3, see it on Amazon">See it on Amazon</a>
+          <div class="kindle-actions">
+            <button type="button" class="kindle-read" data-kindle-look="3" aria-label="Vol. 3, read the free sample">Read the free sample</button>
+            <a class="store" data-vol="3" href="https://www.amazon.com/dp/B0HXY5LNR8" target="_blank" rel="noopener" aria-label="Vol. 3, see it on Amazon">See it on Amazon</a>
+          </div>
         </div>
       </div>
       </div>
@@ -1813,6 +1829,35 @@ try { if (!sessionStorage.getItem('ohayo_shop_in') && !matchMedia('(prefers-redu
   show(hit ? hit[0] : 'com');
 })();
 </script>
+<script>
+/* Free sample of a Kindle book in the manga reader. A new volume needs its pages images/kindle-look/v{number}-1..8.webp,
+   data-kindle-look="{number}" on its cover and button, and its two story titles here. */
+(function () {
+  var stories = {
+    1: ['Ep. 1: Nervous at the Airport', 'Ep. 2: Hotel Check-In'],
+    2: ['Ep. 11: Don\u2019t Touch That Door!', 'Ep. 12: Too Many Buttons!'],
+    3: ['Ep. 21: How Firm Are Your Noodles?', 'Ep. 22: I Didn\u2019t Order This!']
+  };
+  var box = document.getElementById('kindleBuy');
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-kindle-look]');
+    if (!b || !window.OhayoBookReader) return;
+    var v = b.dataset.kindleLook, s = stories[v], store = box.querySelector('.store[data-vol="' + v + '"]');
+    var names = ['Cover', 'Before you start', 'Contents', s[0], s[0] + ' (in Japanese)', s[1], s[1] + ' (in Japanese)', 'Picture Guide 1'];
+    OhayoBookReader.openBook({
+      volLabel: 'Vol. ' + v, mode: 'Free sample', lang: window.OhayoI18n && OhayoI18n.lang === 'ja' ? 'ja' : 'en',
+      pages: names.map(function (n, i) { return { type: 'image', src: 'images/kindle-look/v' + v + '-' + (i + 1) + '.webp', alt: n, caption: n }; }),
+      sheet: [1000, 1600], curl: true, rtl: true, startPage: 0, storageKey: 'ohayo_kindle_look_v' + v,
+      endHtml: '<img class="kl-cover" src="images/kindle-vol' + v + '.webp" alt="" draggable="false">' +
+        '<h2>The rest is in the book.</h2><p>8 more stories and 4 more picture guides.</p>' +
+        '<div class="obr-actions"><a class="obr-btn" href="' + store.href + '" target="_blank" rel="noopener" data-act="buy">See it on Amazon</a>' +
+        '<button type="button" class="obr-btn ghost" data-act="restart">Read again from the start</button>' +
+        '<button type="button" class="obr-btn ghost" data-act="close">Close</button></div>'
+    });
+  });
+})();
+</script>
+<script src="trip-comics-reader.js?v=9" defer></script>
     </div>
     <div class="case-base" aria-hidden="true"></div>
   </section>

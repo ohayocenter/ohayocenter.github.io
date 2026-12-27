@@ -14,6 +14,8 @@
        startEpisode, // optional: open at this episode index
        nextVol: { url, vol, en, ja, color, covers: [src, ...] }  // optional: card on the last page
                     // (leave vol empty for a "back to the bookshelf" card)
+       pages, sheet: [w, h], mode, endHtml  // optional, for a free sample made of finished pages
+                    // (Kindle shelf): the image pages, their size, the words after the title, the last page
      });
      An episode may have readImgs: [src, ...] when it takes more than one page here.
 
@@ -52,6 +54,7 @@
 
   // ----- pages -----
   function buildPages(o) {
+    if (o.pages) return [...o.pages, { type: 'end', caption: '' }];
     const out = [];
     out.push({ type: 'image', cover: true, src: o.coverImg, alt: `${o.volLabel} cover`, caption: L(`${o.volLabel} 表紙`, `${o.volLabel} Cover`) });
 
@@ -127,6 +130,7 @@
       </div></div>`;
     }
     // end
+    if (opts.endHtml) return `<div class="obr-page"><div class="obr-paper">${opts.endHtml}</div></div>`;
     const nv = opts.nextVol;
     const nextCard = nv ? `<a class="obr-next" href="${esc(nv.url)}${nv.vol ? '?read=1&lang=' + (isJa() ? 'ja' : 'en') : ''}" style="--c:${esc(nv.color)}" data-act="next-vol">
         <span class="obr-next-books${nv.covers.length > 1 ? ' is-fan' : ''}" aria-hidden="true">${nv.covers.map(c => `<i style="background-image:url('${esc(c)}')"></i>`).join('')}</span>
@@ -164,9 +168,10 @@
     root.classList.toggle('is-sheet', !!opts.curl);
     if (!opts.curl) return;
     const stage = root.querySelector('.obr-stage'), pad = window.innerWidth <= 520 ? 6 : 12;
-    const cw = stage.clientWidth, w = Math.floor(Math.min(spread ? cw / 2 - pad : cw - 2 * pad, (stage.clientHeight - 2 * pad) * 720 / 1272));
+    const [pw, ph] = opts.sheet || [720, 1272];
+    const cw = stage.clientWidth, w = Math.floor(Math.min(spread ? cw / 2 - pad : cw - 2 * pad, (stage.clientHeight - 2 * pad) * pw / ph));
     root.style.setProperty('--sw', w + 'px');
-    root.style.setProperty('--sh', Math.round(w * 1272 / 720) + 'px');
+    root.style.setProperty('--sh', Math.round(w * ph / pw) + 'px');
   }
   function buildViews() {
     views = [];
@@ -844,7 +849,7 @@
     spread = wantSpread();
     buildViews();
 
-    root.querySelector('.obr-title-main').innerHTML = esc(o.volLabel) + `<span class="obr-mode">${L('　読書モード', ' · Read Mode')}</span>`;
+    root.querySelector('.obr-title-main').innerHTML = esc(o.volLabel) + `<span class="obr-mode">${opts.mode ? ' · ' + esc(opts.mode) : L('　読書モード', ' · Read Mode')}</span>`;
     const rtl = isRtl();
     root.classList.toggle('is-rtl', rtl);
     root.querySelector('.obr-range').dir = rtl ? 'rtl' : 'ltr';
