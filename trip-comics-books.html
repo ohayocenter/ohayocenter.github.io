@@ -1316,8 +1316,9 @@ body.dark-mode .star-shelf { background: radial-gradient(ellipse 46% 120% at 24%
 .store-pick { background: none; border: 0; padding: 9px 0; font: inherit; font-size: 0.86rem; font-weight: 700; color: #ffd9a3; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .store-pick[aria-pressed="true"] { color: #fff; text-decoration: none; }
 .store-pick[aria-pressed="true"]::before { content: "✓ "; }
-.kindle-look { display: none; }
+.kindle-looks { display: none; }
 .kindle-books { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kindle-books:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* exactly four books: two boards of two */
 .kindle-book { display: grid; grid-row: span 4; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); } /* cover, board, title, buttons: the same height for all books in a row */
 .kindle-shelf .book-3d-stage { align-items: flex-end; background: radial-gradient(ellipse 74% 96% at 50% -4%, var(--lamp) 0%, rgba(255, 214, 150, 0.34) 46%, transparent 78%); padding: 28px 10px 0; }
 .kindle-shelf .book-3d { --depth: 18px; width: 150px; aspect-ratio: 300 / 480; }
@@ -1349,7 +1350,8 @@ body.dark-mode .star-shelf { background: radial-gradient(ellipse 46% 120% at 24%
   .kindle-copy { grid-column: 2; grid-row: 1; padding: 30px 26px 0; }
   .kindle-copy dl { grid-template-columns: 1fr; gap: 0; }
   .kindle-copy dd + dt { margin-top: 8px; }
-  .kindle-look { display: block; grid-column: 2; grid-row: 2; align-self: start; width: 328px; height: auto; margin: 22px 0 0 26px; border: 6px solid #fff; border-radius: 3px; box-shadow: 0 6px 16px rgba(15, 6, 0, 0.55); }
+  .kindle-looks { display: block; grid-column: 2; grid-row: 2; }
+  .kindle-look { display: block; width: 328px; height: auto; margin: 22px 0 0 26px; border: 6px solid #fff; border-radius: 3px; box-shadow: 0 6px 16px rgba(15, 6, 0, 0.55); }
 }
 @media (max-width: 600px) {
   .kindle-copy { padding: 16px 16px 4px; }
@@ -1736,7 +1738,10 @@ try { if (!sessionStorage.getItem('ohayo_shop_in') && !matchMedia('(prefers-redu
         <p class="kindle-free">Read the first 2 stories of each book free.</p>
         <p class="kindle-app">No Kindle needed. Read it in the free Kindle app.</p>
       </div>
-      <img class="kindle-look" data-kindle-look="1" src="images/kindle-vol1-look.webp" width="720" height="366" loading="lazy" alt="Two panels from the English edition. A traveler says: Okay! I’ll ask in Japanese! Then: Excuse me, this hotel...?">
+      <div class="kindle-looks">
+        <img class="kindle-look" data-kindle-look="1" src="images/kindle-vol1-look.webp" width="720" height="366" loading="lazy" alt="Two panels from the English edition. A traveler says: Okay! I’ll ask in Japanese! Then: Excuse me, this hotel...?">
+        <img class="kindle-look" data-kindle-look="4" src="images/kindle-vol4-look.webp" width="720" height="353" loading="lazy" alt="Two panels from Vol. 4. The traveler sees Mount Fuji from the train and says: Wow, it’s huge! Photo, photo! Then the window goes black: A tunnel?!">
+      </div>
       <div class="kindle-books">
       <div class="kindle-book">
         <div class="book-3d-stage">
@@ -1784,6 +1789,22 @@ try { if (!sessionStorage.getItem('ohayo_shop_in') && !matchMedia('(prefers-redu
           <div class="kindle-actions">
             <button type="button" class="kindle-read" data-kindle-look="3" aria-label="Vol. 3, read the free sample">Read the free sample</button>
             <a class="store" data-vol="3" href="https://www.amazon.com/dp/B0HXY5LNR8" target="_blank" rel="noopener" aria-label="Vol. 3, see it on Amazon">See it on Amazon</a>
+          </div>
+        </div>
+      </div>
+      <div class="kindle-book">
+        <div class="book-3d-stage">
+          <div class="book-3d" style="--spine:#1d5a3f" data-kindle-look="4" role="img" aria-label="Cover of Japan Travel Manga, Vol. 4">
+            <span class="bk-spine" aria-hidden="true"></span>
+            <span class="bk-cover" style="background-image:url('images/kindle-vol4.webp');"></span>
+          </div>
+        </div>
+        <div class="shelf-board"><span class="vol-tag">VOL.4</span></div>
+        <div class="kindle-under">
+          <h3>Vol. 4: Kyoto and Nara</h3>
+          <div class="kindle-actions">
+            <button type="button" class="kindle-read" data-kindle-look="4" aria-label="Vol. 4, read the free sample">Read the free sample</button>
+            <a class="store" data-vol="4" href="https://www.amazon.com/dp/B0HXZ3D9XB" target="_blank" rel="noopener" aria-label="Vol. 4, see it on Amazon">See it on Amazon</a>
           </div>
         </div>
       </div>
@@ -1842,7 +1863,8 @@ try { if (!sessionStorage.getItem('ohayo_shop_in') && !matchMedia('(prefers-redu
   var stories = {
     1: ['Ep. 1: Nervous at the Airport', 'Ep. 2: Hotel Check-In'],
     2: ['Ep. 11: Don\u2019t Touch That Door!', 'Ep. 12: Too Many Buttons!'],
-    3: ['Ep. 21: How Firm Are Your Noodles?', 'Ep. 22: I Didn\u2019t Order This!']
+    3: ['Ep. 21: How Firm Are Your Noodles?', 'Ep. 22: I Didn\u2019t Order This!'],
+    4: ['Ep. 31: The Next Train to Kyoto', 'Ep. 32: I Want to See Mount Fuji!']
   };
   var box = document.getElementById('kindleBuy');
   box.addEventListener('click', function (e) {
