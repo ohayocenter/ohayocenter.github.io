@@ -6,7 +6,7 @@
   var PAGES = [
     [1, "Cover of Pocket Japanese", []],
     [4, "Contents", []],
-    [5, "Basic greetings", [["0007",7.6,8.5,88.7,9.7,"Ohayō gozaimasu."],["0001",7.6,18.8,88.7,9.7,"Konnichiwa."],["0008",7.6,29.2,88.7,9.7,"Konbanwa."],["0002",7.6,39.5,88.7,9.7,"Arigatō gozaimasu."],["0009",7.6,49.9,88.7,9.7,"Hajimemashite."],["0010",7.6,60.2,88.7,10.5,"Shitsurei shimasu."],["0011",3.7,71.4,55.5,6.1,"Ohayō!"],["0012",3.7,78.2,55.5,6.1,"Mata ne!"]]],
+    [5, "Basic greetings", [["0007",7,7.9,89.5,9,"Ohayō gozaimasu."],["0001",7,17.5,89.5,9,"Konnichiwa."],["0008",7,27.1,89.5,9,"Konbanwa."],["0002",7,36.7,89.5,9,"Arigatō gozaimasu."],["0009",7,46.3,89.5,9,"Hajimemashite."],["0010",7,55.9,89.5,9.8,"Shitsurei shimasu."],["0805",7,66.3,89.5,9.8,"Yoi otoshi o."],["0806",7,76.6,89.5,8.7,"Akemashite omedetō gozaimasu."],["0011",3.4,86,55.9,5.7,"Ohayō!"],["0012",3.4,92.3,55.9,5.7,"Mata ne!"]]],
     [6, "Magic words", [["0013",3.7,8.3,92.6,8.5,"Sumimasen."],["0014",3.7,17.3,92.6,9.1,"Onegai shimasu."],["0015",3.7,26.9,92.6,8.5,"Hai. / Iie."],["0016",3.7,36.0,92.6,9.1,"Daijōbu desu."],["0017",3.7,45.6,92.6,9.1,"Mō ichido onegai shimasu."],["0018",3.7,55.2,92.6,8.5,"Wakarimasen."],["0019",3.7,75.2,55.5,5.9,"Arigatō!"],["0020",3.7,81.7,55.5,5.9,"Gomen!"]]],
     [7, "Introduce yourself", [["0021",3.7,8.3,92.6,8.5,"… desu. Yoroshiku onegai shimasu."],["0022",3.7,17.3,92.6,9.1,"Amerika kara kimashita."],["0023",3.7,26.9,16.2,5.1,"Amerika USA"],["0024",21.0,26.9,16.2,5.1,"Igirisu UK"],["0025",38.3,26.9,16.2,5.1,"Kanada Canada"],["0026",55.6,26.9,23.4,5.1,"Ōsutoraria Australia"],["0027",80.1,26.9,16.2,5.1,"Furansu France"],["0028",3.7,32.7,17.6,5.7,"Doitsu Germany"],["0029",22.4,32.7,17.6,5.7,"Kankoku Korea"],["0030",41.2,32.7,17.6,5.7,"Chūgoku China"],["0031",59.9,32.7,17.6,5.7,"Tai Thailand"],["0032",78.7,32.7,17.6,5.7,"Burajiru Brazil"],["0033",3.7,39.2,92.6,9.1,"Nihon wa hajimete desu."],["0034",3.7,48.8,92.6,9.1,"Nihongo o benkyō shite imasu."],["0035",3.7,58.4,92.6,9.1,"Issho ni shashin o torimasen ka?"],["0036",3.7,68.0,92.6,8.5,"Insuta o yatte imasu ka?"],["0037",3.7,77.1,55.5,7.7,"Doko kara kita no?"],["0038",3.7,85.4,55.5,7.7,"Mata aō ne!"]]],
     [14, "Part 1: Short trip pack", []],
@@ -90,7 +90,7 @@
   function load() {
     for (var i = Math.max(0, cur - 3); i < Math.min(PAGES.length, cur + 5); i++) {
       var im = pages[i].querySelector('img');
-      if (!im.getAttribute('src')) { im.src = 'images/pocket-japanese-look/p' + ('0' + PAGES[i][0]).slice(-2) + '.webp'; if (im.decode) im.decode().catch(function () {}); }
+      if (!im.getAttribute('src')) { im.src = 'images/pocket-japanese-look/p' + ('0' + PAGES[i][0]).slice(-2) + '.webp?v=2'; if (im.decode) im.decode().catch(function () {}); }
     }
   }
   function show() {
