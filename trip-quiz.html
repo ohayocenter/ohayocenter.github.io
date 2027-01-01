@@ -482,6 +482,11 @@
       flex-shrink: 0;
     }
     .opt-body { flex: 1; min-width: 0; }
+    .q-lang { display: flex; justify-content: flex-end; gap: 6px; margin: 0 0 10px; }
+    .q-lang button { min-height: 40px; padding: 4px 14px; border: 1.5px solid var(--border); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+    .q-lang button.active { border-color: var(--primary); background: var(--primary); color: #2c3e50; }
+    .prompt-text:lang(ja), .opt-main:lang(ja) { line-height: 2; } .prompt-text ruby, .opt-main ruby { ruby-align: center; } .prompt-text rt, .opt-main rt { font-size: 0.55em; font-weight: 500; }
+
     .opt-main {
       font-size: 0.96rem;
       font-weight: 700;
@@ -1016,6 +1021,7 @@
         </div>
       </div>
 
+      <div class="q-lang" role="group" aria-label="Question language"><button type="button" data-qja="1" lang="ja">日本語</button><button type="button" data-qja="0">English</button></div>
       <p class="prompt-text" id="qPrompt"></p>
       <div class="hint-box" id="hintBox"></div>
 
@@ -1291,6 +1297,35 @@
     { key: 'sightseeing', label: { en: '⛩️ Sightseeing', pt: '⛩️ Turismo', it: '⛩️ Turismo', es: '⛩️ Turismo' } },
     { key: 'mistakes', label: { en: '🔁 Mistakes', pt: '🔁 Erros', it: '🔁 Errori', es: '🔁 Errores' } }
   ];
+
+  // the same 25 situations in Japanese: question, short situation (listening mode). They do not say the word of the right answer where possible
+  var JA = {
+    1: ["<ruby>駅<rt>えき</rt></ruby>で、<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>る<ruby>前<rt>まえ</rt></ruby>に<ruby>切符<rt>きっぷ</rt></ruby>を<ruby>入<rt>い</rt></ruby>れる<ruby>所<rt>ところ</rt></ruby>が<ruby>見<rt>み</rt></ruby>つかりません。<ruby>駅<rt>えき</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>何<rt>なん</rt></ruby>と<ruby>聞<rt>き</rt></ruby>きますか。", "<ruby>駅<rt>えき</rt></ruby>で、<ruby>切符<rt>きっぷ</rt></ruby>を<ruby>入<rt>い</rt></ruby>れて<ruby>通<rt>とお</rt></ruby>る<ruby>所<rt>ところ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>く"],
+    2: ["<ruby>電車<rt>でんしゃ</rt></ruby>で<ruby>京都<rt>きょうと</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。<ruby>料金<rt>りょうきん</rt></ruby>が<ruby>知<rt>し</rt></ruby>りたいです。<ruby>何<rt>なん</rt></ruby>と<ruby>言<rt>い</rt></ruby>いますか。", "<ruby>京都<rt>きょうと</rt></ruby>へ<ruby>行<rt>い</rt></ruby>く<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>料金<rt>りょうきん</rt></ruby>を<ruby>聞<rt>き</rt></ruby>く"],
+    3: ["<ruby>電車<rt>でんしゃ</rt></ruby>が<ruby>来<rt>き</rt></ruby>ました。でも、<ruby>新宿<rt>しんじゅく</rt></ruby>に<ruby>止<rt>と</rt></ruby>まる<ruby>電車<rt>でんしゃ</rt></ruby>かどうか、わかりません。<ruby>近<rt>ちか</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>に<ruby>何<rt>なん</rt></ruby>と<ruby>聞<rt>き</rt></ruby>きますか。", "<ruby>新宿<rt>しんじゅく</rt></ruby>に<ruby>止<rt>と</rt></ruby>まる<ruby>電車<rt>でんしゃ</rt></ruby>かどうか<ruby>聞<rt>き</rt></ruby>く"],
+    4: ["<ruby>駅<rt>えき</rt></ruby>の<ruby>窓口<rt>まどぐち</rt></ruby>で、<ruby>東京<rt>とうきょう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>く<ruby>新幹線<rt>しんかんせん</rt></ruby>のチケットを<ruby>買<rt>か</rt></ruby>います。<ruby>何<rt>なん</rt></ruby>と<ruby>言<rt>い</rt></ruby>いますか。", "<ruby>窓口<rt>まどぐち</rt></ruby>で、<ruby>東京<rt>とうきょう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くチケットを<ruby>買<rt>か</rt></ruby>う"],
+    5: ["<ruby>観光<rt>かんこう</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に、<ruby>重<rt>おも</rt></ruby>い<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>駅<rt>えき</rt></ruby>に<ruby>置<rt>お</rt></ruby>いておきたいです。<ruby>何<rt>なに</rt></ruby>を<ruby>探<rt>さが</rt></ruby>しますか。", "<ruby>重<rt>おも</rt></ruby>い<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>入<rt>い</rt></ruby>れておく<ruby>所<rt>ところ</rt></ruby>を<ruby>探<rt>さが</rt></ruby>す"],
+    6: ["ホテルに<ruby>着<rt>つ</rt></ruby>きました。<ruby>今日<rt>きょう</rt></ruby>から<ruby>泊<rt>と</rt></ruby>まります。フロントで、はじめに<ruby>何<rt>なん</rt></ruby>と<ruby>言<rt>い</rt></ruby>いますか。", "ホテルに<ruby>着<rt>つ</rt></ruby>いて、フロントで<ruby>泊<rt>と</rt></ruby>まる<ruby>手続<rt>てつづ</rt></ruby>きをする"],
+    7: ["<ruby>部屋<rt>へや</rt></ruby>の<ruby>料金<rt>りょうきん</rt></ruby>に、<ruby>朝<rt>あさ</rt></ruby>ごはんも<ruby>入<rt>はい</rt></ruby>っているか<ruby>知<rt>し</rt></ruby>りたいです。<ruby>何<rt>なん</rt></ruby>と<ruby>聞<rt>き</rt></ruby>きますか。", "<ruby>料金<rt>りょうきん</rt></ruby>に<ruby>朝<rt>あさ</rt></ruby>ごはんが<ruby>入<rt>はい</rt></ruby>っているか<ruby>聞<rt>き</rt></ruby>く"],
+    8: ["<ruby>大変<rt>たいへん</rt></ruby>です！ <ruby>外<rt>そと</rt></ruby>で<ruby>部屋<rt>へや</rt></ruby>の<ruby>鍵<rt>かぎ</rt></ruby>を<ruby>落<rt>お</rt></ruby>として、どこを<ruby>探<rt>さが</rt></ruby>してもありません。フロントの<ruby>人<rt>ひと</rt></ruby>に<ruby>何<rt>なん</rt></ruby>と<ruby>言<rt>い</rt></ruby>いますか。", "ホテルの<ruby>人<rt>ひと</rt></ruby>に、<ruby>鍵<rt>かぎ</rt></ruby>がどこにもないと<ruby>伝<rt>つた</rt></ruby>える"],
+    9: ["ホテルに<ruby>早<rt>はや</rt></ruby>く<ruby>着<rt>つ</rt></ruby>きました。チェックインの<ruby>時間<rt>じかん</rt></ruby>まで、<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>置<rt>お</rt></ruby>いておきたいです。<ruby>何<rt>なん</rt></ruby>と<ruby>聞<rt>き</rt></ruby>きますか。", "チェックインの<ruby>前<rt>まえ</rt></ruby>に、ホテルに<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>置<rt>お</rt></ruby>かせてもらう"],
+    10: ["ホテルでインターネットを<ruby>使<rt>つか</rt></ruby>いたいですが、つなぐための<ruby>番号<rt>ばんごう</rt></ruby>や<ruby>文字<rt>もじ</rt></ruby>がわかりません。<ruby>何<rt>なん</rt></ruby>と<ruby>聞<rt>き</rt></ruby>きますか。", "インターネットにつなぐための<ruby>番号<rt>ばんごう</rt></ruby>や<ruby>文字<rt>もじ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>く"],
+    11: ["レストランで、お<ruby>店<rt>みせ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が「<ruby>何名様<rt>なんめいさま</rt></ruby>ですか。」と<ruby>聞<rt>き</rt></ruby>きました。お<ruby>客<rt>きゃく</rt></ruby>さんは、あなたと<ruby>友<rt>とも</rt></ruby>だちだけです。<ruby>何<rt>なん</rt></ruby>と<ruby>答<rt>こた</rt></ruby>えますか。", "レストランで、<ruby>友<rt>とも</rt></ruby>だちと<ruby>二人<rt>ふたり</rt></ruby>だけだと<ruby>伝<rt>つた</rt></ruby>える"],
+    12: ["レストランで、<ruby>食<rt>た</rt></ruby>べたいものが<ruby>決<rt>き</rt></ruby>まりました。お<ruby>店<rt>みせ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>を<ruby>呼<rt>よ</rt></ruby>んで、<ruby>何<rt>なん</rt></ruby>と<ruby>言<rt>い</rt></ruby>いますか。", "<ruby>食<rt>た</rt></ruby>べたいものが<ruby>決<rt>き</rt></ruby>まって、お<ruby>店<rt>みせ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>を<ruby>呼<rt>よ</rt></ruby>ぶ"],
+    13: ["レストランのメニューが<ruby>日本語<rt>にほんご</rt></ruby>だけで、<ruby>読<rt>よ</rt></ruby>めません。<ruby>英語<rt>えいご</rt></ruby>で<ruby>書<rt>か</rt></ruby>いてあるものを<ruby>見<rt>み</rt></ruby>たいです。<ruby>何<rt>なん</rt></ruby>と<ruby>聞<rt>き</rt></ruby>きますか。", "<ruby>英語<rt>えいご</rt></ruby>で<ruby>書<rt>か</rt></ruby>いてあるメニューがあるか<ruby>聞<rt>き</rt></ruby>く"],
+    14: ["レストランで、お<ruby>店<rt>みせ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>がいちばんいいと<ruby>思<rt>おも</rt></ruby>う<ruby>料理<rt>りょうり</rt></ruby>を<ruby>食<rt>た</rt></ruby>べたいです。<ruby>何<rt>なん</rt></ruby>と<ruby>聞<rt>き</rt></ruby>きますか。", "お<ruby>店<rt>みせ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>がいちばんいいと<ruby>思<rt>おも</rt></ruby>う<ruby>料理<rt>りょうり</rt></ruby>を<ruby>聞<rt>き</rt></ruby>く"],
+    15: ["レストランで<ruby>食<rt>た</rt></ruby>べ<ruby>終<rt>お</rt></ruby>わりました。レジでお<ruby>金<rt>かね</rt></ruby>を<ruby>払<rt>はら</rt></ruby>いたいです。<ruby>何<rt>なん</rt></ruby>と<ruby>言<rt>い</rt></ruby>いますか。", "レストランで、<ruby>食<rt>た</rt></ruby>べ<ruby>終<rt>お</rt></ruby>わってお<ruby>金<rt>かね</rt></ruby>を<ruby>払<rt>はら</rt></ruby>う"],
+    16: ["お<ruby>店<rt>みせ</rt></ruby>で、きれいな<ruby>扇子<rt>せんす</rt></ruby>を<ruby>見<rt>み</rt></ruby>つけました。<ruby>値段<rt>ねだん</rt></ruby>が<ruby>知<rt>し</rt></ruby>りたいです。<ruby>何<rt>なん</rt></ruby>と<ruby>聞<rt>き</rt></ruby>きますか。", "お<ruby>店<rt>みせ</rt></ruby>で、<ruby>物<rt>もの</rt></ruby>の<ruby>値段<rt>ねだん</rt></ruby>を<ruby>聞<rt>き</rt></ruby>く"],
+    17: ["お<ruby>店<rt>みせ</rt></ruby>でTシャツを<ruby>見<rt>み</rt></ruby>ています。<ruby>買<rt>か</rt></ruby>う<ruby>前<rt>まえ</rt></ruby>に、<ruby>体<rt>からだ</rt></ruby>に<ruby>合<rt>あ</rt></ruby>うか<ruby>着<rt>き</rt></ruby>てみたいです。<ruby>何<rt>なん</rt></ruby>と<ruby>聞<rt>き</rt></ruby>きますか。", "<ruby>服<rt>ふく</rt></ruby>を<ruby>買<rt>か</rt></ruby>う<ruby>前<rt>まえ</rt></ruby>に、<ruby>着<rt>き</rt></ruby>てみたいと<ruby>伝<rt>つた</rt></ruby>える"],
+    18: ["おみやげを<ruby>買<rt>か</rt></ruby>います。<ruby>現金<rt>げんきん</rt></ruby>ではなく、カードで<ruby>払<rt>はら</rt></ruby>いたいです。<ruby>何<rt>なん</rt></ruby>と<ruby>聞<rt>き</rt></ruby>きますか。", "カードで<ruby>払<rt>はら</rt></ruby>えるか<ruby>聞<rt>き</rt></ruby>く"],
+    19: ["お<ruby>店<rt>みせ</rt></ruby>で、どれを<ruby>買<rt>か</rt></ruby>うか<ruby>決<rt>き</rt></ruby>めました。お<ruby>店<rt>みせ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>に<ruby>何<rt>なん</rt></ruby>と<ruby>言<rt>い</rt></ruby>いますか。", "お<ruby>店<rt>みせ</rt></ruby>で、<ruby>買<rt>か</rt></ruby>うものを<ruby>決<rt>き</rt></ruby>めて<ruby>伝<rt>つた</rt></ruby>える"],
+    20: ["レジで「<ruby>袋<rt>ふくろ</rt></ruby>はいりますか。」と<ruby>聞<rt>き</rt></ruby>かれました。でも、<ruby>自分<rt>じぶん</rt></ruby>のエコバッグがあります。ていねいに<ruby>断<rt>ことわ</rt></ruby>るとき、<ruby>何<rt>なん</rt></ruby>と<ruby>言<rt>い</rt></ruby>いますか。", "レジで、<ruby>袋<rt>ふくろ</rt></ruby>はいらないとていねいに<ruby>伝<rt>つた</rt></ruby>える"],
+    21: ["<ruby>道<rt>みち</rt></ruby>がわからなくなりました。<ruby>駅<rt>えき</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>が<ruby>知<rt>し</rt></ruby>りたいです。<ruby>近<rt>ちか</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>に<ruby>何<rt>なん</rt></ruby>と<ruby>聞<rt>き</rt></ruby>きますか。", "<ruby>近<rt>ちか</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>に、<ruby>駅<rt>えき</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>聞<rt>き</rt></ruby>く"],
+    22: ["<ruby>美術館<rt>びじゅつかん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で、カメラを<ruby>使<rt>つか</rt></ruby>いたいです。でも、<ruby>使<rt>つか</rt></ruby>ってもだいじょうぶかわかりません。<ruby>何<rt>なん</rt></ruby>と<ruby>聞<rt>き</rt></ruby>きますか。", "カメラを<ruby>使<rt>つか</rt></ruby>ってもだいじょうぶか<ruby>聞<rt>き</rt></ruby>く"],
+    23: ["<ruby>友<rt>とも</rt></ruby>だちと<ruby>二人<rt>ふたり</rt></ruby>の<ruby>写真<rt>しゃしん</rt></ruby>がほしいです。<ruby>近<rt>ちか</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>にカメラをわたして、<ruby>何<rt>なん</rt></ruby>と<ruby>頼<rt>たの</rt></ruby>みますか。", "<ruby>近<rt>ちか</rt></ruby>くの<ruby>人<rt>ひと</rt></ruby>に、<ruby>自分<rt>じぶん</rt></ruby>たちの<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>頼<rt>たの</rt></ruby>む"],
+    24: ["きれいな<ruby>神社<rt>じんじゃ</rt></ruby>に<ruby>来<rt>き</rt></ruby>ました。<ruby>門<rt>もん</rt></ruby>が<ruby>何時<rt>なんじ</rt></ruby>まで<ruby>開<rt>あ</rt></ruby>いているか<ruby>知<rt>し</rt></ruby>りたいです。<ruby>何<rt>なん</rt></ruby>と<ruby>聞<rt>き</rt></ruby>きますか。", "<ruby>神社<rt>じんじゃ</rt></ruby>などが<ruby>何時<rt>なんじ</rt></ruby>まで<ruby>開<rt>あ</rt></ruby>いているか<ruby>聞<rt>き</rt></ruby>く"],
+    25: ["スマホの<ruby>地図<rt>ちず</rt></ruby>を<ruby>見<rt>み</rt></ruby>せながら、その<ruby>場所<rt>ばしょ</rt></ruby>までの<ruby>道<rt>みち</rt></ruby>を<ruby>知<rt>し</rt></ruby>りたいです。<ruby>何<rt>なん</rt></ruby>と<ruby>聞<rt>き</rt></ruby>きますか。", "<ruby>地図<rt>ちず</rt></ruby>を<ruby>見<rt>み</rt></ruby>せて、その<ruby>場所<rt>ばしょ</rt></ruby>までの<ruby>道<rt>みち</rt></ruby>を<ruby>聞<rt>き</rt></ruby>く"]
+  };
 
   var QUESTIONS = [
     // --- Situation 1: Station & Transportation (Q1-Q5) ---
@@ -2156,6 +2191,7 @@
         if (parsed && parsed.v === 2) {
           def.lang = UI[parsed.lang] ? parsed.lang : 'en';
           def.script = (parsed.script === 'both' || parsed.script === 'romaji' || parsed.script === 'jp') ? parsed.script : 'both';
+          def.qja = parsed.qja === true;
           def.dark = !!parsed.dark;
           def.shuffle = !!parsed.shuffle;
           def.autoAudio = parsed.autoAudio !== false;
@@ -2192,6 +2228,7 @@
         v: 2,
         lang: state.lang,
         script: state.script,
+        qja: state.qja,
         dark: state.dark,
         shuffle: state.shuffle,
         autoAudio: state.autoAudio,
@@ -2208,6 +2245,7 @@
     mode: 'quiz',
     lang: saved.lang,
     script: saved.script,
+    qja: saved.qja === true, // the situation in Japanese
     dark: saved.dark,
     shuffle: saved.shuffle,
     autoAudio: saved.autoAudio,
@@ -2433,7 +2471,14 @@
     document.getElementById('qSceneBadge').textContent = sceneLabelFor(q.scene) + ' · Q' + q.id;
     document.getElementById('listenBox').classList.toggle('hidden', !isListen);
     document.getElementById('qPrompt').classList.toggle('hidden', isListen);
-    document.getElementById('qPrompt').textContent = q.prompt[state.lang];
+    var promptEl = document.getElementById('qPrompt');
+    promptEl.lang = state.qja ? 'ja' : state.lang;
+    if (state.qja) promptEl.innerHTML = '<span>' + JA[q.id][0] + '</span>'; else promptEl.textContent = q.prompt[state.lang];
+    document.querySelectorAll('[data-qja]').forEach(function (b) {
+      var on = (b.dataset.qja === '1') === state.qja;
+      if (b.dataset.qja === '0') b.textContent = { en: 'English', pt: 'Português', it: 'Italiano', es: 'Español' }[state.lang];
+      b.classList.toggle('active', on); b.setAttribute('aria-pressed', on);
+    });
 
     var hintEl = document.getElementById('hintBox');
     hintEl.textContent = '💡 ' + q.hint[state.lang];
@@ -2466,7 +2511,7 @@
           if (choiceQ.id === q.id) btn.className += ' is-correct';
           else if (choiceQ.id === state.selected) btn.className += ' is-wrong';
         }
-        btn.innerHTML = '<span class="opt-letter">' + LETTERS[idx] + '</span><div class="opt-body"><div class="opt-main">' + choiceQ.shortSit[state.lang] + '</div></div>';
+        btn.innerHTML = '<span class="opt-letter">' + LETTERS[idx] + '</span><div class="opt-body"><div class="opt-main"' + (state.qja ? ' lang="ja">' + JA[choiceQ.id][1] : '>' + choiceQ.shortSit[state.lang]) + '</div></div>';
         btn.onclick = function () { handleAnswer(choiceQ.id); };
         optsEl.appendChild(btn);
       });
@@ -2693,6 +2738,14 @@
       }
     });
   }
+
+  document.querySelectorAll('[data-qja]').forEach(function (btn) {
+    btn.onclick = function () {
+      state.qja = btn.dataset.qja === '1';
+      persist();
+      renderAll();
+    };
+  });
 
   document.querySelectorAll('.script-btn').forEach(function (btn) {
     btn.onclick = function () {
