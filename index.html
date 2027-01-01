@@ -1629,6 +1629,14 @@ img.bk-f { width: 100%; height: 100%; object-fit: cover; background: var(--c); b
 .shelf .card-live-prog { padding: 0 8px; margin: 5px 0 0; }
 .shop-books .card-live-txt, .shop-dojo .card-live-txt { color: #ffc98a; }
 .shelf .done-stamp, .shop-dojo .done-stamp { top: 0; right: max(2px, calc(50% - 68px)); width: 28px; height: 28px; padding: 0; justify-content: center; } .shelf .done-stamp span, .shop-dojo .done-stamp span { display: none; }
+/* one book with its chapters beside it (N3 Kanji) */
+.shelf.n4 .unified-grid:has(> .one-book) { grid-template-columns: 1fr; }
+.shelf .unified-card.one-book { display: grid; grid-template-columns: 150px 1fr; grid-template-rows: 1fr auto auto auto auto 1fr; column-gap: 20px; text-align: left; border-bottom: 11px solid var(--plank); padding: 0; box-shadow: 0 7px 5px -6px rgba(0,0,0,.5); }
+.one-book .bay { grid-column: 1; grid-row: 1 / -1; margin: 0; border: 0; box-shadow: none; } .one-book > :is(h3, p, .ob-chaps, .card-live-prog) { grid-column: 2; } .one-book h3 { grid-row: 2; } .one-book p { grid-row: 3; } .one-book .ob-chaps { grid-row: 4; } .one-book .card-live-prog { grid-row: 5; max-width: 340px; }
+.shelf .one-book :is(h3, p, .card-live-prog) { padding: 0; } .shelf .unified-card.one-book h3 { font-size: 1.16rem; } .shelf .unified-card.one-book p { font-size: .9rem; }
+.ob-chaps { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 4px; } .ob-chaps span { border: 1px solid rgba(255,255,255,.45); border-radius: 7px; padding: 4px 10px; font-size: .84rem; font-weight: 700; line-height: 1.4; color: var(--ink); }
+.shelf .one-book .fav-star-btn { left: 0; } .shelf .one-book .done-stamp { right: auto; left: 122px; }
+@media (max-width: 600px) { .shelf .unified-card.one-book { grid-template-columns: 118px 1fr; column-gap: 12px; } .shelf .one-book .done-stamp { left: 92px; } .one-book .ob-chaps { gap: 5px; } .ob-chaps span { font-size: .8rem; padding: 3px 7px; } }
 .shop-books .shelf { padding: 0 22px; margin-bottom: 26px; } .shop-books .shelf:last-child { margin-bottom: 0; } .shop-books .sub-cat-row, .shop-books .unified-grid { margin-left: 0; margin-right: 0; padding: 0; margin-bottom: 0; }
 
 /* wooden name plates (Advanced) */
@@ -2928,42 +2936,15 @@ nav :is(.theme-btn, .ls-btn)::before { content: ''; position: absolute; inset: -
             <div class="shelf n4" data-shelf="int-kanji">
             <div class="sub-cat-row">
                 <h4 class="sub-category-title" style="border-color: #8e44ad;">N3 Kanji</h4>
-                <span class="sub-cat-meta"><span class="sub-cat-prog" data-group-prog="int-kanji">0 / 4</span></span>
+                <span class="sub-cat-meta"><span class="sub-cat-prog" data-group-prog="int-kanji">0 / 1</span></span>
             </div>
             <div class="unified-grid" data-group="int-kanji">
-                <a href="Kanji3-1.html" class="unified-card" data-mat="Kanji3-1.html" data-title="N3 Kanji Part 1">
-                    <span class="step-pill first">Step 1</span>
+                <a href="N3-kanji.html" class="unified-card one-book" data-mat="N3-kanji.html" data-title="N3 Kanji 250">
                     <button type="button" class="done-stamp" aria-label="Mark as done"><i class="fa-solid fa-check"></i><span></span></button>
-                    <span class="bay" aria-hidden="true" data-no-i18n><span class="bk book" style="--c:#a51f18"><img class="bk-f" src="images/street/books/kanji-1.webp" width="320" height="460" alt="" loading="lazy" decoding="async"></span></span>
-                    <h3>N3 Kanji Part 1</h3>
-                    <p>Reading &amp; Context Trainer</p>
-                    <div class="btn-bottom" style="color:#8e44ad; border:1px solid #8e44ad;">STUDY NOW</div>
-                </a>
-                <a href="Kanji3-2.html" class="unified-card" data-mat="Kanji3-2.html" data-title="N3 Kanji Part 2">
-                    <span class="step-pill">Step 2</span>
-                    <button type="button" class="done-stamp" aria-label="Mark as done"><i class="fa-solid fa-check"></i><span></span></button>
-                    <span class="bay" aria-hidden="true" data-no-i18n><span class="bk book" style="--c:#1a2460"><img class="bk-f" src="images/street/books/kanji-2.webp" width="320" height="460" alt="" loading="lazy" decoding="async"></span></span>
-                    <h3>N3 Kanji Part 2</h3>
-                    <p>Kanji &amp; Vocab Master</p>
-                    <div class="btn-bottom" style="color:#8e44ad; border:1px solid #8e44ad;">STUDY NOW</div>
-                </a>
-                <a href="N3verb1-1.html" class="unified-card" data-mat="N3verb1-1.html" data-title="N3 Kanji Verbs 100">
-                    <span class="badge-interactive badge-game">Quiz❓</span>
-                    <span class="step-pill">Step 3</span>
-                    <button type="button" class="done-stamp" aria-label="Mark as done"><i class="fa-solid fa-check"></i><span></span></button>
-                    <span class="bay" aria-hidden="true" data-no-i18n><span class="bk book" style="--c:#0a5c3b"><img class="bk-f" src="images/street/books/verbs.webp" width="320" height="460" alt="" loading="lazy" decoding="async"></span></span>
-                    <h3>N3 Kanji Verbs 100</h3>
-                    <p>100 Verb Readings Quiz</p>
-                    <div class="btn-bottom" style="color:#8e44ad; border:1px solid #8e44ad;">PLAY QUIZ</div>
-                </a>
-                <a href="N3noun1-1.html" class="unified-card" data-mat="N3noun1-1.html" data-title="N3 Kanji Nouns 100">
-                    <span class="badge-interactive badge-game">Quiz❓</span>
-                    <span class="step-pill">Step 4</span>
-                    <button type="button" class="done-stamp" aria-label="Mark as done"><i class="fa-solid fa-check"></i><span></span></button>
-                    <span class="bay" aria-hidden="true" data-no-i18n><span class="bk book" style="--c:#50267f"><img class="bk-f" src="images/street/books/nouns.webp" width="320" height="460" alt="" loading="lazy" decoding="async"></span></span>
-                    <h3>N3 Kanji Nouns 100</h3>
-                    <p>100 Noun Readings Quiz</p>
-                    <div class="btn-bottom" style="color:#8e44ad; border:1px solid #8e44ad;">PLAY QUIZ</div>
+                    <span class="bay" aria-hidden="true" data-no-i18n><span class="bk book" style="--c:#a51f18"><img class="bk-f" src="images/street/books/kanji-n3.webp" width="320" height="460" alt="" loading="lazy" decoding="async"></span></span>
+                    <h3>N3 Kanji 250</h3>
+                    <p>One book, three chapters, one review list</p>
+                    <span class="ob-chaps"><span>Verbs 100</span><span>Nouns 100</span><span>JLPT-style 50</span></span>
                 </a>
             </div>
             </div>
@@ -3719,10 +3700,10 @@ nav :is(.theme-btn, .ls-btn)::before { content: ''; position: absolute; inset: -
         { mat: 'N3-1.html',             key: 'ohayo_n3t_v1_n3_vocab_1',       mode: 'statusMastered',total: 25,  doneAt: 20 },
         { mat: 'N3-2.html',             key: 'ohayo_n3t_v1_n3_vocab_2',       mode: 'statusMastered',total: 25,  doneAt: 20 },
         { mat: 'N3-3.html',             key: 'ohayo_n3t_v1_n3_vocab_3',       mode: 'statusMastered',total: 25,  doneAt: 20 },
-        { mat: 'Kanji3-1.html',         key: 'ohayo_n3t_v1_kanji3_1',         mode: 'statusMastered',total: 25,  doneAt: 20 },
-        { mat: 'Kanji3-2.html',         key: 'ohayo_n3t_v1_kanji3_2',         mode: 'statusMastered',total: 25,  doneAt: 20 },
-        { mat: 'N3verb1-1.html',        key: 'ohayo_n3_verb_v2',              mode: 'mapVal',  val: 'master', total: 100, doneAt: 80 },
-        { mat: 'N3noun1-1.html',        key: 'ohayo_n3_noun_v2',              mode: 'mapVal',  val: 'master', total: 100, doneAt: 80 },
+        // N3 Kanji is one book made of four older pages: the progress of all four counts together
+        { mat: 'N3-kanji.html', total: 250, doneAt: 200, was: ['Kanji3-1.html', 'Kanji3-2.html', 'N3verb1-1.html', 'N3noun1-1.html'], parts: [
+            { key: 'ohayo_n3_verb_v2', mode: 'mapVal', val: 'master', total: 100, doneAt: 999 }, { key: 'ohayo_n3_noun_v2', mode: 'mapVal', val: 'master', total: 100, doneAt: 999 },
+            { key: 'ohayo_n3t_v1_kanji3_1', mode: 'statusMastered', total: 25, doneAt: 999 }, { key: 'ohayo_n3t_v1_kanji3_2', mode: 'statusMastered', total: 25, doneAt: 999 } ] },
         // Advanced N1 (3)
         { mat: 'discussion.html',       key: 'ohayo_discussion_done_v1',      mode: 'arr',           total: 50,  doneAt: 10 },
         { mat: 'N1-1.html',             key: 'ohayo_n1_part1_v2',             mode: 'mapVal',  val: 'master', total: 200, doneAt: 160 },
@@ -3730,6 +3711,10 @@ nav :is(.theme-btn, .ls-btn)::before { content: ''; position: absolute; inset: -
     ];
 
     function readMaterialProgress(cfg) {
+        if (cfg.parts) {
+            var sum = cfg.parts.reduce(function (n, p) { return n + readMaterialProgress(p).cur; }, 0);
+            return { cur: sum, total: cfg.total, autoDone: sum >= cfg.doneAt };
+        }
         try {
             var rawStr = localStorage.getItem(cfg.key);
             if (!rawStr) return { cur: 0, total: cfg.total, autoDone: false };
@@ -3765,7 +3750,8 @@ nav :is(.theme-btn, .ls-btn)::before { content: ''; position: absolute; inset: -
         MATERIAL_PROGRESS_MAP.forEach(function(cfg) {
             var res = readMaterialProgress(cfg);
             liveMap[cfg.mat] = res;
-            if (res.autoDone && !st.done.has(cfg.mat) && !(st.unchecked && st.unchecked.has(cfg.mat))) {
+            var wasDone = !!cfg.was && cfg.was.every(function (m) { return st.done.has(m); });
+            if ((res.autoDone || wasDone) && !st.done.has(cfg.mat) && !(st.unchecked && st.unchecked.has(cfg.mat))) {
                 st.done.add(cfg.mat);
                 changed = true;
             }
@@ -4083,10 +4069,7 @@ nav :is(.theme-btn, .ls-btn)::before { content: ''; position: absolute; inset: -
         'N3-1.html': 'n3 reading daily life cooking 読解 どっかい 読む よむ 日常 料理 りょうり',
         'N3-2.html': 'n3 reading travel leisure 読解 どっかい 読む よむ 旅行 りょこう レジャー',
         'N3-3.html': 'n3 reading work commuting business 読解 どっかい 読む よむ 仕事 しごと 通勤 ビジネス',
-        'Kanji3-1.html': 'n3 kanji 漢字 かんじ 中級',
-        'Kanji3-2.html': 'n3 kanji 漢字 かんじ 中級',
-        'N3verb1-1.html': 'n3 kanji verb 漢字 かんじ 動詞 どうし 100',
-        'N3noun1-1.html': 'n3 kanji noun 漢字 かんじ 名詞 めいし 100',
+        'N3-kanji.html': 'n3 kanji verb noun jlpt test 漢字 かんじ 動詞 どうし 名詞 めいし 中級 250',
         'discussion.html': 'discussion debate speaking talk free talk topic ディスカッション でぃすかっしょん 議論 ぎろん 討論 とうろん 会話 かいわ 話す はなす フリートーク お題 50',
         'N1-1.html': 'jlpt n1 kanji vocabulary advanced 漢字 かんじ 語彙 ごい 上級 200',
         'N1-2.html': 'jlpt n1 kanji vocabulary advanced 漢字 かんじ 語彙 ごい 上級 200'
@@ -4119,6 +4102,12 @@ nav :is(.theme-btn, .ls-btn)::before { content: ''; position: absolute; inset: -
     }
 
     var favs = loadFavs();
+    // N3 Kanji: a star on one of the four older pages moves to the one book
+    var N3K = ['Kanji3-1.html', 'Kanji3-2.html', 'N3verb1-1.html', 'N3noun1-1.html'];
+    if (favs.some(function (m) { return N3K.indexOf(m) > -1; })) {
+        favs = favs.map(function (m) { return N3K.indexOf(m) > -1 ? 'N3-kanji.html' : m; }).filter(function (m, i, a) { return a.indexOf(m) === i; });
+        saveFavs(favs);
+    }
     var cards = Array.prototype.slice.call(document.querySelectorAll('.unified-card[data-mat]'));
     var cardMap = {};
     var searchIndex = [];
