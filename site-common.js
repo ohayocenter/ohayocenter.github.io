@@ -87,7 +87,7 @@
     adj: ['haruka', 'adj'], teform: ['shinya', 'teform'], plainform: ['leo', 'plainform'],
     'grammar1-1': ['haruka', 'n5-1'], 'grammar1-2': ['sota', 'n5-2'], 'grammar2-1': ['koji', 'n4-1'], 'grammar2-2': ['yukino', 'n4-2'], conditional1: ['sara', 'n4-tara'],
     'kanji-n4-5': ['fumiko', 'kanji-300'], 'n4-5verb1-1': ['daiki', 'kanji-verb'], 'n4-5adj1-1': ['minami', 'kanji-adj'], 'n4-5noun1-1': ['fumiko', 'kanji-noun'],
-    'a1-1': ['shinya', 'maru-a1-1'], 'a1-2': ['gen', 'maru-a1-2'], a2: ['sara', 'maru-a2'],
+    'a1-1': ['shinya', 'theme-a1-1'], 'a1-2': ['gen', 'theme-a1-2'], a2: ['sara', 'theme-a2'],
     'n3-1': ['koji', 'cooking'], 'n3-2': ['sota', 'travel'], 'n3-3': ['akane', 'work'], 'grammar3-1': ['daiki', 'drill-n3'], 'n3-grammar': ['leo', 'grammar-n3'], 'n2-grammar': ['yukino', 'grammar-n2'],
     'kanji3-1': ['shinya', 'kanji-1'], 'kanji3-2': ['haruka', 'kanji-2'], 'n3verb1-1': ['minami', 'verbs'], 'n3noun1-1': ['onimaru', 'nouns'],
     'hiragana-nazori': ['fumiko', 'hira-write'], 'katakana-nazori': ['gen', 'kata-write'], hiraganatype: ['haruka', 'hira-type'], katakanatype: ['leo', 'kata-type'], matching: ['onimaru', 'kata-match'],
