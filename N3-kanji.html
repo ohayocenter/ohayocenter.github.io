@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en" data-i18n-page="N3-kanji">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -487,6 +487,8 @@
     /* ===== One book, three chapters ===== */
     [hidden] { display: none !important; }
     .en { font-weight: 500; opacity: .85; } body:not(.show-en) .en { display: none; }
+    #home, #study, #list { font-family: 'Noto Sans JP', sans-serif; } .en.tr { display: block; margin-top: 3px; } body:not(.show-en) .en.tr { display: none; }
+    html:lang(zh-Hans) :is(.en, .en-gloss) { font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; } html:is(:lang(zh-Hant), :lang(zh-HK)) :is(.en, .en-gloss) { font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; }
     .wrap { max-width: 860px; }
     .book-head { display: flex; gap: 18px; align-items: center; position: relative; z-index: 1; }
     .book-head > img { flex: none; width: 92px; height: auto; border-radius: 3px 7px 7px 3px; transform: rotate(-3deg); box-shadow: 3px 5px 12px rgba(0,0,0,.35); }
@@ -520,7 +522,7 @@
     .sentence-box { min-height: 104px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .opts-grid.four { grid-template-columns: 1fr 1fr; } .opts-grid.four .opt-btn { font-size: 1.02rem; } .opt-btn small { font-size: .84em; font-weight: 600; margin-left: 4px; }
     .opt-btn { min-height: 50px; } .mi-lbl, .en-gloss { font-size: .78rem; } .confuse-box { font-size: .86rem; }
-    .exam-next { text-align: right; }
+    .set-btn .en { white-space: nowrap; }
     .end { text-align: center; padding: 12px 4px; } .end .big { font: 900 2.3rem/1.3 'Zen Maru Gothic', sans-serif; color: var(--dark); } .end p { margin: 4px 0 18px; }
     .end-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; } .end-btns button { min-height: 48px; }
     .miss { text-align: left; margin: 20px 0 0; padding: 0; list-style: none; } .miss li { border-top: 1px solid var(--border); padding: 10px 2px; font-size: .92rem; line-height: 1.6; } .miss b { color: var(--accent); }
@@ -529,12 +531,13 @@
     .exp-status.yes { color: var(--good); } .exp-status.no { color: var(--bad); }
     body.dark-mode :is(.opt-btn.ok, .mark-btn.is-master, .exp-status.yes) { color: #bbf7d0; } body.dark-mode :is(.opt-btn.ng, .mark-btn.is-review, .exp-status.no) { color: #fecaca; }
     @media (max-width: 600px) {
-      .next-row { position: sticky; bottom: 0; background: var(--bg); padding: 8px 0 10px; margin-bottom: -10px; } .next-row .next-left { display: contents; } .next-row .audio-btn { flex: 1; justify-content: center; }
+      :is(.next-left, .mark-btn, .back-btn, .hint-btn, #playBtn) .en { display: none; }
+      .next-row { position: sticky; bottom: 0; background: var(--bg); padding: 8px 0 10px; margin-bottom: -10px; } .next-row .next-left { display: contents; } .next-row { flex-wrap: nowrap; gap: 8px; } .next-row .audio-btn { flex: none; width: 50px; height: 50px; padding: 0; justify-content: center; font-size: 0; gap: 0; } .next-row .audio-btn i { font-size: 1.05rem; margin: 0; }
       .exp-panel { padding: 13px 12px; } .gauge-row { display: none; } .exp-cards { gap: 7px; } .mini-info { padding: 7px 11px; }
       .wrap { padding: 12px 12px 90px; } .hero-box { padding: 15px 14px; } .hero-box::after { display: none; }
       .book-head { gap: 13px; } .book-head > img { width: 66px; } .hero-lead { font-size: .84rem; margin-bottom: 0; } .hero-stats { margin-top: 12px; }
       .chap { padding: 12px 12px 13px; } .sets { grid-template-columns: repeat(4, 1fr); gap: 6px; } .set-btn.extra { grid-column: 1 / -1; min-height: 46px; } .chap[data-c="t"] .sets { grid-template-columns: 1fr 1fr; } .set-btn.extra small { display: inline; margin-left: 6px; }
-      .quiz-card { padding: 14px 12px; } .qc-top { margin-bottom: 9px; } .opts-grid, .opts-grid.four { gap: 8px; } .opts-grid.four .opt-btn { padding: 10px 9px; font-size: .95rem; } .next-row .next-btn { width: 100%; min-height: 50px; }
+      .quiz-card { padding: 14px 12px; } .qc-top { margin-bottom: 9px; } .opts-grid, .opts-grid.four { gap: 8px; } .opts-grid.four .opt-btn { padding: 10px 9px; font-size: .95rem; } .next-row .next-btn { flex: 1; width: auto; min-height: 50px; }
     }
   </style>
   <script type="application/ld+json">
@@ -556,6 +559,7 @@
   </script>
 <link rel="stylesheet" href="site-common.css?v=street1">
 <script src="nav-dropdown.js?v=street1" defer></script>
+<script src="i18n/site-i18n.js?v=street1" defer></script>
 </head>
 <body class="show-en look" data-shop="books" style="--buddy:url('images/street/buddy/minami.webp')">
   <nav class="ohayo-site-nav" aria-label="Main navigation">
@@ -573,51 +577,51 @@
 
   <main class="wrap">
     <!-- Contents -->
-    <div id="home">
+    <div lang="ja" data-no-i18n id="home">
       <section class="hero-box">
         <div class="book-head">
           <img src="images/street/books/kanji-n3.webp" width="320" height="460" alt="">
           <div>
-            <h1>N3 <ruby>漢字<rt>かんじ</rt></ruby> <span class="en">Kanji</span></h1>
-            <p class="hero-lead">1冊で 250問。3つの章で、読み方から試験の形まで。 <span class="en">One book, three chapters.</span></p>
+            <h1>N3 <ruby>漢字<rt>かんじ</rt></ruby> <span class="en" data-t="kanji"></span></h1>
+            <p class="hero-lead">1冊で 250問。3つの章で、読み方から試験の形まで。 <span class="en" data-t="lead"></span></p>
           </div>
         </div>
-        <div class="hero-stats"><span class="hs-stat">おぼえた<strong id="allNum">0 / 250</strong></span><div class="hs-track"><div class="hs-fill" id="allBar"></div></div></div>
+        <div class="hero-stats"><span class="hs-stat">おぼえた <span class="en" data-t="learned"></span><strong id="allNum">0 / 250</strong></span><div class="hs-track"><div class="hs-fill" id="allBar"></div></div></div>
         <div class="hero-go"><button type="button" class="go-btn" id="goBtn"></button><button type="button" class="go-btn sub" id="againBtn" data-go="review"></button></div>
       </section>
-      <h2 class="toc-title">もくじ <span class="en">Contents</span></h2>
+      <h2 class="toc-title">もくじ <span class="en" data-t="contents"></span></h2>
       <div id="chaps"></div>
       <div class="tools">
-        <button type="button" class="ctrl" data-go="list">📖 ことばリスト <span class="en">Word list</span></button>
-        <button type="button" class="ctrl" data-set="en">English <b>ON</b></button>
-        <button type="button" class="ctrl" data-set="auto">🔊 自動で音声 <span class="en">Auto audio</span> <b>ON</b></button>
-        <button type="button" class="ctrl" data-set="quick">意味だけ練習 <span class="en">Meaning only</span> <b>OFF</b></button>
+        <button type="button" class="ctrl" data-go="list">📖 ことばリスト <span class="en" data-t="list"></span></button>
+        <button type="button" class="ctrl" data-set="en">翻訳 <span class="en" data-t="trans"></span> <b>ON</b></button>
+        <button type="button" class="ctrl" data-set="auto">🔊 自動で音声 <span class="en" data-t="auto"></span> <b>ON</b></button>
+        <button type="button" class="ctrl" data-set="quick">意味だけ練習 <span class="en" data-t="quick"></span> <b>OFF</b></button>
       </div>
     </div>
 
     <!-- Study -->
-    <div id="study" hidden>
-      <div class="study-top"><button type="button" class="back-btn" data-go="">← もくじ</button><b id="runName"></b><span class="timer" id="timer" hidden></span></div>
+    <div lang="ja" data-no-i18n id="study" hidden>
+      <div class="study-top"><button type="button" class="back-btn" data-go="">← もくじ <span class="en" data-t="contents"></span></button><b id="runName"></b><span class="timer" id="timer" hidden></span></div>
       <div id="quiz">
         <div class="prog-strip"><span id="progLabel"></span><div class="prog-track"><div class="prog-fill" id="progFill"></div></div></div>
         <article class="quiz-card">
           <div class="qc-top">
             <div class="qc-badges"><span class="theme-pill" id="pill"></span><span class="step-indicator" id="step"></span></div>
-            <button type="button" class="audio-btn" id="playBtn"><i class="fa-solid fa-volume-high"></i> 例文をきく</button>
+            <button type="button" class="audio-btn" id="playBtn"><i class="fa-solid fa-volume-high"></i> 例文をきく <span class="en" data-t="listen"></span></button>
           </div>
           <div class="sentence-box"><p class="sentence-text" id="sent"></p><div id="readout"></div></div>
-          <div class="q-prompt"><span id="prompt"></span><button type="button" class="hint-btn" id="hintBtn">💡 ヒント</button></div>
+          <div class="q-prompt"><span id="prompt"></span><button type="button" class="hint-btn" id="hintBtn">💡 ヒント <span class="en" data-t="hint"></span></button></div>
           <div class="hint-box" id="hint"></div>
           <div class="opts-grid" id="opts"></div>
           <div class="exp-panel" id="exp" aria-live="polite">
             <div class="exp-status-row"><div class="exp-status" id="expStatus"></div><button type="button" class="mark-btn" id="markBtn"></button></div>
             <div class="exp-cards" id="expWord">
-              <div class="mini-info"><div class="mi-lbl">やさしい日本語で</div><div class="mi-val" id="expEasy"></div><div class="en-gloss" id="expEn"></div></div>
-              <div class="mini-info"><div class="mi-lbl">よく使うばめん</div><div class="mi-val" id="expScene"></div><div class="gauge-row"><span>日常</span><span class="dots" id="expGauge"></span><span>かたい</span></div></div>
+              <div class="mini-info"><div class="mi-lbl">やさしい日本語で <span class="en" data-t="easy"></span></div><div class="mi-val" id="expEasy"></div><div class="en-gloss" id="expEn"></div></div>
+              <div class="mini-info"><div class="mi-lbl">よく使うばめん <span class="en" data-t="scene"></span></div><div class="mi-val" id="expScene"></div><div class="gauge-row"><span>日常</span><span class="dots" id="expGauge"></span><span>かたい</span></div></div>
             </div>
             <div class="confuse-box" id="expTip"></div>
             <div class="next-row">
-              <div class="next-left"><button type="button" class="audio-btn" id="sentBtn"><i class="fa-solid fa-volume-high"></i> 例文</button><button type="button" class="audio-btn" id="wordBtn"><i class="fa-solid fa-headphones"></i> ことばだけ</button></div>
+              <div class="next-left"><button type="button" class="audio-btn" id="sentBtn"><i class="fa-solid fa-volume-high"></i> 例文</button><button type="button" class="audio-btn" id="wordBtn"><i class="fa-solid fa-headphones"></i> ことばだけ <span class="en" data-t="word"></span></button></div>
               <button type="button" class="next-btn" id="nextBtn"></button>
             </div>
           </div>
@@ -627,17 +631,17 @@
     </div>
 
     <!-- Word list -->
-    <div id="list" hidden>
-      <div class="study-top"><button type="button" class="back-btn" data-go="">← もくじ</button><b>ことばリスト</b></div>
+    <div lang="ja" data-no-i18n id="list" hidden>
+      <div class="study-top"><button type="button" class="back-btn" data-go="">← もくじ <span class="en" data-t="contents"></span></button><b>ことばリスト <span class="en" data-t="list"></span></b></div>
       <div class="list-toolbar"><input type="search" id="search" class="list-search" aria-label="ことばをさがす" placeholder="🔍 漢字・ひらがな・English"></div>
-      <div class="tools" style="margin:0 0 14px"><button type="button" class="ctrl" data-only="all">全部</button><button type="button" class="ctrl" data-only="v">動詞</button><button type="button" class="ctrl" data-only="n">名詞</button><button type="button" class="ctrl" data-only="t">試験の形</button><button type="button" class="ctrl" data-only="again">🔁 もういちど</button></div>
+      <div class="tools" style="margin:0 0 14px"><button type="button" class="ctrl" data-only="all">全部 <span class="en" data-t="all"></span></button><button type="button" class="ctrl" data-only="v">動詞 <span class="en" data-t="v"></span></button><button type="button" class="ctrl" data-only="n">名詞 <span class="en" data-t="n"></span></button><button type="button" class="ctrl" data-only="t">試験の形 <span class="en" data-t="t"></span></button><button type="button" class="ctrl" data-only="again">🔁 もういちど <span class="en" data-t="retry"></span></button></div>
       <div class="list-rows" id="rows"></div>
     </div>
 
     <!-- OHAYO_NEXT_CTA -->
-    <section class="ohayo-cta-wrap" aria-label="次の教材と体験レッスン">
+    <section class="ohayo-cta-wrap" aria-label="Recommended next">
       <div class="ohayo-cta-next">
-        <p class="ohayo-cta-kicker">▶︎ 次におすすめの教材</p>
+        <p class="ohayo-cta-kicker">▶︎ Keep Going! Recommended Next</p>
         <div class="ohayo-cta-grid">
           <a class="ohayo-cta-link" href="N3-1.html"><div><span class="ohayo-cta-tag">VOCAB</span><span class="ohayo-cta-name">N3 Vocabulary</span></div><span class="ohayo-cta-arrow">→</span></a>
           <a class="ohayo-cta-link" href="n3-grammar.html"><div><span class="ohayo-cta-tag">GRAMMAR</span><span class="ohayo-cta-name">JLPT N3 Grammar</span></div><span class="ohayo-cta-arrow">→</span></a>
@@ -645,16 +649,16 @@
       </div>
       <div class="ohayo-cta-lesson">
         <div>
-          <p class="ohayo-cta-lesson-eyebrow">🗣️ 会話で使ってみよう</p>
-          <h3>覚えたN3の言葉を、先生との会話で使ってみましょう！</h3>
-          <p>知っている言葉を口に出して使うと、会話力がぐっと伸びます。</p>
+          <p class="ohayo-cta-lesson-eyebrow">🗣️ SPEAK IT IN REAL CONVERSATION</p>
+          <h3>Want to use your new N3 words with a teacher?</h3>
+          <p>Try a relaxed 30-min Trial Lesson with Shinya (¥1,500 / ≈ $10).</p>
         </div>
-        <a class="ohayo-cta-btn" href="https://ohayocenter.com/#lessons">🌸 体験レッスンを見る →</a>
+        <a class="ohayo-cta-btn" href="https://ohayocenter.com/#lessons">🍫 Book Trial Lesson →</a>
       </div>
     </section>
 
     <div class="ohayo-support">
-      <p>この教材が役に立ったら、応援していただけるとうれしいです。</p>
+      <p>If this free material helped you, please consider supporting us!</p>
       <a class="ohayo-bmc-btn" href="https://buy.stripe.com/3cI28q51c3Iu86rcIhbjW0c" target="_blank" rel="noopener">
         <span aria-hidden="true" style="font-size:1.15em;line-height:1;">☕</span>
         <span>Support OHAYO CENTER</span>
@@ -663,6 +667,8 @@
   </main>
 
   <script>
+    const UI = {"start": "Start", "cont": "Continue", "rev": "Review mistakes", "none": "None now", "alldone": "All done!", "restart": "Start again from chapter 1", "contents": "Contents", "kanji": "Kanji", "lead": "250 questions in one book: from readings to test style.", "learned": "Learned", "v": "Verbs", "n": "Nouns", "t": "JLPT-style practice", "vd": "Reading, then meaning in easy Japanese.", "nd": "Words for daily life and work.", "td": "Reading, writing and context.", "random": "Random", "test": "10-question test", "list": "Word list", "trans": "Translation", "auto": "Auto audio", "quick": "Meaning only", "read": "How do you read it?", "mean": "Which one means the same?", "fit": "Which word fits?", "which": "Which kanji is right?", "listen": "Listen", "hint": "Hint", "correct": "Correct!", "readng": "The meaning is right. Check the reading.", "again": "You will see it again.", "green": "The answer is in green.", "easy": "In easy Japanese", "scene": "Where you use it", "next": "Next", "result": "See result", "known": "Learned", "retry": "Again", "notyet": "Not yet", "word": "Word only", "pass": "Well done! You passed the 80% goal.", "timeup": "Time is up. Try once more.", "aim": "Aim for 80% and try again.", "later": "You can review your mistakes at any time.", "perfect": "All correct! Wonderful.", "nomiss": "No mistakes to review.", "retest": "Try the test again", "nextset": "Next set", "all": "All", "fromall": "From all three chapters: %", "notfound": "Nothing found.", "point": "Note"};
+    const SCENES = {"天気・自然": "Weather, nature", "料理・食べもの": "Cooking, food", "料理・食事": "Cooking, meals", "くらし・家事": "Home, housework", "くらし・買い物": "Daily life, shopping", "お店・サービス": "Shops, services", "健康・からだ": "Health, body", "病院・安全": "Hospital, safety", "気持ち・こころ": "Feelings", "まいにちの会話": "Everyday talk", "仕事・学校": "Work, school", "ニュース・社会": "News, society", "ニュース・読み物": "News, reading", "お出かけ・観光": "Outings, sightseeing", "ていねいな会話": "Polite talk", "交通・外出": "Transport, going out", "外出・旅行": "Going out, travel", "買い物・お金": "Shopping, money"};
     const VERBS = [
       {"id": 1, "part": 1, "s": "赤信号で車が【止まる】。", "k": "止まる", "r": "とまる", "e": "to stop", "d": ["どまる", "やまる"], "audio": "n3-verb-audio/v001.mp3", "saudio": "n3-verb-sent-audio/s001.mp3", "easy": "動いていたものが その場でとまること", "easyDist": ["とても速く 走りだすこと", "高いところへ 上がること"], "scene": "🚉 外出・旅行", "level": 1, "hint": "信号が赤になったとき、車やバスがどうなりますか。", "tip": "にごらずに「とまる」と読みます。車や時計が動きをやめるイメージです。"},
       {"id": 2, "part": 1, "s": "楽しい時間はあっという間に【過ぎる】。", "k": "過ぎる", "r": "すぎる", "e": "to pass", "d": ["すきる", "つぎる"], "audio": "n3-verb-audio/v002.mp3", "saudio": "n3-verb-sent-audio/s002.mp3", "easy": "時間や場所が うしろへいくこと", "easyDist": ["これから新しく はじまること", "同じところで ずっと待つこと"], "scene": "💬 まいにちの会話", "level": 2, "hint": "時間がどんどん進んで、あとになっていく様子です。", "tip": "「ぎ」に点々がつく「すぎる」です。時間や季節が進むときによく使います。"},
@@ -868,58 +874,58 @@
       {"id": 100, "part": 4, "s": "日本での【生活】にもう慣れましたか。", "k": "生活", "r": "せいかつ", "e": "lifestyle / daily life", "d": ["せかつ", "ぜいかつ"], "audio": "n3-noun-audio/n100.mp3", "saudio": "n3-noun-sent-audio/s100.mp3", "easy": "毎日 食べて 寝て くらす こと", "easyDist": ["週末だけ 遠くへ 旅行に 行く こと", "お店で 高い 服を 買う こと"], "scene": "💬 まいにちの会話", "level": 1, "hint": "毎日食べたり働いたりして暮らしていくことです。", "tip": "最初はにごらず「せい」とのばします。「毎日の生活」「一人暮らしの生活」と使います。"}
     ];
     const TEST1 = [
-      {"id": 1, "qHtml": "事故で電車が<u>遅れて</u>います。", "choices": ["たおれて", "わすれて", "おくれて", "はずれて"], "ansIdx": 2, "ansDetail": "おくれて (遅れる: okureru)", "hint": "It means \"to be late\" or \"to be delayed\"."},
-      {"id": 2, "qHtml": "次の駅で<u>のりかえて</u>ください。", "choices": ["乗り換えて", "乗り交えて", "乗り越えて", "乗り変えて"], "ansIdx": 0, "ansDetail": "乗り換えて (乗り換える: norikaeru)", "hint": "The second kanji means \"to exchange\" or \"to substitute\"."},
-      {"id": 3, "qHtml": "道が（ ）いて、車が全然進まない。", "choices": ["空いて (すいて)", "混んで (こんで)", "開いて (あいて)", "迷って (まよって)"], "ansIdx": 1, "ansDetail": "混んで (混む: komu)", "hint": "Look for the verb that means \"to be crowded/congested\"."},
-      {"id": 4, "qHtml": "このバスは<u>急行</u>です。", "choices": ["きゅこう", "きゅうこ", "きょうこう", "きゅうこう"], "ansIdx": 3, "ansDetail": "きゅうこう (急行: kyūkō)", "hint": "Both kanji have long vowel sounds."},
-      {"id": 5, "qHtml": "<u>しゅうてん</u>まで乗ります。", "choices": ["終店", "秋点", "終点", "集中"], "ansIdx": 2, "ansDetail": "終点 (終点: shūten)", "hint": "The first kanji means \"end\", and the second means \"point/dot\"."},
-      {"id": 6, "qHtml": "<u>営業</u>の仕事をしています。", "choices": ["えいぎょ", "けいぎょう", "えいぎょう", "えいご"], "ansIdx": 2, "ansDetail": "えいぎょう (営業: eigyō)", "hint": "The reading has two long vowel sounds."},
-      {"id": 7, "qHtml": "明日までに<u>しりょう</u>を作ります。", "choices": ["仕料", "資料", "支料", "知料"], "ansIdx": 1, "ansDetail": "資料 (資料: shiryō)", "hint": "The first kanji is also used in 資格 (shikaku - qualifications) and 資本 (shihon - capital)."},
-      {"id": 8, "qHtml": "会議の（ ）を決める。", "choices": ["日常 (にちじょう)", "日記 (にっき)", "日光 (にっこう)", "日程 (にってい)"], "ansIdx": 3, "ansDetail": "日程 (日程: nittei)", "hint": "The word means \"schedule\" or \"itinerary\"."},
-      {"id": 9, "qHtml": "社長に<u>報告</u>します。", "choices": ["ほこく", "ほうごく", "ほうこく", "ぼうこく"], "ansIdx": 2, "ansDetail": "ほうこく (報告: hōkoku)", "hint": "The first character requires an elongated \"o\" sound. The second is an unvoiced \"k\"."},
-      {"id": 10, "qHtml": "<u>きゅうりょう</u>が上がった。", "choices": ["給金", "給料", "急料", "級料"], "ansIdx": 1, "ansDetail": "給料 (給料: kyūryō)", "hint": "The first kanji relates to \"supply/pay\" (給)."},
-      {"id": 11, "qHtml": "<u>具合</u>が悪いです。", "choices": ["ちょうし", "じょうたい", "ぐあい", "きぶん"], "ansIdx": 2, "ansDetail": "ぐあい (具合: guai)", "hint": "The word means \"condition\" or \"health state\"."},
-      {"id": 12, "qHtml": "病院で<u>ちゅうしゃ</u>を打ちました。", "choices": ["駐車", "注写", "注者", "注射"], "ansIdx": 3, "ansDetail": "注射 (注射: chūsha)", "hint": "The second kanji means \"to shoot\". (射)"},
-      {"id": 13, "qHtml": "熱があるので、（ ）を測ります。", "choices": ["体力 (たいりょく)", "体重 (たいじゅう)", "体温 (たいおん)", "身体 (しんたい)"], "ansIdx": 2, "ansDetail": "体温 (体温: taion)", "hint": "\"Body temperature\" is composed of \"Body\" (体) + \"Warm/Temp\" (温)."},
-      {"id": 14, "qHtml": "今日は<u>食欲</u>がありません。", "choices": ["しょっき", "しょくよう", "しょくのう", "しょくよく"], "ansIdx": 3, "ansDetail": "しょくよく (食欲: shokuyoku)", "hint": "The second kanji 欲 means \"desire\"."},
-      {"id": 15, "qHtml": "医者の<u>しんさつ</u>を受けます。", "choices": ["診断", "診察", "真察", "新札"], "ansIdx": 1, "ansDetail": "診察 (診察: shinsatsu)", "hint": "The first kanji 診 is used for medical examination."},
-      {"id": 16, "qHtml": "このサービスは<u>無料</u>です。", "choices": ["むだい", "ぶだい", "むりょう", "ぶりょう"], "ansIdx": 2, "ansDetail": "むりょう (無料: muryō)", "hint": "無 usually reads as \"mu\"."},
-      {"id": 17, "qHtml": "スーパーで<u>わりびき</u>の肉を買った。", "choices": ["割安", "割増し", "割引", "割合"], "ansIdx": 2, "ansDetail": "割引 (割引: waribiki)", "hint": "Generally written with just two kanji, meaning \"cut/discount\"."},
-      {"id": 18, "qHtml": "この靴はとても（ ）が良いです。", "choices": ["量 (りょう)", "紐 (ひも)", "柄 (がら)", "質 (しつ)"], "ansIdx": 3, "ansDetail": "質 (質: shitsu)", "hint": "The word means \"quality\"."},
-      {"id": 19, "qHtml": "<u>領収書</u>をください。", "choices": ["りょうしゅうしょ", "りょうしゅしょ", "りょしゅうしょ", "りょうじゅうしょ"], "ansIdx": 0, "ansDetail": "りょうしゅうしょ (領収書: ryōshūsho)", "hint": "Both the first and second characters require long vowels."},
-      {"id": 20, "qHtml": "<u>げんきん</u>で払います。", "choices": ["減金", "元金", "限金", "現金"], "ansIdx": 3, "ansDetail": "現金 (現金: genkin)", "hint": "The first kanji \"現\" means \"present/actual\"."},
-      {"id": 21, "qHtml": "部屋を<u>片付けました</u>。", "choices": ["かたづけりました", "かたつけました", "かたづけました", "かたちゅけました"], "ansIdx": 2, "ansDetail": "かたづけました (片付ける: katazukeru)", "hint": "Notice the ten-ten (voicing marks) on \"tsu\"."},
-      {"id": 22, "qHtml": "週末に<u>せんたく</u>をします。", "choices": ["選択", "洗濯", "洗浄", "選たく"], "ansIdx": 1, "ansDetail": "洗濯 (洗濯: sentaku)", "hint": "Both kanji have the \"water\" radical on the left side."},
-      {"id": 23, "qHtml": "ゴミは（ ）に分けて捨ててください。", "choices": ["書類 (しょるい)", "種類 (しゅるい)", "人類 (じんるい)", "種族 (しゅぞく)"], "ansIdx": 1, "ansDetail": "種類 (種類: shurui)", "hint": "The correct word means \"kind\" or \"type\"."},
-      {"id": 24, "qHtml": "<u>約束</u>の時間を守る。", "choices": ["やっそく", "やくぞく", "やくそぐ", "やくそく"], "ansIdx": 3, "ansDetail": "やくそく (約束: yakusoku)", "hint": "There are no voiced consonants (ten-ten marks) in this reading."},
-      {"id": 25, "qHtml": "友達をパーティーに<u>しょうたい</u>した。", "choices": ["招待", "招持", "紹介", "昭待"], "ansIdx": 0, "ansDetail": "招待 (招待: shōtai)", "hint": "The first kanji means \"to invite\" (招く)."}
+      {"id": 1, "qHtml": "事故で電車が<u>遅れて</u>います。", "choices": ["たおれて", "わすれて", "おくれて", "はずれて"], "ansIdx": 2, "ansDetail": "おくれて (遅れる: okureru)", "hint": "It means \"to be late\" or \"to be delayed\".", "hintJa": "「時間におそくなる」という意味です。"},
+      {"id": 2, "qHtml": "次の駅で<u>のりかえて</u>ください。", "choices": ["乗り換えて", "乗り交えて", "乗り越えて", "乗り変えて"], "ansIdx": 0, "ansDetail": "乗り換えて (乗り換える: norikaeru)", "hint": "The second kanji means \"to exchange\" or \"to substitute\".", "hintJa": "「換」は「かえる」という意味の漢字です。"},
+      {"id": 3, "qHtml": "道が（ ）いて、車が全然進まない。", "choices": ["空いて (すいて)", "混んで (こんで)", "開いて (あいて)", "迷って (まよって)"], "ansIdx": 1, "ansDetail": "混んで (混む: komu)", "hint": "Look for the verb that means \"to be crowded/congested\".", "hintJa": "人や車が多くて動けない、という意味の動詞です。"},
+      {"id": 4, "qHtml": "このバスは<u>急行</u>です。", "choices": ["きゅこう", "きゅうこ", "きょうこう", "きゅうこう"], "ansIdx": 3, "ansDetail": "きゅうこう (急行: kyūkō)", "hint": "Both kanji have long vowel sounds.", "hintJa": "「きゅう」も「こう」も長くのばします。"},
+      {"id": 5, "qHtml": "<u>しゅうてん</u>まで乗ります。", "choices": ["終店", "秋点", "終点", "集中"], "ansIdx": 2, "ansDetail": "終点 (終点: shūten)", "hint": "The first kanji means \"end\", and the second means \"point/dot\".", "hintJa": "「終」は「おわり」、「点」は「ばしょ」を表します。"},
+      {"id": 6, "qHtml": "<u>営業</u>の仕事をしています。", "choices": ["えいぎょ", "けいぎょう", "えいぎょう", "えいご"], "ansIdx": 2, "ansDetail": "えいぎょう (営業: eigyō)", "hint": "The reading has two long vowel sounds.", "hintJa": "「えい」も「ぎょう」も長くのばします。"},
+      {"id": 7, "qHtml": "明日までに<u>しりょう</u>を作ります。", "choices": ["仕料", "資料", "支料", "知料"], "ansIdx": 1, "ansDetail": "資料 (資料: shiryō)", "hint": "The first kanji is also used in 資格 (shikaku - qualifications) and 資本 (shihon - capital).", "hintJa": "「資」は「資格」「資本」にも使います。"},
+      {"id": 8, "qHtml": "会議の（ ）を決める。", "choices": ["日常 (にちじょう)", "日記 (にっき)", "日光 (にっこう)", "日程 (にってい)"], "ansIdx": 3, "ansDetail": "日程 (日程: nittei)", "hint": "The word means \"schedule\" or \"itinerary\".", "hintJa": "「いつ何をするか」の予定のことです。"},
+      {"id": 9, "qHtml": "社長に<u>報告</u>します。", "choices": ["ほこく", "ほうごく", "ほうこく", "ぼうこく"], "ansIdx": 2, "ansDetail": "ほうこく (報告: hōkoku)", "hint": "The first character requires an elongated \"o\" sound. The second is an unvoiced \"k\".", "hintJa": "「ほう」は長くのばします。「こく」はにごりません。"},
+      {"id": 10, "qHtml": "<u>きゅうりょう</u>が上がった。", "choices": ["給金", "給料", "急料", "級料"], "ansIdx": 1, "ansDetail": "給料 (給料: kyūryō)", "hint": "The first kanji relates to \"supply/pay\" (給).", "hintJa": "「給」は「あたえる」という意味の漢字です。"},
+      {"id": 11, "qHtml": "<u>具合</u>が悪いです。", "choices": ["ちょうし", "じょうたい", "ぐあい", "きぶん"], "ansIdx": 2, "ansDetail": "ぐあい (具合: guai)", "hint": "The word means \"condition\" or \"health state\".", "hintJa": "体やものの「ちょうし」のことです。"},
+      {"id": 12, "qHtml": "病院で<u>ちゅうしゃ</u>を打ちました。", "choices": ["駐車", "注写", "注者", "注射"], "ansIdx": 3, "ansDetail": "注射 (注射: chūsha)", "hint": "The second kanji means \"to shoot\". (射)", "hintJa": "「射」は「うつ」という意味の漢字です。"},
+      {"id": 13, "qHtml": "熱があるので、（ ）を測ります。", "choices": ["体力 (たいりょく)", "体重 (たいじゅう)", "体温 (たいおん)", "身体 (しんたい)"], "ansIdx": 2, "ansDetail": "体温 (体温: taion)", "hint": "\"Body temperature\" is composed of \"Body\" (体) + \"Warm/Temp\" (温).", "hintJa": "「体」と「温」で「からだの温度」です。"},
+      {"id": 14, "qHtml": "今日は<u>食欲</u>がありません。", "choices": ["しょっき", "しょくよう", "しょくのう", "しょくよく"], "ansIdx": 3, "ansDetail": "しょくよく (食欲: shokuyoku)", "hint": "The second kanji 欲 means \"desire\".", "hintJa": "「欲」は「ほしいと思う気持ち」を表します。"},
+      {"id": 15, "qHtml": "医者の<u>しんさつ</u>を受けます。", "choices": ["診断", "診察", "真察", "新札"], "ansIdx": 1, "ansDetail": "診察 (診察: shinsatsu)", "hint": "The first kanji 診 is used for medical examination.", "hintJa": "「診」は医者がみるときに使う漢字です。"},
+      {"id": 16, "qHtml": "このサービスは<u>無料</u>です。", "choices": ["むだい", "ぶだい", "むりょう", "ぶりょう"], "ansIdx": 2, "ansDetail": "むりょう (無料: muryō)", "hint": "無 usually reads as \"mu\".", "hintJa": "「無」は、ふつう「む」と読みます。"},
+      {"id": 17, "qHtml": "スーパーで<u>わりびき</u>の肉を買った。", "choices": ["割安", "割増し", "割引", "割合"], "ansIdx": 2, "ansDetail": "割引 (割引: waribiki)", "hint": "Generally written with just two kanji, meaning \"cut/discount\".", "hintJa": "ふつう漢字二つで書きます。「安くすること」です。"},
+      {"id": 18, "qHtml": "この靴はとても（ ）が良いです。", "choices": ["量 (りょう)", "紐 (ひも)", "柄 (がら)", "質 (しつ)"], "ansIdx": 3, "ansDetail": "質 (質: shitsu)", "hint": "The word means \"quality\".", "hintJa": "「ものがいいか悪いか」を表す言葉です。"},
+      {"id": 19, "qHtml": "<u>領収書</u>をください。", "choices": ["りょうしゅうしょ", "りょうしゅしょ", "りょしゅうしょ", "りょうじゅうしょ"], "ansIdx": 0, "ansDetail": "りょうしゅうしょ (領収書: ryōshūsho)", "hint": "Both the first and second characters require long vowels.", "hintJa": "「りょう」も「しゅう」も長くのばします。"},
+      {"id": 20, "qHtml": "<u>げんきん</u>で払います。", "choices": ["減金", "元金", "限金", "現金"], "ansIdx": 3, "ansDetail": "現金 (現金: genkin)", "hint": "The first kanji \"現\" means \"present/actual\".", "hintJa": "「現」は「今ここにある」という意味です。"},
+      {"id": 21, "qHtml": "部屋を<u>片付けました</u>。", "choices": ["かたづけりました", "かたつけました", "かたづけました", "かたちゅけました"], "ansIdx": 2, "ansDetail": "かたづけました (片付ける: katazukeru)", "hint": "Notice the ten-ten (voicing marks) on \"tsu\".", "hintJa": "「づ」の点々に気をつけましょう。"},
+      {"id": 22, "qHtml": "週末に<u>せんたく</u>をします。", "choices": ["選択", "洗濯", "洗浄", "選たく"], "ansIdx": 1, "ansDetail": "洗濯 (洗濯: sentaku)", "hint": "Both kanji have the \"water\" radical on the left side.", "hintJa": "二つの漢字の左に「さんずい（氵）」があります。"},
+      {"id": 23, "qHtml": "ゴミは（ ）に分けて捨ててください。", "choices": ["書類 (しょるい)", "種類 (しゅるい)", "人類 (じんるい)", "種族 (しゅぞく)"], "ansIdx": 1, "ansDetail": "種類 (種類: shurui)", "hint": "The correct word means \"kind\" or \"type\".", "hintJa": "「分けたグループ」のことです。"},
+      {"id": 24, "qHtml": "<u>約束</u>の時間を守る。", "choices": ["やっそく", "やくぞく", "やくそぐ", "やくそく"], "ansIdx": 3, "ansDetail": "やくそく (約束: yakusoku)", "hint": "There are no voiced consonants (ten-ten marks) in this reading.", "hintJa": "点々のつく音は一つもありません。"},
+      {"id": 25, "qHtml": "友達をパーティーに<u>しょうたい</u>した。", "choices": ["招待", "招持", "紹介", "昭待"], "ansIdx": 0, "ansDetail": "招待 (招待: shōtai)", "hint": "The first kanji means \"to invite\" (招く).", "hintJa": "「招」は「まねく」という意味の漢字です。"}
     ];
     const TEST2 = [
-      {"id": 1, "qHtml": "この駐車場は<u>くうしゃ</u>です。", "choices": ["空間", "空車", "満車", "穴車"], "ansIdx": 1, "ansDetail": "空車 (空車: kūsha)", "hint": "Represents \"empty/available vehicle space\". The opposite of full (満車)."},
-      {"id": 2, "qHtml": "車を<u>まえむき</u>に駐車してください。", "choices": ["後向き", "前向", "縦向き", "前向き"], "ansIdx": 3, "ansDetail": "前向き (前向き: maemuki)", "hint": "The kanji 前 means \"front\", and 向き means \"facing\"."},
-      {"id": 3, "qHtml": "この駐車場の<u>りょうきん</u>はいくらですか。", "choices": ["良金", "料金", "料銀", "領金"], "ansIdx": 1, "ansDetail": "料金 (料金: ryōkin)", "hint": "Both kanji mean \"fee/money\". The first kanji is also used in 料理 (ryōri)."},
-      {"id": 4, "qHtml": "駐車場が<u>まんしゃ</u>で入れない。", "choices": ["万車", "満者", "満車", "漫車"], "ansIdx": 2, "ansDetail": "満車 (満車: mansha)", "hint": "The first kanji means \"full\" or \"satisfied\"."},
-      {"id": 5, "qHtml": "<u>あんない</u>板を見て行きましょう。", "choices": ["案外", "室内", "案向", "案内"], "ansIdx": 3, "ansDetail": "案内 (案内: annai)", "hint": "The word implies \"guiding\" or \"showing around\"."},
-      {"id": 6, "qHtml": "<u>とっきゅう</u>電車に乗ります。", "choices": ["得急", "特急", "特及", "突急"], "ansIdx": 1, "ansDetail": "特急 (特急: tokkyū)", "hint": "\"Special\" (特) + \"Express\" (急)."},
-      {"id": 7, "qHtml": "白い<u>せん</u>の内側でお待ちください。", "choices": ["糸", "綿", "緑", "線"], "ansIdx": 3, "ansDetail": "線 (線: sen)", "hint": "Do not confuse with \"thread\" (糸) or \"cotton\" (綿). The kanji for \"line\" is 線."},
-      {"id": 8, "qHtml": "間もなく電車が<u>はっしゃ</u>します。", "choices": ["停車", "初車", "廃車", "発車"], "ansIdx": 3, "ansDetail": "発車 (発車: hassha)", "hint": "The first kanji means \"to depart/emit\"."},
-      {"id": 9, "qHtml": "この電車は<u>かくえき</u>停車です。", "choices": ["客駅", "各駅", "閣駅", "絡駅"], "ansIdx": 1, "ansDetail": "各駅 (各駅: kakueki)", "hint": "The first kanji means \"each\" or \"every\"."},
-      {"id": 10, "qHtml": "<u>じょうしゃ</u>券を拝見します。", "choices": ["乗り車", "状車", "乗車", "乗者"], "ansIdx": 2, "ansDetail": "乗車 (乗車: jōsha)", "hint": "The kanji 乗 is used for \"riding\" a vehicle."},
-      {"id": 11, "qHtml": "次の<u>ていりゅうじょ</u>でバスを降ります。", "choices": ["停留所", "停流所", "定留所", "定流所"], "ansIdx": 0, "ansDetail": "停留所 (停留所: teiryūjo)", "hint": "Means a place to stop and stay (for a bus)."},
-      {"id": 12, "qHtml": "バスに乗るときに<u>せいりけん</u>を取ります。", "choices": ["整利券", "整理巻", "整理券", "制理券"], "ansIdx": 2, "ansDetail": "整理券 (整理券: seiriken)", "hint": "券 means \"ticket\"."},
-      {"id": 13, "qHtml": "バスの<u>うんちん</u>を払います。", "choices": ["運金", "運費", "運代", "運賃"], "ansIdx": 3, "ansDetail": "運賃 (運賃: unchin)", "hint": "賃 implies a charge or fare."},
-      {"id": 14, "qHtml": "次の駅で電車を<u>おります</u>。", "choices": ["下ります", "退ります", "降ります", "落ちます"], "ansIdx": 2, "ansDetail": "降ります (降りる: oriru)", "hint": "To \"get off\" a vehicle is written with the kanji that means descend/fall."},
-      {"id": 15, "qHtml": "お年寄りに席を<u>ゆずり</u>ました。", "choices": ["渡り", "護り", "許り", "譲り"], "ansIdx": 3, "ansDetail": "譲り (譲る: yuzuru)", "hint": "This kanji has the \"words\" radical (言) on the left."},
-      {"id": 16, "qHtml": "次の<u>こうさてん</u>を右に曲がります。", "choices": ["校差点", "交差店", "交差点", "高差点"], "ansIdx": 2, "ansDetail": "交差点 (交差点: kōsaten)", "hint": "An intersection is a \"point\" (点) where lines \"cross\" (交差)."},
-      {"id": 17, "qHtml": "<u>しんごう</u>が赤に変わりました。", "choices": ["信号", "心号", "申号", "震号"], "ansIdx": 0, "ansDetail": "信号 (信号: shingō)", "hint": "The first kanji implies trust or signal (信)."},
-      {"id": 18, "qHtml": "<u>おうだん</u>歩道を渡りましょう。", "choices": ["縦断", "黄段", "黄金", "横断"], "ansIdx": 3, "ansDetail": "横断 (横断: ōdan)", "hint": "The word implies cutting \"across\" (横)."},
-      {"id": 19, "qHtml": "<u>ふみきり</u>の前で一時停止します。", "choices": ["踏切", "踏段", "越切", "歩切"], "ansIdx": 0, "ansDetail": "踏切 (踏切: fumikiri)", "hint": "It is a crossing where the train \"cuts\" (切) through the path you \"step on\" (踏)."},
-      {"id": 20, "qHtml": "道が<u>こんで</u>いて、全然進みません。", "choices": ["困んで", "結んで", "組んで", "混んで"], "ansIdx": 3, "ansDetail": "混んで (混む: komu)", "hint": "Meaning \"to be crowded/congested\". Has the \"water\" radical on the left."},
-      {"id": 21, "qHtml": "ここで遊ぶのは<u>きけん</u>です。", "choices": ["気険", "棄険", "危検", "危険"], "ansIdx": 3, "ansDetail": "危険 (危険: kiken)", "hint": "The opposite of safety. Both kanji represent \"danger\" or \"peril\"."},
-      {"id": 22, "qHtml": "<u>あんぜん</u>第一で運転してください。", "choices": ["案全", "安全", "安前", "暗全"], "ansIdx": 1, "ansDetail": "安全 (安全: anzen)", "hint": "Meaning \"peaceful\" (安) and \"complete/entire\" (全)."},
-      {"id": 23, "qHtml": "電車が駅を<u>つうか</u>しました。", "choices": ["通行", "通科", "通過", "通火"], "ansIdx": 2, "ansDetail": "通過 (通過: tsūka)", "hint": "The second kanji is the same one used in 過去 (past) and 過ぎる (to pass)."},
-      {"id": 24, "qHtml": "新幹線が間もなく<u>とうちゃく</u>します。", "choices": ["到着", "倒着", "当着", "党着"], "ansIdx": 0, "ansDetail": "到着 (到着: tōchaku)", "hint": "The first kanji has the \"knife/sword\" radical on the right (刂)."},
-      {"id": 25, "qHtml": "ここを<u>まっすぐ</u>進んでください。", "choices": ["正っ直ぐ", "真っ直く", "真っ直", "真っ直ぐ"], "ansIdx": 3, "ansDetail": "真っ直ぐ (真っ直ぐ: massugu)", "hint": "Usually written with 真 (true/real) + 直 (straight) and small \"tsu\"."}
+      {"id": 1, "qHtml": "この駐車場は<u>くうしゃ</u>です。", "choices": ["空間", "空車", "満車", "穴車"], "ansIdx": 1, "ansDetail": "空車 (空車: kūsha)", "hint": "Represents \"empty/available vehicle space\". The opposite of full (満車).", "hintJa": "「車をとめるところがある」ことです。反対は「満車」です。"},
+      {"id": 2, "qHtml": "車を<u>まえむき</u>に駐車してください。", "choices": ["後向き", "前向", "縦向き", "前向き"], "ansIdx": 3, "ansDetail": "前向き (前向き: maemuki)", "hint": "The kanji 前 means \"front\", and 向き means \"facing\".", "hintJa": "「前」と「向き」で「前を向くこと」です。"},
+      {"id": 3, "qHtml": "この駐車場の<u>りょうきん</u>はいくらですか。", "choices": ["良金", "料金", "料銀", "領金"], "ansIdx": 1, "ansDetail": "料金 (料金: ryōkin)", "hint": "Both kanji mean \"fee/money\". The first kanji is also used in 料理 (ryōri).", "hintJa": "二つともお金に関係があります。「料」は「料理」にも使います。"},
+      {"id": 4, "qHtml": "駐車場が<u>まんしゃ</u>で入れない。", "choices": ["万車", "満者", "満車", "漫車"], "ansIdx": 2, "ansDetail": "満車 (満車: mansha)", "hint": "The first kanji means \"full\" or \"satisfied\".", "hintJa": "「満」は「いっぱい」という意味です。"},
+      {"id": 5, "qHtml": "<u>あんない</u>板を見て行きましょう。", "choices": ["案外", "室内", "案向", "案内"], "ansIdx": 3, "ansDetail": "案内 (案内: annai)", "hint": "The word implies \"guiding\" or \"showing around\".", "hintJa": "「道や場所を教えること」です。"},
+      {"id": 6, "qHtml": "<u>とっきゅう</u>電車に乗ります。", "choices": ["得急", "特急", "特及", "突急"], "ansIdx": 1, "ansDetail": "特急 (特急: tokkyū)", "hint": "\"Special\" (特) + \"Express\" (急).", "hintJa": "「特別」の「特」と「急ぐ」の「急」です。"},
+      {"id": 7, "qHtml": "白い<u>せん</u>の内側でお待ちください。", "choices": ["糸", "綿", "緑", "線"], "ansIdx": 3, "ansDetail": "線 (線: sen)", "hint": "Do not confuse with \"thread\" (糸) or \"cotton\" (綿). The kanji for \"line\" is 線.", "hintJa": "「糸」や「綿」とまちがえないようにしましょう。"},
+      {"id": 8, "qHtml": "間もなく電車が<u>はっしゃ</u>します。", "choices": ["停車", "初車", "廃車", "発車"], "ansIdx": 3, "ansDetail": "発車 (発車: hassha)", "hint": "The first kanji means \"to depart/emit\".", "hintJa": "「発」は「出る」という意味です。"},
+      {"id": 9, "qHtml": "この電車は<u>かくえき</u>停車です。", "choices": ["客駅", "各駅", "閣駅", "絡駅"], "ansIdx": 1, "ansDetail": "各駅 (各駅: kakueki)", "hint": "The first kanji means \"each\" or \"every\".", "hintJa": "「各」は「それぞれ」という意味です。"},
+      {"id": 10, "qHtml": "<u>じょうしゃ</u>券を拝見します。", "choices": ["乗り車", "状車", "乗車", "乗者"], "ansIdx": 2, "ansDetail": "乗車 (乗車: jōsha)", "hint": "The kanji 乗 is used for \"riding\" a vehicle.", "hintJa": "「乗」は「乗る」ときに使う漢字です。"},
+      {"id": 11, "qHtml": "次の<u>ていりゅうじょ</u>でバスを降ります。", "choices": ["停留所", "停流所", "定留所", "定流所"], "ansIdx": 0, "ansDetail": "停留所 (停留所: teiryūjo)", "hint": "Means a place to stop and stay (for a bus).", "hintJa": "バスが「とまって、とどまる」場所です。"},
+      {"id": 12, "qHtml": "バスに乗るときに<u>せいりけん</u>を取ります。", "choices": ["整利券", "整理巻", "整理券", "制理券"], "ansIdx": 2, "ansDetail": "整理券 (整理券: seiriken)", "hint": "券 means \"ticket\".", "hintJa": "「券」は「きっぷ」という意味です。"},
+      {"id": 13, "qHtml": "バスの<u>うんちん</u>を払います。", "choices": ["運金", "運費", "運代", "運賃"], "ansIdx": 3, "ansDetail": "運賃 (運賃: unchin)", "hint": "賃 implies a charge or fare.", "hintJa": "「賃」は「はらうお金」を表します。"},
+      {"id": 14, "qHtml": "次の駅で電車を<u>おります</u>。", "choices": ["下ります", "退ります", "降ります", "落ちます"], "ansIdx": 2, "ansDetail": "降ります (降りる: oriru)", "hint": "To \"get off\" a vehicle is written with the kanji that means descend/fall.", "hintJa": "乗り物から出るときは「降りる」と書きます。"},
+      {"id": 15, "qHtml": "お年寄りに席を<u>ゆずり</u>ました。", "choices": ["渡り", "護り", "許り", "譲り"], "ansIdx": 3, "ansDetail": "譲り (譲る: yuzuru)", "hint": "This kanji has the \"words\" radical (言) on the left.", "hintJa": "左に「ごんべん（言）」がある漢字です。"},
+      {"id": 16, "qHtml": "次の<u>こうさてん</u>を右に曲がります。", "choices": ["校差点", "交差店", "交差点", "高差点"], "ansIdx": 2, "ansDetail": "交差点 (交差点: kōsaten)", "hint": "An intersection is a \"point\" (点) where lines \"cross\" (交差).", "hintJa": "道と道が「交わる」「点」です。"},
+      {"id": 17, "qHtml": "<u>しんごう</u>が赤に変わりました。", "choices": ["信号", "心号", "申号", "震号"], "ansIdx": 0, "ansDetail": "信号 (信号: shingō)", "hint": "The first kanji implies trust or signal (信).", "hintJa": "「信」は「合図」も表します。"},
+      {"id": 18, "qHtml": "<u>おうだん</u>歩道を渡りましょう。", "choices": ["縦断", "黄段", "黄金", "横断"], "ansIdx": 3, "ansDetail": "横断 (横断: ōdan)", "hint": "The word implies cutting \"across\" (横).", "hintJa": "道を「横」に通ることです。"},
+      {"id": 19, "qHtml": "<u>ふみきり</u>の前で一時停止します。", "choices": ["踏切", "踏段", "越切", "歩切"], "ansIdx": 0, "ansDetail": "踏切 (踏切: fumikiri)", "hint": "It is a crossing where the train \"cuts\" (切) through the path you \"step on\" (踏).", "hintJa": "「踏む」と「切る」の漢字です。線路をわたるところです。"},
+      {"id": 20, "qHtml": "道が<u>こんで</u>いて、全然進みません。", "choices": ["困んで", "結んで", "組んで", "混んで"], "ansIdx": 3, "ansDetail": "混んで (混む: komu)", "hint": "Meaning \"to be crowded/congested\". Has the \"water\" radical on the left.", "hintJa": "「人や車がいっぱい」という意味です。左に「さんずい（氵）」があります。"},
+      {"id": 21, "qHtml": "ここで遊ぶのは<u>きけん</u>です。", "choices": ["気険", "棄険", "危検", "危険"], "ansIdx": 3, "ansDetail": "危険 (危険: kiken)", "hint": "The opposite of safety. Both kanji represent \"danger\" or \"peril\".", "hintJa": "「安全」の反対です。"},
+      {"id": 22, "qHtml": "<u>あんぜん</u>第一で運転してください。", "choices": ["案全", "安全", "安前", "暗全"], "ansIdx": 1, "ansDetail": "安全 (安全: anzen)", "hint": "Meaning \"peaceful\" (安) and \"complete/entire\" (全).", "hintJa": "「安」と「全」で「あぶなくない」という意味です。"},
+      {"id": 23, "qHtml": "電車が駅を<u>つうか</u>しました。", "choices": ["通行", "通科", "通過", "通火"], "ansIdx": 2, "ansDetail": "通過 (通過: tsūka)", "hint": "The second kanji is the same one used in 過去 (past) and 過ぎる (to pass).", "hintJa": "「過」は「過去」「過ぎる」にも使います。"},
+      {"id": 24, "qHtml": "新幹線が間もなく<u>とうちゃく</u>します。", "choices": ["到着", "倒着", "当着", "党着"], "ansIdx": 0, "ansDetail": "到着 (到着: tōchaku)", "hint": "The first kanji has the \"knife/sword\" radical on the right (刂).", "hintJa": "「到」の右に「りっとう（刂）」があります。"},
+      {"id": 25, "qHtml": "ここを<u>まっすぐ</u>進んでください。", "choices": ["正っ直ぐ", "真っ直く", "真っ直", "真っ直ぐ"], "ansIdx": 3, "ansDetail": "真っ直ぐ (真っ直ぐ: massugu)", "hint": "Usually written with 真 (true/real) + 直 (straight) and small \"tsu\".", "hintJa": "「真」と「直」の漢字です。小さい「っ」も書きます。"}
     ];
 
     /* Words and questions. The four saved records of the old pages are used as they are, so nothing a student did is lost:
@@ -931,9 +937,9 @@
       TEST1.map(q => ({ ...q, c: 't', set: 1, key: STORE.t1, saudio: `kanji3-1-audio/q${String(q.id).padStart(2, '0')}.mp3` })),
       TEST2.map(q => ({ ...q, c: 't', set: 2, key: STORE.t2, saudio: `kanji3-2-audio/q${String(q.id).padStart(2, '0')}.mp3` })));
     const CHAPS = {
-      v: { no: '第1章', ja: '動詞', ruby: '<ruby>動詞<rt>どうし</rt></ruby>', en: 'Verbs', sets: 4, buddy: 'minami', text: '<span>読み方 → やさしい日本語の意味。</span> <span class="en">Reading, then meaning in easy Japanese.</span>' },
-      n: { no: '第2章', ja: '名詞', ruby: '<ruby>名詞<rt>めいし</rt></ruby>', en: 'Nouns', sets: 4, buddy: 'onimaru', text: '<span>生活や仕事でよく使うことば。</span> <span class="en">Words for daily life and work.</span>' },
-      t: { no: '第3章', ja: '試験の形', ruby: '<ruby>試験<rt>しけん</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>', en: 'JLPT-style practice', sets: 2, buddy: 'shinya', text: '<span>JLPTの形の問題。読み・書き・文に合うことば。</span> <span class="en">Reading, writing and context.</span>' }
+      v: { no: '第1章', ja: '動詞', ruby: '<ruby>動詞<rt>どうし</rt></ruby>', sets: 4, buddy: 'minami', text: '<span>読み方 → やさしい日本語の意味。</span>' },
+      n: { no: '第2章', ja: '名詞', ruby: '<ruby>名詞<rt>めいし</rt></ruby>', sets: 4, buddy: 'onimaru', text: '<span>生活や仕事でよく使うことば。</span>' },
+      t: { no: '第3章', ja: '試験の形', ruby: '<ruby>試験<rt>しけん</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>', sets: 2, buddy: 'shinya', text: '<span>JLPTの形の問題。読み・書き・文に合うことば。</span>' }
     };
     const EXAM_SIZE = 10, EXAM_SEC = 240;
     const $ = id => document.getElementById(id);
@@ -941,6 +947,13 @@
     const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage off */ } };
     const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
     const plain = w => w.c === 't' ? '' : w.s.replace(/[【】]/g, '');
+
+    /* ---------- translation: the page is in Japanese, with a small line in the language chosen with the 🌐 button ---------- */
+    const siteLang = () => document.documentElement.dataset.siteLang || 'en';
+    const tr = (key, en) => { const x = window.OhayoI18n ? OhayoI18n.t(key) : key; return x === key ? en : x; };
+    const ui = k => tr('ui:' + k, UI[k]);
+    const T = k => `<span class="en">${ui(k)}</span>`;
+    const gloss = w => tr(`${w.c}:${w.id}`, w.e), note = w => tr(`t${w.set}:${w.id}`, w.hint);
 
     let cache = {};
     function status(w) { // 'ok' | 'again' | ''
@@ -989,15 +1002,15 @@
       cache = {};
       const ok = count(ITEMS, 'ok'), again = count(ITEMS, 'again'), place = nextPlace(), started = ok + again > 0;
       $('allNum').textContent = `${ok} / ${ITEMS.length}`; $('allBar').style.width = ok / ITEMS.length * 100 + '%';
-      $('goBtn').innerHTML = place ? `▶︎ ${started ? 'つづきから' : 'はじめる'} <span class="en">${started ? 'Continue' : 'Start'}</span><small>${setName(place[0], +place[1])}</small>` : '🎉 全部おわりました！ <span class="en">All done!</span><small>もう一度、第1章から</small>';
+      $('goBtn').innerHTML = place ? `▶︎ ${started ? 'つづきから' : 'はじめる'} ${T(started ? 'cont' : 'start')}<small>${setName(place[0], +place[1])}</small>` : '🎉 全部おわりました！ ' + T('alldone') + '<small>もう一度、第1章から ' + T('restart') + '</small>';
       $('goBtn').onclick = () => go(place ? place[0] + place[1] : 'v1');
-      $('againBtn').innerHTML = `🔁 まちがえた問題 <span class="en">Review mistakes</span><small>${again ? `3つの章から ${again}問` : 'いまは ありません'}</small>`;
+      $('againBtn').innerHTML = `🔁 まちがえた問題 ${T('rev')}<small>${again ? `3つの章から ${again}問 <span class="en">${ui('fromall').replace('%', again)}</span>` : 'いまは ありません ' + T('none')}</small>`;
       $('againBtn').disabled = !again;
       $('chaps').innerHTML = Object.entries(CHAPS).map(([c, h]) => {
         const all = inSet(c), n = count(all, 'ok'); let sets = '';
         for (let s = 1; s <= h.sets; s++) { const k = count(inSet(c, s), 'ok'); sets += `<button type="button" class="set-btn${k === 25 ? ' full' : ''}" data-go="${c}${s}">${(s - 1) * 25 + 1}〜${s * 25}<small>${k === 25 ? '✓ ' : ''}${k} / 25</small></button>`; }
-        sets += c === 't' ? `<button type="button" class="set-btn extra" data-go="exam">⏱ 10問テスト<small>${best() >= 0 ? `最高 ${best()}%` : '4分'}</small></button>` : `<button type="button" class="set-btn extra" data-go="${c}r">🎲 ランダム<small>25問</small></button>`;
-        return `<section class="chap" data-c="${c}"><div class="chap-head"><h2><i>${h.no}</i>${h.ruby} <span class="en">${h.en}</span></h2><span class="chap-num">${n} / ${all.length}</span></div><p>${h.text}</p><div class="bar"><i style="width:${n / all.length * 100}%"></i></div><div class="sets">${sets}</div></section>`;
+        sets += c === 't' ? `<button type="button" class="set-btn extra" data-go="exam">⏱ 10問テスト ${T('test')}<small>${best() >= 0 ? `最高 ${best()}%` : '4分'}</small></button>` : `<button type="button" class="set-btn extra" data-go="${c}r">🎲 ランダム ${T('random')}<small>25問</small></button>`;
+        return `<section class="chap" data-c="${c}"><div class="chap-head"><h2><i>${h.no}</i>${h.ruby} ${T(c)}</h2><span class="chap-num">${n} / ${all.length}</span></div><p>${h.text} ${T(c + 'd')}</p><div class="bar"><i style="width:${n / all.length * 100}%"></i></div><div class="sets">${sets}</div></section>`;
       }).join('');
     }
 
@@ -1013,7 +1026,7 @@
         const all = inSet(m[1], +m[2]), todo = all.filter(w => !status(w)).concat(all.filter(w => status(w) === 'again'));
         queue = todo.length ? todo : all; book.last = id; saveBook();
       }
-      $('runName').textContent = id === 'review' ? 'まちがえた問題' : id === 'exam' ? '10問テスト' : m[2] === 'r' ? `${CHAPS[m[1]].ja} ランダム` : setName(m[1], +m[2]);
+      $('runName').innerHTML = id === 'review' ? 'まちがえた問題 ' + T('rev') : id === 'exam' ? '10問テスト ' + T('test') : m[2] === 'r' ? `${CHAPS[m[1]].ja} ランダム ${T('random')}` : setName(m[1], +m[2]);
       $('timer').hidden = id !== 'exam'; showTime(); ask();
     }
     function showTime() { $('timer').textContent = `⏱ ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; }
@@ -1038,20 +1051,20 @@
       $('pill').textContent = `${CHAPS[w.c].no} ${CHAPS[w.c].ja}`;
       $('playBtn').hidden = !word; // for a test question the sound would give the answer away
       $('hint').classList.remove('show'); $('hintBtn').hidden = exam;
-      $('hint').textContent = `💡 ${w.hint}` + (word && showEn ? `（${w.e}）` : '');
+      $('hint').innerHTML = word ? `💡 ${w.hint} <span class="en">（${gloss(w)}）</span>` : `💡 ${w.hintJa} <span class="en">${note(w)}</span>`;
       $('sent').innerHTML = word ? w.s.replace(`【${w.k}】`, `<span class="target-word">${w.k}</span>`) : w.qHtml;
       $('readout').innerHTML = '';
       if (!word) {
         $('step').hidden = true;
-        $('prompt').innerHTML = !under ? '（　）に入ることばは？ <span class="en">Which word fits?</span>' : /^[ぁ-んー]+$/.test(under[1]) ? `「${under[1]}」の漢字は？ <span class="en">Which kanji is right?</span>` : `「${under[1]}」の読み方は？ <span class="en">How do you read it?</span>`;
+        $('prompt').innerHTML = !under ? '（　）に入ることばは？ ' + T('fit') : /^[ぁ-んー]+$/.test(under[1]) ? `「${under[1]}」の漢字は？ ${T('which')}` : `「${under[1]}」の読み方は？ ${T('read')}`;
         options(w.choices.map((t, i) => ({ t: t.replace(/ \((.+)\)$/, exam ? '' : ' <small>$1</small>'), ok: i === w.ansIdx })), 'four', ok => {
-          setStatus(w, ok); results.push({ w, ok });
+          setStatus(w, ok); results.push({ w, ok, meaning: true });
           explain(w, ok, true);
           if (auto && !exam) play(w.saudio, $('sentBtn'));
         });
       } else if (!second && !book.quick) {
         readOk = true; $('step').textContent = '1 読み方';
-        $('prompt').innerHTML = `「${w.k}」の読み方は？ <span class="en">How do you read it?</span>`;
+        $('prompt').innerHTML = `「${w.k}」の読み方は？ ${T('read')}`;
         options([{ t: w.r, ok: 1 }, ...w.d.map(t => ({ t }))], '', ok => {
           readOk = ok; $('readout').innerHTML = `<span class="revealed-read">${w.k}（${w.r}）</span>`;
           if (auto) play(w.saudio, $('playBtn'));
@@ -1060,31 +1073,35 @@
       } else {
         if (!second) readOk = true;
         $('step').textContent = book.quick ? '意味' : '2 意味'; $('readout').innerHTML = `<span class="revealed-read">${w.k}（${w.r}）</span>`;
-        $('prompt').innerHTML = `「${w.k}」と同じ意味は？ <span class="en">Which one means the same?</span>`;
+        $('prompt').innerHTML = `「${w.k}」と同じ意味は？ ${T('mean')}`;
         options([{ t: w.easy, ok: 1 }, ...w.easyDist.map(t => ({ t }))], 'vertical', ok => {
-          const all = ok && readOk; setStatus(w, all); results.push({ w, ok: all });
+          const all = ok && readOk; setStatus(w, all); results.push({ w, ok: all, meaning: ok });
           explain(w, all, ok); if (auto && !second) play(w.saudio, $('playBtn'));
         });
       }
       if (!second) toTop();
     }
     function explain(w, ok, meaningOk) {
-      const word = w.c !== 't', detail = word ? '' : w.ansDetail.replace(/ \((.+?): (.+)\)$/, showEn ? '（$1 $2）' : '（$1）');
+      const word = w.c !== 't', d = word ? null : w.ansDetail.match(/^(.+?) \((.+?): (.+)\)$/);
       $('hint').classList.remove('show');
-      $('expStatus').textContent = ok ? '✅ せいかい！' : word && meaningOk ? `👌 意味は せいかい。読み方は「${w.r}」です。` : word ? '💡 もう一度 出ます。' : `💡 答えは「${w.choices[w.ansIdx].replace(/ \(.+\)$/, '')}」です。`;
+      $('expStatus').innerHTML = ok ? '✅ せいかい！ ' + T('correct') : word && meaningOk ? `👌 意味は せいかい。読み方は「${w.r}」です。 ${T('readng')}` : word ? '💡 もう一度 出ます。 ' + T('again') : `💡 答えは「${w.choices[w.ansIdx].replace(/ \(.+\)$/, '')}」です。 ${T('green')}`;
       $('expStatus').className = 'exp-status ' + (ok ? 'yes' : 'no');
       $('expWord').hidden = !word;
       if (word) {
-        $('expEasy').textContent = w.easy; $('expEn').textContent = w.e; $('expScene').textContent = w.scene;
+        $('expEasy').textContent = w.easy; $('expEn').textContent = gloss(w); const sc = w.scene.replace(/^\S+ /, ''); $('expScene').innerHTML = `${w.scene} <span class="en">${tr('sc:' + sc, SCENES[sc])}</span>`;
         $('expGauge').innerHTML = [1, 2, 3, 4, 5].map(n => `<span class="dot ${n <= w.level ? 'on' : ''}"></span>`).join('');
       }
-      $('expTip').innerHTML = word ? `<strong>💡 ポイント：</strong>${w.tip}` : `<strong>${detail}</strong><br>${w.hint}`;
+      $('expTip').innerHTML = word ? `<strong>💡 ポイント：</strong>${w.tip}` : `<strong>${d[1]}（${d[2]}<span class="en"> ${d[3]}</span>）</strong><br>${w.hintJa}<span class="en tr">${note(w)}</span>`;
       $('wordBtn').hidden = !word; drawMark(w);
-      $('nextBtn').textContent = at + 1 < queue.length ? 'つぎへ →' : 'けっかを見る →';
+      $('nextBtn').innerHTML = at + 1 < queue.length ? `つぎへ ${T('next')} →` : `けっかを見る ${T('result')} →`;
       $('exp').classList.add('show');
-      setTimeout(() => { const over = $('nextBtn').getBoundingClientRect().bottom - innerHeight + 90; if (over > 0) move(Math.min(over, document.querySelector('.quiz-card').getBoundingClientRect().top - navBottom())); }, 60);
+      setTimeout(() => { // show the meaning (or the note) above the Next button, and keep the sentence on the screen
+        const box = s => document.querySelector(s).getBoundingClientRect();
+        const over = Math.max(box('#nextBtn').bottom - innerHeight + 12, box(word ? '#expWord .mini-info' : '#expTip').bottom + 8 - box('.next-row').top);
+        if (over > 0) move(Math.min(over, box('.sentence-box').top - navBottom()));
+      }, 60);
     }
-    function drawMark(w) { const ok = status(w) === 'ok'; $('markBtn').className = 'mark-btn ' + (ok ? 'is-master' : 'is-review'); $('markBtn').textContent = ok ? '✓ おぼえた' : '🔁 もういちど'; }
+    function drawMark(w) { const ok = status(w) === 'ok'; $('markBtn').className = 'mark-btn ' + (ok ? 'is-master' : 'is-review'); $('markBtn').innerHTML = ok ? `✓ おぼえた ${T('known')}` : `🔁 もういちど ${T('retry')}`; }
     function next() { if (!$('exp').classList.contains('show')) return; at++; if (at < queue.length) ask(); else finish(); }
     function finish() {
       turn++; clearInterval(clock);
@@ -1093,9 +1110,9 @@
       if (exam && !(book.best >= pct)) { book.best = Math.max(pct, best()); saveBook(); }
       const place = nextPlace(), other = place && place !== run;
       $('quiz').hidden = true; $('end').hidden = false; $('timer').hidden = true;
-      $('end').innerHTML = `<div class="end">` + (total ? `<div class="big">${good} / ${total}</div><p>${exam ? (pct >= 80 ? 'よくできました！ 合格の目安（80%）をこえました。' : left <= 0 ? '時間です。もう一度やってみましょう。' : '80%を目ざして、もう一度やってみましょう。') : miss.length ? 'まちがえた問題は、いつでも復習できます。' : '全部せいかい！ すばらしいです。'}</p>` : '<div class="big">🎉</div><p>まちがえた問題は ありません。</p>')
-        + `<div class="end-btns">${count(ITEMS, 'again') ? '<button type="button" class="next-btn" data-go="review">🔁 まちがえた問題</button>' : ''}${exam ? '<button type="button" class="ctrl" data-go="exam">⏱ もう一度テスト</button>' : other ? `<button type="button" class="ctrl" data-go="${place}">つぎ：${setName(place[0], +place[1])}</button>` : ''}<button type="button" class="ctrl" data-go="">もくじへ</button></div>`
-        + (miss.length ? `<ul class="miss">${miss.map(({ w }) => `<li>${w.c === 't' ? `${w.qHtml}<br><b>${w.ansDetail.replace(/ \(.+\)$/, '')}</b>` : `<b>${w.k}（${w.r}）</b> ${w.easy}`}</li>`).join('')}</ul>` : '') + '</div>';
+      $('end').innerHTML = `<div class="end">` + (total ? `<div class="big">${good} / ${total}</div><p>${exam ? (pct >= 80 ? 'よくできました！ 合格の目安（80%）をこえました。<br>' + T('pass') : left <= 0 ? '時間です。もう一度やってみましょう。<br>' + T('timeup') : '80%を目ざして、もう一度やってみましょう。<br>' + T('aim')) : miss.length ? 'まちがえた問題は、いつでも復習できます。<br>' + T('later') : '全部せいかい！ すばらしいです。<br>' + T('perfect')}</p>` : '<div class="big">🎉</div><p>まちがえた問題は ありません。<br>' + T('nomiss') + '</p>')
+        + `<div class="end-btns">${count(ITEMS, 'again') ? `<button type="button" class="next-btn" data-go="review">🔁 まちがえた問題 ${T('rev')}</button>` : ''}${exam ? `<button type="button" class="ctrl" data-go="exam">⏱ もう一度テスト ${T('retest')}</button>` : other ? `<button type="button" class="ctrl" data-go="${place}">つぎ：${setName(place[0], +place[1])} ${T('nextset')}</button>` : ''}<button type="button" class="ctrl" data-go="">もくじへ ${T('contents')}</button></div>`
+        + (miss.length ? `<ul class="miss">${miss.map(({ w }) => `<li>${w.c === 't' ? `${w.qHtml}<br><b>${w.ansDetail.replace(/ \(.+\)$/, '')}</b>` : `<b>${w.k}（${w.r}）</b> ${w.easy} <span class="en">${gloss(w)}</span>`}</li>`).join('')}</ul>` : '') + '</div>';
       toTop();
     }
 
@@ -1103,12 +1120,12 @@
     let only = 'all';
     function drawList() {
       const q = $('search').value.trim().toLowerCase();
-      const list = ITEMS.filter(w => (only === 'all' || (only === 'again' ? status(w) === 'again' : w.c === only)) && (!q || (w.c === 't' ? `${w.qHtml} ${w.ansDetail}` : `${w.k} ${w.r} ${w.easy} ${w.e} ${w.s}`).toLowerCase().includes(q)));
+      const list = ITEMS.filter(w => (only === 'all' || (only === 'again' ? status(w) === 'again' : w.c === only)) && (!q || (w.c === 't' ? `${w.qHtml} ${w.ansDetail}` : `${w.k} ${w.r} ${w.easy} ${w.e} ${gloss(w)} ${w.s}`).toLowerCase().includes(q)));
       $('rows').innerHTML = list.map(w => {
         const s = status(w), i = ITEMS.indexOf(w), cls = s === 'ok' ? 'is-master' : s ? 'is-review' : '';
         const a = w.c === 't' ? w.ansDetail.match(/^(.+?) \((.+?): (.+)\)$/) : null;
-        return `<div class="word-row ${cls}"><div><div class="wr-kanji">${a ? a[1] : w.k}</div><div class="wr-read">${a ? a[2] : w.r}</div></div><div class="wr-main">${a ? '' : `<div class="wr-easy">${w.easy} <span class="en">${w.e}</span></div>`}<div class="wr-sent">${a ? w.qHtml : plain(w)}</div></div><div class="wr-btns"><button type="button" class="audio-btn mini" data-play="${i}"><i class="fa-solid fa-volume-high"></i> 例文</button><button type="button" class="mark-btn ${cls}" data-mark="${i}">${s === 'ok' ? '✓ おぼえた' : s ? '🔁 もういちど' : '○ まだ'}</button></div></div>`;
-      }).join('') || '<div class="empty-state">見つかりませんでした。</div>';
+        return `<div class="word-row ${cls}"><div><div class="wr-kanji">${a ? a[1] : w.k}</div><div class="wr-read">${a ? a[2] : w.r}</div></div><div class="wr-main">${a ? '' : `<div class="wr-easy">${w.easy} <span class="en">${gloss(w)}</span></div>`}<div class="wr-sent">${a ? w.qHtml : plain(w)}</div></div><div class="wr-btns"><button type="button" class="audio-btn mini" data-play="${i}"><i class="fa-solid fa-volume-high"></i> 例文</button><button type="button" class="mark-btn ${cls}" data-mark="${i}">${s === 'ok' ? '✓ おぼえた' : s ? '🔁 もういちど' : '○ まだ'}</button></div></div>`;
+      }).join('') || `<div class="empty-state">見つかりませんでした。 ${T('notfound')}</div>`;
       document.querySelectorAll('[data-only]').forEach(b => b.classList.toggle('on', b.dataset.only === only));
     }
 
@@ -1125,7 +1142,11 @@
       scrollTo({ top: 0, behavior: 'instant' });
     }
     function settings() {
-      document.body.classList.toggle('show-en', showEn);
+      const lg = siteLang(), name = { en: 'English', ja: 'English', 'zh-Hans': '中文', 'zh-Hant': '中文', yue: '中文', it: 'Italiano', pt: 'Português', es: 'Español' }[lg];
+      document.body.classList.toggle('show-en', showEn && lg !== 'ja'); // the site in Japanese = no translation line
+      document.querySelector('[data-set="en"]').hidden = lg === 'ja';
+      document.querySelectorAll('[data-t]').forEach(x => { x.textContent = ui(x.dataset.t); });
+      $('search').placeholder = `🔍 漢字・ひらがな・${name}`;
       document.querySelectorAll('[data-set]').forEach(b => { const on = { en: showEn, auto, quick: !!book.quick }[b.dataset.set]; b.setAttribute('aria-pressed', on); b.querySelector('b').textContent = on ? 'ON' : 'OFF'; });
     }
     document.addEventListener('click', e => {
@@ -1152,6 +1173,13 @@
       else if (e.key.toLowerCase() === 'r' && !$('playBtn').hidden) $('playBtn').click();
     });
     addEventListener('hashchange', route);
+    // 🌐 changed: redraw the texts, but keep the question that is open
+    new MutationObserver(() => {
+      settings();
+      if (!$('home').hidden) drawHome(); else if (!$('list').hidden) drawList();
+      else if (!$('exp').classList.contains('show') && !$('quiz').hidden) { if (run !== 'exam' && !$('opts').querySelector(':disabled')) ask($('step').textContent.startsWith('2')); }
+      else if (!$('quiz').hidden) { const r = results[results.length - 1]; explain(r.w, r.ok, r.meaning); }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-site-lang'] });
     settings(); route();
   </script>
 </body>
