@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en" data-i18n-page="kana-read">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -274,6 +274,7 @@
   </script>
 <script src="nav-dropdown.js?v=street1" defer></script>
 <link rel="stylesheet" href="site-common.css?v=street1">
+<script src="i18n/site-i18n.js?v=street1" defer></script>
 </head>
 <body>
 
@@ -623,7 +624,7 @@
         <div class="flashcard-inner">
           <div class="flashcard-front">
             <div class="fc-top-bar">
-              <button type="button" class="fc-mini-btn" title="Listen" aria-label="Listen" onclick="event.stopPropagation(); playAudio('${w.audio}')">🔊</button>
+              <button type="button" class="fc-mini-btn" title="Play sound" aria-label="Play sound" onclick="event.stopPropagation(); playAudio('${w.audio}')">🔊</button>
               <button type="button" class="fc-mini-btn" title="Toggle Mastered" aria-label="Mastered" aria-pressed="${isM}" onclick="event.stopPropagation(); toggleCardMaster(${w.id})">${isM ? '✅' : '☐'}</button>
             </div>
             <div class="fc-emoji">${w.em}</div>
@@ -631,7 +632,7 @@
             ${currentFont === 'random' ? `<div class="fc-font-tag">${fspec.name}</div>` : ''}
           </div>
           <div class="flashcard-back">
-            <div class="romaji">${w.r}</div>
+            <div class="romaji" data-no-i18n>${w.r}</div>
             <div class="english">${w.e}</div>
             <div class="back-kana" style="font-family:${fspec.css}">${w.k}</div>
           </div>
@@ -663,9 +664,10 @@
   function getPool(scope) {
     return scope === 'all' ? [...ALL_WORDS] : [...SLIDES[currentSlide - 1].words];
   }
+  const T = s => window.OhayoI18n ? OhayoI18n.t(s) : s;  // the chosen language
   function buildDistractors(target, pool) {
     const src = pool.length >= 4 ? pool : ALL_WORDS;
-    const others = src.filter(w => w.id !== target.id && w.e !== target.e && w.r !== target.r);
+    const others = src.filter(w => w.id !== target.id && T(w.e) !== T(target.e) && w.r !== target.r);
     others.sort(() => Math.random() - 0.5);
     return [target, ...others.slice(0, 3)].sort(() => Math.random() - 0.5);
   }
@@ -721,7 +723,7 @@
       btn.type = 'button';
       btn.className = 'opt-btn' + (quizType === 'audio' ? ' kana-opt' : '');
       if (quizType === 'english') btn.textContent = opt.e;
-      else if (quizType === 'romaji') btn.textContent = opt.r;
+      else if (quizType === 'romaji') { btn.textContent = opt.r; btn.setAttribute('data-no-i18n', ''); }
       else { btn.textContent = opt.k; btn.style.fontFamily = fspec.css; }
       if (opt.id === it.id) btn.dataset.answer = '1';
       btn.onclick = () => checkQuiz(opt, btn, it);
@@ -892,7 +894,7 @@
   function playWeakAudio() { if (wkCurrent) playAudio(wkCurrent.audio); }
 
   function resetProgress() {
-    if (!confirm('Reset saved progress for this page?')) return;
+    if (!confirm(window.OhayoI18n ? OhayoI18n.t('Reset saved progress for this page?') : 'Reset saved progress for this page?')) return;
     mastered = {}; weakMap = {}; speedBest = 0;
     try {
       localStorage.removeItem(MASTERY_KEY);

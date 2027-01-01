@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en" data-i18n-page="kana-type">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -630,6 +630,7 @@
   </script>
 <script src="nav-dropdown.js?v=street1" defer></script>
 <link rel="stylesheet" href="site-common.css?v=street1">
+<script src="i18n/site-i18n.js?v=street1" defer></script>
 </head>
 <body>
 
@@ -1082,7 +1083,7 @@
             div.className = 'char-item' + (isFound ? ' collected' : '') + (isWeak ? ' is-weak' : '');
             div.id = 'char-' + item.j;
             div.title = `Tap to hear "${item.j}" (${item.e[0]})`;
-            div.innerHTML = `<span class="jp">${item.j}</span><span class="en">${item.e[0]}</span>`;
+            div.innerHTML = `<span class="jp">${item.j}</span><span class="en" data-no-i18n>${item.e[0]}</span>`;
             div.onclick = () => playAudioForItem(item);
             grid.appendChild(div);
         });
@@ -1320,7 +1321,7 @@
                 const isW = currentRoundWeak.some(w => w.j === item.j);
                 const b = document.createElement('button');
                 b.className = 'badge' + (isW ? ' weak-item' : '');
-                b.innerHTML = `${isW ? '<span>⚠️</span>' : ''}<span class="jp">${item.j}</span><span class="en">${item.e[0]}</span>${item.en ? `<span class="meaning">${item.en}</span>` : ''}`;
+                b.innerHTML = `${isW ? '<span>⚠️</span>' : ''}<span class="jp">${item.j}</span><span class="en" data-no-i18n>${item.e[0]}</span>${item.en ? `<span class="meaning">${item.en}</span>` : ''}`;
                 b.onclick = () => playAudioForItem(item);
                 badges.appendChild(b);
             });

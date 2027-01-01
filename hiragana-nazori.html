@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en" data-i18n-page="kana-write">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
@@ -935,6 +935,7 @@
   </script>
 <script src="nav-dropdown.js?v=street1" defer></script>
 <link rel="stylesheet" href="site-common.css?v=street1">
+<script src="i18n/site-i18n.js?v=street1" defer></script>
 </head>
 <body>
 
@@ -999,7 +1000,7 @@
                     <div class="kana-badge" id="info-kana">あ</div>
                     <div>
                         <div>
-                            <span class="romaji-tag" id="info-romaji">A</span>
+                            <span class="romaji-tag" id="info-romaji" data-no-i18n>A</span>
                             <span class="stroke-tag" id="info-strokes">3 strokes</span>
                         </div>
                         <div class="mn-text" id="mn-title">Memory tip</div>
@@ -1289,7 +1290,7 @@
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch {}
     }
     function resetProgress() {
-        if (!confirm('Reset all saved mastery stamps for this page?')) return;
+        if (!confirm(window.OhayoI18n ? OhayoI18n.t('Reset all saved mastery stamps for this page?') : 'Reset all saved mastery stamps for this page?')) return;
         try { localStorage.removeItem(STORAGE_KEY); } catch {}
         renderMenu();
     }
@@ -1579,7 +1580,7 @@
         const anchorEl = document.getElementById('word-anchor');
         if (w) {
             const highlighted = w.w.replace(item.c, `<mark>${item.c}</mark>`);
-            anchorEl.innerHTML = `<span>📖 Word:</span> <span class="word-jp">${highlighted}</span> <span class="word-romaji">(${w.r})</span> <span>=</span> <span class="word-en">${w.e}</span>`;
+            anchorEl.innerHTML = `<span>📖 Word:</span> <span class="word-jp">${highlighted}</span> <span class="word-romaji" data-no-i18n>(${w.r})</span> <span>=</span> <span class="word-en">${w.e}</span>`;
         } else {
             anchorEl.innerHTML = '';
         }
@@ -1728,8 +1729,8 @@
         const w = KANA_WORDS[item.c];
         const romaji = (KANA_AUDIO[item.c] || '').toUpperCase();
         document.getElementById('stamp-recap').innerHTML = w
-            ? `<b>${item.c} (${romaji})</b> — ${item.m}<br><small>📖 ${w.w} (${w.r}) = ${w.e}</small>`
-            : `<b>${item.c} (${romaji})</b> — ${item.m}`;
+            ? `<b>${item.c} (${romaji})</b> — <span>${item.m}</span><br><small>📖 ${w.w} (${w.r}) = <span>${w.e}</span></small>`
+            : `<b>${item.c} (${romaji})</b> — <span>${item.m}</span>`;
 
         const isLast = charIdx >= activeRow.length - 1;
         document.getElementById('stamp-next-btn').textContent = isLast ? '🏆 Start Row Boss Review!' : 'Next Letter →';
