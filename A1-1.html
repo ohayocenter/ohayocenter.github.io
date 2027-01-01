@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en" data-i18n-page="kanji-by-theme">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -384,6 +384,7 @@
   }
   </script>
 <link rel="stylesheet" href="site-common.css?v=street1">
+<script src="i18n/site-i18n.js?v=street1" defer></script>
 <script src="nav-dropdown.js?v=street1" defer></script>
 </head>
 <body>
@@ -726,9 +727,11 @@
     function getPool(scope) {
         return scope === 'all' ? [...WORDS] : WORDS.filter(w => w.topic === currentTopic);
     }
+    /* the chosen language, for search and for choices that must not look the same */
+    const T = s => window.OhayoI18n ? OhayoI18n.t(s) : s;
     function buildDistractors(target, pool) {
         const src = pool.length >= 4 ? pool : WORDS;
-        const others = src.filter(w => w.n !== target.n && w.h !== target.h && w.e !== target.e);
+        const others = src.filter(w => w.n !== target.n && w.h !== target.h && T(w.e) !== T(target.e));
         others.sort(() => Math.random() - 0.5);
         return [target, ...others.slice(0, 3)].sort(() => Math.random() - 0.5);
     }
@@ -1014,7 +1017,7 @@
     function renderGrid() {
         const q = document.getElementById('search-input').value.trim().toLowerCase();
         const list = q
-            ? WORDS.filter(w => w.k.includes(q) || w.h.includes(q) || w.r.toLowerCase().includes(q) || w.e.toLowerCase().includes(q))
+            ? WORDS.filter(w => w.k.includes(q) || w.h.includes(q) || w.r.toLowerCase().includes(q) || (w.e + ' ' + T(w.e)).toLowerCase().includes(q))
             : WORDS.filter(w => w.topic === currentTopic);
 
         const meta = TOPICS_META.find(t => t.id === currentTopic);
@@ -1044,8 +1047,8 @@
                     <div class="wc-mean" id="gm-${w.n}">${w.e}</div>
                 </div>
                 <div class="wc-btns">
-                    <button type="button" class="wc-btn" onclick="toggleGridField(this,'gr-${w.n}','gro-${w.n}')">Reading</button>
-                    <button type="button" class="wc-btn" onclick="toggleGridField(this,'gm-${w.n}')">English</button>
+                    <button type="button" class="wc-btn" onclick="toggleGridField(this,'gr-${w.n}','gro-${w.n}')">Show reading</button>
+                    <button type="button" class="wc-btn" onclick="toggleGridField(this,'gm-${w.n}')">Show meaning</button>
                 </div>
             `;
             grid.appendChild(card);
@@ -1062,7 +1065,7 @@
         document.querySelectorAll('#word-grid .wc-btn').forEach(b => b.classList.toggle('active', show));
     }
     function resetProgress() {
-        if (!confirm('Reset saved progress for this book?')) return;
+        if (!confirm(T('Reset saved progress for this book?'))) return;
         masteredArr = []; weakMap = {}; speedBest = { topic: 0, all: 0 };
         try {
             localStorage.removeItem(MASTERY_KEY);
