@@ -450,6 +450,17 @@ function showList(push=true){
   if(push && location.hash) history.pushState("", "", location.pathname + location.search);
   renderList(); renderLatest();
 }
+/* Listen: the recorded phrase (trip-phrase-audio/epNN.mp3); the device voice only when there is no recording */
+const phrasePlayer = new Audio();
+function sayPhrase(){
+  const no = live[cur].no; let done = false;
+  const fallback = () => { if(!done && live[cur].no === no){ done = true; speak(.95); } };
+  try { speechSynthesis.cancel(); } catch(e){}
+  phrasePlayer.onerror = fallback;
+  phrasePlayer.src = `trip-phrase-audio/ep${String(no).padStart(2,"0")}.mp3`;
+  const p = phrasePlayer.play();
+  if(p && p.catch) p.catch(err => { if(err.name !== "AbortError") fallback(); });
+}
 function speak(rate){
   try { const u = new SpeechSynthesisUtterance(live[cur].phrase); u.lang = "ja-JP"; u.rate = rate; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch(e){}
 }
@@ -464,7 +475,7 @@ $("back-btn").onclick = () => showList();
 $("m-prev").onclick = () => live[cur-1] && openEp(live[cur-1].no);
 $("m-next").onclick = () => live[cur+1] && openEp(live[cur+1].no);
 $("tv-next").onclick = () => live[cur+1] && openEp(live[cur+1].no);
-$("tv-say").onclick = () => speak(.95);
+$("tv-say").onclick = sayPhrase;
 $("m-all").onclick = () => showList();
 window.addEventListener("hashchange", route);
 
