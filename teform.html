@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-page="verb-forms">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -87,6 +87,20 @@
         .starter-guide-summary::-webkit-details-marker { display: none; }
         .starter-guide-summary::after { content: 'Hide guide −'; color: var(--muted); font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
         .starter-guide:not([open]) .starter-guide-summary::after { content: 'Show guide +'; }
+        html[data-site-lang="ja"] .starter-guide-summary::after { content: 'とじる −'; }
+        html[data-site-lang="ja"] .starter-guide:not([open]) .starter-guide-summary::after { content: 'ひらく +'; }
+        html[data-site-lang="es"] .starter-guide-summary::after { content: 'Ocultar guía −'; }
+        html[data-site-lang="es"] .starter-guide:not([open]) .starter-guide-summary::after { content: 'Ver guía +'; }
+        html[data-site-lang="it"] .starter-guide-summary::after { content: 'Nascondi guida −'; }
+        html[data-site-lang="it"] .starter-guide:not([open]) .starter-guide-summary::after { content: 'Mostra guida +'; }
+        html[data-site-lang="pt"] .starter-guide-summary::after { content: 'Ocultar guia −'; }
+        html[data-site-lang="pt"] .starter-guide:not([open]) .starter-guide-summary::after { content: 'Ver guia +'; }
+        html[data-site-lang="zh-Hans"] .starter-guide-summary::after { content: '收起 −'; }
+        html[data-site-lang="zh-Hans"] .starter-guide:not([open]) .starter-guide-summary::after { content: '展开 +'; }
+        html[data-site-lang="zh-Hant"] .starter-guide-summary::after { content: '收起 −'; }
+        html[data-site-lang="zh-Hant"] .starter-guide:not([open]) .starter-guide-summary::after { content: '展開 +'; }
+        html[data-site-lang="yue"] .starter-guide-summary::after { content: '收埋 −'; }
+        html[data-site-lang="yue"] .starter-guide:not([open]) .starter-guide-summary::after { content: '打開 +'; }
         .starter-guide-content {
             display: flex; align-items: center; justify-content: space-between; gap: 18px;
             border-top: 1px solid rgba(255, 159, 67, 0.35); padding: 12px 18px 16px;
@@ -377,6 +391,7 @@ body.dark-mode .support-section p { color: #cbd5e1; }
   </script>
 <script src="nav-dropdown.js?v=street1" defer></script>
 <link rel="stylesheet" href="site-common.css?v=street1">
+<script src="i18n/site-i18n.js?v=street1" defer></script>
 </head>
 <body>
 
@@ -586,6 +601,7 @@ function hiraToRomaji(str) {
     return out;
 }
 
+const T = s => window.OhayoI18n ? OhayoI18n.t(s) : s;  // the chosen language
 let state = { status: {}, bestSpeed: null, streak: 0, scriptMode: 'furi' };
 
 function initStarterGuide() {
@@ -613,7 +629,7 @@ function loadState() {
 }
 function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
 function resetSavedProgress() {
-    if (!confirm('Reset your saved mastery and Speed Challenge best score?')) return;
+    if (!confirm(T('Reset your saved mastery and Speed Challenge best score?'))) return;
     state.status = {}; state.bestSpeed = null; state.streak = 0;
     saveState(); updateStats(); initMode();
 }
@@ -983,7 +999,7 @@ function renderDrillOrSpeed() {
             return `
                 <div style="border:1px solid var(--border); border-left:4px solid ${resultColor}; border-radius:12px; padding:12px 14px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
                     <div>
-                        <strong>Q${i+1}. ${pm.main}</strong>${pm.sub?` (${pm.sub})`:''} · ${r.verb.en} → <strong style="color:${resultColor};">${pa.main}</strong>${pa.sub?` (${pa.sub})`:''} <span style="color:${resultColor}; font-size:0.78rem; font-weight:700;">${resultLabel}</span>
+                        <strong>Q${i+1}. ${pm.main}</strong>${pm.sub?` (${pm.sub})`:''} · <span>${r.verb.en}</span> → <strong style="color:${resultColor};">${pa.main}</strong>${pa.sub?` (${pa.sub})`:''} <span style="color:${resultColor}; font-size:0.78rem; font-weight:700;">${resultLabel}</span>
                     </div>
                     <button class="audio-btn" onclick="playAudio(${r.verb.id}, this)">🔊 Listen</button>
                 </div>
@@ -1116,7 +1132,7 @@ function matchVerbQuery(v, q) {
     if (!q) return true;
     return v.masu.includes(q) || v.dict.includes(q) || v.te.includes(q) ||
            v.hm.includes(q) || v.hd.includes(q) || v.hte.includes(q) ||
-           hiraToRomaji(v.hm).includes(q) || hiraToRomaji(v.hte).includes(q) || v.en.toLowerCase().includes(q);
+           hiraToRomaji(v.hm).includes(q) || hiraToRomaji(v.hte).includes(q) || v.en.toLowerCase().includes(q) || T(v.en).toLowerCase().includes(q);
 }
 
 function renderList() {
