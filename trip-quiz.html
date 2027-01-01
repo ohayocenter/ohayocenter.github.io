@@ -482,10 +482,13 @@
       flex-shrink: 0;
     }
     .opt-body { flex: 1; min-width: 0; }
+    html:lang(zh-Hans) :is(body, #uiTitle) { font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    html:is(:lang(zh-Hant), :lang(zh-HK)) :is(body, #uiTitle) { font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; }
+    html:lang(zh) main [lang="ja"] { font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif; }
     .q-lang { display: flex; justify-content: flex-end; gap: 6px; margin: 0 0 10px; }
     .q-lang button { min-height: 40px; padding: 4px 14px; border: 1.5px solid var(--border); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
     .q-lang button.active { border-color: var(--primary); background: var(--primary); color: #2c3e50; }
-    .prompt-text:lang(ja), .opt-main:lang(ja) { line-height: 2; } .prompt-text ruby, .opt-main ruby { ruby-align: center; } .prompt-text rt, .opt-main rt { font-size: 0.55em; font-weight: 500; }
+    .prompt-text:lang(ja), .opt-main.jq { line-height: 2; } .prompt-text ruby, .opt-main ruby { ruby-align: center; } .prompt-text rt, .opt-main rt { font-size: 0.55em; font-weight: 500; }
 
     .opt-main {
       font-size: 0.96rem;
@@ -1035,7 +1038,7 @@
             <button type="button" class="audio-pill compact" id="fbSlowBtn">🐢 0.75x</button>
           </div>
         </div>
-        <div class="feedback-phrase" id="feedbackPhrase"></div>
+        <div class="feedback-phrase" lang="ja" id="feedbackPhrase"></div>
         <div class="feedback-romaji" id="feedbackRomaji"></div>
         <div class="feedback-note" id="feedbackNote"></div>
       </div>
@@ -2164,6 +2167,111 @@
     }
   ];
 
+  // Chinese (Simplified, Traditional, Cantonese): menu words, scenes, and for each question: prompt, short situation, hint, note
+  var ZH = {
+    'zh-Hans': {
+      ui: {"eyebrow": "✈️ 日本旅行 · 25个真实场景", "title": "旅行情景测验", "tabQuiz": "🎯 测验", "tabListen": "🎧 听力", "tabList": "📋 全部25句", "langLabel": "语言：", "textLabel": "文字：", "shuffle": "🔀 随机", "autoAudio": "🔊 自动播放", "hintBtn": "💡 提示", "listenTitle": "🎧 听日语句子，选出对应的旅行场景！", "playNormal": "🔊 播放 (1.0x)", "playSlow": "🐢 慢速 (0.75x)", "prev": "← 上一题", "next": "下一题 →", "finish": "看结果 ✓", "correctTitle": "✅ 答对了！旅行日语很棒！", "wrongTitle": "❌ 差一点——看看下面自然的说法：", "searchPh": "搜索车站、酒店、Wi-Fi、拍照、罗马字……", "mastered": "✅ 已掌握", "markDone": "✓ 标记为已掌握", "streak": "🔥 连对", "questionWord": "题目", "showingPhrases": "显示", "phrasesWord": "句", "retrySet": "↺ 再练一次", "reviewMistakes": "🔁 复习错题", "tryListen": "🎧 试试听力模式", "tryQuiz": "🎯 回到测验模式", "resetBtn": "↺ 清除学习记录", "resetConfirm": "要清除这台设备上的全部学习记录、错题和最高分吗？", "noMistakes": "现在没有错题，真棒！", "noResults": "没有找到相关句子。", "newRecord": "🎉 新的最高分！", "bestLabel": "🏆 最高分：", "msgPerfect": "满分！可以放心去日本旅行了！🎉", "msgGreat": "太棒了！几乎所有旅行场景都难不倒你！", "msgGood": "不错！复习一下错的句子，再试一次吧！", "msgTry": "好的开始！用提示和慢速音频，再挑战一次吧！"},
+      scenes: {"all": "🌐 全部 (25)", "station": "🚉 车站", "hotel": "🏨 酒店", "restaurant": "🍜 餐厅", "shopping": "🛍️ 购物", "sightseeing": "⛩️ 观光", "mistakes": "🔁 错题"},
+      q: [
+        ["你在车站找不到检票口。你会怎么问车站工作人员？", "在车站问检票口在哪里", "“检票口”是 \"kaisatsu\"（改札）。", "先说 \"Sumimasen,\"，礼貌地引起工作人员的注意。"],
+        ["你想知道坐电车去京都要多少钱。你会怎么说？", "问去京都的车费是多少", "“多少钱”是 \"ikura\"（いくら），“到……”是 \"made\"（まで）。", "把 \"Kyōto\" 换成别的目的地也可以：\"[地名] made ikura desu ka.\""],
+        ["电车来了，但你不确定它去不去新宿。你会怎么问旁边的人？", "确认这趟电车去不去新宿", "问“这趟电车去……吗？” → \"Kono densha wa ... ni ikimasu ka.\"", "在快车和慢车都停的站台上特别有用！"],
+        ["你想在窗口买去东京的新干线车票。你会怎么说？", "在窗口买去东京的车票", "“车票”是 \"kippu\"（切符），“请给我”是 \"kudasai\"（ください）。", "可以在 kudasai 前面加张数：\"Ichi-mai\"（1张）、\"Ni-mai\"（2张）。"],
+        ["观光之前，你想把沉重的行李存起来。你要找什么？", "找存放沉重行李的投币储物柜", "是一个片假名外来语，指存放包和行李的柜子。", "大部分车站的储物柜也可以用交通卡（Suica / PASMO / ICOCA）付款！"],
+        ["你到了酒店，走到前台。你先说什么？", "在酒店前台办理入住", "用表示“办理入住”的英语外来语 + \"onegaishimasu\"。", "请准备好护照——日本的酒店需要复印外国客人的护照。"],
+        ["你想知道房费里包不包括早餐。你会怎么问？", "问房费包不包括早餐", "“包括吗？／附带吗？”是 \"tsuite imasu ka\"（ついていますか）。", "也可以说 \"Asagohan wa tsuite imasu ka.\"（asagohan 是“早饭”的日常说法）。"],
+        ["糟糕！你把房间钥匙弄丢了。你会怎么跟前台说？", "告诉前台你弄丢了房间钥匙", "“弄丢”是 \"nakusu\"（なくす）。\"...te shimaimashita\" 表示遗憾。", "比较一下：\"wasuremashita\" = 忘了拿；\"nakushite shimaimashita\" = 弄丢了。"],
+        ["你到得太早，想问酒店能不能在入住前帮你保管行李。", "请酒店在入住前保管行李", "“替别人保管”是 \"azukaru\"（預かる）。", "日本的酒店几乎都愿意保管行李，入住前和退房后都可以！"],
+        ["你需要密码才能上网。你会怎么问？", "问Wi-Fi密码", "“……是什么？”是 \"wa nan desu ka\"（は何ですか）。", "读作 \"Wai-fai no pasuwādo wa nan desu ka.\"——在咖啡店也能用！"],
+        ["你走进餐厅，店员问 \"Nan-mei sama desu ka?\"（请问几位？）。你们一共2个人。", "告诉店员你们是2位", "在餐厅数客人时，礼貌的量词是 \"-mei\"（名）。", "\"Futari desu\"（两个人）也很自然，大家都常用！"],
+        ["你想好要点什么了。你会怎么叫店员？", "决定好之后叫店员点餐", "先说 \"Sumimasen\"（不好意思），再说 \"Chūmon o onegaishimasu\"（请帮我点餐）。", "在日本，大声说 \"Sumimasen!\"（或者按桌上的呼叫铃）一点也不失礼。"],
+        ["你看不懂日语菜单。你会怎么问有没有英语菜单？", "问餐厅有没有英语菜单", "“有……吗？”是 \"...wa arimasu ka\"（はありますか）。", "也可以问有没有带照片的菜单：\"Shashin no menyū wa arimasu ka.\""],
+        ["你想吃这家餐厅最好吃的菜。“有什么推荐的？”怎么说？", "问店员有什么推荐", "“推荐”这个名词是 \"osusume\"（おすすめ）。", "在拉面店、居酒屋和寿司店，用这句话开始聊天很合适！"],
+        ["你吃完了，想结账。你会怎么说？", "在餐厅结账", "餐厅里的“结账”是 \"o-kaikei\"（お会計）。", "在很多日本餐厅，要拿着桌上的小单子到出口附近的收银台付款。"],
+        ["你看到一把漂亮的扇子，想问店员“这个多少钱？”", "问商品的价格", "“多少钱”是 \"ikura\"（いくら）。", "注意区别：\"ikutsu\"（几个／几岁）和 \"ikura\"（多少钱）。"],
+        ["买T恤之前，你想试穿一下。你会怎么问可不可以？", "在店里问能不能试穿", "“试穿”是 \"shichaku\"（試着）。“可以……吗？”是 \"...te mo ii desu ka\"。", "进日本的试衣间之前，别忘了脱鞋！"],
+        ["你在买纪念品，想知道能不能刷信用卡。", "问能不能刷信用卡", "“可以用吗？”是 \"tsukaemasu ka\"（使えますか）。", "平时可以简单说 \"Kādo wa tsukaemasu ka.\"，也可以问 \"Suica wa tsukaemasu ka.\""],
+        ["你决定买这个了。“我要这个”最自然的说法是什么？", "决定购买时说“我要这个”", "\"Kore ni shimasu\"（我决定要这个）就是“我要这个”的标准说法。", "在餐厅从菜单里选菜时也可以这样说！"],
+        ["收银员问你要不要塑料袋（fukuro），但你带了环保袋。怎么礼貌地拒绝？", "在收银台礼貌地说不要袋子", "\"Kekkō desu\"（結構です）是“不用了，谢谢”的标准礼貌说法。", "在便利店，也常常听到 \"Daijōbu desu\"（不用了）！"],
+        ["你迷路了，想问路人“车站在哪里？”", "问路人车站在哪里", "“哪里”是 \"doko\"（どこ）。先说 \"Sumimasen\" 会更礼貌！", "把 \"Eki\"（车站）换成别的地方也可以：\"Toire wa doko desu ka.\"（洗手间在哪里？）"],
+        ["你想在博物馆里拍照，但不确定可不可以。你会怎么问工作人员？", "问可不可以拍照", "“拍（照）”是 \"toru\"（撮る）→ \"totte mo ii desu ka\"。", "在博物馆、寺庙和小店很有用，这些地方有时不能拍照。"],
+        ["你想请人帮你和朋友拍照。你会怎么说？", "请别人帮你拍照", "\"...te moraemasen ka\" 的意思是“可以请你帮我……吗？”", "比较第22题和第23题：\"totte mo ii desu ka\"（我可以拍吗？）和 \"totte moraemasen ka\"（可以帮我们拍吗？）。"],
+        ["你在一座漂亮的神社，想知道它几点关门。", "问神社或景点几点关门", "“关（门）”是 \"shimaru\"（閉まる）→ \"shimarimasu ka\"。", "日本很多寺庙和神社下午4点半或5点左右就关门，最好先问一下！"],
+        ["你给别人看手机上的地图，想问“这里怎么去？”", "指着地图问怎么去", "“怎么”是 \"dō\"（どう），“去”是 \"ikimasu\"（行きます）。", "一边指着手机上的目的地，一边说 \"Sumimasen, koko e wa dō ikimasu ka.\""]
+      ]
+    },
+    'zh-Hant': {
+      ui: {"eyebrow": "✈️ 日本旅行 · 25個真實情境", "title": "旅行情境測驗", "tabQuiz": "🎯 測驗", "tabListen": "🎧 聽力", "tabList": "📋 全部25句", "langLabel": "語言：", "textLabel": "文字：", "shuffle": "🔀 隨機", "autoAudio": "🔊 自動播放", "hintBtn": "💡 提示", "listenTitle": "🎧 聽日語句子，選出對應的旅行情境！", "playNormal": "🔊 播放 (1.0x)", "playSlow": "🐢 慢速 (0.75x)", "prev": "← 上一題", "next": "下一題 →", "finish": "看結果 ✓", "correctTitle": "✅ 答對了！旅行日語很棒！", "wrongTitle": "❌ 差一點——看看下面自然的說法：", "searchPh": "搜尋車站、飯店、Wi-Fi、拍照、羅馬字……", "mastered": "✅ 已學會", "markDone": "✓ 標記為已學會", "streak": "🔥 連對", "questionWord": "題目", "showingPhrases": "顯示", "phrasesWord": "句", "retrySet": "↺ 再練一次", "reviewMistakes": "🔁 複習錯題", "tryListen": "🎧 試試聽力模式", "tryQuiz": "🎯 回到測驗模式", "resetBtn": "↺ 清除學習紀錄", "resetConfirm": "要清除這台裝置上的所有學習紀錄、錯題和最高分嗎？", "noMistakes": "現在沒有錯題，真棒！", "noResults": "找不到相關句子。", "newRecord": "🎉 新的最高分！", "bestLabel": "🏆 最高分：", "msgPerfect": "滿分！可以放心去日本旅行了！🎉", "msgGreat": "太棒了！幾乎所有旅行情境都難不倒你！", "msgGood": "不錯！複習一下錯的句子，再試一次吧！", "msgTry": "好的開始！用提示和慢速音檔，再挑戰一次吧！"},
+      scenes: {"all": "🌐 全部 (25)", "station": "🚉 車站", "hotel": "🏨 飯店", "restaurant": "🍜 餐廳", "shopping": "🛍️ 購物", "sightseeing": "⛩️ 觀光", "mistakes": "🔁 錯題"},
+      q: [
+        ["你在車站找不到剪票口。你會怎麼問站務員？", "在車站問剪票口在哪裡", "「剪票口」是 \"kaisatsu\"（改札）。", "先說 \"Sumimasen,\"，禮貌地引起站務員的注意。"],
+        ["你想知道搭電車去京都要多少錢。你會怎麼說？", "問去京都的車資是多少", "「多少錢」是 \"ikura\"（いくら），「到……」是 \"made\"（まで）。", "把 \"Kyōto\" 換成別的目的地也可以：\"[地名] made ikura desu ka.\""],
+        ["電車來了，但你不確定它會不會到新宿。你會怎麼問旁邊的人？", "確認這班電車會不會到新宿", "問「這班電車會到……嗎？」 → \"Kono densha wa ... ni ikimasu ka.\"", "在快車和慢車都停的月台上特別好用！"],
+        ["你想在售票窗口買去東京的新幹線車票。你會怎麼說？", "在售票窗口買去東京的車票", "「車票」是 \"kippu\"（切符），「請給我」是 \"kudasai\"（ください）。", "可以在 kudasai 前面加張數：\"Ichi-mai\"（1張）、\"Ni-mai\"（2張）。"],
+        ["觀光之前，你想把很重的行李寄放起來。你要找什麼？", "找寄放沉重行李的投幣式置物櫃", "是一個片假名外來語，指寄放包包和行李的櫃子。", "大部分車站的置物櫃也可以用交通卡（Suica / PASMO / ICOCA）付款！"],
+        ["你到了飯店，走到櫃檯。你先說什麼？", "在飯店櫃檯辦理入住", "用表示「辦理入住」的英語外來語 + \"onegaishimasu\"。", "請準備好護照——日本的飯店需要影印外國客人的護照。"],
+        ["你想知道房價有沒有包含早餐。你會怎麼問？", "問房價有沒有包含早餐", "「有包含嗎？／有附嗎？」是 \"tsuite imasu ka\"（ついていますか）。", "也可以說 \"Asagohan wa tsuite imasu ka.\"（asagohan 是「早餐」的日常說法）。"],
+        ["糟糕！你把房間鑰匙弄丟了。你會怎麼跟櫃檯說？", "告訴櫃檯你弄丟了房間鑰匙", "「弄丟」是 \"nakusu\"（なくす）。\"...te shimaimashita\" 表示遺憾。", "比較一下：\"wasuremashita\" = 忘了拿；\"nakushite shimaimashita\" = 弄丟了。"],
+        ["你到得太早，想問飯店能不能在入住前幫你保管行李。", "請飯店在入住前保管行李", "「替別人保管」是 \"azukaru\"（預かる）。", "日本的飯店幾乎都願意保管行李，入住前和退房後都可以！"],
+        ["你需要密碼才能上網。你會怎麼問？", "問Wi-Fi密碼", "「……是什麼？」是 \"wa nan desu ka\"（は何ですか）。", "唸作 \"Wai-fai no pasuwādo wa nan desu ka.\"——在咖啡廳也能用！"],
+        ["你走進餐廳，店員問 \"Nan-mei sama desu ka?\"（請問幾位？）。你們一共2個人。", "告訴店員你們是2位", "在餐廳數客人時，禮貌的量詞是 \"-mei\"（名）。", "\"Futari desu\"（兩個人）也很自然，大家都常用！"],
+        ["你想好要點什麼了。你會怎麼叫店員？", "決定好之後叫店員點餐", "先說 \"Sumimasen\"（不好意思），再說 \"Chūmon o onegaishimasu\"（我要點餐）。", "在日本，大聲說 \"Sumimasen!\"（或按桌上的服務鈴）一點也不失禮。"],
+        ["你看不懂日文菜單。你會怎麼問有沒有英文菜單？", "問餐廳有沒有英文菜單", "「有……嗎？」是 \"...wa arimasu ka\"（はありますか）。", "也可以問有沒有附照片的菜單：\"Shashin no menyū wa arimasu ka.\""],
+        ["你想吃這家餐廳最好吃的菜。「有什麼推薦的？」怎麼說？", "問店員有什麼推薦", "「推薦」這個名詞是 \"osusume\"（おすすめ）。", "在拉麵店、居酒屋和壽司店，用這句話開始聊天很適合！"],
+        ["你吃完了，想結帳。你會怎麼說？", "在餐廳結帳", "餐廳裡的「結帳」是 \"o-kaikei\"（お会計）。", "在很多日本餐廳，要拿著桌上的小帳單到出口附近的收銀台付款。"],
+        ["你看到一把漂亮的扇子，想問店員「這個多少錢？」", "問商品的價格", "「多少錢」是 \"ikura\"（いくら）。", "注意分辨：\"ikutsu\"（幾個／幾歲）和 \"ikura\"（多少錢）。"],
+        ["買T恤之前，你想試穿一下。你會怎麼問可不可以？", "在店裡問能不能試穿", "「試穿」是 \"shichaku\"（試着）。「可以……嗎？」是 \"...te mo ii desu ka\"。", "進日本的試衣間之前，別忘了脫鞋！"],
+        ["你在買伴手禮，想知道能不能刷信用卡。", "問能不能刷信用卡", "「可以用嗎？」是 \"tsukaemasu ka\"（使えますか）。", "平常可以簡單說 \"Kādo wa tsukaemasu ka.\"，也可以問 \"Suica wa tsukaemasu ka.\""],
+        ["你決定買這個了。「我要這個」最自然的說法是什麼？", "決定購買時說「我要這個」", "\"Kore ni shimasu\"（我決定要這個）就是「我要這個」的標準說法。", "在餐廳從菜單裡選菜時也可以這樣說！"],
+        ["店員問你要不要塑膠袋（fukuro），但你帶了環保袋。怎麼禮貌地拒絕？", "結帳時禮貌地說不要袋子", "\"Kekkō desu\"（結構です）是「不用了，謝謝」的標準禮貌說法。", "在便利商店，也常常聽到 \"Daijōbu desu\"（不用了）！"],
+        ["你迷路了，想問路人「車站在哪裡？」", "問路人車站在哪裡", "「哪裡」是 \"doko\"（どこ）。先說 \"Sumimasen\" 會更有禮貌！", "把 \"Eki\"（車站）換成別的地方也可以：\"Toire wa doko desu ka.\"（洗手間在哪裡？）"],
+        ["你想在博物館裡拍照，但不確定可不可以。你會怎麼問工作人員？", "問可不可以拍照", "「拍（照）」是 \"toru\"（撮る）→ \"totte mo ii desu ka\"。", "在博物館、寺廟和小店很好用，這些地方有時不能拍照。"],
+        ["你想請人幫你和朋友拍照。你會怎麼說？", "請別人幫你拍照", "\"...te moraemasen ka\" 的意思是「可以請你幫我……嗎？」", "比較第22題和第23題：\"totte mo ii desu ka\"（我可以拍嗎？）和 \"totte moraemasen ka\"（可以幫我們拍嗎？）。"],
+        ["你在一座漂亮的神社，想知道它幾點關門。", "問神社或景點幾點關門", "「關（門）」是 \"shimaru\"（閉まる）→ \"shimarimasu ka\"。", "日本很多寺廟和神社下午4點半或5點左右就關門，最好先問一下！"],
+        ["你給別人看手機上的地圖，想問「這裡怎麼去？」", "指著地圖問怎麼去", "「怎麼」是 \"dō\"（どう），「去」是 \"ikimasu\"（行きます）。", "一邊指著手機上的目的地，一邊說 \"Sumimasen, koko e wa dō ikimasu ka.\""]
+      ]
+    },
+    'yue': {
+      ui: {"eyebrow": "✈️ 日本旅行 · 25個真實情景", "title": "旅行情景測驗", "tabQuiz": "🎯 測驗", "tabListen": "🎧 聆聽", "tabList": "📋 全部25句", "langLabel": "語言：", "textLabel": "文字：", "shuffle": "🔀 隨機", "autoAudio": "🔊 自動播放", "hintBtn": "💡 提示", "listenTitle": "🎧 聽日文句子，揀返啱嘅旅行情景！", "playNormal": "🔊 播放 (1.0x)", "playSlow": "🐢 慢速 (0.75x)", "prev": "← 上一題", "next": "下一題 →", "finish": "睇結果 ✓", "correctTitle": "✅ 答啱咗！旅行日文好叻呀！", "wrongTitle": "❌ 差少少——睇下下面自然嘅講法：", "searchPh": "搵車站、酒店、Wi-Fi、影相、羅馬字……", "mastered": "✅ 已經識", "markDone": "✓ 標記為已經識", "streak": "🔥 連中", "questionWord": "題目", "showingPhrases": "顯示", "phrasesWord": "句", "retrySet": "↺ 再練一次", "reviewMistakes": "🔁 溫返錯題", "tryListen": "🎧 試下聆聽模式", "tryQuiz": "🎯 返去測驗模式", "resetBtn": "↺ 清除學習紀錄", "resetConfirm": "係咪要清除呢部機上面所有學習紀錄、錯題同最高分？", "noMistakes": "而家冇錯題，好叻呀！", "noResults": "搵唔到相關句子。", "newRecord": "🎉 新嘅最高分！", "bestLabel": "🏆 最高分：", "msgPerfect": "滿分！可以放心去日本旅行喇！🎉", "msgGreat": "好犀利！差唔多所有旅行情景都難唔到你！", "msgGood": "唔錯！溫返答錯嘅句子，再試一次啦！", "msgTry": "好開始！用提示同慢速錄音，再挑戰一次啦！"},
+      scenes: {"all": "🌐 全部 (25)", "station": "🚉 車站", "hotel": "🏨 酒店", "restaurant": "🍜 餐廳", "shopping": "🛍️ 購物", "sightseeing": "⛩️ 觀光", "mistakes": "🔁 錯題"},
+      q: [
+        ["你喺車站搵唔到入閘口。你會點問車站職員？", "喺車站問入閘口喺邊", "「入閘口」係 \"kaisatsu\"（改札）。", "先講 \"Sumimasen,\"，禮貌咁叫職員。"],
+        ["你想知搭電車去京都要幾多錢。你會點講？", "問去京都嘅車費係幾多", "「幾多錢」係 \"ikura\"（いくら），「到……」係 \"made\"（まで）。", "將 \"Kyōto\" 換做第二個目的地都得：\"[地名] made ikura desu ka.\""],
+        ["電車嚟咗，但你唔肯定佢去唔去新宿。你會點問隔籬嘅人？", "確認呢班電車去唔去新宿", "問「呢班電車去唔去……？」 → \"Kono densha wa ... ni ikimasu ka.\"", "喺快車同慢車都停嘅月台特別有用！"],
+        ["你想喺售票窗口買去東京嘅新幹線車飛。你會點講？", "喺售票窗口買去東京嘅車飛", "「車飛」係 \"kippu\"（切符），「請畀我」係 \"kudasai\"（ください）。", "可以喺 kudasai 前面加數量：\"Ichi-mai\"（1張）、\"Ni-mai\"（2張）。"],
+        ["觀光之前，你想搵地方放低好重嘅行李。你要搵咩？", "搵儲物櫃放好重嘅行李", "係一個片假名外來語，即係用嚟放袋同行李嘅櫃。", "大部分車站嘅儲物櫃都可以用交通卡（Suica / PASMO / ICOCA）畀錢！"],
+        ["你到咗酒店，行到前台。你第一句講咩？", "喺酒店前台辦理入住", "用表示「辦理入住」嘅英文外來語 + \"onegaishimasu\"。", "準備好護照——日本嘅酒店要影印外國客人嘅護照。"],
+        ["你想知房價包唔包早餐。你會點問？", "問房價包唔包早餐", "「有冇包？」係 \"tsuite imasu ka\"（ついていますか）。", "亦可以講 \"Asagohan wa tsuite imasu ka.\"（asagohan 係「早餐」嘅日常講法）。"],
+        ["弊喇！你唔見咗房匙。你會點同前台講？", "話畀前台知你唔見咗房匙", "「唔見咗」係 \"nakusu\"（なくす）。\"...te shimaimashita\" 表示可惜、後悔。", "比較一下：\"wasuremashita\" = 漏低咗；\"nakushite shimaimashita\" = 唔見咗。"],
+        ["你早到咗，想問酒店可唔可以喺入住之前幫你保管行李。", "請酒店喺入住之前保管行李", "「幫人保管」係 \"azukaru\"（預かる）。", "日本嘅酒店差唔多全部都肯幫手保管行李，入住前同退房後都得！"],
+        ["你要密碼先上到網。你會點問？", "問Wi-Fi密碼", "「……係咩？」係 \"wa nan desu ka\"（は何ですか）。", "讀做 \"Wai-fai no pasuwādo wa nan desu ka.\"——喺咖啡店都用得！"],
+        ["你入到餐廳，店員問 \"Nan-mei sama desu ka?\"（請問幾多位？）。你哋一共2個人。", "話畀店員知你哋係2位", "喺餐廳數客人，禮貌嘅量詞係 \"-mei\"（名）。", "\"Futari desu\"（兩個人）都好自然，大家都成日用！"],
+        ["你諗好要嗌咩食喇。你會點叫店員？", "諗好之後叫店員落單", "先講 \"Sumimasen\"（唔該），再講 \"Chūmon o onegaishimasu\"（我想落單）。", "喺日本，大聲講 \"Sumimasen!\"（或者撳枱面嘅服務鐘）完全唔會冇禮貌。"],
+        ["你睇唔明日文餐牌。你會點問有冇英文餐牌？", "問餐廳有冇英文餐牌", "「有冇……？」係 \"...wa arimasu ka\"（はありますか）。", "亦可以問有冇相片餐牌：\"Shashin no menyū wa arimasu ka.\""],
+        ["你想食呢間餐廳最好食嘅嘢。「有咩推介？」點講？", "問店員有咩推介", "「推介」呢個名詞係 \"osusume\"（おすすめ）。", "喺拉麵店、居酒屋同壽司店，用呢句開始傾偈就啱晒！"],
+        ["你食完喇，想埋單。你會點講？", "喺餐廳埋單", "餐廳入面嘅「埋單」係 \"o-kaikei\"（お会計）。", "喺好多日本餐廳，要攞住枱面張單去出口附近嘅收銀處畀錢。"],
+        ["你見到一把好靚嘅摺扇，想問店員「呢個幾多錢？」", "問貨品嘅價錢", "「幾多錢」係 \"ikura\"（いくら）。", "留意分別：\"ikutsu\"（幾多個／幾歲）同 \"ikura\"（幾多錢）。"],
+        ["買T恤之前，你想試下身。你會點問得唔得？", "喺舖頭問可唔可以試身", "「試身」係 \"shichaku\"（試着）。「可唔可以……？」係 \"...te mo ii desu ka\"。", "入日本嘅試身室之前，記得除鞋！"],
+        ["你買緊手信，想知可唔可以碌卡。", "問可唔可以用信用卡", "「用唔用得？」係 \"tsukaemasu ka\"（使えますか）。", "平時可以簡單講 \"Kādo wa tsukaemasu ka.\"，亦可以問 \"Suica wa tsukaemasu ka.\""],
+        ["你決定買呢個。「我要呢個」最自然嘅講法係咩？", "決定買嘅時候講「我要呢個」", "\"Kore ni shimasu\"（我決定要呢個）就係「我要呢個」嘅標準講法。", "喺餐廳睇餐牌揀嘢食嘅時候都可以咁講！"],
+        ["收銀員問你要唔要膠袋（fukuro），但你自己帶咗環保袋。點樣禮貌咁拒絕？", "畀錢嗰陣禮貌咁講唔要袋", "\"Kekkō desu\"（結構です）係「唔使喇，唔該」嘅標準禮貌講法。", "喺便利店，亦成日聽到 \"Daijōbu desu\"（唔使喇）！"],
+        ["你蕩失路，想問途人「車站喺邊？」", "問途人車站喺邊", "「邊度」係 \"doko\"（どこ）。先講 \"Sumimasen\" 會更加有禮貌！", "將 \"Eki\"（車站）換做第二個地方都得：\"Toire wa doko desu ka.\"（洗手間喺邊？）"],
+        ["你想喺博物館入面影相，但唔肯定得唔得。你會點問職員？", "問可唔可以影相", "「影（相）」係 \"toru\"（撮る）→ \"totte mo ii desu ka\"。", "喺博物館、寺廟同小店好有用，呢啲地方有時唔影得相。"],
+        ["你想請人幫你同朋友影相。你會點講？", "請人幫你影相", "\"...te moraemasen ka\" 嘅意思係「可唔可以請你幫我……？」", "比較第22題同第23題：\"totte mo ii desu ka\"（我可唔可以影？）同 \"totte moraemasen ka\"（可唔可以幫我哋影？）。"],
+        ["你喺一間好靚嘅神社，想知佢幾點閂門。", "問神社或者景點幾點閂門", "「閂（門）」係 \"shimaru\"（閉まる）→ \"shimarimasu ka\"。", "日本好多寺廟同神社下晝4點半或者5點左右就閂門，最好問定先！"],
+        ["你畀人睇手機上面嘅地圖，想問「呢度點去？」", "指住地圖問點去", "「點樣」係 \"dō\"（どう），「去」係 \"ikimasu\"（行きます）。", "一邊指住手機上面嘅目的地，一邊講 \"Sumimasen, koko e wa dō ikimasu ka.\""]
+      ]
+    }
+  };
+  Object.keys(ZH).forEach(function (code) {
+    UI[code] = ZH[code].ui;
+    SCENES.forEach(function (sc) { sc.label[code] = ZH[code].scenes[sc.key]; });
+    QUESTIONS.forEach(function (q) {
+      ['prompt', 'shortSit', 'hint', 'note'].forEach(function (part, n) { q[part][code] = ZH[code].q[q.id - 1][n]; });
+    });
+  });
+  var HTML_LANG = { 'zh-Hans': 'zh-Hans', 'zh-Hant': 'zh-Hant', yue: 'zh-HK' };
+
   var LETTERS = ['A', 'B', 'C', 'D'];
   var audioPlayer = new Audio();
 
@@ -2354,6 +2462,7 @@
 
   function renderUIStatic() {
     var t = UI[state.lang];
+    document.documentElement.lang = HTML_LANG[state.lang] || state.lang;
     document.getElementById('uiEyebrow').textContent = t.eyebrow;
     document.getElementById('uiTitle').textContent = t.title;
     document.getElementById('tabQuiz').textContent = t.tabQuiz;
@@ -2420,12 +2529,12 @@
 
   function formatOptionHTML(opt) {
     if (state.script === 'jp') {
-      return '<div class="opt-main">' + opt.jp + '</div>';
+      return '<div class="opt-main" lang="ja">' + opt.jp + '</div>';
     }
     if (state.script === 'romaji') {
-      return '<div class="opt-main">' + opt.romaji + '</div><div class="opt-sub">' + opt.jp + '</div>';
+      return '<div class="opt-main">' + opt.romaji + '</div><div class="opt-sub" lang="ja">' + opt.jp + '</div>';
     }
-    return '<div class="opt-main">' + opt.jp + '</div><div class="opt-sub">' + opt.romaji + '</div>';
+    return '<div class="opt-main" lang="ja">' + opt.jp + '</div><div class="opt-sub">' + opt.romaji + '</div>';
   }
 
   function renderProgress() {
@@ -2472,11 +2581,11 @@
     document.getElementById('listenBox').classList.toggle('hidden', !isListen);
     document.getElementById('qPrompt').classList.toggle('hidden', isListen);
     var promptEl = document.getElementById('qPrompt');
-    promptEl.lang = state.qja ? 'ja' : state.lang;
+    promptEl.lang = state.qja ? 'ja' : document.documentElement.lang;
     if (state.qja) promptEl.innerHTML = '<span>' + JA[q.id][0] + '</span>'; else promptEl.textContent = q.prompt[state.lang];
     document.querySelectorAll('[data-qja]').forEach(function (b) {
       var on = (b.dataset.qja === '1') === state.qja;
-      if (b.dataset.qja === '0') b.textContent = { en: 'English', pt: 'Português', it: 'Italiano', es: 'Español' }[state.lang];
+      if (b.dataset.qja === '0') b.textContent = { en: 'English', pt: 'Português', it: 'Italiano', es: 'Español', 'zh-Hans': '简体中文', 'zh-Hant': '繁體中文', yue: '廣東話' }[state.lang];
       b.classList.toggle('active', on); b.setAttribute('aria-pressed', on);
     });
 
@@ -2511,7 +2620,7 @@
           if (choiceQ.id === q.id) btn.className += ' is-correct';
           else if (choiceQ.id === state.selected) btn.className += ' is-wrong';
         }
-        btn.innerHTML = '<span class="opt-letter">' + LETTERS[idx] + '</span><div class="opt-body"><div class="opt-main"' + (state.qja ? ' lang="ja">' + JA[choiceQ.id][1] : '>' + choiceQ.shortSit[state.lang]) + '</div></div>';
+        btn.innerHTML = '<span class="opt-letter">' + LETTERS[idx] + '</span><div class="opt-body"><div class="opt-main' + (state.qja ? ' jq" lang="ja">' + JA[choiceQ.id][1] : '">' + choiceQ.shortSit[state.lang]) + '</div></div>';
         btn.onclick = function () { handleAnswer(choiceQ.id); };
         optsEl.appendChild(btn);
       });
@@ -2650,8 +2759,8 @@
       item.innerHTML =
         '<div class="phrase-info">' +
           '<div class="phrase-meta"><span class="phrase-tag">' + sceneLabelFor(q.scene) + ' · Q' + q.id + '</span></div>' +
-          '<div class="phrase-jp">' + mainLine + '</div>' +
-          (subLine ? '<div class="phrase-romaji">' + subLine + '</div>' : '') +
+          '<div class="phrase-jp" lang="ja">' + mainLine + '</div>' +
+          (subLine ? '<div class="phrase-romaji" lang="ja">' + subLine + '</div>' : '') +
           '<div class="phrase-meaning">' + q.shortSit[state.lang] + '</div>' +
         '</div>' +
         '<div class="phrase-actions">' +
@@ -2729,7 +2838,7 @@
 
   if (window.OhayoLang && OhayoLang.mountHeaderSwitch) {
     OhayoLang.mountHeaderSwitch({
-      codes: ['en', 'pt', 'it', 'es'],
+      codes: ['en', 'zh-Hans', 'zh-Hant', 'yue', 'it', 'pt', 'es'],
       current: state.lang,
       onSelect: function (code) {
         state.lang = code;
