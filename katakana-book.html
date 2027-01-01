@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n-page="katakana-book">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katakana — Write, Read, Menu, Type | OHAYO CENTER</title>
+  <meta name="description" content="Learn all katakana in one place: trace each letter, read it in real fonts, practice menu words, then type it in a speed game. Tap the letter chart to hear every sound.">
+  <link rel="canonical" href="https://ohayocenter.com/katakana-book.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OHAYO CENTER">
+  <meta property="og:title" content="Katakana — Write, Read, Menu, Type | OHAYO CENTER">
+  <meta property="og:description" content="Learn all katakana in one place: trace each letter, read it in real fonts, practice menu words, then type it in a speed game. Tap the letter chart to hear every sound.">
+  <meta property="og:url" content="https://ohayocenter.com/katakana-book.html">
+  <meta property="og:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Katakana — Write, Read, Menu, Type | OHAYO CENTER">
+  <meta name="twitter:description" content="Learn all katakana in one place: trace each letter, read it in real fonts, practice menu words, then type it in a speed game. Tap the letter chart to hear every sound.">
+  <meta name="twitter:image" content="https://ohayocenter.com/og-image-onigiri.jpg">
+
+  <link rel="icon" href="icon.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icon.png" sizes="192x192">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* Page styles. The header and the bottom block come from site-common.css. */
+    :root { --primary: #ff9f43; --primary-light: #fff5eb; --dark: #2c3e50; --text: #444; --bg: #fdfaf6; --card: #ffffff; --border: #eee; }
+    body.dark-mode { --dark: #f8fafc; --text: #e2e8f0; --bg: #0f172a; --card: #1e293b; --border: #334155; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding-top: 70px; font-family: 'Noto Sans JP', sans-serif; color: var(--text); background: var(--bg); line-height: 1.7; }
+    [hidden] { display: none !important; }
+    main { max-width: 860px; margin: 0 auto; padding: 20px 16px 8px; }
+    h1, h2, h3 { font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif; color: var(--dark); line-height: 1.35; }
+    h2 { font-size: 1.15rem; margin: 26px 2px 10px; }
+    .hero { position: relative; overflow: hidden; background: var(--c); color: #fff; border-radius: 20px; padding: 22px 24px; }
+    .hero h1 { color: #fff; font-size: 1.9rem; margin: 0; } .hero h1 span { font-size: 1.2rem; margin-left: 6px; }
+    .hero p { margin: 4px 0 12px; max-width: 30em; } .total { font-weight: 700; margin-bottom: 12px; } .total b { font-size: 1.15rem; margin-left: 4px; }
+    .start { display: inline-flex; align-items: center; min-height: 50px; padding: 8px 24px; border-radius: 14px; background: #ff9f43; color: #3d2200; font-weight: 800; text-decoration: none; }
+    .start:hover { filter: brightness(1.05); }
+    .pal { position: absolute; right: 18px; bottom: 0; width: 132px; height: 145px; background: var(--buddy) 0 100% / 300% 100% no-repeat; pointer-events: none; }
+    .steps { display: grid; gap: 12px; }
+    .step { display: grid; grid-template-columns: 84px 1fr auto; gap: 18px; align-items: center; padding: 14px 20px 14px 16px; background: var(--card); border: 1.5px solid var(--border); border-radius: 18px; color: inherit; text-decoration: none; }
+    .step:hover, .step.now { border-color: var(--c); } .step img { width: 84px; height: auto; border-radius: 4px 8px 8px 4px; box-shadow: 2px 4px 9px rgba(0,0,0,.22); }
+    .step em { font-style: normal; font-size: .78rem; font-weight: 800; color: #fff; background: var(--c); border-radius: 999px; padding: 2px 11px; }
+    .step h3 { margin: 5px 0 0; font-size: 1.12rem; } .step p { margin: 0 0 8px; font-size: .88rem; }
+    .step small { display: flex; gap: 10px; align-items: center; font-size: .8rem; margin-top: 4px; } .ok { color: #166534; background: #dcfce7; font-weight: 800; border-radius: 999px; padding: 1px 10px; }
+    .bar { height: 8px; border-radius: 9px; background: var(--border); overflow: hidden; max-width: 420px; } .bar i { display: block; height: 100%; width: 0; background: var(--c); border-radius: 9px; }
+    .go { font-size: 1.4rem; font-weight: 800; color: var(--dark); }
+    .note { margin: 0 2px 12px; font-size: .9rem; }
+    .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; } .charts section { background: var(--card); border: 1.5px solid var(--border); border-radius: 18px; padding: 14px; } .charts h3 { margin: 0 0 10px; font-size: .95rem; }
+    .chart { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .chart button { min-height: 56px; padding: 3px 0; border: 1.5px solid var(--border); border-radius: 11px; background: var(--bg); color: var(--dark); font: 700 1.35rem/1.25 'Noto Sans JP', sans-serif; cursor: pointer; }
+    .chart small { display: block; font-size: .74rem; font-weight: 500; color: var(--text); } .chart button:hover, .chart button.on { border-color: var(--c); } .chart button.on { background: #fff0c2; color: #2c3e50; } .chart button.on small { color: #444; }
+    .chart button.wrote { background: #dcfce7; border-color: #4ade80; color: #14532d; } .chart button.wrote small { color: #14532d; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #1f5fa8; outline-offset: 2px; }
+    @media (max-width: 600px) {
+      main { padding: 12px 12px 8px; } .hero { padding: 16px; } .hero h1 { font-size: 1.55rem; } .hero h1 span { font-size: 1.05rem; } .hero p { font-size: .9rem; } .pal { width: 92px; height: 101px; right: 8px; }
+      .step { grid-template-columns: 66px 1fr auto; gap: 13px; padding: 11px 13px 11px 11px; } .step img { width: 66px; } .charts { grid-template-columns: 1fr; }
+    }
+    footer.site-footer { text-align: center; font-size: 0.78rem; color: #94a3b8; padding: 0 16px 28px; }
+  </style>
+  <script src="nav-dropdown.js?v=street1" defer></script>
+  <link rel="stylesheet" href="site-common.css?v=street1">
+  <script src="i18n/site-i18n.js?v=street1" defer></script>
+</head>
+<body class="look" data-shop="beginner" style="--c:#b5430f; --buddy:url('images/street/buddy/daiki.webp')">
+  <!-- Shared header: keep as is on every study page -->
+  <nav class="ohayo-site-nav" aria-label="Main navigation">
+    <div class="logo"><a href="https://ohayocenter.com/"><img class="ohayo-nav-icon" src="icon.png" alt=""><span>OHAYO CENTER</span></a></div>
+    <div class="nav-right" data-lang-switch>
+      <ul class="nav-links">
+        <li><a href="https://ohayocenter.com/#lessons">LESSONS</a></li>
+        <li><a href="https://ohayocenter.com/#profile">PROFILE</a></li>
+        <li><a href="https://ohayocenter.com/#resources">MATERIAL</a></li>
+      </ul>
+      <button type="button" class="theme-btn" data-ohayo-theme="" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </nav>
+  <script src="site-common.js?v=street1"></script>
+
+  <main>
+    <section class="hero">
+      <h1>Katakana <span lang="ja" data-no-i18n>カタカナ</span></h1>
+      <p>The letters for foreign words, food and names, in four steps.</p>
+      <div class="total"><span>Steps done</span> <b id="allNum" data-no-i18n>0 / 4</b></div>
+      <a class="start" id="start" href="katakana-nazori.html">Start: Step 1</a>
+      <div class="pal" aria-hidden="true"></div>
+    </section>
+
+    <h2>Steps</h2>
+    <div class="steps">
+        <a class="step" href="katakana-nazori.html" data-key="ohayo_katakana_mastery_v1" data-mode="keys" data-total="46" data-done="40">
+          <img src="images/street/notes/kata-write.webp" width="270" height="378" alt="">
+          <div><em>Step 1</em><h3>Write Katakana</h3><p>Trace &amp; Practice Strokes</p><div class="bar"><i></i></div><small><b class="num">0 / 46</b><span class="ok" hidden>Done</span></small></div><span class="go" aria-hidden="true">→</span>
+        </a>
+        <a class="step" href="Katakana1.html" data-key="ohayo_kata1_read_mastery_v1" data-mode="true" data-total="50" data-done="40">
+          <img src="images/street/notes/kata-read.webp" width="270" height="378" alt="">
+          <div><em>Step 2</em><h3>Read Katakana</h3><p>PC &amp; Real-World Fonts</p><div class="bar"><i></i></div><small><b class="num">0 / 50</b><span class="ok" hidden>Done</span></small></div><span class="go" aria-hidden="true">→</span>
+        </a>
+        <a class="step" href="Katakana1-2.html" data-key="ohayo_kata2_read_mastery_v1" data-mode="true" data-total="50" data-done="40">
+          <img src="images/street/notes/kata-menu.webp" width="270" height="378" alt="">
+          <div><em>Step 3</em><h3>Menu Katakana</h3><p>Food, Drinks &amp; Daily Goods</p><div class="bar"><i></i></div><small><b class="num">0 / 50</b><span class="ok" hidden>Done</span></small></div><span class="go" aria-hidden="true">→</span>
+        </a>
+        <a class="step" href="katakanatype.html" data-key="ohayo_katakana_save" data-mode="list" data-total="104" data-done="46">
+          <img src="images/street/notes/kata-type.webp" width="270" height="378" alt="">
+          <div><em>Step 4</em><h3>Type Katakana</h3><p>Speed Typing Game</p><div class="bar"><i></i></div><small><b class="num">0 / 104</b><span class="ok" hidden>Done</span></small></div><span class="go" aria-hidden="true">→</span>
+        </a>
+    </div>
+
+    <h2>Letter chart</h2>
+    <p class="note">Tap a letter to hear it. Green letters are the ones you wrote in Step 1.</p>
+    <div class="charts">
+      <section><h3>Basic</h3><div class="chart" lang="ja" data-no-i18n><button type="button" data-a="a">ア<small>a</small></button><button type="button" data-a="i">イ<small>i</small></button><button type="button" data-a="u">ウ<small>u</small></button><button type="button" data-a="e">エ<small>e</small></button><button type="button" data-a="o">オ<small>o</small></button><button type="button" data-a="ka">カ<small>ka</small></button><button type="button" data-a="ki">キ<small>ki</small></button><button type="button" data-a="ku">ク<small>ku</small></button><button type="button" data-a="ke">ケ<small>ke</small></button><button type="button" data-a="ko">コ<small>ko</small></button><button type="button" data-a="sa">サ<small>sa</small></button><button type="button" data-a="shi">シ<small>shi</small></button><button type="button" data-a="su">ス<small>su</small></button><button type="button" data-a="se">セ<small>se</small></button><button type="button" data-a="so">ソ<small>so</small></button><button type="button" data-a="ta">タ<small>ta</small></button><button type="button" data-a="chi">チ<small>chi</small></button><button type="button" data-a="tsu">ツ<small>tsu</small></button><button type="button" data-a="te">テ<small>te</small></button><button type="button" data-a="to">ト<small>to</small></button><button type="button" data-a="na">ナ<small>na</small></button><button type="button" data-a="ni">ニ<small>ni</small></button><button type="button" data-a="nu">ヌ<small>nu</small></button><button type="button" data-a="ne">ネ<small>ne</small></button><button type="button" data-a="no">ノ<small>no</small></button><button type="button" data-a="ha">ハ<small>ha</small></button><button type="button" data-a="hi">ヒ<small>hi</small></button><button type="button" data-a="fu">フ<small>fu</small></button><button type="button" data-a="he">ヘ<small>he</small></button><button type="button" data-a="ho">ホ<small>ho</small></button><button type="button" data-a="ma">マ<small>ma</small></button><button type="button" data-a="mi">ミ<small>mi</small></button><button type="button" data-a="mu">ム<small>mu</small></button><button type="button" data-a="me">メ<small>me</small></button><button type="button" data-a="mo">モ<small>mo</small></button><button type="button" data-a="ya">ヤ<small>ya</small></button><span></span><button type="button" data-a="yu">ユ<small>yu</small></button><span></span><button type="button" data-a="yo">ヨ<small>yo</small></button><button type="button" data-a="ra">ラ<small>ra</small></button><button type="button" data-a="ri">リ<small>ri</small></button><button type="button" data-a="ru">ル<small>ru</small></button><button type="button" data-a="re">レ<small>re</small></button><button type="button" data-a="ro">ロ<small>ro</small></button><button type="button" data-a="wa">ワ<small>wa</small></button><span></span><span></span><span></span><button type="button" data-a="wo">ヲ<small>o</small></button><button type="button" data-a="n">ン<small>n</small></button><span></span><span></span><span></span><span></span></div></section>
+      <section><h3>More sounds (ga, za, pa…)</h3><div class="chart" lang="ja" data-no-i18n><button type="button" data-a="ga">ガ<small>ga</small></button><button type="button" data-a="gi">ギ<small>gi</small></button><button type="button" data-a="gu">グ<small>gu</small></button><button type="button" data-a="ge">ゲ<small>ge</small></button><button type="button" data-a="go">ゴ<small>go</small></button><button type="button" data-a="za">ザ<small>za</small></button><button type="button" data-a="ji">ジ<small>ji</small></button><button type="button" data-a="zu">ズ<small>zu</small></button><button type="button" data-a="ze">ゼ<small>ze</small></button><button type="button" data-a="zo">ゾ<small>zo</small></button><button type="button" data-a="da">ダ<small>da</small></button><button type="button" data-a="di">ヂ<small>ji</small></button><button type="button" data-a="du">ヅ<small>zu</small></button><button type="button" data-a="de">デ<small>de</small></button><button type="button" data-a="do">ド<small>do</small></button><button type="button" data-a="ba">バ<small>ba</small></button><button type="button" data-a="bi">ビ<small>bi</small></button><button type="button" data-a="bu">ブ<small>bu</small></button><button type="button" data-a="be">ベ<small>be</small></button><button type="button" data-a="bo">ボ<small>bo</small></button><button type="button" data-a="pa">パ<small>pa</small></button><button type="button" data-a="pi">ピ<small>pi</small></button><button type="button" data-a="pu">プ<small>pu</small></button><button type="button" data-a="pe">ペ<small>pe</small></button><button type="button" data-a="po">ポ<small>po</small></button></div></section>
+    </div>
+  </main>
+
+  <!-- Shared bottom block: change only the two "next" links and the lesson text -->
+  <!-- OHAYO_NEXT_CTA -->
+  <section class="ohayo-cta-wrap" aria-label="Next materials and trial lesson">
+    <div class="ohayo-cta-next">
+      <p class="ohayo-cta-kicker">▶︎ Keep Going! Recommended Next</p>
+      <div class="ohayo-cta-grid">
+        <a class="ohayo-cta-link" href="matching.html"><div><span class="ohayo-cta-tag">GAME</span><span class="ohayo-cta-name">Match Kana</span></div><span class="ohayo-cta-arrow">→</span></a>
+        <a class="ohayo-cta-link" href="Grammar1-1.html"><div><span class="ohayo-cta-tag">NEXT</span><span class="ohayo-cta-name">N5 Sentences 1</span></div><span class="ohayo-cta-arrow">→</span></a>
+      </div>
+    </div>
+    <div class="ohayo-cta-lesson">
+      <div>
+        <p class="ohayo-cta-lesson-eyebrow">🗣️ SPEAK IT IN REAL CONVERSATION</p>
+        <h3>Want to try your first Japanese words with a teacher?</h3>
+        <p>Try a relaxed 30-min Trial Lesson with Shinya (¥1,500 / ≈ $10).</p>
+      </div>
+      <a class="ohayo-cta-btn" href="https://ohayocenter.com/#lessons">🍫 Book Trial Lesson →</a>
+    </div>
+  </section>
+
+  <div class="ohayo-support">
+    <p>If this free material helped you, please consider supporting us!</p>
+    <a class="ohayo-bmc-btn" href="https://buy.stripe.com/3cI28q51c3Iu86rcIhbjW0c" target="_blank" rel="noopener">
+      <span aria-hidden="true" style="font-size:1.15em;line-height:1;">☕</span>
+      <span>Support OHAYO CENTER</span>
+    </a>
+  </div>
+
+  <footer class="site-footer">&copy; OHAYO CENTER</footer>
+  <script>
+    /* This page only reads the records of the step pages; it never changes them. */
+    (() => {
+      const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+      const count = { keys: r => Object.keys(r).length, true: r => Object.values(r).filter(Boolean).length, list: r => r.length };
+      const steps = [...document.querySelectorAll('.step')];
+      function draw() {
+        const stamps = (read('ohayo_study_tracker_v1') || {}).done || []; // finished by hand on the top page
+        let done = 0, next = null;
+        steps.forEach(s => {
+          const d = s.dataset, raw = read(d.key), n = Math.min(+d.total, raw && typeof raw === 'object' ? count[d.mode](raw) : 0);
+          const ok = n >= +d.done || stamps.includes(s.getAttribute('href'));
+          s.querySelector('.num').textContent = `${n} / ${d.total}`; s.querySelector('.bar i').style.width = n / d.total * 100 + '%'; s.querySelector('.ok').hidden = !ok;
+          s.started = n > 0; if (ok) done++; else next = next || s;
+        });
+        steps.forEach(s => s.classList.toggle('now', s === next));
+        document.getElementById('allNum').textContent = `${done} / ${steps.length}`;
+        const go = document.getElementById('start'), no = steps.indexOf(next) + 1;
+        go.href = (next || steps[0]).getAttribute('href');
+        go.textContent = !next ? 'All steps done! Practice again' : no > 1 || next.started ? `Continue: Step ${no}` : 'Start: Step 1';
+        const wrote = read(steps[0].dataset.key) || {};
+        document.querySelectorAll('.chart button').forEach(b => b.classList.toggle('wrote', b.firstChild.nodeValue in wrote));
+      }
+      let sound = null;
+      document.querySelectorAll('.chart button').forEach(b => b.addEventListener('click', () => {
+        if (sound) sound.pause();
+        document.querySelectorAll('.chart .on').forEach(x => x.classList.remove('on'));
+        sound = new Audio(`kana-audio/${b.dataset.a}.mp3?v=2`); b.classList.add('on');
+        sound.onended = sound.onerror = () => b.classList.remove('on'); sound.play().catch(() => b.classList.remove('on'));
+      }));
+      addEventListener('pageshow', draw); // also after the Back button
+    })();
+  </script>
+</body>
+</html>
