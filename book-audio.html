@@ -231,7 +231,7 @@
         <p class="kicker">FREE AUDIO · NO SIGN-UP</p>
         <h1>Pocket Japanese <small>Travel &amp; Everyday Life</small></h1>
         <p class="lead">Hear every phrase in the book, read by the author, Shinya.</p>
-        <form class="pform"><label for="goto0">Page</label><input id="goto0" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="1–96" autocomplete="off"><button type="submit">Go</button></form>
+        <form class="pform"><label for="goto0">Page</label><input id="goto0" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="1–100" autocomplete="off"><button type="submit">Go</button></form>
         <button type="button" class="hello" id="cont" hidden><i class="ply"></i><span></span></button>
         <span class="pair"><button type="button" class="hello" data-src="greet-en" data-v="7" data-t="Hello from Shinya" data-s="Hello"><i class="ply"></i>Hello from Shinya</button><button type="button" class="hello" data-src="greet-ja" data-v="7" data-t="Hello from Shinya · 日本語" data-s="こんにちは" lang="ja" aria-label="Hello from Shinya, in Japanese"><i class="ply"></i>日本語</button></span>
       </div>
@@ -258,7 +258,7 @@
     <p class="soon" id="soon" hidden>Recording in progress. New audio is added page by page. Pages marked “Coming soon” will be ready shortly.</p>
 
     <div class="find">
-      <form class="pform"><label for="goto">Page</label><input id="goto" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="1–96" autocomplete="off"><button type="submit">Go</button></form>
+      <form class="pform"><label for="goto">Page</label><input id="goto" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="1–100" autocomplete="off"><button type="submit">Go</button></form>
       <button type="button" id="up" aria-label="Back to all tapes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l8 9h-5v6H9v-6H4z"/></svg>Tapes</button>
       <span class="where"><span id="where"></span><small id="mini"></small></span>
     </div>
@@ -312,10 +312,10 @@
     var $ = function (id) { return document.getElementById(id); };
     var list = $('list'), row = $('row'), toast = $('toast'), nowt = $('nowt'), lcd = $('lcd'), rep = $('rep'), slow = $('slow'), pp = $('pp');
     var VOICE = { s: ' (shop staff)', c: ' (casual)' };
-    // Short spoken messages from the author, shown above the page's numbered tracks (P2 and P96 have no other audio, so they are added here).
-    var MSG = { 2: ['why', 'Read by Shinya'], 96: ['thanks', 'Thank you from Shinya'] };
+    // Short spoken messages from the author, shown above the page's numbered tracks (P2 and P100 have no other audio, so they are added here).
+    var MSG = { 2: ['why', 'Read by Shinya'], 100: ['thanks', 'Thank you from Shinya'] };
     if (DATA.pages[0][0] !== 2) DATA.pages.unshift([2, 'Why I wrote this book', [], 0]);
-    if (!DATA.pages.some(function (p) { return p[0] === 96; })) DATA.pages.push([96, 'Thank you', [], 0]);
+    if (!DATA.pages.some(function (p) { return p[0] === 100; })) DATA.pages.push([100, 'Thank you', [], 0]);
     // One cassette for each part, in its own colour. The label shows the hero in the costume of that part of the book.
     var TAPE = ['#c93a72', '#d9691a', '#2b7fb8', '#2f4a86', '#2c8a5b', '#e0a800', '#7a56b8'];
     var PLAY = '<svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg>', STOP = '<svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>';
@@ -492,7 +492,7 @@
     /* ---- find a page: the Go box, and the QR codes in the book (book-audio.html#p15) ---- */
     function show(n) {
       var el = null, k = partOf(n), i; for (i = n; i >= 1 && !el && partOf(i) === k; i--) el = $('p' + i);
-      for (i = n; i <= 96 && !el; i++) el = $('p' + i);          // a title page: the first page of its own part
+      for (i = n; i <= 100 && !el; i++) el = $('p' + i);          // a title page: the first page of its own part
       load(partOf(+el.dataset.pg)); if (el.id !== 'p' + n) say('Page ' + n + ' has no audio. Showing P' + el.dataset.pg + '.');
       if (location.hash !== '#' + el.id) location.hash = el.id; else el.scrollIntoView();
     }
@@ -502,7 +502,7 @@
       else if (q) load(partOf(+q[1]), true); else if (side < 0) load(0); else if (!location.hash) $('tapes').scrollIntoView();
     }
     document.querySelectorAll('.pform').forEach(function (f) {
-      f.addEventListener('submit', function (e) { e.preventDefault(); var x = f.querySelector('input'), n = parseInt(x.value, 10); if (!(n >= 1 && n <= 96)) { say('Type a page number from 1 to 96.'); x.focus(); return; } x.blur(); x.value = ''; show(n); });
+      f.addEventListener('submit', function (e) { e.preventDefault(); var x = f.querySelector('input'), n = parseInt(x.value, 10); if (!(n >= 1 && n <= 100)) { say('Type a page number from 1 to 100.'); x.focus(); return; } x.blur(); x.value = ''; show(n); });
     });
     addEventListener('hashchange', fromHash);
     fromHash(); ui();
